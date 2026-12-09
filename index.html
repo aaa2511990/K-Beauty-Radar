@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>KBeauty Radar</title>
+  <style>
+    :root {
+      --bg: #f6f9f8;
+      --surface: #ffffff;
+      --surface-2: #edf4f2;
+      --ink: #0f1f1c;
+      --ink-muted: #526863;
+      --line: #dbe7e4;
+      --brand: #0d9488;
+      --brand-strong: #0f766e;
+      --brand-soft: #ccfbf1;
+      --accent: #f43f5e;
+      --accent-soft: #ffe4e6;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --shadow: 0 8px 24px rgba(15, 31, 28, 0.06);
+      --radius: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1412;
+        --surface: #12201d;
+        --surface-2: #192b27;
+        --ink: #ecf5f3;
+        --ink-muted: #93aba5;
+        --line: #233833;
+        --brand: #2dd4bf;
+        --brand-strong: #14b8a6;
+        --brand-soft: #113a35;
+        --accent: #fb7185;
+        --accent-soft: #3f1720;
+        --warn: #fbbf24;
+        --warn-soft: #3b2a0c;
+        --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 960px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: 16px 16px calc(92px + env(safe-area-inset-bottom));
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-strong));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-family: "Barlow Condensed", Pretendard, sans-serif;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .lang-pill {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--brand-strong), #0d9488 55%, #0f766e);
+      color: #fff;
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(13, 148, 136, 0.22);
+    }
+    .hero::after {
+      content: "+";
+      position: absolute;
+      right: -8px;
+      top: -26px;
+      font-size: 140px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.09);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.88);
+    }
+
+    /* Search & Filter */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .search-input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 13px 16px 13px 42px;
+      font-size: 14.5px;
+      font-family: inherit;
+      outline: none;
+      box-shadow: var(--shadow);
+    }
+    .search-input:focus {
+      border-color: var(--brand);
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-muted);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .chip.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--brand-soft);
+      color: var(--brand-strong);
+      margin-bottom: 4px;
+    }
+    .tag.hot {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .card-kr {
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .price-badge {
+      flex: 0 0 auto;
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface-2);
+      padding: 5px 9px;
+      border-radius: 10px;
+    }
+    .card-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .ing-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ing-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--ink);
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .btn {
+      flex: 1;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+    }
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--ink);
+      flex: 0 0 auto;
+      padding: 11px 13px;
+    }
+
+    /* Ingredient Analyzer Tab */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .panel h2 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .panel p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .upload-box {
+      border: 2px dashed var(--line);
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      background: var(--surface-2);
+      cursor: pointer;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .upload-box input { display: none; }
+    .preview-img {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 12px;
+      margin-top: 10px;
+      display: none;
+      object-fit: contain;
+    }
+    .textarea {
+      width: 100%;
+      min-height: 92px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+    .ing-result-item {
+      border-left: 4px solid var(--brand);
+      background: var(--surface-2);
+      padding: 11px 13px;
+      border-radius: 0 12px 12px 0;
+      margin-top: 10px;
+    }
+    .ing-result-item.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-soft);
+    }
+
+    /* Saved Tab */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      z-index: 40;
+    }
+    .nav-btn {
+      flex: 1;
+      max-width: 160px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .nav-btn.active {
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 18, 16, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; }
+    }
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 24px;
+      padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+    }
+
+    /* Pharmacist Show Card */
+    .kr-card-box {
+      background: #ffffff;
+      color: #0f172a;
+      border: 3px solid #0d9488;
+      border-radius: 20px;
+      padding: 20px;
+      margin: 12px 0;
+    }
+    .kr-card-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #0d9488;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .kr-card-speech {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.4;
+      margin: 0 0 12px;
+      word-break: keep-all;
+    }
+    .kr-card-product {
+      background: #f0fdfa;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f766e;
+    }
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .toggle-opt {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toggle-opt.on {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Onboarding Language Grid */
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .lang-card {
+      border: 1.5px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 13px 12px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .lang-card.selected {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+    .lang-native { font-size: 15px; font-weight: 800; display: block; }
+    .lang-en { font-size: 12px; color: var(--ink-muted); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">KR</div>
+        <div>
+          <div class="brand-title">KBeauty Radar</div>
+          <div class="brand-sub" id="ui-subtitle">Korean Pharmacy &amp; Skincare Guide</div>
+        </div>
+      </div>
+      <button class="lang-pill" id="btn-open-lang" type="button">
+        <span id="current-lang-flag">🇺🇸</span>
+        <span id="current-lang-name">English</span>
+      </button>
+    </header>
+
+    <!-- Tab 1: Pharmacy Cards & Popular K-Pharmacy Items -->
+    <main id="tab-guide">
+      <section class="hero">
+        <div class="hero-badge" id="ui-hero-badge">K-PHARMACY MVP</div>
+        <h1 id="ui-hero-title">Show this screen to any Korean pharmacist</h1>
+        <p id="ui-hero-desc">Tap a trending K-pharmacy item or symptom to open a large Korean communication card.</p>
+      </section>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input class="search-input" id="search-box" type="search" placeholder="Search acne, scar, PDRN, melasma, cold..." />
+      </div>
+
+      <div class="chips" id="category-chips"></div>
+      <div class="grid" id="item-grid"></div>
+    </main>
+
+    <!-- Tab 2: Ingredient OCR / Checker -->
+    <main id="tab-scan" class="hidden">
+      <section class="panel">
+        <h2 id="ui-scan-title">Ingredient Translator &amp; Safety Check</h2>
+        <p id="ui-scan-desc">Take a photo of a Korean label or paste ingredients below to check key actives, steroids, and precautions.</p>
+
+        <label class="upload-box">
+          <input type="file" id="label-file" accept="image/*" capture="environment" />
+          <div id="ui-upload-hint">📷 Tap to take a photo of the box / ingredient list</div>
+          <img id="preview-img" class="preview-img" alt="Label preview" />
+        </label>
+
+        <textarea class="textarea" id="ing-input" placeholder="e.g. 판테놀, PDRN, 히드로퀴논, 마데카소사이드, 스테로이드..."></textarea>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;" id="quick-ing-chips"></div>
+        <button class="btn btn-primary" id="btn-analyze-ing" type="button" style="width:100%;">Analyze Ingredients</button>
+        <div id="ing-results"></div>
+      </section>
+    </main>
+
+    <!-- Tab 3: Saved List -->
+    <main id="tab-saved" class="hidden">
+      <section class="panel">
+        <h2 id="ui-saved-title">My Pharmacy Shopping List</h2>
+        <p id="ui-saved-desc">Save items you want to buy so you can show them all at once at the pharmacy counter.</p>
+        <div id="saved-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="guide" type="button">
+      <span>💊</span>
+      <span id="nav-guide">Cards</span>
+    </button>
+    <button class="nav-btn" data-tab="scan" type="button">
+      <span>🔍</span>
+      <span id="nav-scan">Ingredients</span>
+    </button>
+    <button class="nav-btn" data-tab="saved" type="button">
+      <span>🛍️</span>
+      <span id="nav-saved">Saved (<span id="saved-count">0</span>)</span>
+    </button>
+  </nav>
+
+  <!-- Pharmacist Communication Card Modal -->
+  <div class="modal-backdrop" id="card-modal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <strong id="modal-item-title" style="font-size:16px;"></strong>
+        <button class="btn btn-ghost" id="btn-close-card" type="button" style="padding:6px 12px;">✕</button>
+      </div>
+
+      <div class="kr-card-box">
+        <div class="kr-card-label">약사님께 보여주세요 · SHOW TO PHARMACIST</div>
+        <p class="kr-card-speech" id="modal-kr-speech"></p>
+        <div class="kr-card-product" id="modal-kr-product"></div>
+        <div id="modal-kr-extra" style="margin-top:10px; font-size:14px; font-weight:700; color:#be123c;"></div>
+      </div>
+
+      <div style="font-size:12.5px; font-weight:700; color:var(--ink-muted);" id="ui-opt-label">Add condition to Korean card:</div>
+      <div class="check-row" id="modal-toggles"></div>
+
+      <div style="font-size:13px; color:var(--ink-muted); background:var(--surface-2); padding:12px; border-radius:12px;" id="modal-usage-note"></div>
+    </div>
+  </div>
+
+  <!-- 7-Language Onboarding Modal -->
+  <div class="modal-backdrop" id="lang-modal">
+    <div class="modal">
+      <h2 style="margin:0 0 4px; font-size:20px;">Choose your language</h2>
+      <p style="margin:0; font-size:13.5px; color:var(--ink-muted);">KBeauty Radar · Korean Pharmacy Guide (7 Languages)</p>
+      <div class="lang-grid" id="lang-grid"></div>
+    </div>
+  </div>
+
+  <script>
+    const LANGS = [
+      { code: "en", flag: "🇺🇸", name: "English", native: "English" },
+      { code: "ja", flag: "🇯🇵", name: "Japanese", native: "日本語" },
+      { code: "zh-CN", flag: "🇨🇳", name: "Chinese (S)", native: "简体中文" },
+      { code: "zh-TW", flag: "🇹🇼", name: "Chinese (T)", native: "繁體中文" },
+      { code: "vi", flag: "🇻🇳", name: "Vietnamese", native: "Tiếng Việt" },
+      { code: "th", flag: "🇹🇭", name: "Thai", native: "ภาษาไทย" },
+      { code: "ko", flag: "🇰🇷", name: "Korean", native: "한국어" }
+    ];
+
+    const UI = {
+      en: {
+        subtitle: "Korean Pharmacy & Skincare Guide",
+        heroBadge: "K-PHARMACY MVP",
+        heroTitle: "Show this screen to any Korean pharmacist",
+        heroDesc: "Tap a trending K-pharmacy item or symptom to open a large Korean card.",
+        searchPh: "Search acne, scar, PDRN, melasma, cold...",
+        navGuide: "Cards", navScan: "Ingredients", navSaved: "Saved",
+        showBtn: "Show to Pharmacist",
+        scanTitle: "Ingredient Translator & Safety Check",
+        scanDesc: "Take a photo of a box or paste Korean ingredients to check key actives and precautions.",
+        uploadHint: "📷 Tap to take a photo of the box / ingredient list",
+        analyzeBtn: "Analyze Ingredients",
+        savedTitle: "My Pharmacy Shopping List",
+        savedDesc: "Save items you want to pick up at Korean pharmacies.",
+        emptySaved: "No saved items yet. Tap ☆ on any card to save.",
+        optLabel: "Add condition to Korean card:",
+        cats: { all: "All", skin: "K-Beauty / Skin", acne: "Acne & Scar", care: "General Care" },
+        toggles: [
+          { id: "preg", label: "Pregnant / Nursing", kr: "※ 임신 중이거나 수유 중입니다. 안전한 제품으로 주세요." },
+          { id: "mild", label: "Non-steroid / Mild", kr: "※ 스테로이드 없는 순한 제품을 원해요." },
+          { id: "tax", label: "Tax-Free?", kr: "※ 혹시 텍스 리펀(Tax Free) 가능한가요?" }
+        ]
+      },
+      ja: {
+        subtitle: "韓国薬局・Kビューティーガイド",
+        heroBadge: "K-PHARMACY MVP",
+        heroTitle: "韓国の薬剤師にこのまま見せるだけ",
+        heroDesc: "人気の韓国薬局コスメや症状を選ぶと、大きな韓国語カードが開きます。",
+        searchPh: "ニキビ、傷跡、PDRN、シミ、風邪を検索...",
+        navGuide: "カード", navScan: "成分チェック", navSaved: "保存",
+        showBtn: "薬剤師に見せる",
+        scanTitle: "成分翻訳・安全チェック",
+        scanDesc: "パッケージを撮影するか、韓国語成分を入力して有効成分と注意点を確認します。",
+        uploadHint: "📷 成分表の写真を撮影・選択",
+        analyzeBtn: "成分をチェック",
+        savedTitle: "薬局お買い物リスト",
+        savedDesc: "薬局で買いたいアイテムをまとめて保存できます。",
+        emptySaved: "保存したアイテムはまだありません。",
+        optLabel: "韓国語カードに条件を追加:",
+        cats: { all: "すべて", skin: "再生・美肌", acne: "ニキビ・傷跡", care: "一般医薬品" },
+        toggles: [
+          { id: "preg", label: "妊娠・授乳中", kr: "※ 임신 중이거나 수유 중입니다. 안전한 제품으로 주세요." },
+          { id: "mild", label: "非ステロイド", kr: "※ 스테로이드 없는 순한 제품을 원해요." },
+          { id: "tax", label: "免税(Tax Free)", kr: "※ 혹시 텍스 리펀(Tax Free) 가능한가요?" }
+        ]
+      },
+      "zh-CN": {
+        subtitle: "韩国药店 & K-Beauty 购物指南",
+        heroBadge: "K-PHARMACY MVP",
+        heroTitle: "直接把屏幕给韩国药师看",
+        heroDesc: "点击热门韩国药店单品或症状，即可弹出大字韩语沟通卡。",
+        searchPh: "搜索痘痘、疤痕、PDRN、淡斑、感冒...",
+        navGuide: "沟通卡", navScan: "成分翻译", navSaved: "清单",
+        showBtn: "给药师看",
+        scanTitle: "成分翻译与安全检查",
+        scanDesc: "拍摄药盒成分表或输入韩文成分，快速确认核心功效与注意事项。",
+        uploadHint: "📷 点击拍摄或选择成分表照片",
+        analyzeBtn: "分析成分",
+        savedTitle: "我的药店采购清单",
+        savedDesc: "保存想买的韩国药妆与药品，到店一次性展示。",
+        emptySaved: "暂无保存项目，点击 ☆ 即可收藏。",
+        optLabel: "在韩语卡片中添加说明:",
+        cats: { all: "全部", skin: "皮肤修护", acne: "祛痘淡疤", care: "常备药品" },
+        toggles: [
+          { id: "preg", label: "孕期 / 哺乳期", kr: "※ 임신 중이거나 수유 중입니다. 안전한 제품으로 주세요." },
+          { id: "mild", label: "不含激素", kr: "※ 스테로이드 없는 순한 제품을 원해요." },
+          { id: "tax", label: "可退税吗", kr: "※ 혹시 텍스 리펀(Tax Free) 가능한가요?" }
+        ]
+      },
+      "zh-TW": {
+        subtitle: "韓國藥局 & K-Beauty 購物指南",
+        heroBadge: "K-PHARMACY MVP",
+        heroTitle: "直接把畫面給韓國藥師看",
+        heroDesc: "點選熱門韓國藥局單品或症狀，立即顯示大字韓語溝通卡。",
+        searchPh: "搜尋痘痘、疤痕、PDRN、淡斑、感冒...",
+        navGuide: "溝通卡", navScan: "成分翻譯", navSaved: "清單",
+        showBtn: "給藥師看",
+        scanTitle: "成分翻譯與安全檢查",
+        scanDesc: "拍攝藥盒成分表或輸入韓文成分，快速確認功效與注意事項。",
+        uploadHint: "📷 點擊拍攝或選擇成分表照片",
+        analyzeBtn: "分析成分",
+        savedTitle: "我的藥局採購清單",
+        savedDesc: "儲存想買的韓國藥妝與藥品，到店一次展示。",
+        emptySaved: "尚無儲存項目，點擊 ☆ 即可收藏。",
+        optLabel: "在韓語卡片中加入條件:",
+        cats: { all: "全部", skin: "修護保養", acne: "抗痘淡疤", care: "常備藥品" },
+        toggles: [
+          { id: "preg", label: "懷孕 / 哺乳中", kr: "※ 임신 중이거나 수유 중입니다. 안전한 제품으로 주세요." },
+          { id: "mild", label: "無類固醇", kr: "※ 스테로이드 없는 순한 제품을 원해요." },
+          { id: "tax", label: "可退稅嗎", kr: "※ 혹시 텍스 리펀(Tax Free) 가능한가요?" }
+        ]
+      },
+      vi: {
+        subtitle: "Hướng dẫn Nhà thuốc & Mỹ phẩm Hàn Quốc",
+        heroBadge: "K-PHARMACY MVP",
+        heroTitle: "Đưa màn hình này cho dược sĩ Hàn Quốc",
+        heroDesc: "Chạm vào sản phẩm hot hoặc triệu chứng để mở thẻ tiếng Hàn cỡ lớn.",
+        searchPh: "Tìm trị mụn, sẹo, PDRN, nám, cảm cúm...",
+        navGuide: "Thẻ nói", navScan: "Thành phần", navSaved: "Đã lưu",
+        showBtn: "Đưa dược sĩ xem",
+        scanTitle: "Dịch & Kiểm tra Thành phần",
+        scanDesc: "Chụp ảnh nhãn thuốc hoặc dán tên thành phần tiếng Hàn để kiểm tra.",
+        uploadHint: "📷 Chạm để chụp ảnh bảng thành phần",
+        analyzeBtn: "Phân tích",
+        savedTitle: "Danh sách mua tại Nhà thuốc",
+        savedDesc: "Lưu các món bạn muốn mua ở nhà thuốc Hàn Quốc.",
+        emptySaved: "Chưa có mục nào được lưu.",
+        optLabel: "Thêm điều kiện vào thẻ:",
+        cats: { all: "Tất cả", skin: "Phục hồi da", acne: "Mụn & Sẹo", care: "Thuốc thông dụng" },
+        toggles: [
+          { id: "preg", label: "Mang thai / Cho con bú", kr: "※ 임신 중이거나 수유 중입니다. 안전한 제품으로 주세요." },
+          { id: "mild", label: "Không Corticoid", kr: "※ 스테로이드 없는 순한 제품을 원해요." },
+          { id: "tax", label: "Hoàn thuế?", kr: "※ 혹시 텍스 리펀(Tax Free) 가능한가요?" }
+        ]
+      },
+      th: {
+        subtitle: "คู่มือร้านขายยาและสกินแคร์เกาหลี",
+        heroBadge: "K-PHARMACY MVP",
+        heroTitle: "ยื่นหน้าจอนี้ให้เภสัชกรเกาหลีดูได้เลย",
+        heroDesc: "แตะสินค้ายอดฮิตหรืออาการเพื่อเปิดการ์ดภาษาเกาหลีตัวใหญ่",
+        searchPh: "ค้นหา สิว, รอยแผลเป็น, PDRN, ฝ้า, หวัด...",
+        navGuide: "การ์ดสื่อสาร", navScan: "เช็กส่วนผสม", navSaved: "ที่บันทึก",
+        showBtn: "ให้เภสัชกรดู",
+        scanTitle: "แปลและเช็กความปลอดภัยส่วนผสม",
+        scanDesc: "ถ่ายรูปฉลากหรือวางชื่อส่วนผสมภาษาเกาหลีเพื่อตรวจสอบ",
+        uploadHint: "📷 แตะเพื่อถ่ายรูปฉลากส่วนผสม",
+        analyzeBtn: "วิเคราะห์ส่วนผสม",
+        savedTitle: "รายการซื้อของร้านขายยา",
+        savedDesc: "บันทึกสินค้าที่ต้องการซื้อจากร้านขายยาในเกาหลี",
+        emptySaved: "ยังไม่มีรายการที่บันทึก",
+        optLabel: "เพิ่มเงื่อนไขในการ์ด:",
+        cats: { all: "ทั้งหมด", skin: "ฟื้นฟูผิว", acne: "สิวและรอยแผล", care: "ยาทั่วไป" },
+        toggles: [
+          { id: "preg", label: "ตั้งครรภ์ / ให้นมบุตร", kr: "※ 임신 중이거나 수유 중입니다. 안전한 제품으로 주세요." },
+          { id: "mild", label: "ไม่มีสเตียรอยด์", kr: "※ 스테로이드 없는 순한 제품을 원해요." },
+          { id: "tax", label: "Tax Free?", kr: "※ 혹시 텍스 리펀(Tax Free) 가능한가요?" }
+        ]
+      },
+      ko: {
+        subtitle: "외국인 관광객용 다국어 약국 가이드",
+        heroBadge: "K-PHARMACY MVP",
+        heroTitle: "약사님께 이 화면을 바로 보여주세요",
+        heroDesc: "인기 K-약국템이나 증상을 누르면 큰 한국어 소통 카드가 열립니다.",
+        searchPh: "여드름, 흉터, PDRN, 기미, 감기 검색...",
+        navGuide: "소통카드", navScan: "성분체크", navSaved: "찜목록",
+        showBtn: "약사에게 보여주기",
+        scanTitle: "성분 번역 및 주의사항 체크",
+        scanDesc: "제품 성분표 사진을 찍거나 성분을 입력해 효능·스테로이드 여부를 확인하세요.",
+        uploadHint: "📷 성분표 사진 촬영 / 업로드",
+        analyzeBtn: "성분 분석하기",
+        savedTitle: "약국 쇼핑 리스트",
+        savedDesc: "약국 카운터에서 한 번에 보여줄 제품을 저장해 두세요.",
+        emptySaved: "아직 저장한 항목이 없어요.",
+        optLabel: "소통 카드에 조건 추가:",
+        cats: { all: "전체", skin: "피부·재생", acne: "여드름·흉터", care: "상비약" },
+        toggles: [
+          { id: "preg", label: "임신/수유 중", kr: "※ 임신 중이거나 수유 중입니다. 안전한 제품으로 주세요." },
+          { id: "mild", label: "스테로이드 제외", kr: "※ 스테로이드 없는 순한 제품을 원해요." },
+          { id: "tax", label: "텍스프리 문의", kr: "※ 혹시 텍스 리펀(Tax Free) 가능한가요?" }
+        ]
+      }
+    };
+
+    const ITEMS = [
+      {
+        id: "rejuvenex",
+        cat: "skin",
+        hot: true,
+        price: "₩45,000~55,000",
+        krName: "리쥬비넥스 크림 (PDRN)",
+        krSpeech: "안녕하세요, 요즘 인기 많은 피부 재생 크림 '리쥬비넥스 크림(PDRN)' 있나요?",
+        ing: ["PDRN 0.08%", "Skin Repair", "No Steroid"],
+        title: { en: "Rejuvenex PDRN Cream", ja: "リジュビネックス クリーム", "zh-CN": "丽珠兰同源 PDRN 修复霜", "zh-TW": "麗珠蘭同源 PDRN 修護霜", vi: "Kem phục hồi PDRN Rejuvenex", th: "ครีมฟื้นฟูผิว PDRN Rejuvenex", ko: "리쥬비넥스 PDRN 크림" },
+        desc: { en: "Viral Korean pharmacy salmon-DNA (PDRN) cream for barrier repair & post-laser care.", ja: "韓国薬局で大人気のPDRN再生クリーム。施術後や肌バリアケアに。", "zh-CN": "韩国药店爆款三文鱼PDRN修复霜，适合术后及屏障修护。", "zh-TW": "韓國藥局爆款鮭魚PDRN修護霜，適合醫美術後修護。", vi: "Kem PDRN phục hồi hàng rào da cực hot tại nhà thuốc Hàn.", th: "ครีม PDRN ฟื้นฟูผิวตัวดังในร้านขายยาเกาหลี", ko: "피부 재생·장벽 회복으로 유명한 약국 전용 PDRN 크림." },
+        note: { en: "Often sold out in Myeongdong. Apply a thin layer at night; pharmacy-only OTC item.", ja: "明洞では品切れが多め。夜に薄く塗布します。", "zh-CN": "明洞经常断货，建议夜间薄涂。", "zh-TW": "明洞經常缺貨，建議夜間薄擦。", vi: "Thường cháy hàng ở Myeongdong. Bôi mỏng buổi tối.", th: "มักหมดไวในย่านเมียงดง ทาบางๆ ตอนกลางคืน", ko: "명동 등 관광지 품절 잦음. 밤에 얇게 도포." }
+      },
+      {
+        id: "noscarna",
+        cat: "acne",
+        hot: true,
+        price: "₩12,000~15,000",
+        krName: "노스카나겔 (흉터 연고)",
+        krSpeech: "여드름 흉터나 색소침착에 바르는 '노스카나겔' 하나 주세요.",
+        ing: ["Heparin", "Allantoin", "Dexpanthenol"],
+        title: { en: "Noscarna Scar Gel", ja: "ノスカーナゲル (傷跡・ニキビ跡)", "zh-CN": "Noscarna 祛疤淡印凝胶", "zh-TW": "Noscarna 淡疤凝膠", vi: "Gel trị sẹo Noscarna", th: "เจลลดรอยแผลเป็น Noscarna", ko: "노스카나겔" },
+        desc: { en: "#1 Korean pharmacy gel for dark acne marks, red scars, and keloid softening.", ja: "ニキビ跡・色素沈着・傷跡ケアの定番薬局ジェル。", "zh-CN": "韩国药店销量第一的痘印淡疤凝胶。", "zh-TW": "韓國藥局銷量第一的痘疤淡印凝膠。", vi: "Gel trị thâm mụn và sẹo số 1 tại nhà thuốc Hàn.", th: "เจลลดรอยดำสิวและแผลเป็นอันดับ 1 ในเกาหลี", ko: "여드름 흉터·색소침착 완화 대표 연고." },
+        note: { en: "Use only AFTER the wound has closed (not on open bleeding pimples).", ja: "傷口が閉じてから使用してください（開いた傷にはNG）。", "zh-CN": "仅限伤口愈合后使用，勿涂在破口痘痘上。", "zh-TW": "僅限傷口癒合後使用，勿塗於開放傷口。", vi: "Chỉ dùng khi vết thương đã khép miệng.", th: "ใช้เฉพาะหลังแผลปิดสนิทแล้วเท่านั้น", ko: "상처가 아문 뒤 흉터 부위에만 사용." }
+      },
+      {
+        id: "acnon",
+        cat: "acne",
+        hot: true,
+        price: "₩10,000~13,000",
+        krName: "애크논 크림 (화농성 여드름)",
+        krSpeech: "붉고 아픈 화농성 여드름에 바르는 '애크논 크림' 있나요?",
+        ing: ["Ibuprofen Piconol", "Isopropylmethylphenol"],
+        title: { en: "Acnon Acne Cream", ja: "アクノン クリーム (赤ニキビ)", "zh-CN": "Acnon 祛痘消炎膏", "zh-TW": "Acnon 抗痘消炎乳膏", vi: "Kem trị mụn viêm Acnon", th: "ครีมแต้มสิวอักเสบ Acnon", ko: "애크논 크림" },
+        desc: { en: "Fast-acting anti-inflammatory spot cream for red, painful, pus-filled pimples.", ja: "赤く腫れた炎症ニキビに効く定番スポットクリーム。", "zh-CN": "针对红肿发炎痘痘的消炎点涂膏。", "zh-TW": "針對紅腫發炎痘痘的消炎點塗乳膏。", vi: "Kem chấm mụn sưng đỏ giảm viêm nhanh.", th: "ครีมแต้มสิวอักเสบหัวหนอง ลดบวมแดง", ko: "붉고 아픈 화농성 여드름 진정 연고." },
+        note: { en: "Spot-apply 2–3 times daily after cleansing. Non-antibiotic & non-steroid.", ja: "洗顔後、1日2〜3回患部に点塗り。非ステロイド。", "zh-CN": "洁面后每日点涂2~3次，不含激素。", "zh-TW": "洗臉後每日點塗2~3次，不含類固醇。", vi: "Chấm lên nốt mụn 2-3 lần/ngày. Không corticoid.", th: "แต้มเฉพาะจุดวันละ 2-3 ครั้ง ไม่มีสเตียรอยด์", ko: "세안 후 환부에 소량 도포. 비스테로이드." }
+      },
+      {
+        id: "melatoning",
+        cat: "skin",
+        hot: false,
+        price: "₩18,000~22,000",
+        krName: "멜라토닝 크림 (기미·미백)",
+        krSpeech: "기미나 잡티, 색소침착에 바르는 '멜라토닝 크림' 찾고 있어요.",
+        ing: ["Hydroquinone 2%", "Sunscreen Required"],
+        title: { en: "Melatoning Dark Spot Cream", ja: "メラトニング クリーム (シミ・肝斑)", "zh-CN": "Melatoning 淡斑美白霜", "zh-TW": "Melatoning 淡斑乳霜", vi: "Kem trị nám Melatoning", th: "ครีมลดฝ้ากระ Melatoning", ko: "멜라토닝 크림" },
+        desc: { en: "Gentle 2% hydroquinone cream for melasma, freckles, and stubborn dark spots.", ja: "ハイドロキノン2%配合のシミ・そばかす用クリーム。", "zh-CN": "含2%氢醌的温和淡斑霜，改善晒斑与黄褐斑。", "zh-TW": "含2%對苯二酚的溫和淡斑霜，改善晒斑。", vi: "Kem chứa Hydroquinone 2% làm mờ nám và tàn nhang.", th: "ครีมลดฝ้ากระและจุดด่างดำ (Hydroquinone 2%)", ko: "기미·주근깨 색소침착 개선(히드로퀴논 2%)." },
+        note: { en: "Apply ONLY at night on spots. Must wear SPF 50+ during the day!", ja: "夜のみ患部に使用。日中は必ず日焼け止めを塗ってください。", "zh-CN": "仅限夜间局部点涂，白天必须严格防晒！", "zh-TW": "僅限夜間局部點塗，白天務必防曬！", vi: "Chỉ bôi ban đêm. Ban ngày bắt buộc dùng kem chống nắng!", th: "ทาเฉพาะกลางคืนเท่านั้น กลางวันต้องทากันแดด!", ko: "밤에만 국소 도포, 낮에는 자외선 차단제 필수." }
+      },
+      {
+        id: "easyderm",
+        cat: "acne",
+        hot: false,
+        price: "₩7,000~10,000",
+        krName: "이지덤 씬 / 뷰티 (여드름 패치)",
+        krSpeech: "얇고 티 안 나는 하이드로콜로이드 패치 '이지덤 씬'이나 '이지덤 뷰티' 있나요?",
+        ing: ["Hydrocolloid 100%", "UV Protection"],
+        title: { en: "Easyderm Thin Pimple Patch", ja: "イージーダム 薄型ニキビパッチ", "zh-CN": "Easyderm 超薄痘痘贴", "zh-TW": "Easyderm 超薄痘痘貼", vi: "Miếng dán mụn Easyderm", th: "แผ่นแปะสิว Easyderm", ko: "이지덤 씬 / 뷰티" },
+        desc: { en: "Ultra-thin Korean pharmacy hydrocolloid patch that absorbs exudate & blends under makeup.", ja: "メイクの上からも目立たない極薄ハイドロコロイドパッチ。", "zh-CN": "超薄隐形水胶体痘痘贴，吸收渗液且可带妆。", "zh-TW": "超薄隱形水膠體痘痘貼，可上妝不卡粉。", vi: "Miếng dán mụn siêu mỏng hút dịch và che khuyết điểm.", th: "แผ่นแปะสิวบางเฉียบ ดูดซับของเหลว แต่งหน้าทับได้", ko: "티 안 나는 초박형 하이드로콜로이드 패치." },
+        note: { en: "Great value in 42~84 patch packs at Korean pharmacies.", ja: "大容量パックがお得です。", "zh-CN": "药店买大包装性价比很高。", "zh-TW": "藥局買大包裝CP值很高。", vi: "Mua gói lớn tại nhà thuốc rất tiết kiệm.", th: "ซื้อแบบแพ็คใหญ่ในร้านขายยาคุ้มมาก", ko: "대용량 팩으로 사면 가성비가 좋아요." }
+      },
+      {
+        id: "cold",
+        cat: "care",
+        hot: false,
+        price: "₩3,500~6,000",
+        krName: "종합감기약 / 목감기약",
+        krSpeech: "감기 기운이 있어서요. 열, 콧물, 목 아픈 데 먹는 종합감기약 추천해 주세요.",
+        ing: ["Acetaminophen", "Antihistamine"],
+        title: { en: "Cold, Fever & Sore Throat", ja: "総合風邪薬・のどの痛み", "zh-CN": "综合感冒药 / 咽喉痛", "zh-TW": "綜合感冒藥 / 喉嚨痛", vi: "Thuốc cảm cúm & Đau họng", th: "ยาแก้หวัด ไข้ และเจ็บคอ", ko: "종합감기약 · 목감기" },
+        desc: { en: "Ask for fast-acting liquid softgel cold medicine (e.g. Modecol / Pancold).", ja: "韓国の即効性ソフトカプセル風邪薬（モドコルなど）。", "zh-CN": "快速起效的韩国液体软胶囊感冒药。", "zh-TW": "快速見效的韓國液體軟膠囊感冒藥。", vi: "Thuốc cảm dạng viên nang mềm tác dụng nhanh.", th: "ยาแก้หวัดแบบซอฟต์เจลออกฤทธิ์ไว", ko: "열·콧물·목통증 완화 종합감기약." },
+        note: { en: "Tell the pharmacist if you need a non-drowsy daytime formula.", ja: "眠くならないタイプが必要なら伝えてください。", "zh-CN": "如需不嗜睡的日用款可告知药师。", "zh-TW": "若需不嗜睡款可告知藥師。", vi: "Nhắn dược sĩ nếu cần loại không gây buồn ngủ.", th: "แจ้งเภสัชกรหากต้องการสูตรไม่ง่วง", ko: "졸리지 않는 약을 원하면 미리 말씀하세요." }
+      }
+    ];
+
+    const ING_DB = [
+      { keys: ["pdrn", "폴리데옥시리보뉴클레오티드", "polydeoxyribonucleotide"], name: "PDRN (Sodium DNA)", safe: true, note: "Skin regeneration & barrier repair. Gentle, non-steroid." },
+      { keys: ["판테놀", "panthenol", "덱스판테놀", "dexpanthenol"], name: "Panthenol (Vit B5)", safe: true, note: "Deep hydration & soothing for irritated skin." },
+      { keys: ["마데카소사이드", "madecassoside", "센텔라", "centella"], name: "Centella / Madecassoside", safe: true, note: "Calms redness and supports wound healing." },
+      { keys: ["히드로퀴논", "hydroquinone"], name: "Hydroquinone (Whitening)", safe: false, note: "⚠️ Strong pigment-fading active. Use ONLY at night + strict SPF by day. Avoid during pregnancy." },
+      { keys: ["스테로이드", "히드로코르티손", "hydrocortisone", "프레드니솔론", "베타메타손", "steroid"], name: "Topical Steroid", safe: false, note: "⚠️ Anti-inflammatory steroid. Short-term use only (max 1–2 weeks); do not use like daily skincare." },
+      { keys: ["이부프로펜", "ibuprofen piconol"], name: "Ibuprofen Piconol", safe: true, note: "Non-steroid acne anti-inflammatory agent." },
+      { keys: ["헤파린", "heparin"], name: "Heparin Sodium", safe: true, note: "Improves micro-circulation to soften scars & dark marks." }
+    ];
+
+    let state = {
+      lang: localStorage.getItem("kbr_lang") || "",
+      cat: "all",
+      query: "",
+      saved: JSON.parse(localStorage.getItem("kbr_saved") || "[]"),
+      activeItem: null,
+      toggles: new Set()
+    };
+
+    function t() { return UI[state.lang || "en"] || UI.en; }
+
+    function renderLangButton() {
+      const l = LANGS.find(x => x.code === (state.lang || "en")) || LANGS[0];
+      document.getElementById("current-lang-flag").textContent = l.flag;
+      document.getElementById("current-lang-name").textContent = l.native;
+    }
+
+    function applyTranslations() {
+      const d = t();
+      document.getElementById("ui-subtitle").textContent = d.subtitle;
+      document.getElementById("ui-hero-badge").textContent = d.heroBadge;
+      document.getElementById("ui-hero-title").textContent = d.heroTitle;
+      document.getElementById("ui-hero-desc").textContent = d.heroDesc;
+      document.getElementById("search-box").placeholder = d.searchPh;
+      document.getElementById("nav-guide").textContent = d.navGuide;
+      document.getElementById("nav-scan").textContent = d.navScan;
+      document.getElementById("nav-saved").innerHTML = `${d.navSaved} (<span id="saved-count">${state.saved.length}</span>)`;
+      document.getElementById("ui-scan-title").textContent = d.scanTitle;
+      document.getElementById("ui-scan-desc").textContent = d.scanDesc;
+      document.getElementById("ui-upload-hint").textContent = d.uploadHint;
+      document.getElementById("btn-analyze-ing").textContent = d.analyzeBtn;
+      document.getElementById("ui-saved-title").textContent = d.savedTitle;
+      document.getElementById("ui-saved-desc").textContent = d.savedDesc;
+      document.getElementById("ui-opt-label").textContent = d.optLabel;
+      renderLangButton();
+      renderCategories();
+      renderItems();
+      renderSaved();
+    }
+
+    function renderCategories() {
+      const cats = t().cats;
+      const el = document.getElementById("category-chips");
+      el.innerHTML = Object.entries(cats).map(([k, label]) =>
+        `<button class="chip ${state.cat === k ? "active" : ""}" data-cat="${k}" type="button">${label}</button>`
+      ).join("");
+      el.querySelectorAll(".chip").forEach(btn => {
+        btn.onclick = () => { state.cat = btn.dataset.cat; renderCategories(); renderItems(); };
+      });
+    }
+
+    function renderItems() {
+      const lang = state.lang || "en";
+      const d = t();
+      const q = state.query.trim().toLowerCase();
+      const list = ITEMS.filter(item => {
+        if (state.cat !== "all" && item.cat !== state.cat) return false;
+        if (!q) return true;
+        const hay = [
+          item.title[lang], item.title.en, item.krName, item.desc[lang], item.ing.join(" ")
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      const grid = document.getElementById("item-grid");
+      grid.innerHTML = list.map(item => {
+        const isSaved = state.saved.includes(item.id);
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <span class="tag ${item.hot ? "hot" : ""}">${item.hot ? "🔥 HOT" : d.cats[item.cat]}</span>
+                <h3 class="card-title">${item.title[lang] || item.title.en}</h3>
+                <div class="card-kr">${item.krName}</div>
+              </div>
+              <div class="price-badge">${item.price}</div>
+            </div>
+            <p class="card-desc">${item.desc[lang] || item.desc.en}</p>
+            <div class="ing-row">${item.ing.map(x => `<span class="ing-pill">${x}</span>`).join("")}</div>
+            <div class="card-actions">
+              <button class="btn btn-primary" data-show="${item.id}" type="button">💬 ${d.showBtn}</button>
+              <button class="btn btn-ghost" data-save="${item.id}" type="button">${isSaved ? "★" : "☆"}</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-show]").forEach(btn => {
+        btn.onclick = () => openCardModal(btn.dataset.show);
+      });
+      grid.querySelectorAll("[data-save]").forEach(btn => {
+        btn.onclick = () => toggleSave(btn.dataset.save);
+      });
+    }
+
+    function toggleSave(id) {
+      if (state.saved.includes(id)) {
+        state.saved = state.saved.filter(x => x !== id);
+      } else {
+        state.saved.push(id);
+      }
+      localStorage.setItem("kbr_saved", JSON.stringify(state.saved));
+      document.getElementById("saved-count").textContent = state.saved.length;
+      renderItems();
+      renderSaved();
+    }
+
+    function renderSaved() {
+      const lang = state.lang || "en";
+      const d = t();
+      const box = document.getElementById("saved-list");
+      const savedItems = ITEMS.filter(x => state.saved.includes(x.id));
+      if (!savedItems.length) {
+        box.innerHTML = `<div class="empty-state">${d.emptySaved}</div>`;
+        return;
+      }
+      box.innerHTML = `<div class="grid">${savedItems.map(item => `
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <h3 class="card-title">${item.title[lang] || item.title.en}</h3>
+              <div class="card-kr">${item.krName}</div>
+            </div>
+            <div class="price-badge">${item.price}</div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary" data-show="${item.id}" type="button">💬 ${d.showBtn}</button>
+            <button class="btn btn-ghost" data-remove="${item.id}" type="button">🗑</button>
+          </div>
+        </article>
+      `).join("")}</div>`;
+
+      box.querySelectorAll("[data-show]").forEach(b => b.onclick = () => openCardModal(b.dataset.show));
+      box.querySelectorAll("[data-remove]").forEach(b => b.onclick = () => toggleSave(b.dataset.remove));
+    }
+
+    function openCardModal(id) {
+      const item = ITEMS.find(x => x.id === id);
+      if (!item) return;
+      state.activeItem = item;
+      const lang = state.lang || "en";
+      document.getElementById("modal-item-title").textContent = item.title[lang] || item.title.en;
+      document.getElementById("modal-kr-speech").textContent = item.krSpeech;
+      document.getElementById("modal-kr-product").textContent = `제품명: ${item.krName} (${item.price})`;
+      document.getElementById("modal-usage-note").textContent = `💡 ${item.note[lang] || item.note.en}`;
+      renderModalToggles();
+      document.getElementById("card-modal").classList.add("open");
+    }
+
+    function renderModalToggles() {
+      const opts = t().toggles;
+      const wrap = document.getElementById("modal-toggles");
+      wrap.innerHTML = opts.map(o =>
+        `<button class="toggle-opt ${state.toggles.has(o.id) ? "on" : ""}" data-tid="${o.id}" type="button">${o.label}</button>`
+      ).join("");
+      const extras = opts.filter(o => state.toggles.has(o.id)).map(o => o.kr);
+      document.getElementById("modal-kr-extra").innerHTML = extras.join("<br>");
+      wrap.querySelectorAll(".toggle-opt").forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.tid;
+          if (state.toggles.has(id)) state.toggles.delete(id);
+          else state.toggles.add(id);
+          renderModalToggles();
+        };
+      });
+    }
+
+    function openLangModal() {
+      const grid = document.getElementById("lang-grid");
+      grid.innerHTML = LANGS.map(l => `
+        <button class="lang-card ${(state.lang || "en") === l.code ? "selected" : ""}" data-lcode="${l.code}" type="button">
+          <span class="lang-native">${l.flag} ${l.native}</span>
+          <span class="lang-en">${l.name}</span>
+        </button>
+      `).join("");
+      grid.querySelectorAll(".lang-card").forEach(btn => {
+        btn.onclick = () => {
+          state.lang = btn.dataset.lcode;
+          localStorage.setItem("kbr_lang", state.lang);
+          document.getElementById("lang-modal").classList.remove("open");
+          applyTranslations();
+        };
+      });
+      document.getElementById("lang-modal").classList.add("open");
+    }
+
+    function renderQuickIngChips() {
+      const samples = ["PDRN", "판테놀", "히드로퀴논", "스테로이드", "헤파린", "마데카소사이드"];
+      const el = document.getElementById("quick-ing-chips");
+      el.innerHTML = samples.map(s => `<button class="chip" type="button" data-sample="${s}">+ ${s}</button>`).join("");
+      el.querySelectorAll("[data-sample]").forEach(b => {
+        b.onclick = () => {
+          const box = document.getElementById("ing-input");
+          box.value = box.value ? `${box.value}, ${b.dataset.sample}` : b.dataset.sample;
+          analyzeIngredients();
+        };
+      });
+    }
+
+    function analyzeIngredients() {
+      const text = document.getElementById("ing-input").value.toLowerCase();
+      const out = document.getElementById("ing-results");
+      if (!text.trim()) {
+        out.innerHTML = "";
+        return;
+      }
+      const matches = ING_DB.filter(entry => entry.keys.some(k => text.includes(k)));
+      if (!matches.length) {
+        out.innerHTML = `<div class="ing-result-item">No flagged actives matched in MVP local dictionary. Try keywords like PDRN, 히드로퀴논, 스테로이드, 판테놀.</div>`;
+        return;
+      }
+      out.innerHTML = matches.map(m => `
+        <div class="ing-result-item ${m.safe ? "" : "warn"}">
+          <strong>${m.name}</strong>
+          <div style="font-size:13px; margin-top:4px;">${m.note}</div>
+        </div>
+      `).join("");
+    }
+
+    // Events
+    document.getElementById("search-box").oninput = (e) => {
+      state.query = e.target.value;
+      renderItems();
+    };
+    document.getElementById("btn-open-lang").onclick = openLangModal;
+    document.getElementById("btn-close-card").onclick = () => document.getElementById("card-modal").classList.remove("open");
+    document.getElementById("card-modal").onclick = (e) => {
+      if (e.target.id === "card-modal") e.target.classList.remove("open");
+    };
+    document.getElementById("lang-modal").onclick = (e) => {
+      if (e.target.id === "lang-modal" && state.lang) e.target.classList.remove("open");
+    };
+    document.getElementById("btn-analyze-ing").onclick = analyzeIngredients;
+    document.getElementById("label-file").onchange = (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const img = document.getElementById("preview-img");
+      img.src = URL.createObjectURL(file);
+      img.style.display = "block";
+    };
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        document.getElementById("tab-guide").classList.toggle("hidden", tab !== "guide");
+        document.getElementById("tab-scan").classList.toggle("hidden", tab !== "scan");
+        document.getElementById("tab-saved").classList.toggle("hidden", tab !== "saved");
+      };
+    });
+
+    // Init
+    renderQuickIngChips();
+    applyTranslations();
+    if (!state.lang) {
+      openLangModal();
+    }
+  </script>
+</body>
+</html>
