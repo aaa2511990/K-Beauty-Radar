@@ -451,6 +451,90 @@
       margin-top: 12px;
     }
 
+    /* Saved Tab: list / map segmented control */
+    .seg {
+      display: flex;
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+    .seg-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 11px;
+      cursor: pointer;
+    }
+    .seg-btn.active { background: var(--surface); color: var(--brand-strong); box-shadow: var(--shadow); }
+    .map-box {
+      width: 100%;
+      height: 260px;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 12px;
+      border: 1px solid var(--line);
+    }
+    .pharm {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 13px;
+      margin-top: 10px;
+      background: var(--bg);
+      min-width: 0;
+    }
+    .pharm.selected { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft); }
+    .pharm-top { display: flex; justify-content: space-between; gap: 8px; }
+    .pharm-top strong { font-size: 14.5px; overflow-wrap: anywhere; }
+    .pharm-dist { flex: 0 0 auto; font-size: 12.5px; font-weight: 700; color: var(--brand-strong); }
+    .pharm-addr { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; overflow-wrap: anywhere; }
+    .rep {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 8px;
+      font-size: 12.5px;
+      padding: 7px 0;
+      border-top: 1px dashed var(--line);
+      margin-top: 7px;
+    }
+    .rep.stale { opacity: 0.45; }
+    .rep-stock { font-weight: 800; }
+    .rep-time { color: var(--ink-muted); }
+    .rep-note { flex-basis: 100%; color: var(--ink-muted); overflow-wrap: anywhere; }
+    .link-btn {
+      border: none;
+      background: none;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12px;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 2px 0;
+      margin-left: auto;
+    }
+    .pharm-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .pharm-actions .btn, .pharm-actions a { flex: 1 1 auto; font-size: 12.5px; padding: 9px 10px; text-decoration: none; }
+    .report-form { margin-top: 10px; display: grid; gap: 8px; }
+    .report-form select, .report-form input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .stock-pick { display: flex; gap: 8px; }
+    .stock-pick .toggle-opt { flex: 1; text-align: center; }
+
     /* Saved Tab */
     .empty-state {
       text-align: center;
@@ -661,10 +745,24 @@
 
     <!-- Tab 3: Saved List -->
     <main id="tab-saved" class="hidden">
-      <section class="panel">
+      <div class="seg" role="tablist">
+        <button class="seg-btn active" data-seg="list" type="button" role="tab" id="seg-list">🛍️ Shopping list</button>
+        <button class="seg-btn" data-seg="map" type="button" role="tab" id="seg-map">📍 Nearby pharmacies</button>
+      </div>
+      <section class="panel" id="saved-panel">
         <h2 id="ui-saved-title">My Pharmacy Shopping List</h2>
         <p id="ui-saved-desc">Save items you want to buy so you can show them all at once at the pharmacy counter.</p>
         <div id="saved-list"></div>
+      </section>
+      <section class="panel hidden" id="map-panel">
+        <h2 id="ui-map-title">Pharmacies near you</h2>
+        <p id="ui-map-desc"></p>
+        <button class="btn btn-primary" id="btn-locate" type="button" style="width:100%;">📍</button>
+        <div class="chips" id="map-filters" style="margin:12px 0 0;"></div>
+        <div id="map-status" aria-live="polite"></div>
+        <div id="map" class="map-box hidden"></div>
+        <div id="pharm-list"></div>
+        <div class="disclaimer" id="ui-map-privacy"></div>
       </section>
     </main>
   </div>
@@ -1055,6 +1153,116 @@
     };
     for (const code of Object.keys(UI)) Object.assign(UI[code], UI_SCAN[code] || UI_SCAN.en);
 
+    // 주변 약국 지도 & 재고 제보 화면 문자열 (7개 국어)
+    const UI_MAP = {
+      en: {
+        segList: "🛍️ Shopping list", segMap: "📍 Nearby pharmacies",
+        mapTitle: "Pharmacies near you", mapDesc: "See nearby pharmacies and what other travelers found in stock.",
+        locate: "📍 Find pharmacies near me", locating: "Finding your location…",
+        locFallback: "Couldn't get your location. Showing the Myeongdong area instead.",
+        soldOutOnly: "🔥 Hot items in stock", loadingPharm: "Loading pharmacies…",
+        noPharm: "No pharmacies found in this range.", pharmFail: "Couldn't load pharmacies. Please try again.",
+        inStock: "In stock", outStock: "Sold out", reportBtn: "Report stock", openMap: "Open in Kakao Map",
+        product: "Product", pickStock: "Is it in stock?", notePh: "Note (optional, e.g. only 1 left)",
+        submit: "Submit", cancel: "Cancel",
+        reportOk: "Thanks! Your report was saved.", reportFail: "Couldn't save your report. Please try again.",
+        flagBtn: "Wrong?", flagOk: "Thanks, we'll review it.",
+        noReports: "No stock reports yet. Be the first!", reportsOff: "Stock reports are not available right now.",
+        privacy: "Reports are anonymous. We don't collect personal data. Stock changes fast, so ask the pharmacist."
+      },
+      ja: {
+        segList: "🛍️ 買い物リスト", segMap: "📍 近くの薬局",
+        mapTitle: "近くの薬局", mapDesc: "近くの薬局と、他の旅行者が見つけた在庫情報を確認できます。",
+        locate: "📍 近くの薬局を探す", locating: "現在地を取得中…",
+        locFallback: "現在地を取得できませんでした。明洞エリアを表示します。",
+        soldOutOnly: "🔥 人気品の在庫あり", loadingPharm: "薬局を読み込み中…",
+        noPharm: "この範囲に薬局が見つかりません。", pharmFail: "薬局を読み込めませんでした。もう一度お試しください。",
+        inStock: "在庫あり", outStock: "品切れ", reportBtn: "在庫を報告", openMap: "カカオマップで開く",
+        product: "商品", pickStock: "在庫はありましたか？", notePh: "メモ（任意、例：残り1個）",
+        submit: "送信", cancel: "キャンセル",
+        reportOk: "ありがとうございます！報告を保存しました。", reportFail: "報告を保存できませんでした。もう一度お試しください。",
+        flagBtn: "誤り？", flagOk: "ご報告ありがとうございます。確認します。",
+        noReports: "まだ在庫報告はありません。最初の報告をどうぞ！", reportsOff: "現在、在庫報告は利用できません。",
+        privacy: "報告は匿名です。個人情報は収集しません。在庫は変わりやすいので薬剤師にご確認ください。"
+      },
+      "zh-CN": {
+        segList: "🛍️ 购物清单", segMap: "📍 附近药店",
+        mapTitle: "附近的药店", mapDesc: "查看附近药店以及其他游客分享的库存信息。",
+        locate: "📍 查找附近药店", locating: "正在获取位置…",
+        locFallback: "无法获取您的位置，改为显示明洞一带。",
+        soldOutOnly: "🔥 热门商品有货", loadingPharm: "正在加载药店…",
+        noPharm: "此范围内没有找到药店。", pharmFail: "药店加载失败，请重试。",
+        inStock: "有货", outStock: "缺货", reportBtn: "分享库存", openMap: "在Kakao地图中打开",
+        product: "商品", pickStock: "有货吗？", notePh: "备注（选填，例如：只剩1个）",
+        submit: "提交", cancel: "取消",
+        reportOk: "谢谢！已保存您的分享。", reportFail: "保存失败，请重试。",
+        flagBtn: "信息有误？", flagOk: "感谢反馈，我们会核实。",
+        noReports: "暂无库存信息，欢迎第一个分享！", reportsOff: "库存分享功能暂不可用。",
+        privacy: "分享为匿名，不收集个人信息。库存变化快，请以药师确认为准。"
+      },
+      "zh-TW": {
+        segList: "🛍️ 購物清單", segMap: "📍 附近藥局",
+        mapTitle: "附近的藥局", mapDesc: "查看附近藥局以及其他旅客分享的庫存資訊。",
+        locate: "📍 尋找附近藥局", locating: "正在取得位置…",
+        locFallback: "無法取得您的位置，改為顯示明洞一帶。",
+        soldOutOnly: "🔥 熱門商品有貨", loadingPharm: "正在載入藥局…",
+        noPharm: "此範圍內找不到藥局。", pharmFail: "藥局載入失敗，請再試一次。",
+        inStock: "有貨", outStock: "缺貨", reportBtn: "回報庫存", openMap: "在Kakao地圖開啟",
+        product: "商品", pickStock: "有貨嗎？", notePh: "備註（選填，例如：只剩1個）",
+        submit: "送出", cancel: "取消",
+        reportOk: "謝謝！已儲存您的回報。", reportFail: "儲存失敗，請再試一次。",
+        flagBtn: "資訊有誤？", flagOk: "感謝回報，我們會確認。",
+        noReports: "目前沒有庫存回報，歡迎第一個回報！", reportsOff: "庫存回報功能暫時無法使用。",
+        privacy: "回報為匿名，不收集個人資料。庫存變化快，請以藥師確認為準。"
+      },
+      vi: {
+        segList: "🛍️ Danh sách mua", segMap: "📍 Nhà thuốc gần đây",
+        mapTitle: "Nhà thuốc gần bạn", mapDesc: "Xem nhà thuốc gần đây và thông tin còn hàng do du khách khác chia sẻ.",
+        locate: "📍 Tìm nhà thuốc gần tôi", locating: "Đang lấy vị trí…",
+        locFallback: "Không lấy được vị trí. Đang hiển thị khu Myeongdong.",
+        soldOutOnly: "🔥 Hàng hot còn hàng", loadingPharm: "Đang tải nhà thuốc…",
+        noPharm: "Không tìm thấy nhà thuốc trong phạm vi này.", pharmFail: "Không tải được nhà thuốc. Vui lòng thử lại.",
+        inStock: "Còn hàng", outStock: "Hết hàng", reportBtn: "Báo tình trạng hàng", openMap: "Mở trên Kakao Map",
+        product: "Sản phẩm", pickStock: "Còn hàng không?", notePh: "Ghi chú (tuỳ chọn, vd: chỉ còn 1)",
+        submit: "Gửi", cancel: "Huỷ",
+        reportOk: "Cảm ơn! Đã lưu thông tin của bạn.", reportFail: "Không lưu được. Vui lòng thử lại.",
+        flagBtn: "Sai?", flagOk: "Cảm ơn, chúng tôi sẽ kiểm tra.",
+        noReports: "Chưa có thông tin hàng. Hãy là người đầu tiên!", reportsOff: "Tính năng báo hàng hiện chưa khả dụng.",
+        privacy: "Thông tin được gửi ẩn danh, không thu thập dữ liệu cá nhân. Hàng thay đổi nhanh, hãy hỏi dược sĩ."
+      },
+      th: {
+        segList: "🛍️ รายการซื้อ", segMap: "📍 ร้านขายยาใกล้ๆ",
+        mapTitle: "ร้านขายยาใกล้คุณ", mapDesc: "ดูร้านขายยาใกล้ๆ และข้อมูลสินค้าที่นักท่องเที่ยวคนอื่นแชร์ไว้",
+        locate: "📍 ค้นหาร้านขายยาใกล้ฉัน", locating: "กำลังหาตำแหน่งของคุณ…",
+        locFallback: "หาตำแหน่งไม่ได้ จึงแสดงย่านเมียงดงแทน",
+        soldOutOnly: "🔥 สินค้าฮิตมีของ", loadingPharm: "กำลังโหลดร้านขายยา…",
+        noPharm: "ไม่พบร้านขายยาในระยะนี้", pharmFail: "โหลดร้านขายยาไม่ได้ กรุณาลองอีกครั้ง",
+        inStock: "มีของ", outStock: "หมด", reportBtn: "แจ้งสต็อก", openMap: "เปิดใน Kakao Map",
+        product: "สินค้า", pickStock: "มีของไหม?", notePh: "หมายเหตุ (ไม่บังคับ เช่น เหลือ 1 ชิ้น)",
+        submit: "ส่ง", cancel: "ยกเลิก",
+        reportOk: "ขอบคุณ! บันทึกข้อมูลแล้ว", reportFail: "บันทึกไม่ได้ กรุณาลองอีกครั้ง",
+        flagBtn: "ข้อมูลผิด?", flagOk: "ขอบคุณ เราจะตรวจสอบ",
+        noReports: "ยังไม่มีข้อมูลสต็อก มาเป็นคนแรกกัน!", reportsOff: "ขณะนี้ยังใช้การแจ้งสต็อกไม่ได้",
+        privacy: "การแจ้งเป็นแบบไม่ระบุตัวตน ไม่เก็บข้อมูลส่วนบุคคล สต็อกเปลี่ยนเร็ว กรุณาสอบถามเภสัชกร"
+      },
+      ko: {
+        segList: "🛍️ 쇼핑 리스트", segMap: "📍 주변 약국",
+        mapTitle: "내 주변 약국", mapDesc: "주변 약국과 다른 여행자가 제보한 재고 정보를 확인하세요.",
+        locate: "📍 내 주변 약국 찾기", locating: "위치를 확인하는 중…",
+        locFallback: "위치를 가져오지 못해 명동 일대를 보여드려요.",
+        soldOutOnly: "🔥 품절템 재고 있음", loadingPharm: "약국을 불러오는 중…",
+        noPharm: "이 범위에서 약국을 찾지 못했어요.", pharmFail: "약국을 불러오지 못했어요. 다시 시도해 주세요.",
+        inStock: "재고 있음", outStock: "품절", reportBtn: "재고 제보", openMap: "카카오맵에서 열기",
+        product: "제품", pickStock: "재고가 있었나요?", notePh: "메모 (선택, 예: 1개 남음)",
+        submit: "제보하기", cancel: "취소",
+        reportOk: "감사합니다! 제보가 저장됐어요.", reportFail: "제보를 저장하지 못했어요. 다시 시도해 주세요.",
+        flagBtn: "틀렸나요?", flagOk: "알려주셔서 감사합니다. 확인할게요.",
+        noReports: "아직 재고 제보가 없어요. 첫 제보를 남겨 주세요!", reportsOff: "지금은 재고 제보를 사용할 수 없어요.",
+        privacy: "제보는 익명이며 개인정보를 수집하지 않습니다. 재고는 금방 바뀌니 약사에게 확인하세요."
+      }
+    };
+    for (const code of Object.keys(UI)) Object.assign(UI[code], UI_MAP[code] || UI_MAP.en);
+
     let state = {
       lang: localStorage.getItem("kbr_lang") || "",
       cat: "all",
@@ -1089,6 +1297,15 @@
       document.getElementById("ui-saved-title").textContent = d.savedTitle;
       document.getElementById("ui-saved-desc").textContent = d.savedDesc;
       document.getElementById("ui-opt-label").textContent = d.optLabel;
+      document.getElementById("seg-list").textContent = d.segList;
+      document.getElementById("seg-map").textContent = d.segMap;
+      document.getElementById("ui-map-title").textContent = d.mapTitle;
+      document.getElementById("ui-map-desc").textContent = d.mapDesc;
+      document.getElementById("btn-locate").textContent = d.locate;
+      document.getElementById("ui-map-privacy").textContent = d.privacy;
+      document.documentElement.lang = state.lang || "en";
+      renderMapFilters();
+      renderPharmacies();
       renderLangButton();
       renderCategories();
       renderItems();
@@ -1399,7 +1616,382 @@
       }
     }
 
+    // ---- 주변 약국 지도 & 커뮤니티 재고 제보 ----
+    const MYEONGDONG = { lat: 37.5636, lng: 126.9850 };
+    const STALE_MS = 7 * 24 * 3600 * 1000;   // 7일 지나면 흐리게
+    const FLAG_HIDE = 3;                      // 오류 신고 3건 이상이면 숨김
+    const mapState = {
+      center: null, radius: 1000, soldOutOnly: false,
+      pharmacies: [], reports: [], reportsEnabled: null,
+      selected: null, openForm: null, flagged: new Set(JSON.parse(localStorage.getItem("kbr_flagged") || "[]")),
+      map: null, markers: [], kakaoReady: null, loading: false
+    };
+
+    let configPromise = null;
+    function getConfig() {
+      if (!configPromise) {
+        configPromise = fetch("/api/config")
+          .then(r => (r.ok ? r.json() : {}))
+          .catch(() => ({}));
+      }
+      return configPromise;
+    }
+
+    function deviceId() {
+      let id = localStorage.getItem("kbr_device");
+      if (!id) {
+        id = crypto.randomUUID ? crypto.randomUUID()
+          : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16));
+        localStorage.setItem("kbr_device", id);
+      }
+      return id;
+    }
+
+    function supa(cfg, path, opts = {}) {
+      return fetch(`${cfg.supabaseUrl}/rest/v1/${path}`, {
+        ...opts,
+        headers: {
+          apikey: cfg.supabaseAnonKey,
+          Authorization: `Bearer ${cfg.supabaseAnonKey}`,
+          "Content-Type": "application/json",
+          ...(opts.headers || {})
+        }
+      });
+    }
+
+    // 카카오맵 SDK는 지도 탭을 열 때만 동적으로 로드. 실패하면 리스트만 보여준다(로밍 대비).
+    function loadKakao(key) {
+      if (!key) return Promise.reject(new Error("no key"));
+      if (window.kakao && window.kakao.maps && window.kakao.maps.LatLng) return Promise.resolve();
+      return new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        const timer = setTimeout(() => reject(new Error("timeout")), 8000);
+        s.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(key)}&autoload=false`;
+        s.onload = () => {
+          try { window.kakao.maps.load(() => { clearTimeout(timer); resolve(); }); }
+          catch (e) { clearTimeout(timer); reject(e); }
+        };
+        s.onerror = () => { clearTimeout(timer); reject(new Error("load")); };
+        document.head.appendChild(s);
+      });
+    }
+
+    function relTime(iso) {
+      const diff = (new Date(iso).getTime() - Date.now()) / 1000;
+      const rtf = new Intl.RelativeTimeFormat(state.lang || "en", { numeric: "auto" });
+      const abs = Math.abs(diff);
+      if (abs < 3600) return rtf.format(Math.round(diff / 60), "minute");
+      if (abs < 86400) return rtf.format(Math.round(diff / 3600), "hour");
+      return rtf.format(Math.round(diff / 86400), "day");
+    }
+
+    function fmtDist(m) {
+      return m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(1)} km`;
+    }
+
+    // 약국별로 제품마다 가장 최근 제보 1건만 (오류 신고 많은 건 제외)
+    function latestReports(pid) {
+      const seen = new Set();
+      return mapState.reports
+        .filter(r => r.pharmacy_id === pid && (r.flag_count || 0) < FLAG_HIDE)
+        .sort((a, b) => b.created_at.localeCompare(a.created_at))
+        .filter(r => (seen.has(r.product_id) ? false : (seen.add(r.product_id), true)));
+    }
+
+    function hasFreshHotStock(pid) {
+      return latestReports(pid).some(r => {
+        const item = ITEMS.find(x => x.id === r.product_id);
+        return r.in_stock && item && item.hot && Date.now() - new Date(r.created_at).getTime() < STALE_MS;
+      });
+    }
+
+    function visiblePharmacies() {
+      return mapState.soldOutOnly ? mapState.pharmacies.filter(p => hasFreshHotStock(p.id)) : mapState.pharmacies;
+    }
+
+    function renderMapFilters() {
+      const d = t();
+      const el = document.getElementById("map-filters");
+      el.innerHTML = [500, 1000].map(r =>
+        `<button class="chip ${mapState.radius === r ? "active" : ""}" data-radius="${r}" type="button">${r === 500 ? "500 m" : "1 km"}</button>`
+      ).join("") + `<button class="chip ${mapState.soldOutOnly ? "active" : ""}" data-soldout="1" type="button" aria-pressed="${mapState.soldOutOnly}">${esc(d.soldOutOnly)}</button>`;
+      el.querySelectorAll("[data-radius]").forEach(b => b.onclick = () => {
+        mapState.radius = Number(b.dataset.radius);
+        renderMapFilters();
+        if (mapState.center) loadPharmacies();
+      });
+      el.querySelector("[data-soldout]").onclick = () => {
+        mapState.soldOutOnly = !mapState.soldOutOnly;
+        renderMapFilters();
+        renderPharmacies();
+      };
+    }
+
+    function itemTitle(id) {
+      const item = ITEMS.find(x => x.id === id);
+      const lang = state.lang || "en";
+      return item ? (item.title[lang] || item.title.en) : id;
+    }
+
+    function renderPharmacies() {
+      const d = t();
+      const box = document.getElementById("pharm-list");
+      if (!box) return;
+      if (!mapState.center || mapState.failed) { box.innerHTML = ""; renderMarkers(); return; }
+      const list = visiblePharmacies();
+      if (!mapState.loading && !list.length) {
+        box.innerHTML = `<div class="status-box">${esc(d.noPharm)}</div>`;
+        renderMarkers();
+        return;
+      }
+      box.innerHTML = list.map(p => {
+        const reps = latestReports(p.id);
+        const repHtml = mapState.reportsEnabled === false
+          ? `<div class="rep"><span class="rep-time">${esc(d.reportsOff)}</span></div>`
+          : reps.length
+            ? reps.map(r => {
+                const stale = Date.now() - new Date(r.created_at).getTime() > STALE_MS;
+                const flagged = mapState.flagged.has(r.id);
+                return `<div class="rep ${stale ? "stale" : ""}">
+                  <span class="rep-stock">${r.in_stock ? "🟢 " + esc(d.inStock) : "🔴 " + esc(d.outStock)}</span>
+                  <span>${esc(itemTitle(r.product_id))}</span>
+                  <span class="rep-time">· ${esc(relTime(r.created_at))}</span>
+                  <button class="link-btn" type="button" data-flag="${esc(r.id)}" ${flagged ? "disabled" : ""}>⚑ ${esc(flagged ? d.flagOk : d.flagBtn)}</button>
+                  ${r.note ? `<span class="rep-note">“${esc(r.note)}”</span>` : ""}
+                </div>`;
+              }).join("")
+            : `<div class="rep"><span class="rep-time">${esc(d.noReports)}</span></div>`;
+        const form = mapState.openForm && mapState.openForm.pid === p.id ? reportFormHtml(p.id) : "";
+        return `<article class="pharm ${mapState.selected === p.id ? "selected" : ""}" data-pid="${esc(p.id)}">
+          <div class="pharm-top"><strong>${esc(p.name)}</strong><span class="pharm-dist">${esc(fmtDist(p.distance))}</span></div>
+          <div class="pharm-addr">${esc(p.address)}</div>
+          ${repHtml}
+          <div class="pharm-actions">
+            ${mapState.reportsEnabled ? `<button class="btn btn-ghost" type="button" data-report="${esc(p.id)}">📝 ${esc(d.reportBtn)}</button>` : ""}
+            ${p.url ? `<a class="btn btn-ghost" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">🗺️ ${esc(d.openMap)}</a>` : ""}
+          </div>
+          ${form}
+        </article>`;
+      }).join("");
+
+      box.querySelectorAll("[data-report]").forEach(b => b.onclick = () => {
+        const pid = b.dataset.report;
+        mapState.openForm = mapState.openForm && mapState.openForm.pid === pid ? null : { pid, inStock: null };
+        renderPharmacies();
+      });
+      box.querySelectorAll("[data-flag]").forEach(b => b.onclick = () => flagReport(b.dataset.flag));
+      bindReportForm(box);
+      renderMarkers();
+    }
+
+    function reportFormHtml(pid) {
+      const d = t();
+      const f = mapState.openForm;
+      const lang = state.lang || "en";
+      return `<form class="report-form" data-form="${esc(pid)}">
+        <label style="font-size:12.5px; font-weight:700;">${esc(d.product)}
+          <select name="product">${ITEMS.map(i => `<option value="${i.id}" ${f.product === i.id ? "selected" : ""}>${esc(i.title[lang] || i.title.en)}</option>`).join("")}</select>
+        </label>
+        <div style="font-size:12.5px; font-weight:700;">${esc(d.pickStock)}</div>
+        <div class="stock-pick">
+          <button type="button" class="toggle-opt ${f.inStock === true ? "on" : ""}" data-stock="1" aria-pressed="${f.inStock === true}">🟢 ${esc(d.inStock)}</button>
+          <button type="button" class="toggle-opt ${f.inStock === false ? "on" : ""}" data-stock="0" aria-pressed="${f.inStock === false}">🔴 ${esc(d.outStock)}</button>
+        </div>
+        <input name="note" maxlength="140" placeholder="${esc(d.notePh)}" value="${esc(f.note || "")}" />
+        <div class="stock-pick">
+          <button type="button" class="btn btn-ghost" data-cancel="1">${esc(d.cancel)}</button>
+          <button type="submit" class="btn btn-primary" ${f.inStock === null || f.sending ? "disabled" : ""}>${esc(d.submit)}</button>
+        </div>
+      </form>`;
+    }
+
+    function bindReportForm(box) {
+      const form = box.querySelector("[data-form]");
+      if (!form) return;
+      const sync = () => {
+        mapState.openForm.product = form.product.value;
+        mapState.openForm.note = form.note.value;
+      };
+      form.querySelectorAll("[data-stock]").forEach(b => b.onclick = () => {
+        sync();
+        mapState.openForm.inStock = b.dataset.stock === "1";
+        renderPharmacies();
+      });
+      form.querySelector("[data-cancel]").onclick = () => { mapState.openForm = null; renderPharmacies(); };
+      form.onsubmit = (e) => { e.preventDefault(); sync(); submitReport(form.dataset.form); };
+    }
+
+    function setMapStatus(msg, isError) {
+      setStatus(document.getElementById("map-status"), msg, isError);
+    }
+
+    async function submitReport(pid) {
+      const d = t();
+      const f = mapState.openForm;
+      const p = mapState.pharmacies.find(x => x.id === pid);
+      if (!f || f.inStock === null || !p) return;
+      const cfg = await getConfig();
+      f.sending = true;
+      renderPharmacies();
+      let ok = false;
+      try {
+        const res = await supa(cfg, "reports", {
+          method: "POST",
+          headers: { Prefer: "return=minimal" },
+          body: JSON.stringify({
+            product_id: f.product || ITEMS[0].id,
+            pharmacy_id: p.id,
+            pharmacy_name: p.name.slice(0, 80),
+            lat: p.lat, lng: p.lng,
+            in_stock: f.inStock,
+            note: (f.note || "").trim().slice(0, 140) || null,
+            device_id: deviceId()
+          })
+        });
+        ok = res.ok;
+      } catch (_) { ok = false; }
+      if (ok) {
+        mapState.openForm = null;
+        setMapStatus(d.reportOk, false);
+        await loadReports();
+      } else {
+        f.sending = false;
+        setMapStatus(d.reportFail, true);
+      }
+      renderPharmacies();
+    }
+
+    async function flagReport(id) {
+      const cfg = await getConfig();
+      try {
+        const res = await supa(cfg, "report_flags", {
+          method: "POST",
+          headers: { Prefer: "return=minimal" },
+          body: JSON.stringify({ report_id: id, device_id: deviceId() })
+        });
+        if (!res.ok && res.status !== 409) throw new Error(String(res.status)); // 409 = 이미 신고함
+        mapState.flagged.add(id);
+        localStorage.setItem("kbr_flagged", JSON.stringify([...mapState.flagged].slice(-200)));
+        renderPharmacies();
+      } catch (_) {
+        setMapStatus(t().reportFail, true);
+      }
+    }
+
+    async function loadReports() {
+      const cfg = await getConfig();
+      if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) { mapState.reportsEnabled = false; mapState.reports = []; return; }
+      const ids = mapState.pharmacies.map(p => p.id);
+      if (!ids.length) { mapState.reportsEnabled = true; mapState.reports = []; return; }
+      const inList = ids.map(id => `"${String(id).replace(/["\\,()]/g, "")}"`).join(",");
+      try {
+        const res = await supa(cfg, `report_feed?select=*&pharmacy_id=in.(${encodeURIComponent(inList)})&order=created_at.desc&limit=500`);
+        if (!res.ok) throw new Error(String(res.status));
+        const rows = await res.json();
+        mapState.reports = Array.isArray(rows) ? rows.filter(r => r && typeof r.id === "string" && typeof r.created_at === "string") : [];
+        mapState.reportsEnabled = true;
+      } catch (_) {
+        mapState.reports = [];
+        mapState.reportsEnabled = false;
+      }
+    }
+
+    async function loadPharmacies() {
+      const d = t();
+      const { lat, lng } = mapState.center;
+      mapState.loading = true;
+      mapState.failed = false;
+      setMapStatus(d.loadingPharm, false);
+      let data = null;
+      try {
+        const res = await fetch(`/api/pharmacies?lat=${lat}&lng=${lng}&radius=${mapState.radius}`);
+        data = await res.json();
+        if (!res.ok || !data.ok) throw new Error("fail");
+      } catch (_) {
+        mapState.loading = false;
+        mapState.failed = true;
+        mapState.pharmacies = [];
+        setMapStatus(d.pharmFail, true);
+        renderPharmacies();
+        return;
+      }
+      mapState.pharmacies = Array.isArray(data.pharmacies) ? data.pharmacies : [];
+      await loadReports();
+      mapState.loading = false;
+      setMapStatus("", false);
+      renderPharmacies();
+      showMap();
+    }
+
+    async function showMap() {
+      const el = document.getElementById("map");
+      const cfg = await getConfig();
+      try {
+        if (!mapState.kakaoReady) mapState.kakaoReady = loadKakao(cfg.kakaoJsKey);
+        await mapState.kakaoReady;
+      } catch (_) {
+        mapState.kakaoReady = null;  // 다음에 다시 시도
+        el.classList.add("hidden");  // 리스트 뷰 폴백
+        return;
+      }
+      el.classList.remove("hidden");
+      const kk = window.kakao.maps;
+      const center = new kk.LatLng(mapState.center.lat, mapState.center.lng);
+      if (!mapState.map) {
+        mapState.map = new kk.Map(el, { center, level: mapState.radius <= 500 ? 4 : 5 });
+      } else {
+        mapState.map.relayout();
+        mapState.map.setCenter(center);
+        mapState.map.setLevel(mapState.radius <= 500 ? 4 : 5);
+      }
+      renderMarkers();
+    }
+
+    function renderMarkers() {
+      if (!mapState.map || !window.kakao) return;
+      const kk = window.kakao.maps;
+      mapState.markers.forEach(m => m.setMap(null));
+      mapState.markers = visiblePharmacies().map(p => {
+        const m = new kk.Marker({ position: new kk.LatLng(p.lat, p.lng), title: p.name });
+        m.setMap(mapState.map);
+        kk.event.addListener(m, "click", () => {
+          mapState.selected = p.id;
+          renderPharmacies();
+          const row = document.querySelector(`.pharm[data-pid="${CSS.escape(p.id)}"]`);
+          if (row) row.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+        return m;
+      });
+    }
+
+    function locate() {
+      const d = t();
+      setMapStatus(d.locating, false);
+      const fallback = () => {
+        mapState.center = { ...MYEONGDONG };
+        loadPharmacies().then(() => { if (mapState.pharmacies.length) setMapStatus(d.locFallback, false); });
+      };
+      if (!navigator.geolocation) return fallback();
+      navigator.geolocation.getCurrentPosition(
+        pos => { mapState.center = { lat: pos.coords.latitude, lng: pos.coords.longitude }; loadPharmacies(); },
+        fallback,
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+      );
+    }
+
+    function showSeg(seg) {
+      document.querySelectorAll(".seg-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.seg === seg);
+        b.setAttribute("aria-selected", b.dataset.seg === seg);
+      });
+      document.getElementById("saved-panel").classList.toggle("hidden", seg !== "list");
+      document.getElementById("map-panel").classList.toggle("hidden", seg !== "map");
+      if (seg === "map" && mapState.map) mapState.map.relayout();
+    }
+
     // Events
+    document.querySelectorAll(".seg-btn").forEach(b => b.onclick = () => showSeg(b.dataset.seg));
+    document.getElementById("btn-locate").onclick = locate;
     document.getElementById("search-box").oninput = (e) => {
       state.query = e.target.value;
       renderItems();

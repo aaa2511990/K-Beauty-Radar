@@ -7,6 +7,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+try { process.loadEnvFile(path.join(root, ".env")); } catch { /* .env 없으면 무시 */ }
 const MOCK = process.argv.includes("--mock") || !!process.env.SCAN_MOCK;
 const PORT = Number(process.env.PORT || 8000);
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml", ".ico": "image/x-icon" };
@@ -32,6 +33,7 @@ async function loadHandler(name) {
   if (!/^[a-z-]+$/.test(name) || !fs.existsSync(file)) return null;
   const mod = await import(pathToFileURL(file).href);
   if (name === "scan" && MOCK) return mod.makeHandler(() => mockClient);
+  if (name === "pharmacies" && MOCK) return mod.makeHandler({ mock: true });
   return mod.default;
 }
 
