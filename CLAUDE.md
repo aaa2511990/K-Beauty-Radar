@@ -23,7 +23,19 @@
 
 ---
 
-## 2. 현재 상태 (Current state) — 1차 MVP 완성
+## 2. 현재 상태 (Current state)
+
+> **2차 진행 현황 (2026-12-10)** — 3-1·3-2 구현 완료, 3-3은 배포 설정까지.
+> - `api/scan.js` + `lib/scan.js`: 사진 → Claude Vision(`claude-opus-5-5`, JSON 스키마 강제) → 검증 → 번역 성분 + 경고
+> - `lib/ingredients.js`: **ING_DB는 이제 서버에 있다** (클라이언트의 ING_DB는 삭제됨). 성분 추가는 여기서, 경고 문구는 `WARN_CATEGORIES` 7개 국어
+> - `api/analyze.js`: 직접 입력 텍스트 → 서버 사전 분석 (AI 호출 없음)
+> - `api/pharmacies.js`(카카오 로컬 PM9), `api/config.js`(공개 키만), `supabase/schema.sql`(RLS: 익명 INSERT, 조회는 `report_feed` 뷰)
+> - 지도는 **저장 탭 안의 세그먼트**([쇼핑 리스트 | 주변 약국])로 넣었다 — 하단 3탭 유지
+> - 새 UI 문자열은 `UI_SCAN`, `UI_MAP` 객체(7개 국어)에 있고 `UI[lang]`에 병합된다
+> - 로컬: `npm run dev:mock`(키 없이 목 응답) / `npm run dev`(.env 사용), 테스트: `npm test`
+> - 남은 일: 실제 키로 3-1 완료 기준 검증(실사진 3장), Vercel 배포 + 환경변수, 3-3 결제·제휴·분석·법적 고지
+>
+> 아래 표와 구조는 1차 MVP 기준 기록이다.
 
 **단일 파일 프로토타입입니다.** 빌드 도구·패키지·프레임워크 없음.
 
