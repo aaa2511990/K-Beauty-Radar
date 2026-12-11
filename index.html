@@ -1078,8 +1078,8 @@
     }
     .pick-row { border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 11px 12px; margin-top: 8px; }
     .pick-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
-    .pick-title { font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
-    .pick-kr { font-size: 12px; color: var(--ink-muted); overflow-wrap: anywhere; }
+    .pick-title { display: block; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+    .pick-kr { display: block; font-size: 12px; color: var(--ink-muted); overflow-wrap: anywhere; }
     .pick-why { font-size: 12.5px; margin-top: 6px; }
     .pick-meta { font-size: 11.5px; color: var(--ink-muted); margin-top: 4px; }
     .pick-row .btn { width: auto; margin-top: 8px; padding: 9px 12px; font-size: 12.5px; }
@@ -2542,8 +2542,7 @@
       if (state.pick !== "all") track("pick", state.pick);
     }
 
-    function renderTaxLine() {
-      const d = t();
+    function renderTaxLine() {      const d = t();
       const lang = state.lang || "en";
       const line = document.getElementById("tax-line");
       const show = lang !== "ko";
@@ -2551,6 +2550,12 @@
       if (!show) return;
       document.getElementById("tax-badge").textContent = d.taxBadge;
       document.getElementById("tax-text").textContent = d.taxNote;
+    }
+
+    // 한국어에서는 제목과 krName이 같으므로 중복 표기하지 않는다
+    function pickKrName(name, krName, lang) {
+      if (!krName || lang === "ko" || krName === name) return "";
+      return krName;
     }
 
     function renderPicks() {
@@ -2578,15 +2583,18 @@
       const rows = list.map(p => {
         const why = esc(p.why[lang] || p.why.en);
         const beauty = findBeauty(p.id);
+        const extName = p.name ? (p.name[lang] || p.name.en) : "";
+        const extKr = p.name ? pickKrName(extName, p.krName, lang) : "";
         if (beauty) {
           const name = beauty.title[lang] || beauty.title.en;
+          const kr = pickKrName(name, beauty.krName, lang);
           const pmin = compareOffers(beauty.offers).min;
           const priceTxt = pmin !== null ? won(pmin) : (beauty.fixedPrice ? won(beauty.fixedPrice) : "");
           return `<div class="pick-row">
             <div class="pick-top">
               <button class="b-main" type="button" data-pb="${esc(beauty.id)}">
                 <span class="pick-title">${esc(name)}</span>
-                <span class="pick-kr">${esc(beauty.krName)}</span>
+                ${kr ? `<span class="pick-kr">${esc(kr)}</span>` : ""}
               </button>
               ${priceTxt ? `<span class="b-total">${esc(priceTxt)}</span>` : ""}
             </div>
@@ -2598,8 +2606,8 @@
         return `<div class="pick-row">
           <div class="pick-top">
             <div>
-              <span class="pick-title">${esc(p.name[lang] || p.name.en)}</span>
-              <span class="pick-kr">${esc(p.krName || "")}</span>
+              <span class="pick-title">${esc(extName)}</span>
+              ${extKr ? `<span class="pick-kr">${esc(extKr)}</span>` : ""}
             </div>
             <span class="b-total">${esc(won(p.price))}</span>
           </div>
