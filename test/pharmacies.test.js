@@ -245,3 +245,10 @@ test("handler mock mode answers a q search without a key (local dev)", async () 
   assert.ok(res.body.places.length >= 2, "mock daiso within 3 km");
   assert.ok(res.body.places.every(p => p.type === "daiso"));
 });
+
+test("geocode shows the searched area name when the matched place is not that area (region search)", async () => {
+  const fetchImpl = async () => ({ ok: true, json: async () => ({ documents: [kwDoc("물향기수목원", 37.16631, 127.05953)], meta: { is_end: true } }) });
+  const c = await geocode("오산", { key: "k", fetchImpl });
+  assert.equal(c.name, "오산", "park name is replaced by the searched area");
+  assert.equal(c.lat, 37.16631);
+});
