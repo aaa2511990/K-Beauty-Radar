@@ -2667,11 +2667,14 @@
 
     function renderMapHeader() {
       const d = t(), name = placeTypeName();
+      const pharmacy = mapState.type === "pharmacy";
       document.getElementById("ui-map-title").textContent = d.mapTitleFmt.replace("{type}", name);
       document.getElementById("btn-locate").textContent = d.locateFmt.replace("{type}", name);
+      // 약국 설명문(재고 제보 안내)은 약국에서만 맞다 — 다른 매장은 아래 안내문으로 바꿔 준다
+      document.getElementById("ui-map-desc").style.display = pharmacy ? "" : "none";
       const note = document.getElementById("map-store-note");
       note.textContent = d.storeNote;
-      note.style.display = mapState.type === "pharmacy" ? "none" : "block";
+      note.style.display = pharmacy ? "none" : "block";
     }
 
     function renderMapTypes() {
@@ -2989,14 +2992,16 @@
       mapState.markers.forEach(m => m.setMap(null));
       mapState.markers = visiblePharmacies().map(p => {
         const s = MARKER_STYLE[p.type] || MARKER_STYLE.pharmacy;
-        // 색·이모지로 매장 종류를 바로 알 수 있는 클릭 가능한 핀
+        // 색·이모지로 매장 종류를 바로 알 수 있는 핀. 좁은 지역에서 이름표가 겹치지 않도록
+        // 핀에는 이모지만 두고, 매장 이름은 title·목록에서 보여 준다.
         const btn = document.createElement("button");
         btn.type = "button";
         btn.title = p.name;
-        btn.textContent = `${s.emoji} ${p.name}`;
-        btn.style.cssText = `background:${s.bg};color:#fff;border:2px solid #fff;border-radius:14px;` +
-          `padding:3px 8px;font-size:11px;font-weight:700;line-height:1.3;max-width:140px;` +
-          `overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:pointer;`;
+        btn.setAttribute("aria-label", p.name);
+        btn.textContent = s.emoji;
+        btn.style.cssText = `background:${s.bg};color:#fff;border:2px solid #fff;border-radius:50%;` +
+          `width:26px;height:26px;display:flex;align-items:center;justify-content:center;` +
+          `font-size:13px;line-height:1;padding:0;box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:pointer;`;
         btn.onclick = (e) => { e.stopPropagation(); selectPlace(p.id); };
         const ov = new kk.CustomOverlay({
           position: new kk.LatLng(p.lat, p.lng),
