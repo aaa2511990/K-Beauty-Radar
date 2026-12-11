@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { scanImage, ScanError } from "../lib/scan.js";
-import { sendJson, readBody, methodGuard } from "../lib/http.js";
+import { sendJson, readBody, methodGuard, makeRateLimiter, clientIp } from "../lib/http.js";
 
 let client;
 function getClient() {
@@ -9,9 +9,11 @@ function getClient() {
   return client;
 }
 
-export function makeHandler(clientFactory = getClient) {
+// 같은 IP 분당 6회 초과 차단 (비용 방어). 실패 응답이므로 클라이언트 무료 횟수는 차감되지 않는다.
+export function makeHandler(clientFactory = getClient, limiter = makeRateLimiter({ limit: 6, windowMs: 60_000 })) {
   return async function handler(req, res) {
     if (!methodGuard(req, res, "POST")) return;
+    if (!limiter(clientIp(req))) return sendJson(res, 429, { ok: false, error: "rate_limited" });
     const body = readBody(req);
     if (!body) return sendJson(res, 400, { ok: false, error: "bad_request" });
     try {

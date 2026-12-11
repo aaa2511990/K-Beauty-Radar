@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { scanImage, validateModelOutput, parseDataUrl, ScanError, analyzeText, OUTPUT_SCHEMA } from "../lib/scan.js";
 import { makeHandler } from "../api/scan.js";
+import { makeRateLimiter } from "../lib/http.js";
 import analyzeHandler from "../api/analyze.js";
 
 const IMG = "data:image/jpeg;base64," + Buffer.from("fake-jpeg-bytes").toString("base64");
@@ -122,4 +123,21 @@ test("POST /api/analyze", () => {
   const bad = mockRes();
   analyzeHandler({ method: "POST", body: {} }, bad);
   assert.equal(bad.statusCode, 400);
+});
+
+test("POST /api/scan blocks too many calls from one IP per minute", async () => {
+  let clock = 0;
+  const limiter = makeRateLimiter({ limit: 2, windowMs: 60_000, now: () => clock });
+  const handler = makeHandler(() => mockClient(STEROID_LABEL), limiter);
+  const call = async ip => {
+    const res = mockRes();
+    await handler({ method: "POST", headers: { "x-forwarded-for": `${ip}, 10.0.0.1` }, body: { image: IMG, lang: "en" } }, res);
+    return res.statusCode;
+  };
+  assert.equal(await call("1.1.1.1"), 200);
+  assert.equal(await call("1.1.1.1"), 200);
+  assert.equal(await call("1.1.1.1"), 429);
+  assert.equal(await call("2.2.2.2"), 200, "other IPs are not affected");
+  clock = 60_001;
+  assert.equal(await call("1.1.1.1"), 200, "window slides");
 });
