@@ -25,6 +25,18 @@
 
 ## 2. 현재 상태 (Current state)
 
+> **2차 마무리 (2026-12-11, 이슈 #1)** — 3-1·3-2 완료, 3-3은 **무료 개방 + 제휴 링크(가드)만**. 결제는 보류.
+> - 아이템 **TOP 10**: `ITEMS` 배열 순서 = 노출 순위("많이 찾는 순서", 판매 순위 아님). 가이드 탭 상단 `#top10-list`
+> - 각 아이템에 `legalType`(`drug`/`quasi-drug`/`cosmetic`/`device`)과 `affiliateUrl`(문자열 또는 국가별 `{default, US, JP…}`).
+>   **제휴 링크는 반드시 `affiliateOf(item)`으로만 렌더** — `drug`이면 데이터에 URL이 있어도 무시(약사법: 의약품 통신판매·알선 금지). 현재 10종 모두 `null`
+> - 상시 면책 `disclaimerFixed`: 가이드 탭 하단·스캔 패널 상단·지도 패널·아이템 모달 하단(`[data-disclaimer]`)
+> - OCR 무료 1일 3회: `localStorage["kbr_scan_quota"]`, 성공만 차감. 소진 시 업로드 대신 "직접 입력" 안내. 서버는 IP당 분당 6회(`makeRateLimiter`)
+> - 재고 신선도: `relTime()`/`freshLabel()`(UI_MAP `justNow`/`minAgo`/`hrAgo`/`dayAgo`/`repFmt`), 7일 지나면 흐리게
+> - 재고 제보 레이트 리밋: `supabase/schema.sql`의 `reports_rate_limit` 트리거(같은 기기·약국·제품 10분 내 / 기기당 1분 3건) → 429 → `rateLimited` 안내
+> - 지표: `track()` → `localStorage["kbr_metrics"]`(lang/card/scan/aff), 외부 전송 없음
+> - 새 문자열은 `UI_V2`(7개 국어). `npm test`의 `test/items.test.js`가 7개 국어·의약품 링크 금지·스키마 id 일치를 검사한다
+> - **제품 id를 추가/변경하면 `supabase/schema.sql`의 `reports_product_id_check`도 같이 고칠 것** (테스트가 잡아냄)
+>
 > **2차 진행 현황 (2026-12-10)** — 3-1·3-2 구현 완료, 3-3은 배포 설정까지.
 > - `api/scan.js` + `lib/scan.js`: 사진 → Claude Vision(`claude-opus-5-5`, JSON 스키마 강제) → 검증 → 번역 성분 + 경고
 > - `lib/ingredients.js`: **ING_DB는 이제 서버에 있다** (클라이언트의 ING_DB는 삭제됨). 성분 추가는 여기서, 경고 문구는 `WARN_CATEGORIES` 7개 국어
@@ -144,6 +156,10 @@ python3 -m http.server 8000     # 또는 npx serve .
 **완료 기준**: 내 위치 기준 약국 3곳 이상이 지도에 뜨고, 한 제품의 재고 제보가 저장·조회되며 신선도가 표시된다.
 
 ### 3-3. 배포 및 수익화
+
+> **변경 (2026-12-11, 이슈 #1): 결제 게이팅은 보류.** 트래픽 확보 후 재검토한다. 지금은 모든 기능을 로그인·결제 없이 무료로 연다
+> (OCR만 1일 3회 무료 상한, 직접 입력은 무제한). 수익은 ① 귀국 후 재구매 제휴 링크(의약품 제외) ② 트래픽 확보 후 약국 상단 노출(미구현) 순서.
+> 아래 2번(7일 패스·게이팅)은 기록용으로만 남긴다. Stripe/LemonSqueezy·페이월·가격표 UI를 만들지 말 것.
 
 **요구사항**
 1. 배포: Vercel 또는 Cloudflare Pages. 정적 파일이므로 `index.html` 루트 배치 + `/api/*`는 서버리스 함수
