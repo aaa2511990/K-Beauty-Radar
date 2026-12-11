@@ -252,3 +252,14 @@ test("geocode shows the searched area name when the matched place is not that ar
   assert.equal(c.name, "오산", "park name is replaced by the searched area");
   assert.equal(c.lat, 37.16631);
 });
+
+test("geocode prefers the candidate whose address matches the area words (제주 연동)", async () => {
+  const docs = [
+    { place_name: "한라수목원", y: "33.46978", x: "126.49327", address_name: "제주특별자치도 제주시 수목원길 72" },
+    { place_name: "제주연동우체국", y: "33.4890", x: "126.4930", address_name: "제주특별자치도 제주시 연동 123-4" }
+  ];
+  const fetchImpl = async () => ({ ok: true, json: async () => ({ documents: docs, meta: { is_end: true } }) });
+  const c = await geocode("제주 연동", { key: "k", fetchImpl });
+  assert.equal(c.lat, 33.489);
+  assert.equal(c.lng, 126.493);
+});
