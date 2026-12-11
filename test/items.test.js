@@ -1,0 +1,87 @@
+// index.html의 ITEMS 데이터 검증: TOP 10 · 7개 국어 · 의약품 제휴 링크 금지 · DB 제약과 id 일치
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import vm from "node:vm";
+import { LANG_CODES } from "../lib/ingredients.js";
+
+const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const script = html.slice(html.indexOf("<script>") + 8, html.lastIndexOf("</script>"));
+
+function extract(name) {
+  const start = script.indexOf(`const ${name} = `);
+  assert.ok(start >= 0, `${name} not found`);
+  const open = script.indexOf(script[start + name.length + 9] === "[" ? "[" : "{", start);
+  const close = open + matchBracket(script.slice(open));
+  return vm.runInNewContext(`(${script.slice(open, close + 1)})`);
+}
+function matchBracket(src) {
+  let depth = 0, str = null;
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i];
+    if (str) { if (c === "\\") i++; else if (c === str) str = null; continue; }
+    if (c === '"' || c === "'" || c === "`") { str = c; continue; }
+    if (c === "/" && src[i + 1] === "/") { i = src.indexOf("\n", i); continue; }
+    if (c === "[" || c === "{") depth++;
+    if (c === "]" || c === "}") { depth--; if (depth === 0) return i; }
+  }
+  throw new Error("unbalanced");
+}
+
+const ITEMS = extract("ITEMS");
+const UI = extract("UI");
+const EXTRA = ["UI_SCAN", "UI_MAP", "UI_V2"].map(extract);
+
+const TOP10 = ["rejuvenex", "noscarna", "acnon", "melatoning", "easyderm", "cold", "eyedrop", "coolpatch", "madecassol", "oypatch"];
+const DRUG = ["acnon", "melatoning", "cold", "eyedrop", "madecassol"]; // 이슈 #1에서 "의약품 → 링크 금지"로 확정된 것
+
+test("ITEMS is the confirmed TOP 10 in order", () => {
+  assert.deepEqual([...ITEMS.map(i => i.id)], TOP10);
+});
+
+test("every item is filled in all 7 languages and has required fields", () => {
+  for (const item of ITEMS) {
+    for (const f of ["title", "desc", "note"]) {
+      for (const l of LANG_CODES) assert.ok(item[f][l] && item[f][l].trim(), `${item.id}.${f}.${l}`);
+    }
+    for (const f of ["krName", "krSpeech", "price"]) assert.ok(item[f], `${item.id}.${f}`);
+    assert.ok(["skin", "acne", "care"].includes(item.cat), `${item.id}.cat`);
+    assert.ok(Array.isArray(item.ing) && item.ing.length >= 2 && item.ing.length <= 3, `${item.id}.ing`);
+    assert.ok(["drug", "quasi-drug", "cosmetic", "device"].includes(item.legalType), `${item.id}.legalType`);
+  }
+});
+
+test("drug items never carry an affiliate URL", () => {
+  for (const id of DRUG) assert.equal(ITEMS.find(i => i.id === id).legalType, "drug", id);
+  for (const item of ITEMS.filter(i => i.legalType === "drug")) assert.equal(item.affiliateUrl, null, item.id);
+});
+
+test("affiliateOf() ignores links on drug items even if data is wrong", () => {
+  const start = script.indexOf("function userCountry()");
+  const end = script.indexOf("function renderModalActions");
+  const ctx = { navigator: { languages: ["ja-JP"] } };
+  vm.runInNewContext(script.slice(start, end), ctx);
+  assert.equal(ctx.affiliateOf({ legalType: "drug", affiliateUrl: "https://example.com/x" }), null);
+  assert.equal(ctx.affiliateOf({ affiliateUrl: "https://example.com/x" }), null, "unknown legalType → no link");
+  assert.equal(ctx.affiliateOf({ legalType: "cosmetic", affiliateUrl: "javascript:alert(1)" }), null);
+  assert.equal(ctx.affiliateOf({ legalType: "cosmetic", affiliateUrl: { default: "https://a.example/", JP: "https://jp.example/" } }), "https://jp.example/");
+  assert.equal(ctx.affiliateOf({ legalType: "cosmetic", affiliateUrl: { default: "https://a.example/" } }), "https://a.example/");
+});
+
+test("supabase product_id constraint matches ITEMS ids", () => {
+  const sql = fs.readFileSync(new URL("../supabase/schema.sql", import.meta.url), "utf8");
+  const m = /add constraint reports_product_id_check check \(product_id in \(([^)]*)\)\)/.exec(sql);
+  assert.ok(m, "constraint not found");
+  const ids = [...m[1].matchAll(/'([a-z0-9-]+)'/g)].map(x => x[1]);
+  assert.deepEqual(ids.sort(), [...ITEMS.map(i => i.id)].sort());
+});
+
+test("all UI strings exist in all 7 languages", () => {
+  const keys = new Set();
+  for (const obj of [UI, ...EXTRA]) for (const l of LANG_CODES) Object.keys(obj.en).forEach(k => keys.add(k));
+  for (const l of LANG_CODES) {
+    const merged = Object.assign({}, UI[l], ...EXTRA.map(o => o[l]));
+    for (const k of keys) assert.ok(merged[k] !== undefined && merged[k] !== "", `${l}.${k}`);
+    assert.equal(Object.keys(merged.cats).sort().join(), "acne,all,care,skin", `${l}.cats`);
+  }
+});

@@ -686,6 +686,83 @@
     .lang-native { font-size: 15px; font-weight: 800; display: block; }
     .lang-en { font-size: 12px; color: var(--ink-muted); }
 
+    /* TOP 10 (가이드 탭 상단) */
+    .top10 { margin-bottom: 16px; }
+    .top10-h { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+    .top10-sub { margin: 2px 0 10px; font-size: 12.5px; color: var(--ink-muted); }
+    .top10-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    @media (min-width: 720px) {
+      .top10-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .top10-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .rank {
+      flex: 0 0 auto;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+    .rank.top3 { background: var(--brand); color: #fff; }
+    .top10-text { flex: 1; min-width: 0; }
+    .top10-title { display: block; font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .top10-kr { display: block; font-size: 12px; color: var(--ink-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .top10-price { flex: 0 0 auto; font-size: 11.5px; font-weight: 700; color: var(--ink-muted); }
+    @media (max-width: 380px) { .top10-price { display: none; } }
+
+    /* 상시 면책 문구 */
+    .disclaimer-fixed {
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin: 0 0 12px;
+    }
+    .disclaimer-fixed.bottom { margin: 14px 0 0; }
+
+    /* 아이템 상세 하단: 현장 약국 안내 / 제휴 링크 */
+    .modal-actions { display: grid; gap: 8px; margin-top: 12px; }
+    .modal-actions .btn { width: 100%; text-decoration: none; }
+    .drug-note { font-size: 12.5px; color: var(--ink-muted); }
+    .aff-box { border: 1px dashed var(--line); border-radius: 12px; padding: 10px; display: grid; gap: 6px; }
+    .aff-label { font-size: 11.5px; color: var(--ink-muted); }
+
+    /* OCR 무료 횟수 */
+    .quota { font-size: 12.5px; font-weight: 700; color: var(--ink-muted); margin: -4px 0 12px; text-align: center; }
+    .quota-out { background: var(--warn-soft); border-radius: 14px; padding: 14px; margin-bottom: 12px; font-size: 13.5px; font-weight: 600; }
+    .quota-out .btn { width: 100%; margin-top: 10px; }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -713,6 +790,12 @@
         <p id="ui-hero-desc">Tap a trending K-pharmacy item or symptom to open a large Korean communication card.</p>
       </section>
 
+      <section class="top10" aria-labelledby="ui-top10-title">
+        <h2 class="top10-h" id="ui-top10-title">K-Pharmacy &amp; Olive Young Top 10</h2>
+        <p class="top10-sub" id="ui-top10-sub">Most-requested at Korean pharmacies</p>
+        <ol class="top10-list" id="top10-list"></ol>
+      </section>
+
       <div class="search-wrap">
         <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input class="search-input" id="search-box" type="search" placeholder="Search acne, scar, PDRN, melasma, cold..." />
@@ -720,6 +803,7 @@
 
       <div class="chips" id="category-chips"></div>
       <div class="grid" id="item-grid"></div>
+      <div class="disclaimer-fixed bottom" data-disclaimer><span aria-hidden="true">ℹ️</span><span class="dtext"></span></div>
     </main>
 
     <!-- Tab 2: Ingredient OCR / Checker -->
@@ -727,12 +811,18 @@
       <section class="panel">
         <h2 id="ui-scan-title">Ingredient Translator &amp; Safety Check</h2>
         <p id="ui-scan-desc">Take a photo of a Korean label or paste ingredients below to check key actives, steroids, and precautions.</p>
+        <div class="disclaimer-fixed" data-disclaimer><span aria-hidden="true">ℹ️</span><span class="dtext"></span></div>
 
-        <label class="upload-box">
+        <div class="quota-out hidden" id="quota-out">
+          <div id="ui-quota-out"></div>
+          <button class="btn btn-primary" id="btn-type-ing" type="button"></button>
+        </div>
+        <label class="upload-box" id="upload-box">
           <input type="file" id="label-file" accept="image/*" capture="environment" />
           <div id="ui-upload-hint">📷 Tap to take a photo of the box / ingredient list</div>
           <img id="preview-img" class="preview-img" alt="Label preview" />
         </label>
+        <div class="quota" id="quota-left"></div>
         <div id="scan-status" aria-live="polite"></div>
         <div id="scan-results" style="margin-bottom:14px;"></div>
 
@@ -763,6 +853,7 @@
         <div id="map" class="map-box hidden"></div>
         <div id="pharm-list"></div>
         <div class="disclaimer" id="ui-map-privacy"></div>
+        <div class="disclaimer-fixed bottom" data-disclaimer><span aria-hidden="true">ℹ️</span><span class="dtext"></span></div>
       </section>
     </main>
   </div>
@@ -801,6 +892,8 @@
       <div class="check-row" id="modal-toggles"></div>
 
       <div style="font-size:13px; color:var(--ink-muted); background:var(--surface-2); padding:12px; border-radius:12px;" id="modal-usage-note"></div>
+      <div class="modal-actions" id="modal-actions"></div>
+      <div class="disclaimer-fixed bottom" data-disclaimer><span aria-hidden="true">ℹ️</span><span class="dtext"></span></div>
     </div>
   </div>
 
@@ -994,6 +1087,9 @@
         cat: "skin",
         hot: true,
         price: "₩45,000~55,000",
+        // 출처: 리쥬비넥스 크림 제품 표시사항(화장품 표기). 판정 재확인·제휴처 확정 전까지 링크 없음
+        legalType: "cosmetic",
+        affiliateUrl: null,
         krName: "리쥬비넥스 크림 (PDRN)",
         krSpeech: "안녕하세요, 요즘 인기 많은 피부 재생 크림 '리쥬비넥스 크림(PDRN)' 있나요?",
         ing: ["PDRN 0.08%", "Skin Repair", "No Steroid"],
@@ -1006,6 +1102,9 @@
         cat: "acne",
         hot: true,
         price: "₩12,000~15,000",
+        // 출처: 동국제약 노스카나겔 — 의약품안전나라 일반의약품(헤파린나트륨·알란토인·덱스판테놀)
+        legalType: "drug",
+        affiliateUrl: null,
         krName: "노스카나겔 (흉터 연고)",
         krSpeech: "여드름 흉터나 색소침착에 바르는 '노스카나겔' 하나 주세요.",
         ing: ["Heparin", "Allantoin", "Dexpanthenol"],
@@ -1018,6 +1117,9 @@
         cat: "acne",
         hot: true,
         price: "₩10,000~13,000",
+        // 출처: 애크논크림 — 의약품안전나라 일반의약품(이부프로펜피코놀)
+        legalType: "drug",
+        affiliateUrl: null,
         krName: "애크논 크림 (화농성 여드름)",
         krSpeech: "붉고 아픈 화농성 여드름에 바르는 '애크논 크림' 있나요?",
         ing: ["Ibuprofen Piconol", "Isopropylmethylphenol"],
@@ -1030,6 +1132,9 @@
         cat: "skin",
         hot: false,
         price: "₩18,000~22,000",
+        // 출처: 멜라토닝크림 — 의약품안전나라 일반의약품(히드로퀴논 2%)
+        legalType: "drug",
+        affiliateUrl: null,
         krName: "멜라토닝 크림 (기미·미백)",
         krSpeech: "기미나 잡티, 색소침착에 바르는 '멜라토닝 크림' 찾고 있어요.",
         ing: ["Hydroquinone 2%", "Sunscreen Required"],
@@ -1042,6 +1147,9 @@
         cat: "acne",
         hot: false,
         price: "₩7,000~10,000",
+        // 출처: 이지덤 씬/뷰티 제품 표시사항 — 하이드로콜로이드 드레싱(의료기기). 판정 재확인·제휴처 확정 전까지 링크 없음
+        legalType: "device",
+        affiliateUrl: null,
         krName: "이지덤 씬 / 뷰티 (여드름 패치)",
         krSpeech: "얇고 티 안 나는 하이드로콜로이드 패치 '이지덤 씬'이나 '이지덤 뷰티' 있나요?",
         ing: ["Hydrocolloid 100%", "UV Protection"],
@@ -1054,14 +1162,83 @@
         cat: "care",
         hot: false,
         price: "₩3,500~6,000",
+        // 출처: 종합감기약(아세트아미노펜 등) — 의약품안전나라 일반의약품
+        legalType: "drug",
+        affiliateUrl: null,
         krName: "종합감기약 / 목감기약",
         krSpeech: "감기 기운이 있어서요. 열, 콧물, 목 아픈 데 먹는 종합감기약 추천해 주세요.",
         ing: ["Acetaminophen", "Antihistamine"],
         title: { en: "Cold, Fever & Sore Throat", ja: "総合風邪薬・のどの痛み", "zh-CN": "综合感冒药 / 咽喉痛", "zh-TW": "綜合感冒藥 / 喉嚨痛", vi: "Thuốc cảm cúm & Đau họng", th: "ยาแก้หวัด ไข้ และเจ็บคอ", ko: "종합감기약 · 목감기" },
         desc: { en: "Ask for fast-acting liquid softgel cold medicine (e.g. Modecol / Pancold).", ja: "韓国の即効性ソフトカプセル風邪薬（モドコルなど）。", "zh-CN": "快速起效的韩国液体软胶囊感冒药。", "zh-TW": "快速見效的韓國液體軟膠囊感冒藥。", vi: "Thuốc cảm dạng viên nang mềm tác dụng nhanh.", th: "ยาแก้หวัดแบบซอฟต์เจลออกฤทธิ์ไว", ko: "열·콧물·목통증 완화 종합감기약." },
         note: { en: "Tell the pharmacist if you need a non-drowsy daytime formula.", ja: "眠くならないタイプが必要なら伝えてください。", "zh-CN": "如需不嗜睡的日用款可告知药师。", "zh-TW": "若需不嗜睡款可告知藥師。", vi: "Nhắn dược sĩ nếu cần loại không gây buồn ngủ.", th: "แจ้งเภสัชกรหากต้องการสูตรไม่ง่วง", ko: "졸리지 않는 약을 원하면 미리 말씀하세요." }
+      },
+      {
+        id: "eyedrop",
+        cat: "care",
+        hot: false,
+        price: "₩3,000~15,000",
+        // 출처: 점안액(인공눈물·프렌즈아이드롭 등) — 의약품안전나라 일반의약품(점안제). 이슈 #1 확정: 의약품 → 링크 금지
+        legalType: "drug",
+        affiliateUrl: null,
+        krName: "인공눈물 (프렌즈아이드롭 등)",
+        krSpeech: "눈이 뻑뻑하고 따가워서요. 인공눈물 하나 추천해 주세요.",
+        ing: ["Sodium Hyaluronate", "Preservative-free option"],
+        title: { en: "Artificial Tears / Eye Drops", ja: "人工涙液・目薬（フレンズアイドロップなど）", "zh-CN": "人工泪液 / 眼药水", "zh-TW": "人工淚液 / 眼藥水", vi: "Nước mắt nhân tạo / Thuốc nhỏ mắt", th: "น้ำตาเทียม / ยาหยอดตา", ko: "인공눈물 (프렌즈아이드롭 등)" },
+        desc: { en: "For dry, tired or stinging eyes from flights, contact lenses or fine dust.", ja: "飛行機・コンタクト・PM2.5などによる目の乾き・疲れ・しみる感じに。", "zh-CN": "适用于因乘机、隐形眼镜或雾霾引起的眼睛干涩、疲劳、刺痛。", "zh-TW": "適用於搭機、隱形眼鏡或懸浮微粒造成的眼睛乾澀、疲勞、刺痛。", vi: "Dành cho mắt khô, mỏi hoặc cay do đi máy bay, đeo kính áp tròng hay bụi mịn.", th: "สำหรับอาการตาแห้ง ตาล้า หรือแสบตา จากการนั่งเครื่องบิน ใส่คอนแทคเลนส์ หรือฝุ่น PM2.5", ko: "비행기·렌즈·미세먼지로 뻑뻑하고 피로한 눈에 많이 찾는 인공눈물." },
+        note: { en: "If you wear contact lenses, ask the pharmacist which drops can be used with them. Single-use vials are preservative-free.", ja: "コンタクト使用中なら、装着したまま使えるか薬剤師に確認しましょう。使い切りタイプは防腐剤なしです。", "zh-CN": "戴隐形眼镜的话，请向药师确认能否戴着使用。一次性小支装不含防腐剂。", "zh-TW": "配戴隱形眼鏡者，請向藥師確認能否配戴時使用。單支拋棄式不含防腐劑。", vi: "Nếu đeo kính áp tròng, hãy hỏi dược sĩ loại nào dùng được khi đang đeo kính. Loại ống dùng một lần không chứa chất bảo quản.", th: "หากใส่คอนแทคเลนส์ ให้ถามเภสัชกรว่าใช้ขณะใส่เลนส์ได้หรือไม่ แบบหลอดใช้ครั้งเดียวไม่มีสารกันเสีย", ko: "렌즈 착용 중이라면 렌즈 낀 채 써도 되는지 약사에게 확인하세요. 일회용 제품은 보존제가 없어요." }
+      },
+      {
+        id: "coolpatch",
+        cat: "care",
+        hot: false,
+        price: "₩3,000~10,000",
+        // 출처: 동전파스·쿨파스(살리실산메틸·l-멘톨 등 첩부제) — 의약품안전나라상 다수 제품이 일반의약품(일부 의약외품).
+        // 이슈 #1 "확인 후 결정" → 제품별 확인 전까지 보수적으로 drug, 링크 없음
+        legalType: "drug",
+        affiliateUrl: null,
+        krName: "동전파스 · 쿨파스",
+        krSpeech: "어깨랑 허리가 결려서요. 붙이는 쿨파스나 동전파스 있나요?",
+        ing: ["Methyl Salicylate", "Menthol"],
+        title: { en: "Coin Patches & Cooling Pain Patches", ja: "コインパッチ・冷感湿布", "zh-CN": "硬币贴 / 清凉镇痛贴", "zh-TW": "硬幣貼 / 涼感痠痛貼布", vi: "Cao dán đồng xu & Cao dán lạnh", th: "พลาสเตอร์บรรเทาปวดแบบเหรียญ / แบบเย็น", ko: "동전파스 · 쿨파스" },
+        desc: { en: "Small coin-size and cooling patches for stiff shoulders, back and legs after long walks.", ja: "歩き疲れた肩・腰・脚のこりに貼る、小さなコイン型や冷感タイプの湿布。", "zh-CN": "逛街走累后，针对肩颈、腰、腿酸痛的硬币型或清凉型贴布。", "zh-TW": "逛街走累後，針對肩頸、腰、腿痠痛的硬幣型或涼感型貼布。", vi: "Miếng dán nhỏ cỡ đồng xu và cao dán lạnh cho vai, lưng, chân mỏi sau khi đi bộ nhiều.", th: "แผ่นแปะขนาดเหรียญและแบบเย็น สำหรับไหล่ หลัง และขาที่ปวดเมื่อยหลังเดินเที่ยว", ko: "많이 걸어 뭉친 어깨·허리·다리에 붙이는 작은 동전파스와 쿨파스." },
+        note: { en: "Not for broken skin or the face. Tell the pharmacist about aspirin allergies or pregnancy.", ja: "傷のある皮膚や顔には使えません。アスピリンのアレルギーや妊娠中の場合は薬剤師に伝えてください。", "zh-CN": "不可用于破损皮肤或面部。如对阿司匹林过敏或正在怀孕，请告知药师。", "zh-TW": "不可用於破損皮膚或臉部。如對阿斯匹靈過敏或正在懷孕，請告知藥師。", vi: "Không dùng cho da trầy xước hoặc vùng mặt. Hãy báo dược sĩ nếu bạn dị ứng aspirin hoặc đang mang thai.", th: "ไม่ใช้กับผิวที่มีแผลหรือบริเวณใบหน้า แจ้งเภสัชกรหากแพ้แอสไพรินหรือกำลังตั้งครรภ์", ko: "상처 난 피부나 얼굴에는 쓰지 않아요. 아스피린 알레르기가 있거나 임신 중이면 약사에게 말씀하세요." }
+      },
+      {
+        id: "madecassol",
+        cat: "skin",
+        hot: false,
+        price: "₩5,000~20,000",
+        // 출처: 마데카솔 연고(센텔라아시아티카정량추출물, 케어 제품은 네오마이신황산염 추가) — 의약품안전나라 일반의약품.
+        // 세라마이드 크림은 화장품이지만 한 카드로 묶으므로 이슈 #1 확정대로 drug, 링크 없음
+        legalType: "drug",
+        affiliateUrl: null,
+        krName: "마데카솔 / 세라마이드 크림",
+        krSpeech: "상처가 났는데 흉터 안 남게 바르는 마데카솔 같은 연고 있을까요?",
+        ing: ["Centella Asiatica", "Neomycin (some types)", "Ceramide (cream)"],
+        title: { en: "Madecassol Ointment / Ceramide Cream", ja: "マデカソール軟膏 / セラミドクリーム", "zh-CN": "Madecassol 积雪草药膏 / 神经酰胺霜", "zh-TW": "Madecassol 積雪草藥膏 / 神經醯胺霜", vi: "Thuốc mỡ Madecassol / Kem Ceramide", th: "ขี้ผึ้ง Madecassol / ครีมเซราไมด์", ko: "마데카솔 / 세라마이드 크림" },
+        desc: { en: "Korea's household centella ointment for small cuts and scrapes, plus the barrier-care ceramide creams shelved next to it.", ja: "小さな切り傷・すり傷向けの韓国定番ツボクサ軟膏と、隣に並ぶバリアケア用セラミドクリーム。", "zh-CN": "韩国家庭常备的积雪草药膏，用于小割伤、擦伤；旁边常摆着修护屏障的神经酰胺霜。", "zh-TW": "韓國家庭常備的積雪草藥膏，用於小割傷、擦傷；旁邊常擺著修護屏障的神經醯胺霜。", vi: "Thuốc mỡ rau má quen thuộc ở Hàn cho vết cắt, trầy xước nhỏ, cùng các loại kem ceramide phục hồi hàng rào da bày cạnh.", th: "ขี้ผึ้งใบบัวบกประจำบ้านของเกาหลีสำหรับแผลบาดหรือถลอกเล็กๆ และครีมเซราไมด์ฟื้นฟูเกราะผิวที่วางขายคู่กัน", ko: "작은 상처·찰과상에 쓰는 국민 센텔라 연고와, 옆에 놓인 장벽 보습용 세라마이드 크림." },
+        note: { en: "The ointment is a medicine (some types contain the antibiotic neomycin); ceramide creams are cosmetics. Ask the pharmacist which one fits.", ja: "軟膏は医薬品（抗生物質ネオマイシン配合タイプあり）、セラミドクリームは化粧品です。どちらが合うか薬剤師に確認を。", "zh-CN": "药膏属于药品（部分含抗生素新霉素），神经酰胺霜属于化妆品。适合哪种请咨询药师。", "zh-TW": "藥膏屬於藥品（部分含抗生素新黴素），神經醯胺霜屬於化妝品。適合哪種請諮詢藥師。", vi: "Thuốc mỡ là thuốc (một số loại có kháng sinh neomycin); kem ceramide là mỹ phẩm. Hãy hỏi dược sĩ loại nào phù hợp.", th: "ขี้ผึ้งเป็นยา (บางชนิดมียาปฏิชีวนะนีโอมัยซิน) ส่วนครีมเซราไมด์เป็นเครื่องสำอาง สอบถามเภสัชกรว่าแบบไหนเหมาะ", ko: "연고는 의약품(일부 제품은 항생제 네오마이신 함유), 세라마이드 크림은 화장품이에요. 어떤 게 맞는지 약사에게 확인하세요." }
+      },
+      {
+        id: "oypatch",
+        cat: "acne",
+        hot: false,
+        price: "₩5,000~15,000",
+        // 출처: 시판 여드름 패치 제품 표시사항 — 하이드로콜로이드 드레싱(의료기기) 또는 화장품으로 제품마다 다름.
+        // 이슈 #1 "확인 후 결정" → 개별 제품 확인 전까지 링크 없음
+        legalType: "device",
+        affiliateUrl: null,
+        krName: "올리브영 여드름 패치",
+        krSpeech: "올리브영에서 파는 여드름 패치 같은 거 약국에도 있나요?",
+        ing: ["Hydrocolloid", "Micro-dot (some)"],
+        title: { en: "Olive Young–style Acne Patches", ja: "オリーブヤング系ニキビパッチ", "zh-CN": "Olive Young 同款痘痘贴", "zh-TW": "Olive Young 同款痘痘貼", vi: "Miếng dán mụn kiểu Olive Young", th: "แผ่นแปะสิวแบบ Olive Young", ko: "올리브영 여드름 패치" },
+        desc: { en: "Trendy printed and micro-dot acne patches from Olive Young — ask if the pharmacy carries similar ones.", ja: "オリーブヤングで人気の柄付き・マイクロドットのニキビパッチ。薬局に似たものがあるか聞いてみましょう。", "zh-CN": "Olive Young 热卖的印花款、微针点款痘痘贴，可以问问药店有没有类似的。", "zh-TW": "Olive Young 熱賣的印花款、微針點款痘痘貼，可以問問藥局有沒有類似的。", vi: "Miếng dán mụn in hình và dạng vi điểm đang hot ở Olive Young — hỏi xem nhà thuốc có loại tương tự không.", th: "แผ่นแปะสิวลายน่ารักและแบบไมโครดอทที่ฮิตใน Olive Young ลองถามว่าร้านขายยามีแบบคล้ายกันไหม", ko: "올리브영에서 인기인 캐릭터·마이크로 돌기 여드름 패치. 약국에도 비슷한 제품이 있는지 물어보세요." },
+        note: { en: "Types vary by product. For very red or pus-filled pimples, ask the pharmacist which patch fits.", ja: "製品によって種類が異なります。赤く腫れた・膿んだニキビには、どのパッチが合うか薬剤師に確認を。", "zh-CN": "不同产品类型各异。红肿或化脓的痘痘适合哪种贴，请咨询药师。", "zh-TW": "不同產品類型各異。紅腫或化膿的痘痘適合哪種貼，請諮詢藥師。", vi: "Mỗi sản phẩm một loại khác nhau. Với mụn sưng đỏ hoặc có mủ, hãy hỏi dược sĩ loại miếng dán phù hợp.", th: "แต่ละผลิตภัณฑ์ต่างกัน หากสิวอักเสบแดงหรือเป็นหนอง ให้ถามเภสัชกรว่าแผ่นแบบไหนเหมาะ", ko: "제품마다 종류가 달라요. 붉게 곪은 여드름이라면 어떤 패치가 맞는지 약사에게 물어보세요." }
       }
     ];
+    // ITEMS 배열 순서 = TOP 10 노출 순서("한국 약국에서 많이 찾는 순서", 실시간 판매 순위 아님).
+    // legalType: "drug"(일반의약품) | "quasi-drug"(의약외품) | "cosmetic"(화장품) | "device"(의료기기 — 이슈 표에 없던 값, 링크 허용 유형이지만 확인 전 null)
+    // 약사법상 의약품 통신판매·알선 금지 → drug는 affiliateUrl을 두더라도 affiliateOf()가 무시한다.
 
     // 성분 스캔/분석 화면 문자열 (7개 국어). UI[lang]에 합쳐진다.
     // 성분 사전(ING_DB)은 서버(lib/ingredients.js)로 옮겼고, 여기서는 결과만 표시한다.
@@ -1074,7 +1251,7 @@
         rawLabel: "Korean text on the label", listLabel: "Ingredients", activesLabel: "Key ingredients",
         levelWarn: "Warning", levelCaution: "Caution",
         askPharm: "Please check with a pharmacist.",
-        disclaimer: "Ingredient information only, not medical advice.",
+        disclaimer: "For information only — always consult a pharmacist before taking or using any product.",
         noFlags: "No caution ingredients from our list were found.",
         emptyInput: "Type or paste ingredients first."
       },
@@ -1086,7 +1263,7 @@
         rawLabel: "ラベルの韓国語原文", listLabel: "成分一覧", activesLabel: "主な成分",
         levelWarn: "警告", levelCaution: "注意",
         askPharm: "必ず薬剤師にご確認ください。",
-        disclaimer: "成分情報のご案内であり、医学的なアドバイスではありません。",
+        disclaimer: "情報提供のみを目的としています。服用・使用前に必ず薬剤師にご相談ください。",
         noFlags: "注意リストに該当する成分は見つかりませんでした。",
         emptyInput: "先に成分を入力してください。"
       },
@@ -1098,7 +1275,7 @@
         rawLabel: "标签上的韩文原文", listLabel: "成分列表", activesLabel: "主要成分",
         levelWarn: "警告", levelCaution: "注意",
         askPharm: "请务必向药师确认。",
-        disclaimer: "仅为成分信息说明，不构成医疗建议。",
+        disclaimer: "仅供参考，服用或使用前请务必咨询药师。",
         noFlags: "未发现我们注意清单中的成分。",
         emptyInput: "请先输入成分。"
       },
@@ -1110,7 +1287,7 @@
         rawLabel: "標籤上的韓文原文", listLabel: "成分列表", activesLabel: "主要成分",
         levelWarn: "警告", levelCaution: "注意",
         askPharm: "請務必向藥師確認。",
-        disclaimer: "僅為成分資訊說明，並非醫療建議。",
+        disclaimer: "僅供參考，服用或使用前請務必諮詢藥師。",
         noFlags: "未發現我們注意清單中的成分。",
         emptyInput: "請先輸入成分。"
       },
@@ -1122,7 +1299,7 @@
         rawLabel: "Văn bản tiếng Hàn trên nhãn", listLabel: "Thành phần", activesLabel: "Thành phần chính",
         levelWarn: "Cảnh báo", levelCaution: "Lưu ý",
         askPharm: "Vui lòng hỏi lại dược sĩ.",
-        disclaimer: "Chỉ là thông tin thành phần, không phải lời khuyên y tế.",
+        disclaimer: "Chỉ nhằm mục đích tham khảo — hãy hỏi dược sĩ trước khi dùng bất kỳ sản phẩm nào.",
         noFlags: "Không tìm thấy thành phần cần lưu ý trong danh sách của chúng tôi.",
         emptyInput: "Vui lòng nhập thành phần trước."
       },
@@ -1134,7 +1311,7 @@
         rawLabel: "ข้อความภาษาเกาหลีบนฉลาก", listLabel: "ส่วนผสม", activesLabel: "ส่วนผสมหลัก",
         levelWarn: "คำเตือน", levelCaution: "ข้อควรระวัง",
         askPharm: "กรุณาสอบถามเภสัชกรอีกครั้ง",
-        disclaimer: "เป็นข้อมูลส่วนผสมเท่านั้น ไม่ใช่คำแนะนำทางการแพทย์",
+        disclaimer: "เพื่อให้ข้อมูลเท่านั้น กรุณาปรึกษาเภสัชกรก่อนใช้หรือรับประทานทุกครั้ง",
         noFlags: "ไม่พบส่วนผสมที่ต้องระวังจากรายการของเรา",
         emptyInput: "กรุณาพิมพ์ส่วนผสมก่อน"
       },
@@ -1146,7 +1323,7 @@
         rawLabel: "라벨 한국어 원문", listLabel: "성분 목록", activesLabel: "주요 성분",
         levelWarn: "경고", levelCaution: "주의",
         askPharm: "꼭 약사에게 확인하세요.",
-        disclaimer: "성분 정보 안내이며 의학적 조언이 아닙니다.",
+        disclaimer: "정보 제공 목적이며, 복용·사용 전 반드시 약사와 상담하세요.",
         noFlags: "주의 목록에 해당하는 성분이 없습니다.",
         emptyInput: "먼저 성분을 입력해 주세요."
       }
@@ -1168,7 +1345,9 @@
         reportOk: "Thanks! Your report was saved.", reportFail: "Couldn't save your report. Please try again.",
         flagBtn: "Wrong?", flagOk: "Thanks, we'll review it.",
         noReports: "No stock reports yet. Be the first!", reportsOff: "Stock reports are not available right now.",
-        privacy: "Reports are anonymous. We don't collect personal data. Stock changes fast, so ask the pharmacist."
+        privacy: "Reports are anonymous. We don't collect personal data. Stock changes fast, so ask the pharmacist.",
+        justNow: "just now", minAgo: "{n} min ago", hrAgo: "{n} h ago", dayAgo: "{n} d ago", repFmt: "{stock} · {time}",
+        rateLimited: "You just reported this. Please try again in a few minutes."
       },
       ja: {
         segList: "🛍️ 買い物リスト", segMap: "📍 近くの薬局",
@@ -1183,7 +1362,9 @@
         reportOk: "ありがとうございます！報告を保存しました。", reportFail: "報告を保存できませんでした。もう一度お試しください。",
         flagBtn: "誤り？", flagOk: "ご報告ありがとうございます。確認します。",
         noReports: "まだ在庫報告はありません。最初の報告をどうぞ！", reportsOff: "現在、在庫報告は利用できません。",
-        privacy: "報告は匿名です。個人情報は収集しません。在庫は変わりやすいので薬剤師にご確認ください。"
+        privacy: "報告は匿名です。個人情報は収集しません。在庫は変わりやすいので薬剤師にご確認ください。",
+        justNow: "たった今", minAgo: "{n}分前", hrAgo: "{n}時間前", dayAgo: "{n}日前", repFmt: "{time} {stock}",
+        rateLimited: "さきほど報告済みです。数分後にもう一度お試しください。"
       },
       "zh-CN": {
         segList: "🛍️ 购物清单", segMap: "📍 附近药店",
@@ -1198,7 +1379,9 @@
         reportOk: "谢谢！已保存您的分享。", reportFail: "保存失败，请重试。",
         flagBtn: "信息有误？", flagOk: "感谢反馈，我们会核实。",
         noReports: "暂无库存信息，欢迎第一个分享！", reportsOff: "库存分享功能暂不可用。",
-        privacy: "分享为匿名，不收集个人信息。库存变化快，请以药师确认为准。"
+        privacy: "分享为匿名，不收集个人信息。库存变化快，请以药师确认为准。",
+        justNow: "刚刚", minAgo: "{n}分钟前", hrAgo: "{n}小时前", dayAgo: "{n}天前", repFmt: "{time} {stock}",
+        rateLimited: "您刚刚已分享过，请几分钟后再试。"
       },
       "zh-TW": {
         segList: "🛍️ 購物清單", segMap: "📍 附近藥局",
@@ -1213,7 +1396,9 @@
         reportOk: "謝謝！已儲存您的回報。", reportFail: "儲存失敗，請再試一次。",
         flagBtn: "資訊有誤？", flagOk: "感謝回報，我們會確認。",
         noReports: "目前沒有庫存回報，歡迎第一個回報！", reportsOff: "庫存回報功能暫時無法使用。",
-        privacy: "回報為匿名，不收集個人資料。庫存變化快，請以藥師確認為準。"
+        privacy: "回報為匿名，不收集個人資料。庫存變化快，請以藥師確認為準。",
+        justNow: "剛剛", minAgo: "{n}分鐘前", hrAgo: "{n}小時前", dayAgo: "{n}天前", repFmt: "{time} {stock}",
+        rateLimited: "您剛剛已回報過，請幾分鐘後再試。"
       },
       vi: {
         segList: "🛍️ Danh sách mua", segMap: "📍 Nhà thuốc gần đây",
@@ -1228,7 +1413,9 @@
         reportOk: "Cảm ơn! Đã lưu thông tin của bạn.", reportFail: "Không lưu được. Vui lòng thử lại.",
         flagBtn: "Sai?", flagOk: "Cảm ơn, chúng tôi sẽ kiểm tra.",
         noReports: "Chưa có thông tin hàng. Hãy là người đầu tiên!", reportsOff: "Tính năng báo hàng hiện chưa khả dụng.",
-        privacy: "Thông tin được gửi ẩn danh, không thu thập dữ liệu cá nhân. Hàng thay đổi nhanh, hãy hỏi dược sĩ."
+        privacy: "Thông tin được gửi ẩn danh, không thu thập dữ liệu cá nhân. Hàng thay đổi nhanh, hãy hỏi dược sĩ.",
+        justNow: "vừa xong", minAgo: "{n} phút trước", hrAgo: "{n} giờ trước", dayAgo: "{n} ngày trước", repFmt: "{stock} · {time}",
+        rateLimited: "Bạn vừa báo xong. Vui lòng thử lại sau vài phút."
       },
       th: {
         segList: "🛍️ รายการซื้อ", segMap: "📍 ร้านขายยาใกล้ๆ",
@@ -1243,7 +1430,9 @@
         reportOk: "ขอบคุณ! บันทึกข้อมูลแล้ว", reportFail: "บันทึกไม่ได้ กรุณาลองอีกครั้ง",
         flagBtn: "ข้อมูลผิด?", flagOk: "ขอบคุณ เราจะตรวจสอบ",
         noReports: "ยังไม่มีข้อมูลสต็อก มาเป็นคนแรกกัน!", reportsOff: "ขณะนี้ยังใช้การแจ้งสต็อกไม่ได้",
-        privacy: "การแจ้งเป็นแบบไม่ระบุตัวตน ไม่เก็บข้อมูลส่วนบุคคล สต็อกเปลี่ยนเร็ว กรุณาสอบถามเภสัชกร"
+        privacy: "การแจ้งเป็นแบบไม่ระบุตัวตน ไม่เก็บข้อมูลส่วนบุคคล สต็อกเปลี่ยนเร็ว กรุณาสอบถามเภสัชกร",
+        justNow: "เมื่อสักครู่", minAgo: "{n} นาทีที่แล้ว", hrAgo: "{n} ชั่วโมงที่แล้ว", dayAgo: "{n} วันที่แล้ว", repFmt: "{stock} · {time}",
+        rateLimited: "คุณเพิ่งแจ้งไป กรุณาลองใหม่อีกครั้งในอีกไม่กี่นาที"
       },
       ko: {
         segList: "🛍️ 쇼핑 리스트", segMap: "📍 주변 약국",
@@ -1258,10 +1447,87 @@
         reportOk: "감사합니다! 제보가 저장됐어요.", reportFail: "제보를 저장하지 못했어요. 다시 시도해 주세요.",
         flagBtn: "틀렸나요?", flagOk: "알려주셔서 감사합니다. 확인할게요.",
         noReports: "아직 재고 제보가 없어요. 첫 제보를 남겨 주세요!", reportsOff: "지금은 재고 제보를 사용할 수 없어요.",
-        privacy: "제보는 익명이며 개인정보를 수집하지 않습니다. 재고는 금방 바뀌니 약사에게 확인하세요."
+        privacy: "제보는 익명이며 개인정보를 수집하지 않습니다. 재고는 금방 바뀌니 약사에게 확인하세요.",
+        justNow: "방금 전", minAgo: "{n}분 전", hrAgo: "{n}시간 전", dayAgo: "{n}일 전", repFmt: "{time} {stock}",
+        rateLimited: "방금 제보했어요. 잠시 후 다시 제보해 주세요."
       }
     };
     for (const code of Object.keys(UI)) Object.assign(UI[code], UI_MAP[code] || UI_MAP.en);
+
+    // 2차 마무리(이슈 #1) 문자열: TOP 10 · 상시 면책 · 제휴 표기 · OCR 무료 3회/일 (7개 국어)
+    const UI_V2 = {
+      en: {
+        top10Title: "K-Pharmacy & Olive Young Top 10", top10Sub: "Most-requested at Korean pharmacies — not a live sales ranking.",
+        disclaimerFixed: "For information only — always consult a pharmacist before taking or using any product.",
+        affLabel: "Affiliate link — we may earn a commission.", affBtn: "🛒 Re-buy online after your trip",
+        drugOnly: "This is a medicine in Korea, so it's sold only in person at pharmacies (no online purchase links).",
+        quotaLeft: "Free scans left today: {n}/3",
+        quotaOut: "You've used today's 3 free scans. You can scan again tomorrow, or type the ingredients now.",
+        typeBtn: "✍️ Type ingredients instead",
+        tooMany: "Too many scans in a row. Please wait a minute and try again."
+      },
+      ja: {
+        top10Title: "韓国薬局・オリーブヤング人気TOP10", top10Sub: "韓国の薬局でよく求められる順（リアルタイムの販売ランキングではありません）",
+        disclaimerFixed: "情報提供のみを目的としています。服用・使用前に必ず薬剤師にご相談ください。",
+        affLabel: "アフィリエイトリンク（広告）— 購入時に手数料が発生する場合があります。", affBtn: "🛒 帰国後にオンラインで再購入",
+        drugOnly: "韓国では医薬品のため、薬局の店頭でのみ販売されています（オンライン購入リンクはありません）。",
+        quotaLeft: "本日の無料スキャン残り：{n}/3",
+        quotaOut: "本日の無料成分スキャン3回をすべて使いました。明日またスキャンでき、今は成分を直接入力して確認できます。",
+        typeBtn: "✍️ 成分を直接入力",
+        tooMany: "短時間にスキャンが集中しています。1分ほど待ってからもう一度お試しください。"
+      },
+      "zh-CN": {
+        top10Title: "韩国药店·Olive Young 热门 TOP 10", top10Sub: "按在韩国药店被询问的频率排列（非实时销量排名）",
+        disclaimerFixed: "仅供参考，服用或使用前请务必咨询药师。",
+        affLabel: "联盟（广告）链接，购买后我们可能获得佣金。", affBtn: "🛒 回国后网上回购",
+        drugOnly: "在韩国属于药品，只能在药店现场购买（不提供网购链接）。",
+        quotaLeft: "今日剩余免费扫描：{n}/3",
+        quotaOut: "今天的3次免费成分扫描已用完。明天可以再次扫描，现在也可以直接输入成分查看。",
+        typeBtn: "✍️ 直接输入成分",
+        tooMany: "扫描过于频繁，请稍等一分钟后再试。"
+      },
+      "zh-TW": {
+        top10Title: "韓國藥局·Olive Young 熱門 TOP 10", top10Sub: "依在韓國藥局被詢問的頻率排列（非即時銷售排名）",
+        disclaimerFixed: "僅供參考，服用或使用前請務必諮詢藥師。",
+        affLabel: "聯盟（廣告）連結，購買後我們可能獲得佣金。", affBtn: "🛒 回國後線上回購",
+        drugOnly: "在韓國屬於藥品，只能在藥局現場購買（不提供網購連結）。",
+        quotaLeft: "今日剩餘免費掃描：{n}/3",
+        quotaOut: "今天的3次免費成分掃描已用完。明天可以再次掃描，現在也可以直接輸入成分查看。",
+        typeBtn: "✍️ 直接輸入成分",
+        tooMany: "掃描過於頻繁，請稍等一分鐘後再試。"
+      },
+      vi: {
+        top10Title: "Top 10 hàng hot ở nhà thuốc & Olive Young Hàn Quốc", top10Sub: "Xếp theo mức độ được hỏi mua nhiều ở nhà thuốc Hàn — không phải bảng xếp hạng doanh số.",
+        disclaimerFixed: "Chỉ nhằm mục đích tham khảo — hãy hỏi dược sĩ trước khi dùng bất kỳ sản phẩm nào.",
+        affLabel: "Liên kết tiếp thị (quảng cáo) — chúng tôi có thể nhận hoa hồng.", affBtn: "🛒 Mua lại online sau chuyến đi",
+        drugOnly: "Ở Hàn Quốc đây là thuốc nên chỉ bán trực tiếp tại nhà thuốc (không có liên kết mua online).",
+        quotaLeft: "Lượt quét miễn phí còn lại hôm nay: {n}/3",
+        quotaOut: "Bạn đã dùng hết 3 lượt quét miễn phí hôm nay. Bạn có thể quét lại vào ngày mai, hoặc nhập thành phần ngay bây giờ.",
+        typeBtn: "✍️ Nhập thành phần",
+        tooMany: "Bạn quét quá nhiều lần liên tiếp. Vui lòng chờ một phút rồi thử lại."
+      },
+      th: {
+        top10Title: "TOP 10 สินค้าฮิตร้านขายยาและ Olive Young เกาหลี", top10Sub: "เรียงตามที่มีคนถามหาบ่อยในร้านขายยาเกาหลี ไม่ใช่อันดับยอดขายจริง",
+        disclaimerFixed: "เพื่อให้ข้อมูลเท่านั้น กรุณาปรึกษาเภสัชกรก่อนใช้หรือรับประทานทุกครั้ง",
+        affLabel: "ลิงก์พันธมิตร (โฆษณา) — เราอาจได้รับค่าคอมมิชชัน", affBtn: "🛒 ซื้อซ้ำออนไลน์หลังกลับบ้าน",
+        drugOnly: "ในเกาหลีสินค้านี้เป็นยา จึงขายเฉพาะที่ร้านขายยาเท่านั้น (ไม่มีลิงก์ซื้อออนไลน์)",
+        quotaLeft: "สแกนฟรีวันนี้เหลือ: {n}/3",
+        quotaOut: "คุณใช้สแกนส่วนผสมฟรี 3 ครั้งของวันนี้ครบแล้ว สแกนได้อีกครั้งพรุ่งนี้ หรือพิมพ์ส่วนผสมเพื่อตรวจสอบตอนนี้ได้เลย",
+        typeBtn: "✍️ พิมพ์ส่วนผสมเอง",
+        tooMany: "สแกนถี่เกินไป กรุณารอสักครู่แล้วลองใหม่"
+      },
+      ko: {
+        top10Title: "한국 약국·올영 핫템 TOP 10", top10Sub: "한국 약국에서 많이 찾는 순서예요 (실시간 판매 순위 아님)",
+        disclaimerFixed: "정보 제공 목적이며, 복용·사용 전 반드시 약사와 상담하세요.",
+        affLabel: "제휴(광고) 링크 — 구매 시 수수료를 받을 수 있습니다.", affBtn: "🛒 귀국 후 온라인 재구매",
+        drugOnly: "의약품이라 약국 현장에서만 구매할 수 있어요 (온라인 구매 링크 없음).",
+        quotaLeft: "오늘 남은 무료 스캔: {n}/3",
+        quotaOut: "오늘 무료 성분 스캔 3회를 모두 사용했어요. 내일 다시 스캔할 수 있고, 지금은 성분을 직접 입력해 확인할 수 있어요.",
+        typeBtn: "✍️ 성분 직접 입력",
+        tooMany: "짧은 시간에 스캔이 너무 많았어요. 1분 정도 뒤에 다시 시도해 주세요."
+      }
+    };
+    for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V2[code] || UI_V2.en);
 
     let state = {
       lang: localStorage.getItem("kbr_lang") || "",
@@ -1303,13 +1569,37 @@
       document.getElementById("ui-map-desc").textContent = d.mapDesc;
       document.getElementById("btn-locate").textContent = d.locate;
       document.getElementById("ui-map-privacy").textContent = d.privacy;
+      document.getElementById("ui-top10-title").textContent = d.top10Title;
+      document.getElementById("ui-top10-sub").textContent = d.top10Sub;
+      document.getElementById("btn-type-ing").textContent = d.typeBtn;
+      document.querySelectorAll("[data-disclaimer] .dtext").forEach(el => { el.textContent = d.disclaimerFixed; });
       document.documentElement.lang = state.lang || "en";
+      renderQuota();
+      renderTop10();
       renderMapFilters();
       renderPharmacies();
       renderLangButton();
       renderCategories();
       renderItems();
       renderSaved();
+    }
+
+    // ---- TOP 10 (ITEMS 순서 = 많이 찾는 순서) ----
+    function rankOf(id) { return ITEMS.findIndex(x => x.id === id) + 1; }
+
+    function renderTop10() {
+      const lang = state.lang || "en";
+      const el = document.getElementById("top10-list");
+      el.innerHTML = ITEMS.slice(0, 10).map((item, i) => `
+        <li><button class="top10-row" type="button" data-show="${item.id}">
+          <span class="rank ${i < 3 ? "top3" : ""}" aria-hidden="true">${i + 1}</span>
+          <span class="top10-text">
+            <span class="top10-title">${esc(item.title[lang] || item.title.en)}</span>
+            <span class="top10-kr" lang="ko">${esc(item.krName)}</span>
+          </span>
+          <span class="top10-price">${esc(item.price)}</span>
+        </button></li>`).join("");
+      el.querySelectorAll("[data-show]").forEach(b => b.onclick = () => openCardModal(b.dataset.show));
     }
 
     function renderCategories() {
@@ -1343,7 +1633,7 @@
           <article class="card">
             <div class="card-top">
               <div>
-                <span class="tag ${item.hot ? "hot" : ""}">${item.hot ? "🔥 HOT" : d.cats[item.cat]}</span>
+                <span class="tag ${item.hot ? "hot" : ""}">#${rankOf(item.id)} · ${item.hot ? "🔥 HOT" : d.cats[item.cat]}</span>
                 <h3 class="card-title">${item.title[lang] || item.title.en}</h3>
                 <div class="card-kr">${item.krName}</div>
               </div>
@@ -1418,7 +1708,62 @@
       document.getElementById("modal-kr-product").textContent = `제품명: ${item.krName} (${item.price})`;
       document.getElementById("modal-usage-note").textContent = `💡 ${item.note[lang] || item.note.en}`;
       renderModalToggles();
+      renderModalActions(item);
       document.getElementById("card-modal").classList.add("open");
+      track("card", item.id);
+    }
+
+    // ---- 제휴 링크 가드 (약사법: 의약품 통신판매·알선 금지) ----
+    // 렌더는 반드시 이 헬퍼를 거친다. legalType이 "drug"이면 데이터에 URL이 있어도 null.
+    // affiliateUrl은 문자열 하나 또는 국가별 객체 { default, US, JP, ... }.
+    function userCountry() {
+      for (const l of navigator.languages || [navigator.language || ""]) {
+        const m = /^[a-z]{2,3}-([A-Z]{2})\b/i.exec(l || "");
+        if (m) return m[1].toUpperCase();
+      }
+      return "";
+    }
+    function affiliateOf(item) {
+      if (!item || item.legalType === "drug" || !item.legalType) return null;
+      const a = item.affiliateUrl;
+      if (!a) return null;
+      const url = typeof a === "string" ? a : (a[userCountry()] || a.default || null);
+      return typeof url === "string" && /^https:\/\//.test(url) ? url : null;
+    }
+
+    function renderModalActions(item) {
+      const d = t();
+      const box = document.getElementById("modal-actions");
+      const parts = [`<button class="btn btn-ghost" type="button" data-find-pharm="1">${esc(d.locate)}</button>`];
+      const aff = affiliateOf(item);
+      if (item.legalType === "drug") {
+        parts.push(`<div class="drug-note">💊 ${esc(d.drugOnly)}</div>`);
+      } else if (aff) {
+        parts.push(`<div class="aff-box">
+          <a class="btn btn-ghost" href="${esc(aff)}" target="_blank" rel="sponsored noopener noreferrer" data-aff="${esc(item.id)}">${esc(d.affBtn)}</a>
+          <div class="aff-label">ⓘ ${esc(d.affLabel)}</div>
+        </div>`);
+      }
+      box.innerHTML = parts.join("");
+      box.querySelector("[data-find-pharm]").onclick = () => {
+        document.getElementById("card-modal").classList.remove("open");
+        goTab("saved");
+        showSeg("map");
+        if (!mapState.center) locate();
+      };
+      const a = box.querySelector("[data-aff]");
+      if (a) a.onclick = () => track("aff", a.dataset.aff);
+    }
+
+    // ---- 최소 지표: 개인정보 없이 기기 로컬 집계만 (외부 전송 없음) ----
+    // 이벤트: lang(언어 선택), card(카드 열람), scan(ok/fail), aff(제휴 링크 클릭)
+    function track(ev, key) {
+      try {
+        const m = JSON.parse(localStorage.getItem("kbr_metrics") || "{}");
+        m[ev] = m[ev] || {};
+        m[ev][key] = (m[ev][key] || 0) + 1;
+        localStorage.setItem("kbr_metrics", JSON.stringify(m));
+      } catch (_) { /* 저장 실패는 무시 */ }
     }
 
     function renderModalToggles() {
@@ -1451,6 +1796,7 @@
         btn.onclick = () => {
           state.lang = btn.dataset.lcode;
           localStorage.setItem("kbr_lang", state.lang);
+          track("lang", state.lang);
           document.getElementById("lang-modal").classList.remove("open");
           applyTranslations();
         };
@@ -1531,7 +1877,7 @@
       if (result.rawKo) {
         parts.push(`<details><summary class="result-h" style="cursor:pointer;">${esc(d.rawLabel)}</summary><div class="raw-ko" lang="ko">${esc(result.rawKo)}</div></details>`);
       }
-      parts.push(`<div class="disclaimer">ℹ️ ${esc(d.disclaimer)} ${esc(d.askPharm)}</div>`);
+      // 면책 문구는 스캔 패널 상단에 상시 노출(.disclaimer-fixed)되므로 결과 안에는 반복하지 않는다.
       return parts.join("");
     }
 
@@ -1543,6 +1889,7 @@
       const d = t();
       const code = data && data.error;
       if (status === 0) return d.netFail;
+      if (status === 429 || code === "rate_limited") return d.tooMany;
       if (code === "unreadable" || code === "bad_image") return d.readFail;
       return d.serverFail;
     }
@@ -1591,10 +1938,39 @@
       });
     }
 
+    // ---- OCR 무료 1일 3회 (기기 로컬 날짜 기준, 성공한 스캔만 차감) ----
+    const FREE_SCANS = 3;
+    function localDate() {
+      const n = new Date();
+      return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
+    }
+    function getQuota() {
+      let q = null;
+      try { q = JSON.parse(localStorage.getItem("kbr_scan_quota") || "null"); } catch (_) { q = null; }
+      const today = localDate();
+      if (!q || q.date !== today || !Number.isFinite(q.used)) q = { date: today, used: 0 };
+      return q;
+    }
+    function scansLeft() { return Math.max(0, FREE_SCANS - getQuota().used); }
+    function useScan() {
+      const q = getQuota();
+      q.used += 1;
+      localStorage.setItem("kbr_scan_quota", JSON.stringify(q));
+    }
+    function renderQuota() {
+      const d = t();
+      const left = scansLeft();
+      document.getElementById("upload-box").classList.toggle("hidden", left === 0);
+      document.getElementById("quota-out").classList.toggle("hidden", left !== 0);
+      document.getElementById("ui-quota-out").textContent = d.quotaOut;
+      document.getElementById("quota-left").textContent = left > 0 ? d.quotaLeft.replace("{n}", left) : "";
+    }
+
     let scanSeq = 0;
     async function scanLabel(file) {
       const status = document.getElementById("scan-status");
       const out = document.getElementById("scan-results");
+      if (scansLeft() === 0) { renderQuota(); return; }
       const seq = ++scanSeq;
       out.innerHTML = "";
       setStatus(status, t().scanning, false);
@@ -1607,13 +1983,17 @@
       }
       if (seq !== scanSeq) return;
       if (resp.status === 200 && resp.data && resp.data.ok) {
+        useScan();
+        track("scan", "ok");
         setStatus(status, "", false);
         out.innerHTML = renderReport(resp.data);
       } else {
-        // 폴백: 직접 입력 경로로 안내
+        // 실패(unreadable/upstream/네트워크)는 차감하지 않는다. 폴백: 직접 입력 경로로 안내
+        track("scan", "fail");
         setStatus(status, errorMessage(resp.status, resp.data), true);
         document.getElementById("ing-input").focus();
       }
+      renderQuota();
     }
 
     // ---- 주변 약국 지도 & 커뮤니티 재고 제보 ----
@@ -1676,13 +2056,19 @@
       });
     }
 
+    // 상대시간: 방금 전 / N분 전 / N시간 전 / N일 전 (UI_MAP 7개 국어)
     function relTime(iso) {
-      const diff = (new Date(iso).getTime() - Date.now()) / 1000;
-      const rtf = new Intl.RelativeTimeFormat(state.lang || "en", { numeric: "auto" });
-      const abs = Math.abs(diff);
-      if (abs < 3600) return rtf.format(Math.round(diff / 60), "minute");
-      if (abs < 86400) return rtf.format(Math.round(diff / 3600), "hour");
-      return rtf.format(Math.round(diff / 86400), "day");
+      const d = t();
+      const sec = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+      if (sec < 60) return d.justNow;
+      if (sec < 3600) return d.minAgo.replace("{n}", Math.floor(sec / 60));
+      if (sec < 86400) return d.hrAgo.replace("{n}", Math.floor(sec / 3600));
+      return d.dayAgo.replace("{n}", Math.floor(sec / 86400));
+    }
+
+    function freshLabel(r) {
+      const d = t();
+      return d.repFmt.replace("{time}", relTime(r.created_at)).replace("{stock}", r.in_stock ? d.inStock : d.outStock);
     }
 
     function fmtDist(m) {
@@ -1753,9 +2139,8 @@
                 const stale = Date.now() - new Date(r.created_at).getTime() > STALE_MS;
                 const flagged = mapState.flagged.has(r.id);
                 return `<div class="rep ${stale ? "stale" : ""}">
-                  <span class="rep-stock">${r.in_stock ? "🟢 " + esc(d.inStock) : "🔴 " + esc(d.outStock)}</span>
-                  <span>${esc(itemTitle(r.product_id))}</span>
-                  <span class="rep-time">· ${esc(relTime(r.created_at))}</span>
+                  <span class="rep-stock">${r.in_stock ? "🟢" : "🔴"} ${esc(freshLabel(r))}</span>
+                  <span>· ${esc(itemTitle(r.product_id))}</span>
                   <button class="link-btn" type="button" data-flag="${esc(r.id)}" ${flagged ? "disabled" : ""}>⚑ ${esc(flagged ? d.flagOk : d.flagBtn)}</button>
                   ${r.note ? `<span class="rep-note">“${esc(r.note)}”</span>` : ""}
                 </div>`;
@@ -1833,7 +2218,7 @@
       const cfg = await getConfig();
       f.sending = true;
       renderPharmacies();
-      let ok = false;
+      let ok = false, limited = false;
       try {
         const res = await supa(cfg, "reports", {
           method: "POST",
@@ -1849,6 +2234,13 @@
           })
         });
         ok = res.ok;
+        if (!ok) {
+          // DB 트리거(10분 내 같은 약국·제품 재제보 / 1분 3건 초과)는 429 또는 메시지로 온다
+          let body = null;
+          try { body = await res.json(); } catch (_) { body = null; }
+          const msg = body && typeof body.message === "string" ? body.message : "";
+          limited = res.status === 429 || /duplicate_report|rate_limited/.test(msg);
+        }
       } catch (_) { ok = false; }
       if (ok) {
         mapState.openForm = null;
@@ -1856,7 +2248,7 @@
         await loadReports();
       } else {
         f.sending = false;
-        setMapStatus(d.reportFail, true);
+        setMapStatus(limited ? d.rateLimited : d.reportFail, true);
       }
       renderPharmacies();
     }
@@ -2005,6 +2397,11 @@
       if (e.target.id === "lang-modal" && state.lang) e.target.classList.remove("open");
     };
     document.getElementById("btn-analyze-ing").onclick = analyzeIngredients;
+    document.getElementById("btn-type-ing").onclick = () => {
+      const box = document.getElementById("ing-input");
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+      box.focus();
+    };
     document.getElementById("label-file").onchange = (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -2016,15 +2413,16 @@
       e.target.value = ""; // 같은 사진을 다시 골라도 change가 뜨도록
     };
 
+    function goTab(tab) {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.getElementById("tab-guide").classList.toggle("hidden", tab !== "guide");
+      document.getElementById("tab-scan").classList.toggle("hidden", tab !== "scan");
+      document.getElementById("tab-saved").classList.toggle("hidden", tab !== "saved");
+      if (tab === "scan") renderQuota(); // 자정이 지나면 무료 횟수 리셋 반영
+      window.scrollTo(0, 0);
+    }
     document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const tab = btn.dataset.tab;
-        document.getElementById("tab-guide").classList.toggle("hidden", tab !== "guide");
-        document.getElementById("tab-scan").classList.toggle("hidden", tab !== "scan");
-        document.getElementById("tab-saved").classList.toggle("hidden", tab !== "saved");
-      };
+      btn.onclick = () => goTab(btn.dataset.tab);
     });
 
     // Init
