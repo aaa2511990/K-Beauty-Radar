@@ -179,3 +179,26 @@ test("UI_BEAUTY nested label maps cover every store/channel/category/price band 
     assert.ok(!/최저가 보장|실시간/.test(JSON.stringify(d)), `${l} banned wording`);
   }
 });
+
+test("UI_MAP_TYPES: pharmacy/oliveyoung/daiso labels and {type} placeholders in 7 languages", () => {
+  const s = script.indexOf("const UI_MAP_TYPES = ");
+  const e = script.indexOf("for (const code of Object.keys(UI)) Object.assign(UI[code], UI_MAP_TYPES", s);
+  const T = vm.runInNewContext(script.slice(s, e) + ";UI_MAP_TYPES");
+  for (const l of LANG_CODES) {
+    const d = T[l];
+    for (const k of ["pharmacy", "oliveyoung", "daiso"]) assert.ok(d.types[k] && d.types[k].trim(), `${l}.types.${k}`);
+    assert.notEqual(d.types.pharmacy, d.types.daiso, `${l} types are distinct`);
+    assert.match(d.mapTitleFmt, /\{type\}/, `${l}.mapTitleFmt`);
+    assert.match(d.locateFmt, /\{type\}/, `${l}.locateFmt`);
+    assert.match(d.noPlaceFmt, /\{type\}/, `${l}.noPlaceFmt`);
+    assert.ok(d.storeNote && d.storeNote.trim(), `${l}.storeNote`);
+  }
+});
+
+test("map tab ships [pharmacy|oliveyoung|daiso] chips and asks the API for the selected type", () => {
+  assert.match(html, /id="map-types"/);
+  assert.match(html, /id="map-store-note"/);
+  assert.match(script, /const PLACE_TYPES = \["pharmacy", "oliveyoung", "daiso"\]/);
+  assert.match(script, /\/api\/pharmacies\?lat=\$\{lat\}&lng=\$\{lng\}&radius=\$\{mapState\.radius\}&type=/);
+  assert.match(script, /data-ptype/);
+});

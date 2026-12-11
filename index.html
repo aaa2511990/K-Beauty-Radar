@@ -945,7 +945,9 @@
         <h2 id="ui-map-title">Pharmacies near you</h2>
         <p id="ui-map-desc"></p>
         <button class="btn btn-primary" id="btn-locate" type="button" style="width:100%;">📍</button>
-        <div class="chips" id="map-filters" style="margin:12px 0 0;"></div>
+        <div class="chips" id="map-types" role="tablist" style="margin:12px 0 0;"></div>
+        <div class="chips" id="map-filters" style="margin:8px 0 0;"></div>
+        <div class="b-sub" id="map-store-note" style="display:none;"></div>
         <div id="map-status" aria-live="polite"></div>
         <div id="map" class="map-box hidden"></div>
         <div id="pharm-list"></div>
@@ -1553,6 +1555,55 @@
     };
     for (const code of Object.keys(UI)) Object.assign(UI[code], UI_MAP[code] || UI_MAP.en);
 
+    // 지도 탭 매장 종류(약국/올리브영/다이소) 라벨·제목 — 7개 국어
+    const UI_MAP_TYPES = {
+      en: {
+        types: { pharmacy: "💊 Pharmacy", oliveyoung: "🛍️ Olive Young", daiso: "🏬 Daiso" },
+        mapTitleFmt: "{type} near you", locateFmt: "📍 Find {type} near me",
+        noPlaceFmt: "No {type} found in this range.",
+        storeNote: "Stock reports are for pharmacies only. Tap a store to open it in Kakao Map."
+      },
+      ja: {
+        types: { pharmacy: "💊 薬局", oliveyoung: "🛍️ オリーブヤング", daiso: "🏬 ダイソー" },
+        mapTitleFmt: "近くの{type}", locateFmt: "📍 近くの{type}を探す",
+        noPlaceFmt: "この範囲に{type}が見つかりません。",
+        storeNote: "在庫報告は薬局のみです。店舗をタップするとカカオマップで開きます。"
+      },
+      "zh-CN": {
+        types: { pharmacy: "💊 药店", oliveyoung: "🛍️ Olive Young", daiso: "🏬 大创" },
+        mapTitleFmt: "附近的{type}", locateFmt: "📍 查找附近{type}",
+        noPlaceFmt: "此范围内没有找到{type}。",
+        storeNote: "库存分享仅限药店。点击门店可在Kakao地图中打开。"
+      },
+      "zh-TW": {
+        types: { pharmacy: "💊 藥局", oliveyoung: "🛍️ Olive Young", daiso: "🏬 大創" },
+        mapTitleFmt: "附近的{type}", locateFmt: "📍 尋找附近{type}",
+        noPlaceFmt: "此範圍內沒有找到{type}。",
+        storeNote: "庫存回報僅限藥局。點擊門市可在Kakao地圖中開啟。"
+      },
+      vi: {
+        types: { pharmacy: "💊 Nhà thuốc", oliveyoung: "🛍️ Olive Young", daiso: "🏬 Daiso" },
+        mapTitleFmt: "{type} gần bạn", locateFmt: "📍 Tìm {type} gần tôi",
+        noPlaceFmt: "Không tìm thấy {type} trong phạm vi này.",
+        storeNote: "Báo tình trạng hàng chỉ dành cho nhà thuốc. Chạm vào cửa hàng để mở trên Kakao Map."
+      },
+      th: {
+        types: { pharmacy: "💊 ร้านขายยา", oliveyoung: "🛍️ Olive Young", daiso: "🏬 Daiso" },
+        mapTitleFmt: "{type} ใกล้คุณ", locateFmt: "📍 ค้นหา{type}ใกล้ฉัน",
+        noPlaceFmt: "ไม่พบ{type}ในรัศมีนี้",
+        storeNote: "การแจ้งสต็อกใช้ได้กับร้านขายยาเท่านั้น แตะที่ร้านเพื่อเปิดใน Kakao Map"
+      },
+      ko: {
+        types: { pharmacy: "💊 약국", oliveyoung: "🛍️ 올리브영", daiso: "🏬 다이소" },
+        mapTitleFmt: "내 주변 {type}", locateFmt: "📍 내 주변 {type} 찾기",
+        noPlaceFmt: "이 범위에서 {type}을(를) 찾지 못했어요.",
+        storeNote: "재고 제보는 약국에서만 됩니다. 매장을 누르면 카카오맵으로 열려요."
+      }
+    };
+    for (const code of Object.keys(UI)) Object.assign(UI[code], UI_MAP_TYPES[code] || UI_MAP_TYPES.en);
+    const MAP_SEG = { en: "📍 Nearby stores", ja: "📍 近くの店舗", "zh-CN": "📍 附近门店", "zh-TW": "📍 附近門市", vi: "📍 Cửa hàng gần bạn", th: "📍 ร้านใกล้คุณ", ko: "📍 주변 매장" };
+    for (const code of Object.keys(UI)) UI[code].segMap = MAP_SEG[code] || MAP_SEG.en;
+
     // 2차 마무리(이슈 #1) 문자열: TOP 10 · 상시 면책 · 제휴 표기 · OCR 무료 3회/일 (7개 국어)
     const UI_V2 = {
       en: {
@@ -1703,7 +1754,7 @@
       document.getElementById("ui-opt-label").textContent = d.optLabel;
       document.getElementById("seg-list").textContent = d.segList;
       document.getElementById("seg-map").textContent = d.segMap;
-      document.getElementById("ui-map-title").textContent = d.mapTitle;
+      document.getElementById("ui-map-title").textContent = d.mapTitle; // 타입별 제목은 renderMapHeader가 덮어쓴다
       document.getElementById("ui-map-desc").textContent = d.mapDesc;
       document.getElementById("btn-locate").textContent = d.locate;
       document.getElementById("ui-map-privacy").textContent = d.privacy;
@@ -1718,6 +1769,8 @@
       renderBeauty();
       renderTop10();
       renderMapFilters();
+      renderMapTypes();
+      renderMapHeader();
       renderPharmacies();
       renderLangButton();
       renderCategories();
@@ -2500,9 +2553,17 @@
     const FLAG_HIDE = 3;                      // 오류 신고 3건 이상이면 숨김
     const mapState = {
       center: null, radius: 1000, soldOutOnly: false,
+      type: "pharmacy",
       pharmacies: [], reports: [], reportsEnabled: null,
       selected: null, openForm: null, flagged: new Set(JSON.parse(localStorage.getItem("kbr_flagged") || "[]")),
-      map: null, markers: [], kakaoReady: null, loading: false
+      map: null, markers: [], kakaoReady: null, loading: false, reqId: 0
+    };
+    const PLACE_TYPES = ["pharmacy", "oliveyoung", "daiso"];
+    // 매장 종류별 마커 색(약국 청록 · 올리브영 진초록 · 다이소 빨강)
+    const MARKER_STYLE = {
+      pharmacy: { bg: "#0f766e", emoji: "💊" },
+      oliveyoung: { bg: "#1f4d2b", emoji: "🛍️" },
+      daiso: { bg: "#d21f28", emoji: "🏬" }
     };
 
     let configPromise = null;
@@ -2590,21 +2651,74 @@
     }
 
     function visiblePharmacies() {
-      return mapState.soldOutOnly ? mapState.pharmacies.filter(p => hasFreshHotStock(p.id)) : mapState.pharmacies;
+      if (!(mapState.type === "pharmacy" && mapState.soldOutOnly)) return mapState.pharmacies;
+      return mapState.pharmacies.filter(p => hasFreshHotStock(p.id));
+    }
+
+    function placeTypeLabel() {
+      const d = t();
+      return (d.types && d.types[mapState.type]) || d.types.pharmacy;
+    }
+    // 제목에는 이모지 없이 이름만 쓴다(예: "내 주변 약국")
+    function placeTypeName() {
+      const label = placeTypeLabel();
+      return label.includes(" ") ? label.slice(label.indexOf(" ") + 1) : label;
+    }
+
+    function renderMapHeader() {
+      const d = t(), name = placeTypeName();
+      document.getElementById("ui-map-title").textContent = d.mapTitleFmt.replace("{type}", name);
+      document.getElementById("btn-locate").textContent = d.locateFmt.replace("{type}", name);
+      const note = document.getElementById("map-store-note");
+      note.textContent = d.storeNote;
+      note.style.display = mapState.type === "pharmacy" ? "none" : "block";
+    }
+
+    function renderMapTypes() {
+      const d = t();
+      const el = document.getElementById("map-types");
+      if (!el) return;
+      el.innerHTML = PLACE_TYPES.map(k =>
+        `<button class="chip ${mapState.type === k ? "active" : ""}" data-ptype="${k}" type="button" role="tab" aria-selected="${mapState.type === k}">${esc(d.types[k])}</button>`
+      ).join("");
+      el.querySelectorAll("[data-ptype]").forEach(b => b.onclick = () => setPlaceType(b.dataset.ptype));
+    }
+
+    /** 약국 ↔ 올리브영 ↔ 다이소. 재고 제보·품절 필터는 약국에서만 쓴다. */
+    function setPlaceType(type) {
+      if (!PLACE_TYPES.includes(type) || mapState.type === type) return;
+      mapState.type = type;
+      mapState.selected = null;
+      mapState.openForm = null;
+      mapState.soldOutOnly = false;
+      mapState.pharmacies = [];
+      mapState.reports = [];
+      mapState.markers.forEach(m => m.setMap(null));
+      mapState.markers = [];
+      renderMapTypes();
+      renderMapFilters();
+      renderMapHeader();
+      setMapStatus("", false);
+      renderPharmacies();
+      if (mapState.center) loadPharmacies();
     }
 
     function renderMapFilters() {
       const d = t();
       const el = document.getElementById("map-filters");
+      if (!el) return;
       el.innerHTML = [500, 1000].map(r =>
         `<button class="chip ${mapState.radius === r ? "active" : ""}" data-radius="${r}" type="button">${r === 500 ? "500 m" : "1 km"}</button>`
-      ).join("") + `<button class="chip ${mapState.soldOutOnly ? "active" : ""}" data-soldout="1" type="button" aria-pressed="${mapState.soldOutOnly}">${esc(d.soldOutOnly)}</button>`;
+      ).join("") + (mapState.type === "pharmacy"
+        ? `<button class="chip ${mapState.soldOutOnly ? "active" : ""}" data-soldout="1" type="button" aria-pressed="${mapState.soldOutOnly}">${esc(d.soldOutOnly)}</button>`
+        : "");
       el.querySelectorAll("[data-radius]").forEach(b => b.onclick = () => {
         mapState.radius = Number(b.dataset.radius);
         renderMapFilters();
         if (mapState.center) loadPharmacies();
       });
-      el.querySelector("[data-soldout]").onclick = () => {
+      const so = el.querySelector("[data-soldout]");
+      if (so) so.onclick = () => {
         mapState.soldOutOnly = !mapState.soldOutOnly;
         renderMapFilters();
         renderPharmacies();
@@ -2623,14 +2737,17 @@
       if (!box) return;
       if (!mapState.center || mapState.failed) { box.innerHTML = ""; renderMarkers(); return; }
       const list = visiblePharmacies();
+      const pharmacyMode = mapState.type === "pharmacy";
       if (!mapState.loading && !list.length) {
-        box.innerHTML = `<div class="status-box">${esc(d.noPharm)}</div>`;
+        box.innerHTML = `<div class="status-box">${esc(d.noPlaceFmt.replace("{type}", placeTypeName()))}</div>`;
         renderMarkers();
         return;
       }
       box.innerHTML = list.map(p => {
-        const reps = latestReports(p.id);
-        const repHtml = mapState.reportsEnabled === false
+        const reps = pharmacyMode ? latestReports(p.id) : [];
+        const repHtml = !pharmacyMode
+          ? ""
+          : mapState.reportsEnabled === false
           ? `<div class="rep"><span class="rep-time">${esc(d.reportsOff)}</span></div>`
           : reps.length
             ? reps.map(r => {
@@ -2650,7 +2767,7 @@
           <div class="pharm-addr">${esc(p.address)}</div>
           ${repHtml}
           <div class="pharm-actions">
-            ${mapState.reportsEnabled ? `<button class="btn btn-ghost" type="button" data-report="${esc(p.id)}">📝 ${esc(d.reportBtn)}</button>` : ""}
+            ${pharmacyMode && mapState.reportsEnabled ? `<button class="btn btn-ghost" type="button" data-report="${esc(p.id)}">📝 ${esc(d.reportBtn)}</button>` : ""}
             ${p.url ? `<a class="btn btn-ghost" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">🗺️ ${esc(d.openMap)}</a>` : ""}
           </div>
           ${form}
@@ -2812,15 +2929,18 @@
     async function loadPharmacies() {
       const d = t();
       const { lat, lng } = mapState.center;
+      const reqId = ++mapState.reqId;
+      const type = mapState.type;
       mapState.loading = true;
       mapState.failed = false;
       setMapStatus(d.loadingPharm, false);
       let data = null;
       try {
-        const res = await fetch(`/api/pharmacies?lat=${lat}&lng=${lng}&radius=${mapState.radius}`);
+        const res = await fetch(`/api/pharmacies?lat=${lat}&lng=${lng}&radius=${mapState.radius}&type=${encodeURIComponent(type)}`);
         data = await res.json();
         if (!res.ok || !data.ok) throw new Error("fail");
       } catch (_) {
+        if (reqId !== mapState.reqId) return;
         mapState.loading = false;
         mapState.failed = true;
         mapState.pharmacies = [];
@@ -2828,8 +2948,11 @@
         renderPharmacies();
         return;
       }
-      mapState.pharmacies = Array.isArray(data.pharmacies) ? data.pharmacies : [];
-      await loadReports();
+      if (reqId !== mapState.reqId) return;   // 그사이 다른 종류로 바뀜
+      mapState.pharmacies = Array.isArray(data.places) ? data.places : (Array.isArray(data.pharmacies) ? data.pharmacies : []);
+      if (type === "pharmacy") await loadReports();
+      else { mapState.reports = []; mapState.reportsEnabled = null; }
+      if (reqId !== mapState.reqId) return;
       mapState.loading = false;
       setMapStatus("", false);
       renderPharmacies();
@@ -2865,16 +2988,34 @@
       const kk = window.kakao.maps;
       mapState.markers.forEach(m => m.setMap(null));
       mapState.markers = visiblePharmacies().map(p => {
-        const m = new kk.Marker({ position: new kk.LatLng(p.lat, p.lng), title: p.name });
-        m.setMap(mapState.map);
-        kk.event.addListener(m, "click", () => {
-          mapState.selected = p.id;
-          renderPharmacies();
-          const row = document.querySelector(`.pharm[data-pid="${CSS.escape(p.id)}"]`);
-          if (row) row.scrollIntoView({ behavior: "smooth", block: "center" });
+        const s = MARKER_STYLE[p.type] || MARKER_STYLE.pharmacy;
+        // 색·이모지로 매장 종류를 바로 알 수 있는 클릭 가능한 핀
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.title = p.name;
+        btn.textContent = `${s.emoji} ${p.name}`;
+        btn.style.cssText = `background:${s.bg};color:#fff;border:2px solid #fff;border-radius:14px;` +
+          `padding:3px 8px;font-size:11px;font-weight:700;line-height:1.3;max-width:140px;` +
+          `overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:pointer;`;
+        btn.onclick = (e) => { e.stopPropagation(); selectPlace(p.id); };
+        const ov = new kk.CustomOverlay({
+          position: new kk.LatLng(p.lat, p.lng),
+          content: btn,
+          xAnchor: 0.5,
+          yAnchor: 1,
+          clickable: true,
+          zIndex: 3
         });
-        return m;
+        ov.setMap(mapState.map);
+        return ov;
       });
+    }
+
+    function selectPlace(id) {
+      mapState.selected = id;
+      renderPharmacies();
+      const row = document.querySelector(`.pharm[data-pid="${CSS.escape(id)}"]`);
+      if (row) row.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
     function locate() {
