@@ -949,23 +949,26 @@
     .pv-line.warn .pv-k { color: var(--warn); }
     .pv-ing-label { font-size: 11.5px; font-weight: 800; color: var(--ink-muted); }
 
-    .cmp-mini {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 4px;
+    .b-acts { flex: 0 0 auto; display: grid; gap: 4px; }
+    .mini-btn {
+      width: 34px;
+      height: 28px;
+      display: grid;
+      place-items: center;
       border: 1px solid var(--line);
       background: var(--surface-2);
-      color: var(--ink-muted);
-      border-radius: 8px;
-      padding: 2px 6px;
-      font-size: 10.5px;
-      font-weight: 700;
+      color: var(--ink);
+      border-radius: 9px;
+      font-size: 14px;
       font-family: inherit;
+      line-height: 1;
       cursor: pointer;
-      line-height: 1.3;
     }
-    .cmp-mini.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .mini-btn.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+    @media (max-width: 380px) {
+      .b-row { gap: 7px; }
+      .mini-btn { width: 30px; height: 26px; font-size: 13px; }
+    }
     .cmp-bar {
       position: fixed;
       left: 50%;
@@ -2186,8 +2189,11 @@
           ${(item.title[lang] || item.title.en) === item.krName ? "" : `<span class="b-kr" lang="ko">${esc(item.krName)}</span>`}
           ${tags ? `<span class="b-tags">${tags}</span>` : ""}
         </button>
-        <span class="b-price">${priceSummaryHtml(item)}<button class="cmp-mini ${inCmp ? "on" : ""}" type="button" data-cmp="${esc(item.id)}" aria-pressed="${inCmp}" aria-label="${esc(d.cmpBtn)}" title="${esc(d.cmpBtn)}">⚖️ ${esc(d.cmpBtn)}</button></span>
-        <button class="icon-btn" type="button" data-share="${esc(item.id)}" aria-label="${esc(d.share)}" title="${esc(d.share)}">↗</button>
+        <span class="b-price">${priceSummaryHtml(item)}</span>
+        <span class="b-acts">
+          <button class="mini-btn ${inCmp ? "on" : ""}" type="button" data-cmp="${esc(item.id)}" aria-pressed="${inCmp}" aria-label="${esc(d.cmpBtn)}" title="${esc(d.cmpBtn)}">⚖️</button>
+          <button class="mini-btn" type="button" data-share="${esc(item.id)}" aria-label="${esc(d.share)}" title="${esc(d.share)}">↗</button>
+        </span>
       </div></li>`;
     }
 
