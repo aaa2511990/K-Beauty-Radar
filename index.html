@@ -2279,7 +2279,7 @@
       const lead = active[0] || upcoming[0];
       const lang = state.lang || "en";
       const title = lead.title[lang] || lead.title.en;
-      const dd = ddayLabel(lead, d, today);
+      const dd = active[0] ? ddayLabel(lead, d, today) : { text: d.saleUpcoming, cls: "" };
       document.getElementById("sale-line").innerHTML = `${esc(title)}${dd ? ` <span class="sale-dday-inline">· ${esc(dd.text)}</span>` : ""}`;
       const rest = active.length + upcoming.length - 1;
       document.getElementById("sale-more").textContent = rest > 0 ? d.saleMoreFmt.replace("{n}", rest) : "›";
@@ -2287,13 +2287,14 @@
     }
 
     function saleItemHtml(ev, d, lang, today) {
-      const dd = ddayLabel(ev, d, today);
-      const dates = ev.always ? d.saleAlways : `${ev.start} ~ ${ev.end}`;
+      const status = eventStatus(ev, today);
+      const dd = status === "active" ? ddayLabel(ev, d, today) : null; // 곧 시작 행사는 날짜만 보여준다
+      const dates = ev.always ? "" : `${ev.start} ~ ${ev.end}`;
       return `<div class="sale-item">
         <h4>${esc(ev.title[lang] || ev.title.en)}</h4>
         <div class="sale-meta">
           <span class="chan ${esc(ev.channel)}">${esc(d.channel[ev.channel] || ev.channel)}</span>
-          <span>${esc(dates)}</span>
+          ${dates ? `<span>${esc(dates)}</span>` : ""}
           ${dd ? `<span class="sale-dday ${dd.cls}">${esc(dd.text)}</span>` : ""}
           <a href="${esc(ev.url)}" target="_blank" rel="noopener noreferrer">${esc(d.saleLink)} ↗</a>
         </div>
