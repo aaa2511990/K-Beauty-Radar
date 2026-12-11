@@ -2516,7 +2516,7 @@
                 <span class="b-sub">${esc(d.shadeListPrice.replace("{won}", won(line.listPrice)))}</span>
               </div>
             </div>
-            <div class="line-price">${esc(line.name)}${lang === "ko" && line.nameKo ? " · " + esc(line.nameKo) : ""} · ${esc(d.checkedOn.replace("{date}", line.checkedAt))}</div>
+            <div class="line-price">${esc(lang === "ko" && line.nameKo ? line.nameKo : line.name)} · ${esc(d.checkedOn.replace("{date}", line.checkedAt))}</div>
             <a href="${esc(line.url)}" target="_blank" rel="noopener">${esc(d.pickBuy)} ↗</a>
           </div>`;
         }).join("")}

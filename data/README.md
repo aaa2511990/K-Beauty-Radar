@@ -119,3 +119,64 @@
 
 의약외품(`quasi-drug`)이 확실한 제품(예: 식약처 의약외품 허가 품목)을 넣을 때는 품목허가 번호나 의약품안전나라 조회 결과를 PR 본문에 적는다.
 애매하면 넣지 말고 이슈 코멘트로 먼저 묻는다.
+
+---
+
+## shades.json — 🎨 글로벌 셰이드·퍼스널컬러 파인더
+
+`index.html`의 `🎨 셰이드` 탭 전체가 이 파일로 만들어진다. `sanitizeShades()`가 검증하고,
+검증에 실패하면 탭은 "불러오지 못했어요" 안내만 띄운다(나머지 화면은 정상).
+
+```jsonc
+{
+  "updatedAt": "YYYY-MM-DD",
+  "depthBands": [{ "id": "fair|medium|tan|deep", "min": 13, "max": 20 }], // 호수 숫자 → 밝기
+  "depths": [{ "id", "kRange", "label": {7개 국어}, "hint": {7개 국어} }],
+  "undertones": [{ "id": "cool|neutral|warm|olive", "label": {7개 국어}, "desc": {7개 국어} }],
+  "seasons": [{ "id": "summer|winter|spring|autumn|neutral|olive", "label", "desc", "tip": {7개 국어} }],
+  "tips": [{ "id", "text": {7개 국어} }],                     // 백탁·산화(다크닝)·잿빛·제형 주의
+  "anchors": [{ "system": "mac|fenty", "code": "NC25", "depth": "…", "undertone": "…" }],
+  "lines": [{
+    "id", "brand", "name", "nameKo",
+    "price": 21750, "listPrice": 29000, "url": "https://www.oliveyoung.co.kr/…", "checkedAt": "YYYY-MM-DD",
+    "shades": [{ "code": "24W", "name": "Soft Beige", "depth": "tan", "under": "warm" }]
+  }],
+  "stores": [{ "id", "name": {7개 국어}, "area": {7개 국어}, "hours": "10:00–22:30" | null, "lat", "lng", "url" }],
+  "storeNote": {7개 국어}
+}
+```
+
+규칙
+- **호수 알파벳 = 언더톤**이다(`C`=cool, `N`=neutral, `W`=warm). 숫자는 `depthBands`로 밝기를 정한다.
+  `sanitizeShades()`는 코드와 `depth`/`under`가 어긋난 호수를 버리므로, 호수를 추가하면 셋을 같이 맞춘다.
+- 라인업·가격은 **브랜드/올리브영에서 직접 확인한 값만** 넣는다. 확인 못 한 라인은 넣지 않는다.
+  `price`는 확인 시점의 판매가, `listPrice`는 정가. `checkedAt` = 실제 확인일.
+- `anchors`는 MAC·Fenty 공식 색상 설명의 **깊이·언더톤**을 그대로 옮긴 근사 앵커다(정확한 등가 아님).
+  앱은 "근사 매칭" 문구를 항상 함께 보여 준다.
+- `stores`는 **지금 영업 중인** 플래그십/타운 매장만. 임시 휴무·폐점 매장은 넣지 않는다
+  (예: 아모레성수는 2026-11-30~2027-01 말 이전 휴무, 티르티르 홍대 매장은 2025-05 운영 종료).
+  `hours`는 확인된 매장만 적고, 모르면 `null`(화면에서 시간 줄이 빠진다).
+- `url`은 카카오맵 장소 링크(http) 또는 상품 페이지(https). `lat`/`lng`는 지도 핀용.
+
+## gift-picks.json — 👨 남자·🎁 선물 픽
+
+화장품 탭의 `👨 Men's daily` / `🎁 Gifts under ₩30k` / `🎁 Gifts ₩30k+` 칩이 이 파일을 읽는다.
+`sanitizePicks()`가 검증하고, 카탈로그에 없는 항목은 건너뛴다.
+
+```jsonc
+{
+  "updatedAt": "YYYY-MM-DD",
+  "men": [{ "id": "cos_…", "why": {7개 국어} }],                 // weekly-hot.json의 beauty id
+  "gifts": [
+    { "id": "cos_…", "band": "g20|g30", "why": {7개 국어} },      // 카탈로그 상품(가격은 weekly-hot에서)
+    { "id": "ext_…", "band": "g20|g30", "brand": "TAMBURINS", "name": {7개 국어}, "krName": "…",
+      "price": 32000, "store": "oliveyoung|brand", "storeLabel": "…", "url": "https://…", "why": {7개 국어} }
+  ]
+}
+```
+
+규칙
+- `band`는 가격으로 정해진다: **g20 = ₩10,000–29,999 / g30 = ₩30,000 이상**. `sanitizePicks()`가
+  가격과 밴드가 어긋난 `ext_` 항목을 버린다.
+- 카탈로그에 없는 상품(`ext_`)만 `brand`·`name`·`price`·`url`을 직접 갖는다. 가격은 공식몰/판매처에서 확인한 값.
+- `why`는 "선물/남자 데일리로 왜 좋은지" 한 줄. 효능 단정·"최저가 보장"·"실시간" 금지.

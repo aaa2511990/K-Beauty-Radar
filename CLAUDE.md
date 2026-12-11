@@ -25,6 +25,20 @@
 
 ## 2. 현재 상태 (Current state)
 
+> **셰이드·퍼스널컬러 · 남자/선물 픽 (2026-12-12, v7)**
+> - 가이드 탭 세그먼트가 **3개**로 늘었다: `pharm` / `beauty` / `shade`(`state.guideTab`, `localStorage["kbr_guide_tab"]`). 하단 3탭은 그대로
+> - **🎨 셰이드 파인더**: `data/shades.json` 하나로만 관리(`sanitizeShades()` 검증). 피부 밝기 4단계 + 언더톤 4종 → 퍼스널컬러(계절) + 쿠션 호수 매칭(티르티르·헤라·라네즈) + 백탁/산화/잿빛 팁 + 25호 이상 테스터 매장
+>   - 호수 규칙: **알파벳 = 언더톤(C/N/W), 숫자 = 밝기**(`depthBands`). 코드와 `depth`/`under`가 어긋난 호수는 검증에서 버린다
+>   - MAC/Fenty 앵커(`anchors`) → (밝기, 언더톤) → 라인별 최근접 호수. 항상 "근사 매칭" 문구를 붙인다
+>   - 매장은 **현재 영업 중인** 플래그십/타운만 넣었다. 아모레성수(2026-11-30~2027-01 이전 휴무)와 티르티르 홍대(2025-05 폐점)는 제외
+> - **👨 남자·🎁 선물 픽**: `data/gift-picks.json`(`sanitizePicks()`). 화장품 탭 상단 칩(`state.pick`, `localStorage["kbr_pick"]`)으로 뷰를 바꾼다.
+>   - `men`은 `weekly-hot.json`의 beauty id 참조(가격은 카탈로그에서), `gifts`는 카탈로그 참조 또는 `ext_*` 독립 상품(공식몰 가격)
+>   - 픽 밴드: **g20 = ₩10,000–29,999 / g30 = ₩30,000 이상**(`pickBandOf`). 가격과 밴드가 어긋나면 버린다
+> - **즉시 면세 안내**: 외국어(ko 제외)에서 화장품 탭 `#tax-line`과 올리브영 상품 모달에 표시. 기준은 **1회 ₩15,000 이상 + 실물 여권, 약 5–8%**(올리브영 명동 글로벌 FAQ, 2026-12 확인). 약국은 매장별이라 "먼저 물어보세요"로 둔다
+> - **품절 대체템**: 상품 모달 `dupeOf(item, beauty)` — 같은 카테고리 → 같은 제형(세럼·크림·선크림·쿠션 등) → 성분·태그·피부타입 겹침 → 가격 근접 순. `data-dupe` 버튼으로 그 상품 모달을 연다
+> - 순수 함수는 기존과 같은 구간(`userCountry()`~`renderModalActions` 직전)에 둔다. 테스트: `test/v7.test.js`
+> - 새 문자열은 `UI_V7`(7개 국어). `data/README.md`에 `shades.json`·`gift-picks.json` 스키마와 갱신 규칙을 적었다
+>
 > **할인행사 · 화해 벤치마킹 (2026-12-12, v6)**
 > - **할인행사는 `data/events.json` 하나로만 관리**한다(`index.html` 하드코딩 금지). `loadEvents()` → `sanitizeEvents()` 검증 → `splitEvents(events, todayISO())`로 **진행 중/곧 시작만** 노출하고 끝난 행사는 자동으로 사라진다. 오늘 날짜는 기기 로컬 날짜(`todayISO()`), 서버 시각 아님
 > - 상단 `#sale-bar`(컴팩트 1줄, 클릭 시 `#sale-modal`) — 마감 임박 행사가 맨 앞, 나머지 건수는 `+N`
