@@ -1560,43 +1560,43 @@
       en: {
         types: { pharmacy: "💊 Pharmacy", oliveyoung: "🛍️ Olive Young", daiso: "🏬 Daiso" },
         mapTitleFmt: "{type} near you", locateFmt: "📍 Find {type} near me",
-        noPlaceFmt: "No {type} found in this range.",
+        noPlaceFmt: "No {type} found in this range.", loadingPlace: "Loading nearby stores…",
         storeNote: "Stock reports are for pharmacies only. Tap a store to open it in Kakao Map."
       },
       ja: {
         types: { pharmacy: "💊 薬局", oliveyoung: "🛍️ オリーブヤング", daiso: "🏬 ダイソー" },
         mapTitleFmt: "近くの{type}", locateFmt: "📍 近くの{type}を探す",
-        noPlaceFmt: "この範囲に{type}が見つかりません。",
+        noPlaceFmt: "この範囲に{type}が見つかりません。", loadingPlace: "近くの店舗を読み込み中…",
         storeNote: "在庫報告は薬局のみです。店舗をタップするとカカオマップで開きます。"
       },
       "zh-CN": {
         types: { pharmacy: "💊 药店", oliveyoung: "🛍️ Olive Young", daiso: "🏬 大创" },
         mapTitleFmt: "附近的{type}", locateFmt: "📍 查找附近{type}",
-        noPlaceFmt: "此范围内没有找到{type}。",
+        noPlaceFmt: "此范围内没有找到{type}。", loadingPlace: "正在加载附近门店…",
         storeNote: "库存分享仅限药店。点击门店可在Kakao地图中打开。"
       },
       "zh-TW": {
         types: { pharmacy: "💊 藥局", oliveyoung: "🛍️ Olive Young", daiso: "🏬 大創" },
         mapTitleFmt: "附近的{type}", locateFmt: "📍 尋找附近{type}",
-        noPlaceFmt: "此範圍內沒有找到{type}。",
+        noPlaceFmt: "此範圍內沒有找到{type}。", loadingPlace: "正在載入附近門市…",
         storeNote: "庫存回報僅限藥局。點擊門市可在Kakao地圖中開啟。"
       },
       vi: {
         types: { pharmacy: "💊 Nhà thuốc", oliveyoung: "🛍️ Olive Young", daiso: "🏬 Daiso" },
         mapTitleFmt: "{type} gần bạn", locateFmt: "📍 Tìm {type} gần tôi",
-        noPlaceFmt: "Không tìm thấy {type} trong phạm vi này.",
+        noPlaceFmt: "Không tìm thấy {type} trong phạm vi này.", loadingPlace: "Đang tải cửa hàng gần đây…",
         storeNote: "Báo tình trạng hàng chỉ dành cho nhà thuốc. Chạm vào cửa hàng để mở trên Kakao Map."
       },
       th: {
         types: { pharmacy: "💊 ร้านขายยา", oliveyoung: "🛍️ Olive Young", daiso: "🏬 Daiso" },
         mapTitleFmt: "{type} ใกล้คุณ", locateFmt: "📍 ค้นหา{type}ใกล้ฉัน",
-        noPlaceFmt: "ไม่พบ{type}ในรัศมีนี้",
+        noPlaceFmt: "ไม่พบ{type}ในรัศมีนี้", loadingPlace: "กำลังโหลดร้านใกล้เคียง…",
         storeNote: "การแจ้งสต็อกใช้ได้กับร้านขายยาเท่านั้น แตะที่ร้านเพื่อเปิดใน Kakao Map"
       },
       ko: {
         types: { pharmacy: "💊 약국", oliveyoung: "🛍️ 올리브영", daiso: "🏬 다이소" },
         mapTitleFmt: "내 주변 {type}", locateFmt: "📍 내 주변 {type} 찾기",
-        noPlaceFmt: "이 범위에서 {type}을(를) 찾지 못했어요.",
+        noPlaceFmt: "{type} — 이 범위에서 찾지 못했어요.", loadingPlace: "주변 매장을 불러오는 중…",
         storeNote: "재고 제보는 약국에서만 됩니다. 매장을 누르면 카카오맵으로 열려요."
       }
     };
@@ -2696,6 +2696,7 @@
       mapState.soldOutOnly = false;
       mapState.pharmacies = [];
       mapState.reports = [];
+      mapState.loading = !!mapState.center;   // 빈 목록이 "없음"으로 잠깐 보이지 않도록
       mapState.markers.forEach(m => m.setMap(null));
       mapState.markers = [];
       renderMapTypes();
@@ -2936,7 +2937,7 @@
       const type = mapState.type;
       mapState.loading = true;
       mapState.failed = false;
-      setMapStatus(d.loadingPharm, false);
+      setMapStatus(d.loadingPlace, false);
       let data = null;
       try {
         const res = await fetch(`/api/pharmacies?lat=${lat}&lng=${lng}&radius=${mapState.radius}&type=${encodeURIComponent(type)}`);

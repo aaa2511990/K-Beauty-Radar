@@ -191,6 +191,7 @@ test("UI_MAP_TYPES: pharmacy/oliveyoung/daiso labels and {type} placeholders in 
     assert.match(d.mapTitleFmt, /\{type\}/, `${l}.mapTitleFmt`);
     assert.match(d.locateFmt, /\{type\}/, `${l}.locateFmt`);
     assert.match(d.noPlaceFmt, /\{type\}/, `${l}.noPlaceFmt`);
+    assert.ok(d.loadingPlace && d.loadingPlace.trim(), `${l}.loadingPlace`);
     assert.ok(d.storeNote && d.storeNote.trim(), `${l}.storeNote`);
   }
 });
