@@ -203,3 +203,44 @@ test("map tab ships [pharmacy|oliveyoung|daiso] chips and asks the API for the s
   assert.match(script, /\/api\/pharmacies\?lat=\$\{lat\}&lng=\$\{lng\}&radius=\$\{mapState\.radius\}&type=/);
   assert.match(script, /data-ptype/);
 });
+
+// ---- 45~50종 품목 확장 · 다이소 대란템 · 카테고리 균형 ----
+test("beauty holds 45+ items with the Daiso item count and category balance the plan asks for", () => {
+  const list = data.beauty;
+  assert.ok(list.length >= 45 && list.length <= 60, `beauty length ${list.length}`);
+  const byCat = k => list.filter(b => b.category === k).length;
+  const byChan = k => list.filter(b => b.channel === k).length;
+  assert.ok(byChan("daiso") >= 10, `daiso items ${byChan("daiso")}`);
+  assert.ok(byChan("pharmacy") >= 4, `pharmacy items ${byChan("pharmacy")}`);
+  assert.ok(byCat("powder") >= 4, `powder ${byCat("powder")}`);
+  assert.ok(byCat("cushion") >= 5, `cushion ${byCat("cushion")}`);
+  assert.ok(byCat("lip") >= 6, `lip ${byCat("lip")}`);
+  assert.ok(byCat("suncare") >= 4, `suncare ${byCat("suncare")}`);
+  assert.ok(byCat("cleansing") >= 4, `cleansing ${byCat("cleansing")}`);
+  assert.ok(byCat("mask") >= 4, `mask ${byCat("mask")}`);
+});
+
+test("every Daiso item is priced as a fixed national price and no Daiso item carries an online offer", () => {
+  for (const b of data.beauty.filter(x => x.channel === "daiso")) {
+    assert.ok(Number.isInteger(b.fixedPrice) && b.fixedPrice >= 1000 && b.fixedPrice <= 5000, `${b.id}.fixedPrice`);
+    assert.deepEqual(b.offers, [], `${b.id} offers must be empty (Daiso price is fixed)`);
+  }
+});
+
+test("every priced offer keeps the Olive Young shipping rule and a checked date", () => {
+  for (const b of data.beauty) {
+    const all = []; if (b.offers) all.push(...b.offers);
+    const priced = all.length > 0 || Number.isInteger(b.fixedPrice);
+    assert.ok(priced, `${b.id} has no price at all`);
+    for (const o of all) {
+      if (o.productPrice >= 20000) assert.equal(o.shipping, 0, `${b.id}: 2만원 이상은 무료배송`);
+      else { assert.equal(o.shipping, 2500, `${b.id}: 일반배송 2,500원`); assert.equal(o.freeOver, 20000, `${b.id}: 2만원 이상 무료`); }
+    }
+  }
+});
+
+test("no duplicated Korean product name across beauty items (krName cleanup)", () => {
+  const names = data.beauty.map(b => b.krName);
+  assert.equal(new Set(names).size, names.length, "duplicate krName");
+  for (const n of names) assert.ok(!/\d+\s*\/\s*\d+/.test(n), `krName still lists two products: ${n}`);
+});

@@ -1,4 +1,4 @@
-import { findPlaces, parseQuery, PharmacyError } from "../lib/pharmacies.js";
+import { findPlaces, geocode, parseQuery, parseSearchTerm, normalizeType, PharmacyError, RADII } from "../lib/pharmacies.js";
 import { sendJson, methodGuard } from "../lib/http.js";
 
 // 로컬 개발용 목 데이터(명동역 주변 가상 매장). --mock 이고 키가 없을 때만 쓴다.
@@ -10,16 +10,49 @@ const MOCK = [
   { id: "mock-5", type: "oliveyoung", name: "올리브영 명동 본점 (MOCK)", address: "서울 중구 명동길 5", phone: "", lat: 37.5639, lng: 126.9846, distance: 150, url: "" },
   { id: "mock-6", type: "oliveyoung", name: "올리브영 명동 중앙점 (MOCK)", address: "서울 중구 명동8길 7", phone: "", lat: 37.5628, lng: 126.9852, distance: 310, url: "" },
   { id: "mock-7", type: "daiso", name: "다이소 명동역점 (MOCK)", address: "서울 중구 명동길 10", phone: "", lat: 37.5645, lng: 126.9860, distance: 210, url: "" },
-  { id: "mock-8", type: "daiso", name: "다이소 을지로점 (MOCK)", address: "서울 중구 을지로 12", phone: "", lat: 37.5662, lng: 126.9830, distance: 640, url: "" }
+  { id: "mock-8", type: "daiso", name: "다이소 을지로점 (MOCK)", address: "서울 중구 을지로 12", phone: "", lat: 37.5662, lng: 126.9830, distance: 640, url: "" },
+  { id: "mock-9", type: "daiso", name: "다이소 남대문점 (MOCK)", address: "서울 중구 남대문로 14", phone: "", lat: 37.5609, lng: 126.9784, distance: 2400, url: "" }
 ];
+
+const MOCK_CENTER = { lat: 37.5636, lng: 126.9850, name: "명동 (MOCK)", address: "서울 중구 명동", source: "mock" };
+
+function mockPlaces(type, radius) {
+  return MOCK.filter(p => p.distance <= radius && p.type === type);
+}
 
 export function makeHandler({ key = process.env.KAKAO_REST_KEY, fetchImpl, mock = false } = {}) {
   return async function handler(req, res) {
     if (!methodGuard(req, res, "GET")) return;
-    const q = parseQuery(req.query || {});
+    const params = req.query || {};
+
+    // ---- 전국 검색: q(지역·역·동네·주소) → 중심 좌표 → 주변 매장 ----
+    if (params.q !== undefined) {
+      const term = parseSearchTerm(params.q);
+      const radius = Number(params.radius || 1000);
+      const type = normalizeType(params.type);
+      if (!term || !RADII.includes(radius) || !type) return sendJson(res, 400, { ok: false, error: "bad_request" });
+      if (!key && mock) {
+        const places = mockPlaces(type, radius);
+        return sendJson(res, 200, { ok: true, type, center: { ...MOCK_CENTER, name: term }, places, pharmacies: places });
+      }
+      try {
+        const center = await geocode(term, { key, fetchImpl });
+        if (!center) return sendJson(res, 404, { ok: false, error: "not_found" });
+        const places = await findPlaces({ lat: center.lat, lng: center.lng, radius, type, key, fetchImpl });
+        res.setHeader("Cache-Control", "public, max-age=300");
+        return sendJson(res, 200, { ok: true, type, center, places, pharmacies: places });
+      } catch (e) {
+        if (e instanceof PharmacyError && e.code === "not_configured") return sendJson(res, 503, { ok: false, error: "not_configured" });
+        console.error("place search error:", e.message);
+        return sendJson(res, 502, { ok: false, error: "upstream" });
+      }
+    }
+
+    // ---- 좌표 주변 매장(지도 이동·내 주변·반경 변경) ----
+    const q = parseQuery(params);
     if (!q) return sendJson(res, 400, { ok: false, error: "bad_request" });
     if (!key && mock) {
-      const places = MOCK.filter(p => p.distance <= q.radius && (q.type === "pharmacy" ? p.type === "pharmacy" : p.type === q.type));
+      const places = mockPlaces(q.type, q.radius);
       return sendJson(res, 200, { ok: true, type: q.type, places, pharmacies: places });
     }
     try {

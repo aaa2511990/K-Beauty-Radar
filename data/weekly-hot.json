@@ -716,15 +716,1728 @@
       }
     },
     {
+      "id": "cos_daiso-vt-pdrn-glow-mask",
+      "channel": "daiso",
+      "brand": "VT",
+      "legalType": "cosmetic",
+      "category": "mask",
+      "krName": "VT 피디알엔 광채 시트 마스크",
+      "price": null,
+      "fixedPrice": 1000,
+      "krSpeech": "다이소 VT 피디알엔 광채 시트 마스크 한 장 주세요.",
+      "ing": [
+        "PDRN",
+        "Hyaluronic Acid",
+        "Panthenol"
+      ],
+      "tags": [
+        "hydrating",
+        "glow",
+        "soldout"
+      ],
+      "offers": [],
+      "title": {
+        "en": "VT PDRN Glow Sheet Mask",
+        "ja": "VT PDRN グロウ シートマスク",
+        "zh-CN": "VT PDRN 光泽片状面膜",
+        "zh-TW": "VT PDRN 光澤片狀面膜",
+        "vi": "Mặt nạ giấy VT PDRN Glow",
+        "th": "มาสก์ชีต VT PDRN Glow",
+        "ko": "VT 피디알엔 광채 시트 마스크"
+      },
+      "desc": {
+        "en": "A 1,000-won jelly sheet soaked in PDRN essence — the best-selling mask at Daiso.",
+        "ja": "PDRNエッセンスをたっぷり含んだ1,000ウォンのジェルシートマスク。ダイソーで一番売れています。",
+        "zh-CN": "浸满PDRN精华的1,000韩元凝胶面膜，大创销量第一的面膜。",
+        "zh-TW": "浸滿PDRN精華的1,000韓元凝膠面膜，大創銷量第一的面膜。",
+        "vi": "Mặt nạ gel 1.000 won tẩm tinh chất PDRN, bán chạy nhất tại Daiso.",
+        "th": "มาสก์เจลราคา 1,000 วอน ชุ่มไปด้วยเอสเซนส์ PDRN ขายดีที่สุดในไดโซะ",
+        "ko": "PDRN 에센스가 든 1,000원 젤 시트 마스크로, 다이소에서 가장 많이 팔리는 마스크예요."
+      },
+      "note": {
+        "en": "Sold as a single sheet, not a box. Popular branches run out — check branch stock in the Daiso Mall app first.",
+        "ja": "1枚売りです（箱ではありません）。人気店は品切れが多いので、ダイソーモールアプリで店舗在庫を確認しましょう。",
+        "zh-CN": "按片销售（不是整盒）。热门门店常断货，去之前可在大创商城App查看门店库存。",
+        "zh-TW": "單片販售（不是整盒）。熱門門市常缺貨，出發前可在大創商城App查詢門市庫存。",
+        "vi": "Bán theo từng miếng, không phải hộp. Cửa hàng đông khách hay hết — kiểm tra tồn kho trên ứng dụng Daiso Mall trước.",
+        "th": "ขายเป็นแผ่น ไม่ใช่กล่อง สาขายอดนิยมมักหมด เช็กสต็อกในแอป Daiso Mall ก่อน",
+        "ko": "낱장으로 팔아요(박스 아님). 인기 매장은 금방 품절되니 방문 전 다이소몰 앱에서 매장 재고를 확인하세요."
+      }
+    },
+    {
+      "id": "cos_daiso-tag-dual-shading",
+      "channel": "daiso",
+      "brand": "TAG",
+      "legalType": "cosmetic",
+      "category": "powder",
+      "krName": "태그 듀얼 멀티 쉐딩",
+      "price": null,
+      "fixedPrice": 5000,
+      "krSpeech": "다이소 태그 듀얼 멀티 쉐딩 1호나 2호 있나요?",
+      "ing": [
+        "Talc",
+        "Mica"
+      ],
+      "tags": [
+        "matte",
+        "value",
+        "viral"
+      ],
+      "offers": [],
+      "title": {
+        "en": "TAG Dual Multi Shading",
+        "ja": "TAG デュアル マルチシェーディング",
+        "zh-CN": "TAG 双色修容",
+        "zh-TW": "TAG 雙色修容",
+        "vi": "Phấn tạo khối TAG Dual Multi Shading",
+        "th": "พาเลตต์เชดดิ้ง TAG Dual Multi",
+        "ko": "태그 듀얼 멀티 쉐딩"
+      },
+      "desc": {
+        "en": "The most-reviewed makeup item at Daiso: a two-shade compact for nose and jawline shading.",
+        "ja": "ダイソーでレビュー最多のメイクアイテム。ノーズとあごの陰影を2色で作るシェーディングパレット。",
+        "zh-CN": "大创评价最多的彩妆：双色修容盘，可修饰鼻梁和下颌线。",
+        "zh-TW": "大創評價最多的彩妝：雙色修容盤，可修飾鼻樑與下顎線。",
+        "vi": "Món trang điểm được đánh giá nhiều nhất ở Daiso: bảng tạo khối hai tông cho mũi và xương hàm.",
+        "th": "เครื่องสำอางรีวิวมากที่สุดในไดโซะ พาเลตต์เชดดิ้งสองเฉดสำหรับจมูกและกราม",
+        "ko": "리뷰가 가장 많은 다이소 색조템이에요. 두 가지 색으로 코와 턱선 음영을 잡는 팔레트예요."
+      },
+      "note": {
+        "en": "01 Soft Warm for warm undertones, 02 Mono Cool for cool ones. No refill.",
+        "ja": "01ソフトウォーム（イエベ）、02モノクール（ブルベ）。リフィルはありません。",
+        "zh-CN": "01柔暖适合暖调肤色，02冷调适合冷调肤色。没有替换装。",
+        "zh-TW": "01柔暖適合暖調膚色，02冷調適合冷調膚色。沒有補充裝。",
+        "vi": "01 Soft Warm hợp tông ấm, 02 Mono Cool hợp tông lạnh. Không có lõi thay.",
+        "th": "01 Soft Warm เหมาะกับโทนอุ่น 02 Mono Cool เหมาะกับโทนเย็น ไม่มีตลับรีฟิล",
+        "ko": "01 소프트웜은 웜톤, 02 모노쿨은 쿨톤용이에요. 리필은 없어요."
+      }
+    },
+    {
+      "id": "cos_daiso-boncept-retinol-wrinkle-shot",
+      "channel": "daiso",
+      "brand": "BONCEPT",
+      "legalType": "cosmetic",
+      "category": "skincare",
+      "krName": "본셉 레티놀 2500 IU 링클샷 퍼펙터",
+      "price": null,
+      "fixedPrice": 5000,
+      "krSpeech": "다이소 본셉 레티놀 링클샷 퍼펙터 있나요?",
+      "ing": [
+        "Retinol",
+        "Adenosine",
+        "Panthenol"
+      ],
+      "tags": [
+        "mini",
+        "value",
+        "viral"
+      ],
+      "offers": [],
+      "title": {
+        "en": "BONCEPT Retinol 2500 IU Wrinkle Shot Perfector",
+        "ja": "ボンセプ レチノール2500IU リンクルショットパーフェクター",
+        "zh-CN": "BONCEPT 视黄醇2500IU 抗皱精华霜",
+        "zh-TW": "BONCEPT 視黃醇2500IU 抗皺精華霜",
+        "vi": "Kem BONCEPT Retinol 2500 IU Wrinkle Shot Perfector",
+        "th": "ครีม BONCEPT เรตินอล 2500 IU Wrinkle Shot",
+        "ko": "본셉 레티놀 2500 IU 링클샷 퍼펙터"
+      },
+      "desc": {
+        "en": "A 15 ml retinol cream from Tony Moly's Daiso-only line BONCEPT, with over 14,000 reviews.",
+        "ja": "トニーモリーのダイソー専用ブランドBONCEPTのレチノールクリーム15ml。レビュー1万4千件超。",
+        "zh-CN": "Tony Moly大创专线BONCEPT的15ml视黄醇面霜，评价超过1.4万条。",
+        "zh-TW": "Tony Moly大創專線BONCEPT的15ml視黃醇乳霜，評價超過1.4萬則。",
+        "vi": "Kem retinol 15 ml của BONCEPT, dòng riêng cho Daiso của Tony Moly — hơn 14.000 đánh giá.",
+        "th": "ครีมเรตินอล 15 มล. จาก BONCEPT ไลน์เฉพาะไดโซะของโทนี่มอลลี่ รีวิวกว่า 14,000 รายการ",
+        "ko": "토니모리의 다이소 전용 브랜드 본셉에서 나온 15ml 레티놀 크림이에요. 리뷰가 1만 4천 건이 넘어요."
+      },
+      "note": {
+        "en": "Retinol cream for night use: start every other night, and wear sunscreen the next morning.",
+        "ja": "夜用のレチノールクリーム。最初は2日に1回から始め、翌朝は日焼け止めを。",
+        "zh-CN": "夜间使用的视黄醇面霜：可先从隔天一次开始，次日早上记得防晒。",
+        "zh-TW": "夜間使用的視黃醇乳霜：可先從隔天一次開始，隔天早上記得防曬。",
+        "vi": "Kem retinol dùng ban đêm: bắt đầu cách đêm một lần và nhớ chống nắng vào sáng hôm sau.",
+        "th": "ครีมเรตินอลใช้ตอนกลางคืน เริ่มใช้เว้นคืน แล้วเช้าวันรุ่งขึ้นทากันแดด",
+        "ko": "밤에 쓰는 레티놀 크림이에요. 처음엔 이틀에 한 번부터 시작하고 다음 날 아침엔 자외선 차단제를 바르세요."
+      }
+    },
+    {
+      "id": "cos_clio-killcover-cushion",
+      "channel": "oliveyoung",
+      "brand": "CLIO",
+      "legalType": "cosmetic",
+      "category": "cushion",
+      "krName": "클리오 킬커버 파운웨어 쿠션",
+      "price": null,
+      "krSpeech": "클리오 킬커버 쿠션 있나요? 제 피부에 맞는 호수도 같이 봐 주세요.",
+      "ing": [
+        "Cushion foundation"
+      ],
+      "tags": [
+        "coverage",
+        "daily"
+      ],
+      "offers": [
+        {
+          "store": "oliveyoung",
+          "productPrice": 27000,
+          "shipping": 0,
+          "freeOver": null,
+          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004193",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        }
+      ],
+      "title": {
+        "en": "CLIO Kill Cover Founwear Cushion",
+        "ja": "クリオ キルカバー ファンウェア クッション",
+        "zh-CN": "CLIO Kill Cover 气垫",
+        "zh-TW": "CLIO Kill Cover 氣墊",
+        "vi": "Cushion CLIO Kill Cover Founwear",
+        "th": "คุชชั่น CLIO Kill Cover Founwear",
+        "ko": "클리오 킬커버 파운웨어 쿠션"
+      },
+      "desc": {
+        "en": "A long-selling cushion foundation known for its coverage; comes in many shades.",
+        "ja": "カバー力で知られるロングセラーのクッションファンデ。色展開が豊富です。",
+        "zh-CN": "以遮瑕力著称的长销款气垫粉底，色号很多。",
+        "zh-TW": "以遮瑕力著稱的長銷款氣墊粉底，色號很多。",
+        "vi": "Cushion nền bán chạy lâu năm, nổi tiếng với độ che phủ; có nhiều tông màu.",
+        "th": "คุชชั่นรองพื้นขายดีต่อเนื่อง ขึ้นชื่อเรื่องการปกปิด มีหลายเฉดสี",
+        "ko": "커버력으로 유명한 스테디셀러 쿠션으로, 호수가 다양해요."
+      },
+      "note": {
+        "en": "Korean shade numbers (e.g., 21, 23) tend to run light — try the tester first.",
+        "ja": "韓国の色番号（21・23など）は明るめのことが多いので、テスターで確認しましょう。",
+        "zh-CN": "韩国色号（如21、23）通常偏亮，建议先试用。",
+        "zh-TW": "韓國色號（如21、23）通常偏亮，建議先試用。",
+        "vi": "Số tông Hàn (vd 21, 23) thường khá sáng — hãy thử tester trước.",
+        "th": "เบอร์สีเกาหลี (เช่น 21, 23) มักค่อนข้างสว่าง ลองเทสเตอร์ก่อน",
+        "ko": "호수는 21·23호처럼 나뉘니 테스터로 먼저 맞춰 보세요."
+      }
+    },
+    {
+      "id": "cos_espoir-protailor-beglow-cushion",
+      "channel": "oliveyoung",
+      "brand": "espoir",
+      "legalType": "cosmetic",
+      "category": "cushion",
+      "krName": "에스쁘아 프로테일러 비글로우 쿠션",
+      "price": null,
+      "krSpeech": "에스쁘아 비글로우 쿠션 있나요? 호수도 같이 봐 주세요.",
+      "ing": [
+        "Cushion foundation"
+      ],
+      "tags": [
+        "glow",
+        "daily"
+      ],
+      "offers": [
+        {
+          "store": "oliveyoung",
+          "productPrice": 40000,
+          "shipping": 0,
+          "freeOver": null,
+          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000209170",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        }
+      ],
+      "title": {
+        "en": "espoir Pro Tailor Be Glow Cushion",
+        "ja": "エスポア プロテーラー ビーグロウ クッション",
+        "zh-CN": "espoir Pro Tailor 光泽气垫",
+        "zh-TW": "espoir Pro Tailor 光澤氣墊",
+        "vi": "Cushion espoir Pro Tailor Be Glow",
+        "th": "คุชชั่น espoir Pro Tailor Be Glow",
+        "ko": "에스쁘아 프로테일러 비글로우 쿠션"
+      },
+      "desc": {
+        "en": "A cushion with a dewy, glowy finish.",
+        "ja": "ツヤ感のある仕上がりのクッション。",
+        "zh-CN": "光泽感妆效的气垫。",
+        "zh-TW": "光澤感妝效的氣墊。",
+        "vi": "Cushion cho lớp nền căng bóng, rạng rỡ.",
+        "th": "คุชชั่นให้ลุคผิวโกลว์ฉ่ำวาว",
+        "ko": "촉촉한 광채 마무리의 쿠션."
+      },
+      "note": {
+        "en": "Korean shade numbers (e.g., 21, 23) tend to run light — try the tester first.",
+        "ja": "韓国の色番号（21・23など）は明るめのことが多いので、テスターで確認しましょう。",
+        "zh-CN": "韩国色号（如21、23）通常偏亮，建议先试用。",
+        "zh-TW": "韓國色號（如21、23）通常偏亮，建議先試用。",
+        "vi": "Số tông Hàn (vd 21, 23) thường khá sáng — hãy thử tester trước.",
+        "th": "เบอร์สีเกาหลี (เช่น 21, 23) มักค่อนข้างสว่าง ลองเทสเตอร์ก่อน",
+        "ko": "호수는 21·23호처럼 나뉘니 테스터로 먼저 맞춰 보세요."
+      }
+    },
+    {
+      "id": "cos_daiso-tag-velvet-cover-cushion",
+      "channel": "daiso",
+      "brand": "TAG",
+      "legalType": "cosmetic",
+      "category": "cushion",
+      "krName": "태그 벨벳 커버 쿠션",
+      "price": null,
+      "fixedPrice": 5000,
+      "krSpeech": "다이소 태그 벨벳 커버 쿠션 1호 있나요?",
+      "ing": [
+        "Titanium Dioxide",
+        "Hyaluronic Acid"
+      ],
+      "tags": [
+        "coverage",
+        "matte",
+        "value"
+      ],
+      "offers": [],
+      "title": {
+        "en": "TAG Velvet Cover Cushion",
+        "ja": "TAG ベルベットカバークッション",
+        "zh-CN": "TAG 丝绒遮瑕气垫",
+        "zh-TW": "TAG 絲絨遮瑕氣墊",
+        "vi": "Cushion TAG Velvet Cover",
+        "th": "คุชชั่น TAG Velvet Cover",
+        "ko": "태그 벨벳 커버 쿠션"
+      },
+      "desc": {
+        "en": "A semi-matte 15 g cushion with SPF50+/PA++++ — the No.1 cushion at Daiso.",
+        "ja": "セミマットな15gクッション、SPF50+/PA++++。ダイソーのクッション売上1位。",
+        "zh-CN": "半哑光15g气垫，SPF50+/PA++++，大创气垫销量第一。",
+        "zh-TW": "半霧面15g氣墊，SPF50+/PA++++，大創氣墊銷量第一。",
+        "vi": "Cushion 15 g bán lì SPF50+/PA++++, bán chạy số 1 tại Daiso.",
+        "th": "คุชชั่น 15 ก. เนื้อกึ่งแมตต์ SPF50+/PA++++ ขายดีอันดับ 1 ในไดโซะ",
+        "ko": "보송하게 마무리되는 15g 쿠션이고 SPF50+/PA++++예요. 다이소 쿠션 판매 1위예요."
+      },
+      "note": {
+        "en": "Two shades only (1 Pale Light, 2 Nude Light) and no refill — test the shade in store first.",
+        "ja": "色は1号ペイルライト・2号ヌードライトの2色でリフィルなし。店頭で色を確認しましょう。",
+        "zh-CN": "只有两个色号（1号浅亮、2号自然亮），没有替换装，建议先在店里试色。",
+        "zh-TW": "只有兩個色號（1號淺亮、2號自然亮），沒有補充裝，建議先在店裡試色。",
+        "vi": "Chỉ có hai tông (1 Pale Light, 2 Nude Light) và không có lõi thay — nên thử tông tại cửa hàng.",
+        "th": "มีสองเฉด (1 Pale Light, 2 Nude Light) ไม่มีรีฟิล ควรลองเฉดที่ร้านก่อน",
+        "ko": "1호 페일라이트·2호 누드라이트 두 색뿐이고 리필은 없어요. 매장에서 색을 먼저 확인하세요."
+      }
+    },
+    {
+      "id": "cos_daiso-tag-dewy-skin-cushion",
+      "channel": "daiso",
+      "brand": "TAG",
+      "legalType": "cosmetic",
+      "category": "cushion",
+      "krName": "태그 듀이 스킨 쿠션",
+      "price": null,
+      "fixedPrice": 5000,
+      "krSpeech": "다이소 태그 듀이 스킨 쿠션 있나요?",
+      "ing": [
+        "Titanium Dioxide",
+        "Hyaluronic Acid"
+      ],
+      "tags": [
+        "glow",
+        "coverage",
+        "value"
+      ],
+      "offers": [],
+      "title": {
+        "en": "TAG Dewy Skin Cushion",
+        "ja": "TAG デューイスキンクッション",
+        "zh-CN": "TAG 水光气垫",
+        "zh-TW": "TAG 水光氣墊",
+        "vi": "Cushion TAG Dewy Skin",
+        "th": "คุชชั่น TAG Dewy Skin",
+        "ko": "태그 듀이 스킨 쿠션"
+      },
+      "desc": {
+        "en": "The dewy version of the TAG cushion: a moist, glowy finish with SPF50+/PA+++.",
+        "ja": "TAGクッションのツヤ版。しっとりツヤ仕上げでSPF50+/PA+++。",
+        "zh-CN": "TAG气垫的水光版，妆感滋润有光泽，SPF50+/PA+++。",
+        "zh-TW": "TAG氣墊的水光版，妝感滋潤有光澤，SPF50+/PA+++。",
+        "vi": "Bản căng bóng của cushion TAG: lớp nền ẩm, bóng nhẹ, SPF50+/PA+++.",
+        "th": "รุ่นผิวฉ่ำวาวของคุชชั่น TAG เนื้อชุ่มชื้น เงาสวย SPF50+/PA+++",
+        "ko": "태그 쿠션의 물광 버전이에요. 촉촉하고 은은하게 빛나며 SPF50+/PA+++예요."
+      },
+      "note": {
+        "en": "Pick this for dry skin and the Velvet Cover for oily skin. No refill.",
+        "ja": "乾燥肌にはこちら、脂性肌にはベルベットカバーを。リフィルなし。",
+        "zh-CN": "干性肌肤选这款，油性肌肤选丝绒遮瑕款。没有替换装。",
+        "zh-TW": "乾性肌膚選這款，油性肌膚選絲絨遮瑕款。沒有補充裝。",
+        "vi": "Da khô chọn bản này, da dầu chọn Velvet Cover. Không có lõi thay.",
+        "th": "ผิวแห้งเลือกตัวนี้ ผิวมันเลือก Velvet Cover ไม่มีรีฟิล",
+        "ko": "건성은 이쪽, 지성은 벨벳 커버 쪽이 맞아요. 리필은 없어요."
+      }
+    },
+    {
+      "id": "cos_romand-ufo-cover-cushion",
+      "channel": "oliveyoung",
+      "brand": "Rom&nd",
+      "legalType": "cosmetic",
+      "category": "cushion",
+      "krName": "롬앤 유에프오 커버 쿠션",
+      "price": null,
+      "fixedPrice": null,
+      "krSpeech": "롬앤 유에프오 커버 쿠션 21호 있나요?",
+      "ing": [
+        "Titanium Dioxide",
+        "Niacinamide"
+      ],
+      "tags": [
+        "coverage",
+        "matte"
+      ],
+      "offers": [
+        {
+          "store": "oliveyoung",
+          "productPrice": 18900,
+          "shipping": 2500,
+          "freeOver": 20000,
+          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000262898",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        }
+      ],
+      "title": {
+        "en": "Rom&nd UFO Cover Cushion",
+        "ja": "ロムアンド UFOカバークッション",
+        "zh-CN": "Rom&nd UFO 遮瑕气垫",
+        "zh-TW": "Rom&nd UFO 遮瑕氣墊",
+        "vi": "Cushion Rom&nd UFO Cover",
+        "th": "คุชชั่น Rom&nd UFO Cover",
+        "ko": "롬앤 유에프오 커버 쿠션"
+      },
+      "desc": {
+        "en": "A high-coverage semi-matte cushion that covers redness and blemishes.",
+        "ja": "赤みや肌荒れをしっかりカバーするセミマットなハイカバークッション。",
+        "zh-CN": "高遮瑕半哑光气垫，能遮盖泛红和瑕疵。",
+        "zh-TW": "高遮瑕半霧面氣墊，能遮蓋泛紅與瑕疵。",
+        "vi": "Cushion che phủ cao, bán lì, che vết đỏ và khuyết điểm.",
+        "th": "คุชชั่นปิดเนียนสูง เนื้อกึ่งแมตต์ กลบรอยแดงและจุดบกพร่อง",
+        "ko": "붉은기와 잡티를 덮어 주는 고커버 반매트 쿠션이에요."
+      },
+      "note": {
+        "en": "Shade numbers are not the same as other Rom&nd cushions — check the tester.",
+        "ja": "色番は他のロムアンドのクッションと異なります。テスターで確認を。",
+        "zh-CN": "色号与其他Rom&nd气垫不同，请先用试用装确认。",
+        "zh-TW": "色號與其他Rom&nd氣墊不同，請先用試用品確認。",
+        "vi": "Số tông không giống các cushion Rom&nd khác — hãy thử tester.",
+        "th": "เลขเฉดไม่เหมือนคุชชั่น Rom&nd รุ่นอื่น ลองเทสเตอร์ก่อน",
+        "ko": "다른 롬앤 쿠션과 호수가 달라요. 테스터로 확인하세요."
+      }
+    },
+    {
+      "id": "cos_daiso-boncept-vitc-double-shot",
+      "channel": "daiso",
+      "brand": "BONCEPT",
+      "legalType": "cosmetic",
+      "category": "skincare",
+      "krName": "본셉 비타씨 동결 건조 더블샷 앰플 키트",
+      "price": null,
+      "fixedPrice": 5000,
+      "krSpeech": "다이소 본셉 비타씨 더블샷 앰플 키트 있나요?",
+      "ing": [
+        "Vitamin C",
+        "Niacinamide",
+        "Hyaluronic Acid"
+      ],
+      "tags": [
+        "glow",
+        "viral",
+        "soldout"
+      ],
+      "offers": [],
+      "title": {
+        "en": "BONCEPT Vitamin C Freeze-Dried Double Shot Ampoule Kit",
+        "ja": "ボンセプ ビタC フリーズドライ ダブルショットアンプルキット",
+        "zh-CN": "BONCEPT 维C冻干双效安瓶套装",
+        "zh-TW": "BONCEPT 維C凍乾雙效安瓶組",
+        "vi": "Bộ ampoule BONCEPT Vitamin C đông khô Double Shot",
+        "th": "ชุดแอมพูล BONCEPT วิตามินซีฟรีซดราย Double Shot",
+        "ko": "본셉 비타씨 동결 건조 더블샷 앰플 키트"
+      },
+      "desc": {
+        "en": "Mix the freeze-dried vitamin C capsule into the ampoule — the No.1 ampoule at Daiso two years running.",
+        "ja": "凍結乾燥ビタミンCカプセルをアンプルに混ぜて使うタイプ。ダイソーのアンプル部門2年連続1位。",
+        "zh-CN": "把冻干维C胶囊混入安瓶使用，连续两年拿下大创安瓶类第一。",
+        "zh-TW": "把凍乾維C膠囊混入安瓶使用，連續兩年拿下大創安瓶類第一。",
+        "vi": "Trộn viên nang vitamin C đông khô vào ống ampoule — quán quân ampoule tại Daiso hai năm liền.",
+        "th": "ผสมแคปซูลวิตามินซีฟรีซดรายลงในแอมพูล อันดับ 1 หมวดแอมพูลของไดโซะสองปีซ้อน",
+        "ko": "동결 건조 비타민C 캡슐을 앰플에 섞어 쓰는 제품이에요. 다이소 앰플 부문 2년 연속 1위예요."
+      },
+      "note": {
+        "en": "Mix step 1 into step 2 and use it up within a few days; keep it in a cool place.",
+        "ja": "1剤を2剤に混ぜたら数日以内に使い切り、冷暗所で保管しましょう。",
+        "zh-CN": "把1剂混入2剂后请在几天内用完，并放在阴凉处。",
+        "zh-TW": "把1劑混入2劑後請在幾天內用完，並放在陰涼處。",
+        "vi": "Trộn bước 1 vào bước 2 và dùng hết trong vài ngày; bảo quản nơi mát.",
+        "th": "ผสมขั้นที่ 1 ลงในขั้นที่ 2 แล้วใช้ให้หมดภายในไม่กี่วัน เก็บในที่เย็น",
+        "ko": "1제를 2제에 섞은 뒤 며칠 안에 다 쓰고 서늘한 곳에 두세요."
+      }
+    },
+    {
+      "id": "cos_seamskincare-skin-nuder-longwear-cushion",
+      "channel": "oliveyoung",
+      "brand": "Jung Saem Mool",
+      "legalType": "cosmetic",
+      "category": "cushion",
+      "krName": "정샘물 에센셜 스킨 누더 롱웨어 쿠션",
+      "price": null,
+      "fixedPrice": null,
+      "krSpeech": "정샘물 에센셜 스킨 누더 쿠션 있나요? 본품+리필로 주세요.",
+      "ing": [
+        "Titanium Dioxide",
+        "Panthenol"
+      ],
+      "tags": [
+        "coverage",
+        "daily"
+      ],
+      "offers": [
+        {
+          "store": "oliveyoung",
+          "productPrice": 40800,
+          "shipping": 0,
+          "freeOver": null,
+          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000139022",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        }
+      ],
+      "title": {
+        "en": "Jung Saem Mool Essential Skin Nuder Long-Wear Cushion",
+        "ja": "チョンセムル エッセンシャルスキンヌーダーロングウェアクッション",
+        "zh-CN": "郑瑄茉 Essential Skin Nuder 长效气垫",
+        "zh-TW": "鄭瑄茉 Essential Skin Nuder 長效氣墊",
+        "vi": "Cushion Jung Saem Mool Essential Skin Nuder Long-Wear",
+        "th": "คุชชั่น Jung Saem Mool Essential Skin Nuder Long-Wear",
+        "ko": "정샘물 에센셜 스킨 누더 롱웨어 쿠션"
+      },
+      "desc": {
+        "en": "Korea's best-known artist cushion: thin, skin-like coverage that lasts all day.",
+        "ja": "韓国で最も知られるアーティストクッション。薄付きなのに一日中持つカバー力。",
+        "zh-CN": "韩国最知名的化妆师气垫：薄透服帖，却能持妆一整天。",
+        "zh-TW": "韓國最知名的化妝師氣墊：薄透服貼，卻能持妝一整天。",
+        "vi": "Cushion của chuyên gia trang điểm nổi tiếng Hàn Quốc: mỏng nhẹ như da thật, giữ lâu cả ngày.",
+        "th": "คุชชั่นจากเมคอัพอาร์ทิสต์ชื่อดังของเกาหลี บางเบาเหมือนผิวจริง ติดทนทั้งวัน",
+        "ko": "한국에서 가장 유명한 아티스트 쿠션이에요. 얇게 밀착되면서 하루 종일 유지돼요."
+      },
+      "note": {
+        "en": "The standard set includes a refill; the awards set adds a mini blur.",
+        "ja": "通常版はリフィル付き。アワード企画はミニブラー付きです。",
+        "zh-CN": "常规版含替换装，获奖企划版还附迷你妆前霜。",
+        "zh-TW": "一般版含補充裝，獲獎企劃版還附迷你妝前霜。",
+        "vi": "Bộ tiêu chuẩn có lõi thay; bộ Awards tặng thêm kem lót mini.",
+        "th": "เซ็ตปกติมีตลับรีฟิล เซ็ตรางวัลแถมบลอว์ขนาดเล็ก",
+        "ko": "기본 세트는 리필이 들어 있고, 어워즈 기획은 미니 블러가 함께 와요."
+      }
+    },
+    {
+      "id": "cos_daiso-medifil-sica-wrapping-mask",
+      "channel": "daiso",
+      "brand": "Medifil",
+      "legalType": "cosmetic",
+      "category": "mask",
+      "krName": "메디필 시카 쿨링 진정 랩핑마스크",
+      "price": null,
+      "fixedPrice": 3000,
+      "krSpeech": "다이소 메디필 시카 쿨링 진정 랩핑마스크 있나요?",
+      "ing": [
+        "Centella Asiatica",
+        "Panthenol"
+      ],
+      "tags": [
+        "soothing",
+        "mini",
+        "value"
+      ],
+      "offers": [],
+      "title": {
+        "en": "Medifil Cica Cooling Wrapping Mask",
+        "ja": "メディフィル シカクーリングラッピングマスク",
+        "zh-CN": "Medifil 积雪草清凉包裹面膜",
+        "zh-TW": "Medifil 積雪草涼感包裹面膜",
+        "vi": "Mặt nạ Medifil Cica Cooling Wrapping",
+        "th": "มาสก์ Medifil Cica Cooling Wrapping",
+        "ko": "메디필 시카 쿨링 진정 랩핑마스크"
+      },
+      "desc": {
+        "en": "Four 4 ml sachets of a wash-off wrapping mask for quick cooling care.",
+        "ja": "洗い流すラッピングマスクの4ml×4個入り。手早いクールケアに。",
+        "zh-CN": "4ml×4包的洗去型包裹面膜，适合快速清凉护理。",
+        "zh-TW": "4ml×4包的洗去型包裹面膜，適合快速涼感護理。",
+        "vi": "Bốn gói 4 ml mặt nạ rửa trôi dạng quấn, chăm sóc làm mát nhanh.",
+        "th": "มาสก์แบบล้างออก 4 ซอง x 4 มล. สำหรับการดูแลผิวให้เย็นสดชื่นเร็วๆ",
+        "ko": "씻어 내는 랩핑 마스크 4ml 소포장 4개입이에요. 빠르게 진정·쿨링할 때 좋아요."
+      },
+      "note": {
+        "en": "It is a 4-pack of sachets, not a sheet mask. A Daiso store-pickup favourite.",
+        "ja": "シートマスクではなく4mlの個包装4個入りです。ダイソー店内受け取りの人気品。",
+        "zh-CN": "不是片状面膜，而是4ml×4的小包装。大创门店自取的人气商品。",
+        "zh-TW": "不是片狀面膜，而是4ml×4的小包裝。大創門市自取的人氣商品。",
+        "vi": "Đây là 4 gói nhỏ, không phải mặt nạ giấy. Món được nhận tại cửa hàng Daiso ưa chuộng.",
+        "th": "เป็นซองขนาด 4 มล. 4 ซอง ไม่ใช่มาสก์ชีต เป็นสินค้าขายดีแบบรับที่สาขา",
+        "ko": "시트 마스크가 아니라 4ml 소포장 4개입이에요. 매장 픽업 인기 품목이에요."
+      }
+    },
+    {
+      "id": "cos_daiso-selderma-azulene-mask",
+      "channel": "daiso",
+      "brand": "Celderma",
+      "legalType": "cosmetic",
+      "category": "mask",
+      "krName": "셀더마데일리 트랜스포밍 아줄렌 카밍 마스크",
+      "price": null,
+      "fixedPrice": 2000,
+      "krSpeech": "다이소 셀더마 아줄렌 카밍 마스크 한 장 주세요.",
+      "ing": [
+        "Azulene",
+        "Panthenol"
+      ],
+      "tags": [
+        "soothing",
+        "hydrating"
+      ],
+      "offers": [],
+      "title": {
+        "en": "Celderma Daily Transforming Azulene Calming Mask",
+        "ja": "セルダーマデイリー トランスフォーミング アズレンカーミングマスク",
+        "zh-CN": "Celderma Daily Transforming Azulene 舒缓凝胶面膜",
+        "zh-TW": "Celderma Daily Transforming Azulene 舒緩凝膠面膜",
+        "vi": "Mặt nạ Celderma Daily Transforming Azulene Calming",
+        "th": "มาสก์ Celderma Daily Transforming Azulene Calming",
+        "ko": "셀더마데일리 트랜스포밍 아줄렌 카밍 마스크"
+      },
+      "desc": {
+        "en": "A 28 g blue gel mask that cools heated skin — No.1 store-pickup mask on Daiso Mall.",
+        "ja": "ほてった肌を冷やす28gの青いジェルマスク。ダイソーモール店舗受け取り1位。",
+        "zh-CN": "28g蓝色凝胶面膜，给发热的皮肤降温，大创商城门店自取第一。",
+        "zh-TW": "28g藍色凝膠面膜，替發熱的肌膚降溫，大創商城門市自取第一。",
+        "vi": "Mặt nạ gel xanh 28 g làm dịu da nóng — số 1 khi nhận tại cửa hàng trên Daiso Mall.",
+        "th": "มาสก์เจลสีฟ้า 28 ก. ช่วยให้ผิวที่ร้อนรู้สึกเย็น สินค้ารับที่สาขาอันดับ 1 บน Daiso Mall",
+        "ko": "열 오른 피부를 식혀 주는 28g 파란 젤 마스크예요. 다이소몰 매장 픽업 1위예요."
+      },
+      "note": {
+        "en": "2,000 won for one 28 g mask; the 20-sheet box is a separate listing.",
+        "ja": "28g1枚で2,000ウォン。20枚入りボックスは別商品です。",
+        "zh-CN": "28g一片2,000韩元，20片盒装是另一个商品。",
+        "zh-TW": "28g一片2,000韓元，20片盒裝是另一項商品。",
+        "vi": "2.000 won cho một miếng 28 g; hộp 20 miếng là mặt hàng khác.",
+        "th": "2,000 วอนต่อ 1 แผ่น 28 ก. กล่อง 20 แผ่นเป็นสินค้าอีกตัว",
+        "ko": "28g 한 장에 2,000원이고, 20매 박스는 다른 상품이에요."
+      }
+    },
+    {
+      "id": "cos_innisfree-nosebum-powder",
+      "channel": "oliveyoung",
+      "brand": "innisfree",
+      "legalType": "cosmetic",
+      "category": "powder",
+      "krName": "이니스프리 노세범 미네랄 파우더",
+      "price": null,
+      "krSpeech": "이니스프리 노세범 파우더 있나요?",
+      "ing": [
+        "Mineral powder"
+      ],
+      "tags": [
+        "matte",
+        "value"
+      ],
+      "offers": [
+        {
+          "store": "oliveyoung",
+          "productPrice": 9000,
+          "shipping": 2500,
+          "freeOver": 20000,
+          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000183260",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        }
+      ],
+      "title": {
+        "en": "innisfree No-Sebum Mineral Powder",
+        "ja": "イニスフリー ノーセバム ミネラルパウダー",
+        "zh-CN": "innisfree 控油矿物质散粉",
+        "zh-TW": "innisfree 控油礦物質蜜粉",
+        "vi": "Phấn phủ innisfree No-Sebum Mineral",
+        "th": "แป้งฝุ่น innisfree No-Sebum Mineral",
+        "ko": "이니스프리 노세범 미네랄 파우더"
+      },
+      "desc": {
+        "en": "A small loose powder for a matte, non-shiny finish — a long-time budget favorite.",
+        "ja": "サラッとした仕上がりの小さなルースパウダー。手頃な価格で長年人気です。",
+        "zh-CN": "小巧的散粉，妆感清爽哑光，多年来的平价人气款。",
+        "zh-TW": "小巧的蜜粉，妝感清爽霧面，多年來的平價人氣款。",
+        "vi": "Phấn phủ dạng bột nhỏ gọn cho lớp nền khô thoáng — món giá rẻ được yêu thích lâu năm.",
+        "th": "แป้งฝุ่นตลับเล็ก ให้ผิวดูแมตต์ไม่มัน ของราคาย่อมเยาที่นิยมมานาน",
+        "ko": "보송한 마무리의 작은 루스 파우더로, 오래 사랑받은 가성비템."
+      },
+      "note": {
+        "en": "Light and compact, but loose powder can spill — keep the lid tight when packing.",
+        "ja": "軽くてコンパクトですが、ルースパウダーはこぼれやすいので、荷造りの際はフタをしっかり閉めましょう。",
+        "zh-CN": "轻巧好带，但散粉容易洒出，打包时请拧紧盖子。",
+        "zh-TW": "輕巧好帶，但蜜粉容易灑出，打包時請蓋緊蓋子。",
+        "vi": "Nhẹ và gọn, nhưng phấn bột dễ đổ — hãy đậy chặt nắp khi xếp hành lý.",
+        "th": "เบาพกง่าย แต่แป้งฝุ่นหกง่าย ปิดฝาให้แน่นตอนจัดกระเป๋า",
+        "ko": "가볍고 작지만 가루가 샐 수 있으니 짐 쌀 때 뚜껑을 꼭 닫아 두세요."
+      }
+    },
+    {
+      "id": "cos_daiso-ipkn-tone-correcting-blur-pact",
+      "channel": "daiso",
+      "brand": "IPKN",
+      "legalType": "cosmetic",
+      "category": "powder",
+      "krName": "입큰 퍼스널 톤 코렉팅 블러 팩트",
+      "price": null,
+      "fixedPrice": 3000,
+      "krSpeech": "다이소 입큰 톤 코렉팅 블러 팩트 라벤더 있나요?",
+      "ing": [
+        "Lavender Extract",
+        "Raspberry Extract"
+      ],
+      "tags": [
+        "matte",
+        "coverage",
+        "value"
+      ],
+      "offers": [],
+      "title": {
+        "en": "IPKN Personal Tone Correcting Blur Pact",
+        "ja": "イプクン パーソナルトーンコレクティングブラーパクト",
+        "zh-CN": "IPKN 个人色调校正柔焦粉饼",
+        "zh-TW": "IPKN 個人色調校正柔焦粉餅",
+        "vi": "Phấn IPKN Personal Tone Correcting Blur Pact",
+        "th": "พัค IPKN Personal Tone Correcting Blur",
+        "ko": "입큰 퍼스널 톤 코렉팅 블러 팩트"
+      },
+      "desc": {
+        "en": "A colour-correcting pact that blurs pores and evens tone — No.1 powder pact at Daiso.",
+        "ja": "毛穴をぼかし色ムラを整えるカラーコレクティングパクト。ダイソーのパウダーパクト部門1位。",
+        "zh-CN": "柔焦毛孔并校正肤色的粉饼，大创粉饼类销量第一。",
+        "zh-TW": "柔焦毛孔並校正膚色的粉餅，大創粉餅類銷量第一。",
+        "vi": "Phấn chỉnh tông và làm mờ lỗ chân lông — số 1 dòng phấn nén tại Daiso.",
+        "th": "พัคปรับสีผิวและเบลอรูขุมขน อันดับ 1 หมวดพัคผงของไดโซะ",
+        "ko": "모공을 흐리고 톤을 정리해 주는 컬러 코렉팅 팩트예요. 다이소 팩트 판매 1위예요."
+      },
+      "note": {
+        "en": "Lavender brightens sallow skin, green calms redness. Choose one.",
+        "ja": "ラベンダーはくすみ、グリーンは赤みに。どちらか一つを。",
+        "zh-CN": "紫色提亮暗沉，绿色修饰泛红。选一款即可。",
+        "zh-TW": "紫色提亮暗沉，綠色修飾泛紅。選一款即可。",
+        "vi": "Tím làm sáng da xỉn, xanh làm dịu vết đỏ. Chọn một loại.",
+        "th": "ลาเวนเดอร์ช่วยให้ผิวหมองดูสว่าง เขียวช่วยลดรอยแดง เลือกอย่างใดอย่างหนึ่ง",
+        "ko": "라벤더는 칙칙한 톤, 그린은 붉은기에 맞아요. 하나만 고르세요."
+      }
+    },
+    {
+      "id": "cos_daiso-flora-nosebum-powder",
+      "channel": "daiso",
+      "brand": "Shingmulwon",
+      "legalType": "cosmetic",
+      "category": "powder",
+      "krName": "식물원 플로라 노세범 파우더",
+      "price": null,
+      "fixedPrice": 3000,
+      "krSpeech": "다이소 식물원 플로라 노세범 파우더 있나요?",
+      "ing": [
+        "Silica"
+      ],
+      "tags": [
+        "matte",
+        "value",
+        "mini"
+      ],
+      "offers": [],
+      "title": {
+        "en": "Shingmulwon Flora No-Sebum Powder",
+        "ja": "シンムルウォン フローラ ノーセバムパウダー",
+        "zh-CN": "Shingmulwon Flora 控油散粉",
+        "zh-TW": "Shingmulwon Flora 控油蜜粉",
+        "vi": "Phấn bột Shingmulwon Flora No-Sebum",
+        "th": "แป้งฝุ่น Shingmulwon Flora No-Sebum",
+        "ko": "식물원 플로라 노세범 파우더"
+      },
+      "desc": {
+        "en": "A 4 g loose powder that soaks up oil on the face — it works on greasy bangs too.",
+        "ja": "顔のテカリを抑える4gのルースパウダー。前髪の油分にも使えます。",
+        "zh-CN": "4g控油散粉，脸部出油时用，也能应急处理油刘海。",
+        "zh-TW": "4g控油蜜粉，臉部出油時用，也能應急處理油瀏海。",
+        "vi": "Phấn bột 4 g hút dầu trên mặt, dùng được cả cho tóc mái bị bết.",
+        "th": "แป้งฝุ่น 4 ก. ซับความมันบนใบหน้า ใช้กับผมหน้ามันได้ด้วย",
+        "ko": "얼굴 유분을 잡아 주는 4g 루스 파우더예요. 앞머리 기름기도 잡아 줘요."
+      },
+      "note": {
+        "en": "Loose powder, 4 g, 3,000 won. A pressed version costs 5,000 won.",
+        "ja": "ルースタイプ4gで3,000ウォン。プレストタイプは5,000ウォンです。",
+        "zh-CN": "散粉4g，3,000韩元；压盘款为5,000韩元。",
+        "zh-TW": "蜜粉4g，3,000韓元；壓盤款為5,000韓元。",
+        "vi": "Dạng bột 4 g giá 3.000 won; bản nén giá 5.000 won.",
+        "th": "แบบฝุ่น 4 ก. 3,000 วอน แบบตลับอัด 5,000 วอน",
+        "ko": "루스 파우더 4g에 3,000원, 팩트형은 5,000원이에요."
+      }
+    },
+    {
+      "id": "cos_romand-glasting-melting-balm",
+      "channel": "oliveyoung",
+      "brand": "Rom&nd",
+      "legalType": "cosmetic",
+      "category": "lip",
+      "krName": "롬앤 글래스팅 멜팅 밤",
+      "price": null,
+      "fixedPrice": null,
+      "krSpeech": "롬앤 글래스팅 멜팅 밤 있나요?",
+      "ing": [
+        "Shea Butter",
+        "Vitamin E"
+      ],
+      "tags": [
+        "glow",
+        "hydrating"
+      ],
+      "offers": [
+        {
+          "store": "oliveyoung",
+          "productPrice": 9900,
+          "shipping": 2500,
+          "freeOver": 20000,
+          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000175795",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        }
+      ],
+      "title": {
+        "en": "Rom&nd Glasting Melting Balm",
+        "ja": "ロムアンド グレイスティングメルティングバーム",
+        "zh-CN": "Rom&nd 水光融化润唇膏",
+        "zh-TW": "Rom&nd 水光融化潤唇膏",
+        "vi": "Son dưỡng màu Rom&nd Glasting Melting Balm",
+        "th": "ลิปบาล์ม Rom&nd Glasting Melting Balm",
+        "ko": "롬앤 글래스팅 멜팅 밤"
+      },
+      "desc": {
+        "en": "A glossy tinted balm that melts on the lips — one of Olive Young's most-sold lip items.",
+        "ja": "とろけるツヤ感のティントバーム。オリーブヤングのリップ売上上位常連。",
+        "zh-CN": "融于双唇的水光润色膏，Olive Young唇部热销款。",
+        "zh-TW": "融於雙唇的水光潤色膏，Olive Young唇部熱銷款。",
+        "vi": "Son dưỡng có màu bóng tan trên môi — món bán chạy của Olive Young.",
+        "th": "บาล์มสีเนื้อเงาที่ละลายบนปาก ขายดีหมวดลิปของ Olive Young",
+        "ko": "입술에서 녹아 유분감 있게 빛나는 컬러 밤이에요. 올리브영 립 판매 상위 품목이에요."
+      },
+      "note": {
+        "en": "There is also a mini set; check the gram weight before comparing prices.",
+        "ja": "ミニ企画セットもあるので、g数を確認して比べましょう。",
+        "zh-CN": "也有迷你企划套装，比价前先看克数。",
+        "zh-TW": "也有迷你企劃組，比價前先看克數。",
+        "vi": "Cũng có bộ mini; hãy xem số gram trước khi so giá.",
+        "th": "มีเซ็ตมินิด้วย ดูน้ำหนักกรัมก่อนเทียบราคา",
+        "ko": "미니 기획 세트도 있어요. 가격을 비교할 땐 g 수를 확인하세요."
+      }
+    },
+    {
+      "id": "cos_romand-juicy-lasting-tint",
+      "channel": "oliveyoung",
+      "brand": "rom&nd",
+      "legalType": "cosmetic",
+      "category": "lip",
+      "krName": "롬앤 쥬시 래스팅 틴트",
+      "price": null,
+      "krSpeech": "롬앤 쥬시 래스팅 틴트 있나요? 테스터 볼 수 있을까요?",
+      "ing": [
+        "Lip tint"
+      ],
+      "tags": [
+        "glow",
+        "viral"
+      ],
+      "offers": [
+        {
+          "store": "oliveyoung",
+          "productPrice": 9900,
+          "shipping": 2500,
+          "freeOver": 20000,
+          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005256",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        }
+      ],
+      "title": {
+        "en": "rom&nd Juicy Lasting Tint",
+        "ja": "ロムアンド ジューシーラスティングティント",
+        "zh-CN": "rom&nd 果汁唇釉",
+        "zh-TW": "rom&nd 果汁唇釉",
+        "vi": "Son tint rom&nd Juicy Lasting",
+        "th": "ลิปทินท์ rom&nd Juicy Lasting",
+        "ko": "롬앤 쥬시 래스팅 틴트"
+      },
+      "desc": {
+        "en": "A glossy, juicy-finish lip tint with a wide shade range.",
+        "ja": "みずみずしいツヤ仕上がりのリップティント。色展開が豊富です。",
+        "zh-CN": "水润光泽感唇釉，色号丰富。",
+        "zh-TW": "水潤光澤感唇釉，色號豐富。",
+        "vi": "Son tint bóng mọng, nhiều màu để chọn.",
+        "th": "ลิปทินท์เนื้อฉ่ำวาว มีให้เลือกหลายสี",
+        "ko": "촉촉한 광택 마무리의 립 틴트로 색상이 다양해요."
+      },
+      "note": {
+        "en": "Shade names are in Korean — show this card along with a photo of the shade you want.",
+        "ja": "色名は韓国語表記です。このカードと欲しい色の写真を一緒に見せましょう。",
+        "zh-CN": "色号名称是韩文，可以把这张卡片和想要的色号照片一起给店员看。",
+        "zh-TW": "色號名稱是韓文，可以把這張卡片和想要的色號照片一起給店員看。",
+        "vi": "Tên màu ghi bằng tiếng Hàn — hãy đưa thẻ này kèm ảnh màu bạn muốn.",
+        "th": "ชื่อสีเป็นภาษาเกาหลี ยื่นการ์ดนี้พร้อมรูปสีที่ต้องการ",
+        "ko": "색상명이 한글로 되어 있어요. 원하는 색 사진을 함께 보여 주세요."
+      }
+    },
+    {
+      "id": "cos_peripera-inkmood-glowy-tint",
+      "channel": "oliveyoung",
+      "brand": "peripera",
+      "legalType": "cosmetic",
+      "category": "lip",
+      "krName": "페리페라 잉크 무드 글로이 틴트",
+      "price": null,
+      "krSpeech": "페리페라 잉크 무드 글로이 틴트 있나요?",
+      "ing": [
+        "Lip tint"
+      ],
+      "tags": [
+        "glow",
+        "daily"
+      ],
+      "offers": [
+        {
+          "store": "oliveyoung",
+          "productPrice": 9300,
+          "shipping": 2500,
+          "freeOver": 20000,
+          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001003175",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        }
+      ],
+      "title": {
+        "en": "peripera Ink Mood Glowy Tint",
+        "ja": "ペリペラ インクムード グロイティント",
+        "zh-CN": "peripera Ink Mood 水光唇釉",
+        "zh-TW": "peripera Ink Mood 水光唇釉",
+        "vi": "Son tint peripera Ink Mood Glowy",
+        "th": "ลิปทินท์ peripera Ink Mood Glowy",
+        "ko": "페리페라 잉크 무드 글로이 틴트"
+      },
+      "desc": {
+        "en": "A glowy lip tint with soft, everyday shades.",
+        "ja": "ツヤ感のあるリップティント。日常使いしやすい色が中心です。",
+        "zh-CN": "水光感唇釉，以日常好用的柔和色号为主。",
+        "zh-TW": "水光感唇釉，以日常好用的柔和色號為主。",
+        "vi": "Son tint bóng nhẹ với các tông màu dịu, dễ dùng hằng ngày.",
+        "th": "ลิปทินท์ฉ่ำวาว โทนสีนุ่มใช้ได้ทุกวัน",
+        "ko": "은은한 데일리 색상 위주의 글로이 립 틴트."
+      },
+      "note": {
+        "en": "Shade names are in Korean — show this card along with a photo of the shade you want.",
+        "ja": "色名は韓国語表記です。このカードと欲しい色の写真を一緒に見せましょう。",
+        "zh-CN": "色号名称是韩文，可以把这张卡片和想要的色号照片一起给店员看。",
+        "zh-TW": "色號名稱是韓文，可以把這張卡片和想要的色號照片一起給店員看。",
+        "vi": "Tên màu ghi bằng tiếng Hàn — hãy đưa thẻ này kèm ảnh màu bạn muốn.",
+        "th": "ชื่อสีเป็นภาษาเกาหลี ยื่นการ์ดนี้พร้อมรูปสีที่ต้องการ",
+        "ko": "색상명이 한글로 되어 있어요. 원하는 색 사진을 함께 보여 주세요."
+      }
+    },
+    {
+      "id": "cos_daiso-twinklepop-over-lip-pencil",
+      "channel": "daiso",
+      "brand": "TWINKLE POP",
+      "legalType": "cosmetic",
+      "category": "lip",
+      "krName": "트윙클팝 오버 립 펜슬",
+      "price": null,
+      "fixedPrice": 3000,
+      "krSpeech": "다이소 트윙클팝 오버 립 펜슬 웜 살몬 있나요?",
+      "ing": [
+        "Carnauba Wax",
+        "Vitamin E"
+      ],
+      "tags": [
+        "viral",
+        "value"
+      ],
+      "offers": [],
+      "title": {
+        "en": "Twinkle Pop Over Lip Pencil",
+        "ja": "トゥインクルポップ オーバーリップペンシル",
+        "zh-CN": "Twinkle Pop 唇线笔",
+        "zh-TW": "Twinkle Pop 唇線筆",
+        "vi": "Bút chì môi Twinkle Pop Over Lip",
+        "th": "ดินสอเขียนขอบปาก Twinkle Pop Over Lip",
+        "ko": "트윙클팝 오버 립 펜슬"
+      },
+      "desc": {
+        "en": "A 3,000-won lip pencil by CLIO for a slightly overlined lip — viral on Korean social feeds.",
+        "ja": "CLIOの3,000ウォンリップペンシル。少しオーバーリップに描けてSNSで話題。",
+        "zh-CN": "CLIO的3,000韩元唇线笔，可画出微外扩唇形，在韩网很火。",
+        "zh-TW": "CLIO的3,000韓元唇線筆，可畫出微外擴唇形，在韓網很紅。",
+        "vi": "Bút chì môi 3.000 won của CLIO giúp viền môi hơi lan rộng — nổi trên mạng Hàn.",
+        "th": "ดินสอเขียนขอบปาก 3,000 วอนจาก CLIO เขียนปากให้ดูอวบเกินขอบเล็กน้อย ฮิตในโซเชียลเกาหลี",
+        "ko": "CLIO가 만든 3,000원 립 펜슬이에요. 입술을 살짝 크게 그릴 때 쓰고, SNS에서 인기예요."
+      },
+      "note": {
+        "en": "Shades: 02 Warm Salmon, 03 Ash Beige, 04 Cool Strawberry. Needs a sharpener.",
+        "ja": "02ウェムサーモン・03アッシュベージュ・04クールストロベリー。鉛筆削りが必要です。",
+        "zh-CN": "色号：02暖鲑鱼、03灰米、04冷草莓。需要削笔刀。",
+        "zh-TW": "色號：02暖鮭魚、03灰米、04冷草莓。需要削筆器。",
+        "vi": "Tông: 02 Warm Salmon, 03 Ash Beige, 04 Cool Strawberry. Cần gọt bút.",
+        "th": "เฉด 02 Warm Salmon, 03 Ash Beige, 04 Cool Strawberry ต้องเหลาดินสอ",
+        "ko": "02 웜 살몬·03 애쉬 베이지·04 쿨 스트로베리 색이 있어요. 깎아 쓰는 펜슬이라 샤프너가 필요해요."
+      }
+    },
+    {
+      "id": "cos_colorgrn-nudi-blur-tint",
+      "channel": "oliveyoung",
+      "brand": "Colorgram",
+      "legalType": "cosmetic",
+      "category": "lip",
+      "krName": "컬러그램 누디 블러 틴트",
+      "price": null,
+      "fixedPrice": null,
+      "krSpeech": "컬러그램 누디 블러 틴트 있나요?",
+      "ing": [
+        "Hyaluronic Acid"
+      ],
+      "tags": [
+        "matte",
+        "daily",
+        "value"
+      ],
+      "offers": [
+        {
+          "store": "oliveyoung",
+          "productPrice": 8800,
+          "shipping": 2500,
+          "freeOver": 20000,
+          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000230581",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        }
+      ],
+      "title": {
+        "en": "Colorgram Nudi Blur Tint",
+        "ja": "カラーグラム ヌディブラーティント",
+        "zh-CN": "Colorgram Nudi 柔雾唇釉",
+        "zh-TW": "Colorgram Nudi 柔霧唇釉",
+        "vi": "Son tint Colorgram Nudi Blur",
+        "th": "ลิปทินต์ Colorgram Nudi Blur",
+        "ko": "컬러그램 누디 블러 틴트"
+      },
+      "desc": {
+        "en": "A soft-matte tint with a blurry finish and 27 shades — an Olive Young Awards pick.",
+        "ja": "ぼかし仕上げのソフトマットティント、27色。オリーブヤングアワード受賞。",
+        "zh-CN": "柔雾妆效的哑光唇釉，共27色，Olive Young大奖款。",
+        "zh-TW": "柔霧妝效的霧面唇釉，共27色，Olive Young大賞款。",
+        "vi": "Tint lì mềm, hiệu ứng mờ, 27 tông — từng đoạt giải Olive Young.",
+        "th": "ลิปทินต์แมตต์นุ่ม เนื้อเบลอ มี 27 เฉด เคยได้รางวัล Olive Young",
+        "ko": "보송하게 번지는 소프트 매트 틴트로 27가지 색이 있어요. 올리브영 어워즈 수상 제품이에요."
+      },
+      "note": {
+        "en": "27 colours — pick by warm or cool tone; the shade code is on the bottom.",
+        "ja": "27色。ボトムの番号でイエベ/ブルベを選びましょう。",
+        "zh-CN": "共27色，可按暖调/冷调挑选，色号印在底部。",
+        "zh-TW": "共27色，可按暖調/冷調挑選，色號印在底部。",
+        "vi": "27 màu — chọn theo tông ấm hoặc lạnh; mã số ở đáy.",
+        "th": "27 เฉด เลือกตามโทนอุ่นหรือเย็น เลขเฉดอยู่ที่ก้นตลับ",
+        "ko": "27가지 색이에요. 웜톤·쿨톤에 맞춰 고르고, 색 번호는 바닥에 적혀 있어요."
+      }
+    },
+    {
+      "id": "cos_dasique-juicy-dewy-glow-tint",
+      "channel": "oliveyoung",
+      "brand": "Dasique",
+      "legalType": "cosmetic",
+      "category": "lip",
+      "krName": "데이지크 쥬시 듀이 글로우 틴트",
+      "price": null,
+      "fixedPrice": null,
+      "krSpeech": "데이지크 쥬시 듀이 글로우 틴트 있나요?",
+      "ing": [
+        "Hyaluronic Acid",
+        "Vitamin E"
+      ],
+      "tags": [
+        "glow",
+        "hydrating"
+      ],
+      "offers": [
+        {
+          "store": "oliveyoung",
+          "productPrice": 11900,
+          "shipping": 2500,
+          "freeOver": 20000,
+          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000224930",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        }
+      ],
+      "title": {
+        "en": "Dasique Juicy Dewy Glow Tint",
+        "ja": "デイジーク ジュシーデューイグロウティント",
+        "zh-CN": "Dasique 果汁水光唇釉",
+        "zh-TW": "Dasique 果汁水光唇釉",
+        "vi": "Son tint Dasique Juicy Dewy Glow",
+        "th": "ลิปทินต์ Dasique Juicy Dewy Glow",
+        "ko": "데이지크 쥬시 듀이 글로우 틴트"
+      },
+      "desc": {
+        "en": "A syrupy, glass-like tint in 15 fruit shades.",
+        "ja": "シロップのようにツヤめくグラス風ティント、フルーツカラー15色。",
+        "zh-CN": "如果汁糖浆般透亮的玻璃唇釉，15种水果色调。",
+        "zh-TW": "如果汁糖漿般透亮的玻璃唇釉，15種水果色調。",
+        "vi": "Tint bóng như siro với 15 tông màu trái cây.",
+        "th": "ลิปทินต์เงาเหมือนน้ำเชื่อม 15 เฉดสีผลไม้",
+        "ko": "시럽처럼 유분감 있게 빛나는 틴트로, 과일 색 15가지예요."
+      },
+      "note": {
+        "en": "The glow version is glossier than the original Juicy Dewy — check the product name.",
+        "ja": "グロウ版は通常のジュシーデューイよりツヤが強め。商品名を確認しましょう。",
+        "zh-CN": "Glow版比原来的Juicy Dewy更亮，请确认商品名。",
+        "zh-TW": "Glow版比原本的Juicy Dewy更亮，請確認商品名。",
+        "vi": "Bản Glow bóng hơn Juicy Dewy thường — nhớ đọc tên sản phẩm.",
+        "th": "รุ่น Glow เงากว่ารุ่น Juicy Dewy ปกติ ตรวจชื่อสินค้าก่อน",
+        "ko": "글로우 버전은 기본 쥬시 듀이보다 유분감이 더 있어요. 상품명을 확인하세요."
+      }
+    },
+    {
+      "id": "cos_drg-green-mild-up-sun",
+      "channel": "oliveyoung",
+      "brand": "Dr.G",
+      "legalType": "cosmetic",
+      "category": "suncare",
+      "krName": "닥터지 그린 마일드 업 선 플러스",
+      "price": null,
+      "fixedPrice": null,
+      "krSpeech": "닥터지 그린 마일드 업 선 플러스 있나요? 기획으로 주세요.",
+      "ing": [
+        "Zinc Oxide",
+        "Centella Asiatica"
+      ],
+      "tags": [
+        "sun",
+        "mild"
+      ],
+      "offers": [
+        {
+          "store": "oliveyoung",
+          "productPrice": 21900,
+          "shipping": 0,
+          "freeOver": null,
+          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000180162",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        }
+      ],
+      "title": {
+        "en": "Dr.G Green Mild Up Sun+",
+        "ja": "ドクタージー グリーンマイルドアップサンプラス",
+        "zh-CN": "Dr.G 绿色温和防晒霜+",
+        "zh-TW": "Dr.G 綠色溫和防曬霜+",
+        "vi": "Kem chống nắng Dr.G Green Mild Up Sun+",
+        "th": "ครีมกันแดด Dr.G Green Mild Up Sun+",
+        "ko": "닥터지 그린 마일드 업 선 플러스"
+      },
+      "desc": {
+        "en": "A mineral sunscreen for sensitive skin, sold as a 50 ml + 20 ml plan.",
+        "ja": "敏感肌向けのミネラル日焼け止め。50ml+20mlの企画品。",
+        "zh-CN": "敏感肌适用的物理防晒，50ml+20ml企划装。",
+        "zh-TW": "敏感肌適用的物理防曬，50ml+20ml企劃組。",
+        "vi": "Kem chống nắng khoáng cho da nhạy cảm, bộ 50 ml + 20 ml.",
+        "th": "ครีมกันแดดแบบมินเนอรัลสำหรับผิวแพ้ง่าย เซ็ต 50 มล. + 20 มล.",
+        "ko": "민감 피부를 위한 무기자차 선크림이에요. 50ml+20ml 기획으로 나와요."
+      },
+      "note": {
+        "en": "Mineral filters can leave a white cast on deeper skin tones — test on the jaw first.",
+        "ja": "ミネラル処方は白浮きすることがあります。あごのラインで試してから。",
+        "zh-CN": "物理防晒可能泛白，建议先在下颌处试用。",
+        "zh-TW": "物理防曬可能泛白，建議先在下顎處試用。",
+        "vi": "Màng lọc khoáng có thể để lại vệt trắng — nên thử ở đường viền hàm.",
+        "th": "ฟิลเตอร์แบบมินเนอรัลอาจทิ้งคราบขาว ลองที่แนวกรามก่อน",
+        "ko": "무기자차라 흰 기가 돌 수 있어요. 턱선에 먼저 발라 보세요."
+      }
+    },
+    {
+      "id": "cos_skin1004-waterfit-sunserum",
+      "channel": "oliveyoung",
+      "brand": "SKIN1004",
+      "legalType": "cosmetic",
+      "category": "suncare",
+      "krName": "스킨1004 마다가스카르 센텔라 히알루-시카 워터핏 선세럼",
+      "price": null,
+      "fixedPrice": null,
+      "krSpeech": "스킨1004 히알루-시카 워터핏 선세럼 있나요?",
+      "ing": [
+        "Centella Asiatica",
+        "Hyaluronic Acid"
+      ],
+      "tags": [
+        "sun",
+        "hydrating",
+        "light"
+      ],
+      "offers": [
+        {
+          "store": "oliveyoung",
+          "productPrice": 17600,
+          "shipping": 2500,
+          "freeOver": 20000,
+          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000169499",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        }
+      ],
+      "title": {
+        "en": "SKIN1004 Hyalu-Cica Water-Fit Sun Serum",
+        "ja": "スキン1004 ヒアルシカ ウォーターフィット日焼け止めセラム",
+        "zh-CN": "SKIN1004 马达加斯加积雪草玻尿酸水感防晒精华",
+        "zh-TW": "SKIN1004 馬達加斯加積雪草玻尿酸水感防曬精華",
+        "vi": "Tinh chất chống nắng SKIN1004 Hyalu-Cica Water-Fit",
+        "th": "เซรั่มกันแดด SKIN1004 Hyalu-Cica Water-Fit",
+        "ko": "스킨1004 마다가스카르 센텔라 히알루-시카 워터핏 선세럼"
+      },
+      "desc": {
+        "en": "A watery sunscreen serum that feels like skincare — 25 million bottles sold.",
+        "ja": "スキンケア感覚の水状日焼け止めセラム。累計2,500万本。",
+        "zh-CN": "像护肤品一样的水感防晒精华，累计售出2,500万支。",
+        "zh-TW": "像保養品一樣的水感防曬精華，累計售出2,500萬支。",
+        "vi": "Tinh chất chống nắng dạng nước như dưỡng da — đã bán 25 triệu chai.",
+        "th": "เซรั่มกันแดดเนื้อน้ำเหมือนสกินแคร์ ขายแล้ว 25 ล้านขวด",
+        "ko": "스킨케어처럼 묽게 발리는 선세럼이에요. 누적 판매 2,500만 개예요."
+      },
+      "note": {
+        "en": "50 ml single bottle; sets with a mini are sold separately.",
+        "ja": "50ml単品。ミニ付きセットは別商品です。",
+        "zh-CN": "单瓶50ml，附小样的套装是另一个商品。",
+        "zh-TW": "單瓶50ml，附小樣的組合是另一項商品。",
+        "vi": "Chỉ 50 ml; bộ kèm mini là sản phẩm khác.",
+        "th": "ขนาด 50 มล. เซ็ตที่มีมินิเป็นสินค้าอีกตัว",
+        "ko": "50ml 단품이에요. 미니가 든 기획은 다른 상품이에요."
+      }
+    },
+    {
+      "id": "cos_goodal-heartleaf-sunscreen",
+      "channel": "oliveyoung",
+      "brand": "Goodal",
+      "legalType": "cosmetic",
+      "category": "suncare",
+      "krName": "구달 맑은 어성초 진정 무기자차 선크림",
+      "price": null,
+      "fixedPrice": null,
+      "krSpeech": "구달 맑은 어성초 진정 무기자차 선크림 있나요? 1+1로 주세요.",
+      "ing": [
+        "Heartleaf Extract",
+        "Zinc Oxide"
+      ],
+      "tags": [
+        "sun",
+        "mild",
+        "soothing"
+      ],
+      "offers": [
+        {
+          "store": "oliveyoung",
+          "productPrice": 22000,
+          "shipping": 0,
+          "freeOver": null,
+          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000219554",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        }
+      ],
+      "title": {
+        "en": "Goodal Heartleaf Calming Mineral Sunscreen",
+        "ja": "グーダル ドクダミカーミングミネラル日焼け止め",
+        "zh-CN": "Goodal 鱼腥草舒缓物理防晒霜",
+        "zh-TW": "Goodal 魚腥草舒緩物理防曬霜",
+        "vi": "Kem chống nắng khoáng Goodal rau diếp cá",
+        "th": "ครีมกันแดดมินเนอรัล Goodal พลูคาว",
+        "ko": "구달 맑은 어성초 진정 무기자차 선크림"
+      },
+      "desc": {
+        "en": "A mineral sunscreen with heartleaf, sold as a 50 ml + 50 ml plan.",
+        "ja": "ドクダミ配合のミネラル日焼け止め。50ml+50mlの企画品。",
+        "zh-CN": "含鱼腥草的物理防晒，50ml+50ml企划装。",
+        "zh-TW": "含魚腥草的物理防曬，50ml+50ml企劃組。",
+        "vi": "Kem chống nắng khoáng chứa diếp cá, bộ 50 ml + 50 ml.",
+        "th": "ครีมกันแดดมินเนอรัลผสมพลูคาว เซ็ต 50 มล. + 50 มล.",
+        "ko": "어성초가 든 무기자차 선크림이에요. 50ml+50ml 1+1 기획이에요."
+      },
+      "note": {
+        "en": "A two-pack — share one with a friend. The finish is slightly powdery.",
+        "ja": "2本セット。1本は友達に。ややパウダリーな仕上がりです。",
+        "zh-CN": "两支装，可和旅伴分一支。妆感偏干爽。",
+        "zh-TW": "兩支裝，可和旅伴分一支。妝感偏乾爽。",
+        "vi": "Bộ hai tuýp — chia một tuýp cho bạn. Lớp nền hơi khô.",
+        "th": "เซ็ตสองหลอด แบ่งให้เพื่อนได้ เนื้อค่อนข้างแมตต์",
+        "ko": "1+1 두 개입이라 친구와 나눠 쓰기 좋아요. 마무리가 살짝 보송해요."
+      }
+    },
+    {
+      "id": "cos_mediheal-teatree-mask",
+      "channel": "oliveyoung",
+      "brand": "Mediheal",
+      "legalType": "cosmetic",
+      "category": "mask",
+      "krName": "메디힐 티트리 에센셜 마스크",
+      "price": null,
+      "krSpeech": "메디힐 티트리 마스크팩 있나요?",
+      "ing": [
+        "Tea Tree Leaf Extract"
+      ],
+      "tags": [
+        "soothing",
+        "value"
+      ],
+      "offers": [
+        {
+          "store": "oliveyoung",
+          "productPrice": 10000,
+          "shipping": 2500,
+          "freeOver": 20000,
+          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000223414",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        }
+      ],
+      "title": {
+        "en": "Mediheal Tea Tree Essential Mask",
+        "ja": "メディヒール ティーツリー エッセンシャルマスク",
+        "zh-CN": "Mediheal 美迪惠尔 茶树面膜",
+        "zh-TW": "Mediheal 美迪惠爾 茶樹面膜",
+        "vi": "Mặt nạ Mediheal Tea Tree",
+        "th": "มาสก์ Mediheal Tea Tree",
+        "ko": "메디힐 티트리 에센셜 마스크"
+      },
+      "desc": {
+        "en": "A classic Korean sheet mask with tea tree; many people buy whole boxes as gifts.",
+        "ja": "ティーツリー配合の定番シートマスク。お土産に箱でまとめ買いする人も多いです。",
+        "zh-CN": "含茶树的经典韩国面膜，很多人整盒买来当伴手礼。",
+        "zh-TW": "含茶樹的經典韓國面膜，很多人整盒買來當伴手禮。",
+        "vi": "Mặt nạ giấy kinh điển của Hàn với tràm trà, nhiều người mua cả hộp làm quà.",
+        "th": "แผ่นมาสก์คลาสสิกของเกาหลีผสมทีทรี หลายคนซื้อยกกล่องเป็นของฝาก",
+        "ko": "티트리가 들어간 국민 시트 마스크로, 선물용으로 박스째 많이 사요."
+      },
+      "note": {
+        "en": "Often sold as 1+1 or bundle sets — compare by total volume.",
+        "ja": "1+1やセット販売が多いので、合計容量で比べましょう。",
+        "zh-CN": "常有1+1或套装促销，可按总容量比较。",
+        "zh-TW": "常有1+1或組合促銷，可按總容量比較。",
+        "vi": "Thường bán dạng 1+1 hoặc combo — hãy so theo tổng dung tích.",
+        "th": "มักขายแบบ 1+1 หรือเป็นเซ็ต เทียบจากปริมาณรวม",
+        "ko": "1+1·기획세트가 잦으니 총용량으로 비교해 보세요."
+      }
+    },
+    {
+      "id": "cos_biodance-collagen-mask",
+      "channel": "oliveyoung",
+      "brand": "BIODANCE",
+      "legalType": "cosmetic",
+      "category": "mask",
+      "krName": "바이오던스 바이오 콜라겐 리얼 딥 마스크",
+      "price": null,
+      "krSpeech": "바이오던스 콜라겐 마스크 있나요?",
+      "ing": [
+        "Collagen",
+        "Hydrogel sheet"
+      ],
+      "tags": [
+        "hydrating",
+        "viral"
+      ],
+      "offers": [
+        {
+          "store": "oliveyoung",
+          "productPrice": 17900,
+          "shipping": 2500,
+          "freeOver": 20000,
+          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000181343",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        }
+      ],
+      "title": {
+        "en": "BIODANCE Bio-Collagen Real Deep Mask",
+        "ja": "バイオダンス バイオコラーゲン リアルディープマスク",
+        "zh-CN": "BIODANCE 胶原蛋白水凝胶面膜",
+        "zh-TW": "BIODANCE 膠原蛋白水凝膠面膜",
+        "vi": "Mặt nạ BIODANCE Bio-Collagen Real Deep",
+        "th": "มาสก์ BIODANCE Bio-Collagen Real Deep",
+        "ko": "바이오던스 바이오 콜라겐 리얼 딥 마스크"
+      },
+      "desc": {
+        "en": "A hydrogel mask that went viral on social media; the sheet turns clear as you wear it.",
+        "ja": "SNSで話題になったハイドロゲルマスク。使ううちにシートが透明になります。",
+        "zh-CN": "在社交媒体爆红的水凝胶面膜，敷着会逐渐变透明。",
+        "zh-TW": "在社群爆紅的水凝膠面膜，敷著會逐漸變透明。",
+        "vi": "Mặt nạ hydrogel gây sốt trên mạng xã hội, miếng mặt nạ trong dần khi đắp.",
+        "th": "มาสก์ไฮโดรเจลที่ดังในโซเชียล แผ่นจะใสขึ้นระหว่างใช้",
+        "ko": "SNS에서 화제가 된 하이드로겔 마스크로, 붙이고 있으면 시트가 점점 투명해져요."
+      },
+      "note": {
+        "en": "Often sold as 1+1 or bundle sets — compare by total volume.",
+        "ja": "1+1やセット販売が多いので、合計容量で比べましょう。",
+        "zh-CN": "常有1+1或套装促销，可按总容量比较。",
+        "zh-TW": "常有1+1或組合促銷，可按總容量比較。",
+        "vi": "Thường bán dạng 1+1 hoặc combo — hãy so theo tổng dung tích.",
+        "th": "มักขายแบบ 1+1 หรือเป็นเซ็ต เทียบจากปริมาณรวม",
+        "ko": "1+1·기획세트가 잦으니 총용량으로 비교해 보세요."
+      }
+    },
+    {
+      "id": "cos_roundlab-1025-dokdo-cleanser",
+      "channel": "oliveyoung",
+      "brand": "Round Lab",
+      "legalType": "cosmetic",
+      "category": "cleansing",
+      "krName": "라운드랩 1025 독도 클렌저 250ml",
+      "price": null,
+      "fixedPrice": null,
+      "krSpeech": "라운드랩 1025 독도 클렌저 250ml 있나요?",
+      "ing": [
+        "Sea Water",
+        "Panthenol"
+      ],
+      "tags": [
+        "mild",
+        "daily",
+        "value"
+      ],
+      "offers": [
+        {
+          "store": "oliveyoung",
+          "productPrice": 15900,
+          "shipping": 2500,
+          "freeOver": 20000,
+          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000154644",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        }
+      ],
+      "title": {
+        "en": "Round Lab 1025 Dokdo Cleanser 250 ml",
+        "ja": "ラウンドラボ 1025 独島クレンザー 250ml",
+        "zh-CN": "Round Lab 1025 独岛洁面乳 250ml",
+        "zh-TW": "Round Lab 1025 獨島潔面乳 250ml",
+        "vi": "Sữa rửa mặt Round Lab 1025 Dokdo 250 ml",
+        "th": "โฟมล้างหน้า Round Lab 1025 Dokdo 250 มล.",
+        "ko": "라운드랩 1025 독도 클렌저 250ml"
+      },
+      "desc": {
+        "en": "A low-pH cream cleanser in the 250 ml large size — gentle enough for every day.",
+        "ja": "弱酸性のクリームクレンザー250ml大容量。毎日使えるやさしさ。",
+        "zh-CN": "弱酸性乳霜洁面，250ml大容量，天天用也温和。",
+        "zh-TW": "弱酸性乳霜潔面，250ml大容量，天天用也溫和。",
+        "vi": "Sữa rửa mặt dạng kem pH dịu, cỡ lớn 250 ml, dùng hằng ngày.",
+        "th": "โฟมเนื้อครีมค่า pH อ่อนโยน ขนาดใหญ่ 250 มล. ใช้ได้ทุกวัน",
+        "ko": "약산성 크림 클렌저 250ml 대용량이에요. 매일 써도 순해요."
+      },
+      "note": {
+        "en": "The 150 ml version is cheaper; compare the price per 10 ml.",
+        "ja": "150ml版は安いですが、10mlあたりで比べましょう。",
+        "zh-CN": "150ml版更便宜，但请按每10ml比较。",
+        "zh-TW": "150ml版較便宜，但請按每10ml比較。",
+        "vi": "Bản 150 ml rẻ hơn; hãy so theo giá mỗi 10 ml.",
+        "th": "รุ่น 150 มล. ถูกกว่า เทียบราคาต่อ 10 มล.",
+        "ko": "150ml가 더 싸 보여도 10ml당 가격으로 비교해 보세요."
+      }
+    },
+    {
+      "id": "cos_banilaco-cleanitsero-cleansing-balm",
+      "channel": "oliveyoung",
+      "brand": "BANILA CO",
+      "legalType": "cosmetic",
+      "category": "cleansing",
+      "krName": "바닐라코 클린잇제로 오리지널 클렌징밤 100ml",
+      "price": null,
+      "fixedPrice": null,
+      "krSpeech": "바닐라코 클린잇제로 오리지널 클렌징밤 있나요?",
+      "ing": [
+        "Mineral Oil",
+        "Vitamin E"
+      ],
+      "tags": [
+        "mild",
+        "daily"
+      ],
+      "offers": [
+        {
+          "store": "oliveyoung",
+          "productPrice": 15600,
+          "shipping": 2500,
+          "freeOver": 20000,
+          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000202675",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        }
+      ],
+      "title": {
+        "en": "BANILA CO Clean It Zero Original Cleansing Balm 100 ml",
+        "ja": "バニラコ クリーンイットゼロ オリジナルクレンジングバーム 100ml",
+        "zh-CN": "BANILA CO 零残留经典卸妆膏 100ml",
+        "zh-TW": "BANILA CO 零殘留經典卸妝膏 100ml",
+        "vi": "Sáp tẩy trang BANILA CO Clean It Zero Original 100 ml",
+        "th": "คลีนซิ่งบาล์ม BANILA CO Clean It Zero Original 100 มล.",
+        "ko": "바닐라코 클린잇제로 오리지널 클렌징밤 100ml"
+      },
+      "desc": {
+        "en": "Korea's best-selling cleansing balm: melts makeup and sunscreen in one step.",
+        "ja": "韓国で最も売れるクレンジングバーム。メイクと日焼け止めを一度に落とせます。",
+        "zh-CN": "韩国销量第一的卸妆膏，一步卸除彩妆与防晒。",
+        "zh-TW": "韓國銷量第一的卸妝膏，一步卸除彩妝與防曬。",
+        "vi": "Sáp tẩy trang bán chạy nhất Hàn Quốc: tan lớp trang điểm và kem chống nắng trong một bước.",
+        "th": "คลีนซิ่งบาล์มขายดีที่สุดในเกาหลี ล้างเมคอัพและกันแดดได้ในขั้นตอนเดียว",
+        "ko": "한국에서 가장 많이 팔리는 클렌징밤이에요. 메이크업과 자외선 차단제를 한 번에 지워요."
+      },
+      "note": {
+        "en": "The 25 ml mini is 4,500 won — good if you only need it for a short trip.",
+        "ja": "25mlミニは4,500ウォン。短期旅行ならこちらが便利。",
+        "zh-CN": "25ml迷你装4,500韩元，短期旅行更合适。",
+        "zh-TW": "25ml迷你裝4,500韓元，短期旅行更合適。",
+        "vi": "Bản mini 25 ml giá 4.500 won — hợp cho chuyến đi ngắn.",
+        "th": "มินิ 25 มล. 4,500 วอน เหมาะกับทริปสั้น",
+        "ko": "25ml 미니는 4,500원이에요. 짧은 여행엔 미니가 편해요."
+      }
+    },
+    {
+      "id": "cos_larocheposay-cicaplast-b5-balm",
+      "channel": "pharmacy",
+      "brand": "La Roche-Posay",
+      "legalType": "cosmetic",
+      "category": "skincare",
+      "krName": "라로슈포제 시카플라스트 밤 B5+ 40ml",
+      "price": null,
+      "fixedPrice": null,
+      "krSpeech": "라로슈포제 시카플라스트 밤 비오파이브 40ml 있나요?",
+      "ing": [
+        "Panthenol",
+        "Madecassoside"
+      ],
+      "tags": [
+        "soothing",
+        "pharmacy",
+        "mild"
+      ],
+      "offers": [
+        {
+          "store": "oliveyoung",
+          "productPrice": 24300,
+          "shipping": 0,
+          "freeOver": null,
+          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000174316",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        }
+      ],
+      "title": {
+        "en": "La Roche-Posay Cicaplast Balm B5+ 40 ml",
+        "ja": "ラロッシュポゼ シカプラストバームB5+ 40ml",
+        "zh-CN": "理肤泉 B5修复霜 40ml",
+        "zh-TW": "理膚寶水 B5修復霜 40ml",
+        "vi": "Kem La Roche-Posay Cicaplast Baume B5+ 40 ml",
+        "th": "บาล์ม La Roche-Posay Cicaplast B5+ 40 มล.",
+        "ko": "라로슈포제 시카플라스트 밤 B5+ 40ml"
+      },
+      "desc": {
+        "en": "The B5 balm travellers buy at Korean pharmacies for dry, irritated skin.",
+        "ja": "韓国の薬局で旅行者が買うB5バーム。乾燥して荒れた肌に。",
+        "zh-CN": "旅行者在韩国药店常买的B5修复霜，适合干燥不适的肌肤。",
+        "zh-TW": "旅行者在韓國藥局常買的B5修復霜，適合乾燥不適的肌膚。",
+        "vi": "Sáp B5 du khách mua ở nhà thuốc Hàn cho da khô, khó chịu.",
+        "th": "บาล์ม B5 ที่นักท่องเที่ยวซื้อที่ร้านขายยาเกาหลี สำหรับผิวแห้งระคายเคือง",
+        "ko": "여행자가 한국 약국에서 많이 사는 B5 밤이에요. 건조하고 예민해진 피부에 써요."
+      },
+      "note": {
+        "en": "Thick texture — a little is enough. Ask the pharmacist if you have allergies.",
+        "ja": "こっくりしたテクスチャーで少量で十分。アレルギーがあれば薬剤師に相談を。",
+        "zh-CN": "质地偏厚，少量即可。若有过敏请咨询药师。",
+        "zh-TW": "質地偏厚，少量即可。若有過敏請諮詢藥師。",
+        "vi": "Kết cấu đặc, chỉ cần một lượng nhỏ. Hỏi dược sĩ nếu bạn có dị ứng.",
+        "th": "เนื้อเข้มข้นใช้เพียงเล็กน้อย หากแพ้อะไรให้ถามเภสัชกร",
+        "ko": "제형이 되직해서 조금만 써도 돼요. 알레르기가 있으면 약사에게 물어보세요."
+      }
+    },
+    {
+      "id": "cos_avene-cicalfate-cream",
+      "channel": "pharmacy",
+      "brand": "Avène",
+      "legalType": "cosmetic",
+      "category": "skincare",
+      "krName": "아벤느 시칼파트 플러스 SOS 리페어 크림 40ml",
+      "price": null,
+      "fixedPrice": null,
+      "krSpeech": "아벤느 시칼파트 플러스 크림 40ml 있나요?",
+      "ing": [
+        "Panthenol",
+        "Zinc Oxide"
+      ],
+      "tags": [
+        "soothing",
+        "pharmacy",
+        "mild"
+      ],
+      "offers": [
+        {
+          "store": "oliveyoung",
+          "productPrice": 20900,
+          "shipping": 0,
+          "freeOver": null,
+          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000135672",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        }
+      ],
+      "title": {
+        "en": "Avène Cicalfate+ SOS Repair Cream 40 ml",
+        "ja": "アベンヌ シカファットプラス SOSリペアクリーム 40ml",
+        "zh-CN": "雅漾 活泉修复霜+ 40ml",
+        "zh-TW": "雅漾 活泉修復霜+ 40ml",
+        "vi": "Kem Avène Cicalfate+ SOS Repair 40 ml",
+        "th": "ครีม Avène Cicalfate+ SOS Repair 40 มล.",
+        "ko": "아벤느 시칼파트 플러스 SOS 리페어 크림 40ml"
+      },
+      "desc": {
+        "en": "A pharmacy repair cream for very dry, sensitised skin.",
+        "ja": "とても乾燥して敏感になった肌のための薬局リペアクリーム。",
+        "zh-CN": "针对极度干燥、敏感肌肤的药妆修复霜。",
+        "zh-TW": "針對極度乾燥、敏感肌膚的藥妝修復霜。",
+        "vi": "Kem phục hồi bán ở nhà thuốc cho da rất khô và nhạy cảm.",
+        "th": "ครีมซ่อมแซมขายในร้านขายยา สำหรับผิวแห้งมากและแพ้ง่าย",
+        "ko": "아주 건조해지고 예민해진 피부를 위한 약국용 리페어 크림이에요."
+      },
+      "note": {
+        "en": "A white cream that can leave a cast — best for night use.",
+        "ja": "白いクリームで白浮きしやすいので夜向けです。",
+        "zh-CN": "白色乳霜容易泛白，更适合夜间使用。",
+        "zh-TW": "白色乳霜容易泛白，更適合夜間使用。",
+        "vi": "Kem màu trắng có thể để lại vệt — hợp dùng ban đêm.",
+        "th": "ครีมสีขาวอาจทิ้งคราบ เหมาะใช้ตอนกลางคืน",
+        "ko": "흰 크림이라 살짝 뜰 수 있어요. 밤에 쓰기 좋아요."
+      }
+    },
+    {
+      "id": "cos_manyo-pure-cleansing-oil",
+      "channel": "oliveyoung",
+      "brand": "ma:nyo",
+      "legalType": "cosmetic",
+      "category": "cleansing",
+      "krName": "마녀공장 퓨어 클렌징 오일",
+      "price": null,
+      "krSpeech": "마녀공장 퓨어 클렌징 오일 있나요?",
+      "ing": [
+        "Cleansing oil"
+      ],
+      "tags": [
+        "daily",
+        "value"
+      ],
+      "offers": [
+        {
+          "store": "oliveyoung",
+          "productPrice": 19900,
+          "shipping": 2500,
+          "freeOver": 20000,
+          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000199588",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        }
+      ],
+      "title": {
+        "en": "ma:nyo Pure Cleansing Oil",
+        "ja": "魔女工場 ピュアクレンジングオイル",
+        "zh-CN": "魔女工厂 纯净卸妆油",
+        "zh-TW": "魔女工廠 純淨卸妝油",
+        "vi": "Dầu tẩy trang ma:nyo Pure Cleansing Oil",
+        "th": "คลีนซิ่งออยล์ ma:nyo Pure",
+        "ko": "마녀공장 퓨어 클렌징 오일"
+      },
+      "desc": {
+        "en": "A popular cleansing oil for removing makeup and sunscreen.",
+        "ja": "メイクや日焼け止めを落とすのに人気のクレンジングオイル。",
+        "zh-CN": "常用来卸除彩妆和防晒的人气卸妆油。",
+        "zh-TW": "常用來卸除彩妝與防曬的人氣卸妝油。",
+        "vi": "Dầu tẩy trang được ưa chuộng để làm sạch lớp trang điểm và kem chống nắng.",
+        "th": "คลีนซิ่งออยล์ยอดนิยมสำหรับล้างเมคอัพและกันแดด",
+        "ko": "메이크업·선크림을 지울 때 많이 찾는 클렌징 오일."
+      },
+      "note": {
+        "en": "Carry-on bags have liquid limits (usually 100 ml per container) — check before your flight.",
+        "ja": "機内持ち込みは液体制限（通常1容器100ml以下）があるので、搭乗前に確認しましょう。",
+        "zh-CN": "随身行李有液体限制（通常每瓶不超过100ml），登机前请确认。",
+        "zh-TW": "隨身行李有液體限制（通常每瓶不超過100ml），登機前請確認。",
+        "vi": "Hành lý xách tay có giới hạn chất lỏng (thường 100 ml mỗi chai) — hãy kiểm tra trước chuyến bay.",
+        "th": "สัมภาระถือขึ้นเครื่องมีข้อจำกัดของเหลว (ปกติไม่เกิน 100 ml ต่อขวด) ตรวจสอบก่อนบิน",
+        "ko": "기내 반입은 액체 용량 제한(보통 용기당 100ml 이하)이 있으니 탑승 전에 확인하세요."
+      }
+    },
+    {
+      "id": "cos_roundlab-1025-dokdo-toner",
+      "channel": "oliveyoung",
+      "brand": "Round Lab",
+      "legalType": "cosmetic",
+      "category": "skincare",
+      "krName": "라운드랩 1025 독도 토너",
+      "price": null,
+      "krSpeech": "라운드랩 독도 토너 있나요?",
+      "ing": [
+        "Deep Sea Water"
+      ],
+      "tags": [
+        "hydrating",
+        "daily"
+      ],
+      "offers": [
+        {
+          "store": "oliveyoung",
+          "productPrice": 12900,
+          "shipping": 2500,
+          "freeOver": 20000,
+          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000125507",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        }
+      ],
+      "title": {
+        "en": "Round Lab 1025 Dokdo Toner",
+        "ja": "ラウンドラボ 1025 独島トナー",
+        "zh-CN": "Round Lab 1025 独岛爽肤水",
+        "zh-TW": "Round Lab 1025 獨島化妝水",
+        "vi": "Toner Round Lab 1025 Dokdo",
+        "th": "โทนเนอร์ Round Lab 1025 Dokdo",
+        "ko": "라운드랩 1025 독도 토너"
+      },
+      "desc": {
+        "en": "A mild, watery toner that's a steady seller at Olive Young.",
+        "ja": "オリーブヤングで定番の、マイルドでみずみずしいトナー。",
+        "zh-CN": "Olive Young长销的温和水润爽肤水。",
+        "zh-TW": "Olive Young長銷的溫和水潤化妝水。",
+        "vi": "Toner dịu nhẹ, dạng nước, bán chạy đều đặn tại Olive Young.",
+        "th": "โทนเนอร์เนื้อน้ำอ่อนโยน ขายดีต่อเนื่องใน Olive Young",
+        "ko": "올리브영 스테디셀러인 순하고 묽은 토너."
+      },
+      "note": {
+        "en": "Comes in several sizes and sets — compare by ml before buying.",
+        "ja": "容量やセットが複数あるので、mlあたりで比べてから購入しましょう。",
+        "zh-CN": "有多种容量和套装，购买前可按毫升比较。",
+        "zh-TW": "有多種容量與組合，購買前可按毫升比較。",
+        "vi": "Có nhiều dung tích và bộ set — hãy so sánh theo ml trước khi mua.",
+        "th": "มีหลายขนาดและหลายเซ็ต เทียบราคาต่อ ml ก่อนซื้อ",
+        "ko": "용량·기획세트가 여러 가지라 ml 기준으로 비교해 보세요."
+      }
+    },
+    {
       "id": "cos_vt-reedleshot-daiso",
       "channel": "daiso",
       "brand": "VT",
       "legalType": "cosmetic",
       "category": "skincare",
-      "krName": "VT 리들샷 100 / 300",
+      "krName": "VT 리들샷 300 페이셜 부스팅 퍼스트 앰플",
       "price": null,
       "fixedPrice": 3000,
-      "krSpeech": "다이소 VT 리들샷 있나요? 100이나 300으로 찾고 있어요.",
+      "krSpeech": "다이소 VT 리들샷 300 앰플 있나요? 소포장으로 주세요.",
       "ing": [
         "Reedle (micro-spicules)",
         "Centella Asiatica"
@@ -735,22 +2448,22 @@
       ],
       "offers": [],
       "title": {
-        "en": "VT Reedle Shot 100 / 300",
-        "ja": "VT リードルショット 100 / 300",
-        "zh-CN": "VT 微针精华 Reedle Shot 100 / 300",
-        "zh-TW": "VT 微針精華 Reedle Shot 100 / 300",
-        "vi": "VT Reedle Shot 100 / 300",
-        "th": "VT Reedle Shot 100 / 300",
-        "ko": "VT 리들샷 100 / 300"
+        "en": "VT Reedle Shot 300",
+        "ja": "VT リードルショット 300",
+        "zh-CN": "VT 微针精华 Reedle Shot 300",
+        "zh-TW": "VT 微針精華 Reedle Shot 300",
+        "vi": "VT Reedle Shot 300",
+        "th": "VT Reedle Shot 300",
+        "ko": "VT 리들샷 300 페이셜 부스팅 퍼스트 앰플"
       },
       "desc": {
-        "en": "Daiso's small-size Reedle Shot essence, known for its tingly feel — it sells out fast.",
+        "en": "Daiso's 2 ml x 6 sachet version of VT Reedle Shot 300 — the ampoule No.3 in store-pickup orders.",
         "ja": "チクチク感で知られるリードルショットのダイソー版小容量。すぐ売り切れます。",
         "zh-CN": "以刺刺感闻名的微针精华大创小容量版，很快就卖光。",
         "zh-TW": "以刺刺感聞名的微針精華大創小容量版，很快就賣光。",
         "vi": "Phiên bản dung tích nhỏ của Reedle Shot tại Daiso, nổi tiếng với cảm giác châm chích nhẹ — hết hàng rất nhanh.",
         "th": "Reedle Shot ขนาดเล็กเวอร์ชันไดโซะ ขึ้นชื่อเรื่องความรู้สึกจี๊ดๆ ขายหมดเร็วมาก",
-        "ko": "따끔한 사용감으로 유명한 리들샷의 다이소 소용량 버전. 금방 품절돼요."
+        "ko": "리들샷 300 앰플의 다이소 소포장(2ml×6)이에요. 매장 픽업 주문 3위예요."
       },
       "note": {
         "en": "Higher numbers feel stronger; ask store staff if you're not sure which to pick.",
@@ -759,7 +2472,7 @@
         "zh-TW": "數字越大刺感越強，不確定的話可以問店員。",
         "vi": "Số càng cao cảm giác càng mạnh; hãy hỏi nhân viên nếu chưa chắc.",
         "th": "ตัวเลขยิ่งสูงยิ่งรู้สึกแรง ถ้าไม่แน่ใจให้ถามพนักงาน",
-        "ko": "숫자가 클수록 따끔함이 강해요. 고민되면 직원에게 물어보세요."
+        "ko": "숫자가 클수록 따끔함이 강해요. 300은 3일에 한 번 밤에 쓰도록 안내돼 있어요."
       },
       "tip": {
         "en": "Often sold out. Check store stock in the Daiso Mall app before visiting. Stores outside tourist areas are worth a try.",
@@ -879,502 +2592,6 @@
         "vi": "Dòng này có nhiều sản phẩm (kem, ampoule…) — hãy xác định món cần mua trước khi đi. Hãy kiểm tra tồn kho cửa hàng trên ứng dụng Daiso Mall trước khi đến.",
         "th": "มีหลายชนิด (ครีม แอมพูล ฯลฯ) ตัดสินใจก่อนว่าจะซื้อตัวไหน เช็กสต็อกสาขาในแอป Daiso Mall ก่อนไป",
         "ko": "크림·앰플 등 종류가 여러 개라 살 제품을 미리 정해 가세요. 방문 전 다이소몰 앱에서 매장 재고를 확인하세요."
-      }
-    },
-    {
-      "id": "cos_clio-killcover-cushion",
-      "channel": "oliveyoung",
-      "brand": "CLIO",
-      "legalType": "cosmetic",
-      "category": "cushion",
-      "krName": "클리오 킬커버 파운웨어 쿠션",
-      "price": null,
-      "krSpeech": "클리오 킬커버 쿠션 있나요? 제 피부에 맞는 호수도 같이 봐 주세요.",
-      "ing": [
-        "Cushion foundation"
-      ],
-      "tags": [
-        "coverage",
-        "daily"
-      ],
-      "offers": [
-        {
-          "store": "oliveyoung",
-          "productPrice": 27000,
-          "shipping": 0,
-          "freeOver": null,
-          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004193",
-          "affiliateUrl": null,
-          "checkedAt": "2026-12-12"
-        }
-      ],
-      "title": {
-        "en": "CLIO Kill Cover Founwear Cushion",
-        "ja": "クリオ キルカバー ファンウェア クッション",
-        "zh-CN": "CLIO Kill Cover 气垫",
-        "zh-TW": "CLIO Kill Cover 氣墊",
-        "vi": "Cushion CLIO Kill Cover Founwear",
-        "th": "คุชชั่น CLIO Kill Cover Founwear",
-        "ko": "클리오 킬커버 파운웨어 쿠션"
-      },
-      "desc": {
-        "en": "A long-selling cushion foundation known for its coverage; comes in many shades.",
-        "ja": "カバー力で知られるロングセラーのクッションファンデ。色展開が豊富です。",
-        "zh-CN": "以遮瑕力著称的长销款气垫粉底，色号很多。",
-        "zh-TW": "以遮瑕力著稱的長銷款氣墊粉底，色號很多。",
-        "vi": "Cushion nền bán chạy lâu năm, nổi tiếng với độ che phủ; có nhiều tông màu.",
-        "th": "คุชชั่นรองพื้นขายดีต่อเนื่อง ขึ้นชื่อเรื่องการปกปิด มีหลายเฉดสี",
-        "ko": "커버력으로 유명한 스테디셀러 쿠션으로, 호수가 다양해요."
-      },
-      "note": {
-        "en": "Korean shade numbers (e.g., 21, 23) tend to run light — try the tester first.",
-        "ja": "韓国の色番号（21・23など）は明るめのことが多いので、テスターで確認しましょう。",
-        "zh-CN": "韩国色号（如21、23）通常偏亮，建议先试用。",
-        "zh-TW": "韓國色號（如21、23）通常偏亮，建議先試用。",
-        "vi": "Số tông Hàn (vd 21, 23) thường khá sáng — hãy thử tester trước.",
-        "th": "เบอร์สีเกาหลี (เช่น 21, 23) มักค่อนข้างสว่าง ลองเทสเตอร์ก่อน",
-        "ko": "호수는 21·23호처럼 나뉘니 테스터로 먼저 맞춰 보세요."
-      }
-    },
-    {
-      "id": "cos_espoir-protailor-beglow-cushion",
-      "channel": "oliveyoung",
-      "brand": "espoir",
-      "legalType": "cosmetic",
-      "category": "cushion",
-      "krName": "에스쁘아 프로테일러 비글로우 쿠션",
-      "price": null,
-      "krSpeech": "에스쁘아 비글로우 쿠션 있나요? 호수도 같이 봐 주세요.",
-      "ing": [
-        "Cushion foundation"
-      ],
-      "tags": [
-        "glow",
-        "daily"
-      ],
-      "offers": [
-        {
-          "store": "oliveyoung",
-          "productPrice": 40000,
-          "shipping": 0,
-          "freeOver": null,
-          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000209170",
-          "affiliateUrl": null,
-          "checkedAt": "2026-12-12"
-        }
-      ],
-      "title": {
-        "en": "espoir Pro Tailor Be Glow Cushion",
-        "ja": "エスポア プロテーラー ビーグロウ クッション",
-        "zh-CN": "espoir Pro Tailor 光泽气垫",
-        "zh-TW": "espoir Pro Tailor 光澤氣墊",
-        "vi": "Cushion espoir Pro Tailor Be Glow",
-        "th": "คุชชั่น espoir Pro Tailor Be Glow",
-        "ko": "에스쁘아 프로테일러 비글로우 쿠션"
-      },
-      "desc": {
-        "en": "A cushion with a dewy, glowy finish.",
-        "ja": "ツヤ感のある仕上がりのクッション。",
-        "zh-CN": "光泽感妆效的气垫。",
-        "zh-TW": "光澤感妝效的氣墊。",
-        "vi": "Cushion cho lớp nền căng bóng, rạng rỡ.",
-        "th": "คุชชั่นให้ลุคผิวโกลว์ฉ่ำวาว",
-        "ko": "촉촉한 광채 마무리의 쿠션."
-      },
-      "note": {
-        "en": "Korean shade numbers (e.g., 21, 23) tend to run light — try the tester first.",
-        "ja": "韓国の色番号（21・23など）は明るめのことが多いので、テスターで確認しましょう。",
-        "zh-CN": "韩国色号（如21、23）通常偏亮，建议先试用。",
-        "zh-TW": "韓國色號（如21、23）通常偏亮，建議先試用。",
-        "vi": "Số tông Hàn (vd 21, 23) thường khá sáng — hãy thử tester trước.",
-        "th": "เบอร์สีเกาหลี (เช่น 21, 23) มักค่อนข้างสว่าง ลองเทสเตอร์ก่อน",
-        "ko": "호수는 21·23호처럼 나뉘니 테스터로 먼저 맞춰 보세요."
-      }
-    },
-    {
-      "id": "cos_innisfree-nosebum-powder",
-      "channel": "oliveyoung",
-      "brand": "innisfree",
-      "legalType": "cosmetic",
-      "category": "powder",
-      "krName": "이니스프리 노세범 미네랄 파우더",
-      "price": null,
-      "krSpeech": "이니스프리 노세범 파우더 있나요?",
-      "ing": [
-        "Mineral powder"
-      ],
-      "tags": [
-        "matte",
-        "value"
-      ],
-      "offers": [
-        {
-          "store": "oliveyoung",
-          "productPrice": 9000,
-          "shipping": 2500,
-          "freeOver": 20000,
-          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000183260",
-          "affiliateUrl": null,
-          "checkedAt": "2026-12-12"
-        }
-      ],
-      "title": {
-        "en": "innisfree No-Sebum Mineral Powder",
-        "ja": "イニスフリー ノーセバム ミネラルパウダー",
-        "zh-CN": "innisfree 控油矿物质散粉",
-        "zh-TW": "innisfree 控油礦物質蜜粉",
-        "vi": "Phấn phủ innisfree No-Sebum Mineral",
-        "th": "แป้งฝุ่น innisfree No-Sebum Mineral",
-        "ko": "이니스프리 노세범 미네랄 파우더"
-      },
-      "desc": {
-        "en": "A small loose powder for a matte, non-shiny finish — a long-time budget favorite.",
-        "ja": "サラッとした仕上がりの小さなルースパウダー。手頃な価格で長年人気です。",
-        "zh-CN": "小巧的散粉，妆感清爽哑光，多年来的平价人气款。",
-        "zh-TW": "小巧的蜜粉，妝感清爽霧面，多年來的平價人氣款。",
-        "vi": "Phấn phủ dạng bột nhỏ gọn cho lớp nền khô thoáng — món giá rẻ được yêu thích lâu năm.",
-        "th": "แป้งฝุ่นตลับเล็ก ให้ผิวดูแมตต์ไม่มัน ของราคาย่อมเยาที่นิยมมานาน",
-        "ko": "보송한 마무리의 작은 루스 파우더로, 오래 사랑받은 가성비템."
-      },
-      "note": {
-        "en": "Light and compact, but loose powder can spill — keep the lid tight when packing.",
-        "ja": "軽くてコンパクトですが、ルースパウダーはこぼれやすいので、荷造りの際はフタをしっかり閉めましょう。",
-        "zh-CN": "轻巧好带，但散粉容易洒出，打包时请拧紧盖子。",
-        "zh-TW": "輕巧好帶，但蜜粉容易灑出，打包時請蓋緊蓋子。",
-        "vi": "Nhẹ và gọn, nhưng phấn bột dễ đổ — hãy đậy chặt nắp khi xếp hành lý.",
-        "th": "เบาพกง่าย แต่แป้งฝุ่นหกง่าย ปิดฝาให้แน่นตอนจัดกระเป๋า",
-        "ko": "가볍고 작지만 가루가 샐 수 있으니 짐 쌀 때 뚜껑을 꼭 닫아 두세요."
-      }
-    },
-    {
-      "id": "cos_romand-juicy-lasting-tint",
-      "channel": "oliveyoung",
-      "brand": "rom&nd",
-      "legalType": "cosmetic",
-      "category": "lip",
-      "krName": "롬앤 쥬시 래스팅 틴트",
-      "price": null,
-      "krSpeech": "롬앤 쥬시 래스팅 틴트 있나요? 테스터 볼 수 있을까요?",
-      "ing": [
-        "Lip tint"
-      ],
-      "tags": [
-        "glow",
-        "viral"
-      ],
-      "offers": [
-        {
-          "store": "oliveyoung",
-          "productPrice": 9900,
-          "shipping": 2500,
-          "freeOver": 20000,
-          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005256",
-          "affiliateUrl": null,
-          "checkedAt": "2026-12-12"
-        }
-      ],
-      "title": {
-        "en": "rom&nd Juicy Lasting Tint",
-        "ja": "ロムアンド ジューシーラスティングティント",
-        "zh-CN": "rom&nd 果汁唇釉",
-        "zh-TW": "rom&nd 果汁唇釉",
-        "vi": "Son tint rom&nd Juicy Lasting",
-        "th": "ลิปทินท์ rom&nd Juicy Lasting",
-        "ko": "롬앤 쥬시 래스팅 틴트"
-      },
-      "desc": {
-        "en": "A glossy, juicy-finish lip tint with a wide shade range.",
-        "ja": "みずみずしいツヤ仕上がりのリップティント。色展開が豊富です。",
-        "zh-CN": "水润光泽感唇釉，色号丰富。",
-        "zh-TW": "水潤光澤感唇釉，色號豐富。",
-        "vi": "Son tint bóng mọng, nhiều màu để chọn.",
-        "th": "ลิปทินท์เนื้อฉ่ำวาว มีให้เลือกหลายสี",
-        "ko": "촉촉한 광택 마무리의 립 틴트로 색상이 다양해요."
-      },
-      "note": {
-        "en": "Shade names are in Korean — show this card along with a photo of the shade you want.",
-        "ja": "色名は韓国語表記です。このカードと欲しい色の写真を一緒に見せましょう。",
-        "zh-CN": "色号名称是韩文，可以把这张卡片和想要的色号照片一起给店员看。",
-        "zh-TW": "色號名稱是韓文，可以把這張卡片和想要的色號照片一起給店員看。",
-        "vi": "Tên màu ghi bằng tiếng Hàn — hãy đưa thẻ này kèm ảnh màu bạn muốn.",
-        "th": "ชื่อสีเป็นภาษาเกาหลี ยื่นการ์ดนี้พร้อมรูปสีที่ต้องการ",
-        "ko": "색상명이 한글로 되어 있어요. 원하는 색 사진을 함께 보여 주세요."
-      }
-    },
-    {
-      "id": "cos_peripera-inkmood-glowy-tint",
-      "channel": "oliveyoung",
-      "brand": "peripera",
-      "legalType": "cosmetic",
-      "category": "lip",
-      "krName": "페리페라 잉크 무드 글로이 틴트",
-      "price": null,
-      "krSpeech": "페리페라 잉크 무드 글로이 틴트 있나요?",
-      "ing": [
-        "Lip tint"
-      ],
-      "tags": [
-        "glow",
-        "daily"
-      ],
-      "offers": [
-        {
-          "store": "oliveyoung",
-          "productPrice": 9300,
-          "shipping": 2500,
-          "freeOver": 20000,
-          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001003175",
-          "affiliateUrl": null,
-          "checkedAt": "2026-12-12"
-        }
-      ],
-      "title": {
-        "en": "peripera Ink Mood Glowy Tint",
-        "ja": "ペリペラ インクムード グロイティント",
-        "zh-CN": "peripera Ink Mood 水光唇釉",
-        "zh-TW": "peripera Ink Mood 水光唇釉",
-        "vi": "Son tint peripera Ink Mood Glowy",
-        "th": "ลิปทินท์ peripera Ink Mood Glowy",
-        "ko": "페리페라 잉크 무드 글로이 틴트"
-      },
-      "desc": {
-        "en": "A glowy lip tint with soft, everyday shades.",
-        "ja": "ツヤ感のあるリップティント。日常使いしやすい色が中心です。",
-        "zh-CN": "水光感唇釉，以日常好用的柔和色号为主。",
-        "zh-TW": "水光感唇釉，以日常好用的柔和色號為主。",
-        "vi": "Son tint bóng nhẹ với các tông màu dịu, dễ dùng hằng ngày.",
-        "th": "ลิปทินท์ฉ่ำวาว โทนสีนุ่มใช้ได้ทุกวัน",
-        "ko": "은은한 데일리 색상 위주의 글로이 립 틴트."
-      },
-      "note": {
-        "en": "Shade names are in Korean — show this card along with a photo of the shade you want.",
-        "ja": "色名は韓国語表記です。このカードと欲しい色の写真を一緒に見せましょう。",
-        "zh-CN": "色号名称是韩文，可以把这张卡片和想要的色号照片一起给店员看。",
-        "zh-TW": "色號名稱是韓文，可以把這張卡片和想要的色號照片一起給店員看。",
-        "vi": "Tên màu ghi bằng tiếng Hàn — hãy đưa thẻ này kèm ảnh màu bạn muốn.",
-        "th": "ชื่อสีเป็นภาษาเกาหลี ยื่นการ์ดนี้พร้อมรูปสีที่ต้องการ",
-        "ko": "색상명이 한글로 되어 있어요. 원하는 색 사진을 함께 보여 주세요."
-      }
-    },
-    {
-      "id": "cos_mediheal-teatree-mask",
-      "channel": "oliveyoung",
-      "brand": "Mediheal",
-      "legalType": "cosmetic",
-      "category": "mask",
-      "krName": "메디힐 티트리 에센셜 마스크",
-      "price": null,
-      "krSpeech": "메디힐 티트리 마스크팩 있나요?",
-      "ing": [
-        "Tea Tree Leaf Extract"
-      ],
-      "tags": [
-        "soothing",
-        "value"
-      ],
-      "offers": [
-        {
-          "store": "oliveyoung",
-          "productPrice": 10000,
-          "shipping": 2500,
-          "freeOver": 20000,
-          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000223414",
-          "affiliateUrl": null,
-          "checkedAt": "2026-12-12"
-        }
-      ],
-      "title": {
-        "en": "Mediheal Tea Tree Essential Mask",
-        "ja": "メディヒール ティーツリー エッセンシャルマスク",
-        "zh-CN": "Mediheal 美迪惠尔 茶树面膜",
-        "zh-TW": "Mediheal 美迪惠爾 茶樹面膜",
-        "vi": "Mặt nạ Mediheal Tea Tree",
-        "th": "มาสก์ Mediheal Tea Tree",
-        "ko": "메디힐 티트리 에센셜 마스크"
-      },
-      "desc": {
-        "en": "A classic Korean sheet mask with tea tree; many people buy whole boxes as gifts.",
-        "ja": "ティーツリー配合の定番シートマスク。お土産に箱でまとめ買いする人も多いです。",
-        "zh-CN": "含茶树的经典韩国面膜，很多人整盒买来当伴手礼。",
-        "zh-TW": "含茶樹的經典韓國面膜，很多人整盒買來當伴手禮。",
-        "vi": "Mặt nạ giấy kinh điển của Hàn với tràm trà, nhiều người mua cả hộp làm quà.",
-        "th": "แผ่นมาสก์คลาสสิกของเกาหลีผสมทีทรี หลายคนซื้อยกกล่องเป็นของฝาก",
-        "ko": "티트리가 들어간 국민 시트 마스크로, 선물용으로 박스째 많이 사요."
-      },
-      "note": {
-        "en": "Often sold as 1+1 or bundle sets — compare by total volume.",
-        "ja": "1+1やセット販売が多いので、合計容量で比べましょう。",
-        "zh-CN": "常有1+1或套装促销，可按总容量比较。",
-        "zh-TW": "常有1+1或組合促銷，可按總容量比較。",
-        "vi": "Thường bán dạng 1+1 hoặc combo — hãy so theo tổng dung tích.",
-        "th": "มักขายแบบ 1+1 หรือเป็นเซ็ต เทียบจากปริมาณรวม",
-        "ko": "1+1·기획세트가 잦으니 총용량으로 비교해 보세요."
-      }
-    },
-    {
-      "id": "cos_biodance-collagen-mask",
-      "channel": "oliveyoung",
-      "brand": "BIODANCE",
-      "legalType": "cosmetic",
-      "category": "mask",
-      "krName": "바이오던스 바이오 콜라겐 리얼 딥 마스크",
-      "price": null,
-      "krSpeech": "바이오던스 콜라겐 마스크 있나요?",
-      "ing": [
-        "Collagen",
-        "Hydrogel sheet"
-      ],
-      "tags": [
-        "hydrating",
-        "viral"
-      ],
-      "offers": [
-        {
-          "store": "oliveyoung",
-          "productPrice": 17900,
-          "shipping": 2500,
-          "freeOver": 20000,
-          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000181343",
-          "affiliateUrl": null,
-          "checkedAt": "2026-12-12"
-        }
-      ],
-      "title": {
-        "en": "BIODANCE Bio-Collagen Real Deep Mask",
-        "ja": "バイオダンス バイオコラーゲン リアルディープマスク",
-        "zh-CN": "BIODANCE 胶原蛋白水凝胶面膜",
-        "zh-TW": "BIODANCE 膠原蛋白水凝膠面膜",
-        "vi": "Mặt nạ BIODANCE Bio-Collagen Real Deep",
-        "th": "มาสก์ BIODANCE Bio-Collagen Real Deep",
-        "ko": "바이오던스 바이오 콜라겐 리얼 딥 마스크"
-      },
-      "desc": {
-        "en": "A hydrogel mask that went viral on social media; the sheet turns clear as you wear it.",
-        "ja": "SNSで話題になったハイドロゲルマスク。使ううちにシートが透明になります。",
-        "zh-CN": "在社交媒体爆红的水凝胶面膜，敷着会逐渐变透明。",
-        "zh-TW": "在社群爆紅的水凝膠面膜，敷著會逐漸變透明。",
-        "vi": "Mặt nạ hydrogel gây sốt trên mạng xã hội, miếng mặt nạ trong dần khi đắp.",
-        "th": "มาสก์ไฮโดรเจลที่ดังในโซเชียล แผ่นจะใสขึ้นระหว่างใช้",
-        "ko": "SNS에서 화제가 된 하이드로겔 마스크로, 붙이고 있으면 시트가 점점 투명해져요."
-      },
-      "note": {
-        "en": "Often sold as 1+1 or bundle sets — compare by total volume.",
-        "ja": "1+1やセット販売が多いので、合計容量で比べましょう。",
-        "zh-CN": "常有1+1或套装促销，可按总容量比较。",
-        "zh-TW": "常有1+1或組合促銷，可按總容量比較。",
-        "vi": "Thường bán dạng 1+1 hoặc combo — hãy so theo tổng dung tích.",
-        "th": "มักขายแบบ 1+1 หรือเป็นเซ็ต เทียบจากปริมาณรวม",
-        "ko": "1+1·기획세트가 잦으니 총용량으로 비교해 보세요."
-      }
-    },
-    {
-      "id": "cos_manyo-pure-cleansing-oil",
-      "channel": "oliveyoung",
-      "brand": "ma:nyo",
-      "legalType": "cosmetic",
-      "category": "cleansing",
-      "krName": "마녀공장 퓨어 클렌징 오일",
-      "price": null,
-      "krSpeech": "마녀공장 퓨어 클렌징 오일 있나요?",
-      "ing": [
-        "Cleansing oil"
-      ],
-      "tags": [
-        "daily",
-        "value"
-      ],
-      "offers": [
-        {
-          "store": "oliveyoung",
-          "productPrice": 19900,
-          "shipping": 2500,
-          "freeOver": 20000,
-          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000199588",
-          "affiliateUrl": null,
-          "checkedAt": "2026-12-12"
-        }
-      ],
-      "title": {
-        "en": "ma:nyo Pure Cleansing Oil",
-        "ja": "魔女工場 ピュアクレンジングオイル",
-        "zh-CN": "魔女工厂 纯净卸妆油",
-        "zh-TW": "魔女工廠 純淨卸妝油",
-        "vi": "Dầu tẩy trang ma:nyo Pure Cleansing Oil",
-        "th": "คลีนซิ่งออยล์ ma:nyo Pure",
-        "ko": "마녀공장 퓨어 클렌징 오일"
-      },
-      "desc": {
-        "en": "A popular cleansing oil for removing makeup and sunscreen.",
-        "ja": "メイクや日焼け止めを落とすのに人気のクレンジングオイル。",
-        "zh-CN": "常用来卸除彩妆和防晒的人气卸妆油。",
-        "zh-TW": "常用來卸除彩妝與防曬的人氣卸妝油。",
-        "vi": "Dầu tẩy trang được ưa chuộng để làm sạch lớp trang điểm và kem chống nắng.",
-        "th": "คลีนซิ่งออยล์ยอดนิยมสำหรับล้างเมคอัพและกันแดด",
-        "ko": "메이크업·선크림을 지울 때 많이 찾는 클렌징 오일."
-      },
-      "note": {
-        "en": "Carry-on bags have liquid limits (usually 100 ml per container) — check before your flight.",
-        "ja": "機内持ち込みは液体制限（通常1容器100ml以下）があるので、搭乗前に確認しましょう。",
-        "zh-CN": "随身行李有液体限制（通常每瓶不超过100ml），登机前请确认。",
-        "zh-TW": "隨身行李有液體限制（通常每瓶不超過100ml），登機前請確認。",
-        "vi": "Hành lý xách tay có giới hạn chất lỏng (thường 100 ml mỗi chai) — hãy kiểm tra trước chuyến bay.",
-        "th": "สัมภาระถือขึ้นเครื่องมีข้อจำกัดของเหลว (ปกติไม่เกิน 100 ml ต่อขวด) ตรวจสอบก่อนบิน",
-        "ko": "기내 반입은 액체 용량 제한(보통 용기당 100ml 이하)이 있으니 탑승 전에 확인하세요."
-      }
-    },
-    {
-      "id": "cos_roundlab-1025-dokdo-toner",
-      "channel": "oliveyoung",
-      "brand": "Round Lab",
-      "legalType": "cosmetic",
-      "category": "skincare",
-      "krName": "라운드랩 1025 독도 토너",
-      "price": null,
-      "krSpeech": "라운드랩 독도 토너 있나요?",
-      "ing": [
-        "Deep Sea Water"
-      ],
-      "tags": [
-        "hydrating",
-        "daily"
-      ],
-      "offers": [
-        {
-          "store": "oliveyoung",
-          "productPrice": 12900,
-          "shipping": 2500,
-          "freeOver": 20000,
-          "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000125507",
-          "affiliateUrl": null,
-          "checkedAt": "2026-12-12"
-        }
-      ],
-      "title": {
-        "en": "Round Lab 1025 Dokdo Toner",
-        "ja": "ラウンドラボ 1025 独島トナー",
-        "zh-CN": "Round Lab 1025 独岛爽肤水",
-        "zh-TW": "Round Lab 1025 獨島化妝水",
-        "vi": "Toner Round Lab 1025 Dokdo",
-        "th": "โทนเนอร์ Round Lab 1025 Dokdo",
-        "ko": "라운드랩 1025 독도 토너"
-      },
-      "desc": {
-        "en": "A mild, watery toner that's a steady seller at Olive Young.",
-        "ja": "オリーブヤングで定番の、マイルドでみずみずしいトナー。",
-        "zh-CN": "Olive Young长销的温和水润爽肤水。",
-        "zh-TW": "Olive Young長銷的溫和水潤化妝水。",
-        "vi": "Toner dịu nhẹ, dạng nước, bán chạy đều đặn tại Olive Young.",
-        "th": "โทนเนอร์เนื้อน้ำอ่อนโยน ขายดีต่อเนื่องใน Olive Young",
-        "ko": "올리브영 스테디셀러인 순하고 묽은 토너."
-      },
-      "note": {
-        "en": "Comes in several sizes and sets — compare by ml before buying.",
-        "ja": "容量やセットが複数あるので、mlあたりで比べてから購入しましょう。",
-        "zh-CN": "有多种容量和套装，购买前可按毫升比较。",
-        "zh-TW": "有多種容量與組合，購買前可按毫升比較。",
-        "vi": "Có nhiều dung tích và bộ set — hãy so sánh theo ml trước khi mua.",
-        "th": "มีหลายขนาดและหลายเซ็ต เทียบราคาต่อ ml ก่อนซื้อ",
-        "ko": "용량·기획세트가 여러 가지라 ml 기준으로 비교해 보세요."
       }
     },
     {

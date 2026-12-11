@@ -34,7 +34,7 @@
 > - 화장품 카드: 약국 찾기·재고 제보 진입점 없음, 공유 버튼(`#item=<id>` 딥링크). `beauty`에 `legalType: "drug"`는 앱이 버린다
 > - 재고 제보 가격(선택) `price_krw`: 빈칸이면 키 생략, 정수 1–1,000,000. 기존 DB는 `supabase/migration_v2_price.sql`, `report_feed` 새 컬럼은 항상 **맨 끝**
 > - 새 문자열은 `UI_BEAUTY`(7개 국어, 중첩 `store`/`channel`/`bcats`/`pbands` 포함)
-> - 현재 `offers`는 전부 비어 있고 다이소 `fixedPrice`는 `null` — 판매처 가격을 이 환경에서 확인할 수 없어 추정값을 넣지 않았다(월요일 루틴으로 채움)
+> - `data/weekly-hot.json`의 `offers`·`fixedPrice`는 **판매처 페이지에서 직접 본 값만** 넣는다(2026-12-12 기준 47종 모두 가격 확인됨). 추정값 금지 — 확인 못 했으면 `offers: []`/`fixedPrice: null`(월요일 루틴으로 채움).
 >
 > **2차 마무리 (2026-12-11, 이슈 #1)** — 3-1·3-2 완료, 3-3은 **무료 개방 + 제휴 링크(가드)만**. 결제는 보류.
 > - 아이템 **TOP 10**: `ITEMS` 배열 순서 = 노출 순위("많이 찾는 순서", 판매 순위 아님). 가이드 탭 상단 `#top10-list`

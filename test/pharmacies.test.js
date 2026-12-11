@@ -137,3 +137,111 @@ test("config exposes only public keys", () => {
   assert.deepEqual(Object.keys(res.body).sort(), ["kakaoJsKey", "ok", "supabaseAnonKey", "supabaseUrl"]);
   delete process.env.ANTHROPIC_API_KEY; delete process.env.KAKAO_REST_KEY;
 });
+
+// ---- 전국 검색(q) : 지역·역·동네 이름 → 좌표 → 주변 매장 ----
+import { geocode, parseSearchTerm, RADII, MAX_QUERY_LEN } from "../lib/pharmacies.js";
+
+const kwDoc = (name, y, x, extra = {}) => ({ place_name: name, y: String(y), x: String(x), road_address_name: "부산 부산진구 서면로 1", address_name: "부산 부산진구 부전동", ...extra });
+
+test("parseQuery accepts 500m/1km/2km/3km and rejects anything outside", () => {
+  assert.deepEqual([...RADII], [500, 1000, 2000, 3000]);
+  for (const r of RADII) assert.equal(parseQuery({ lat: "37.5", lng: "127", radius: String(r) }).radius, r);
+  assert.equal(parseQuery({ lat: "37.5", lng: "127", radius: "5000" }), null);
+  assert.equal(parseQuery({ lat: "37.5", lng: "127" }).radius, 1000, "default radius");
+});
+
+test("parseSearchTerm trims spaces, keeps Korean/English, and bounds the length", () => {
+  assert.equal(parseSearchTerm("  부산   서면 "), "부산 서면");
+  assert.equal(parseSearchTerm("오산"), "오산");
+  assert.equal(parseSearchTerm(""), null);
+  assert.equal(parseSearchTerm("   "), null);
+  assert.equal(parseSearchTerm(undefined), null);
+  assert.equal(parseSearchTerm("가".repeat(MAX_QUERY_LEN + 1)), null);
+});
+
+test("geocode uses keyword search first and returns the coordinates of the first usable place", async () => {
+  const urls = [];
+  const fetchImpl = async (url) => {
+    urls.push(url);
+    assert.match(url, /\/(keyword|address)\.json/);
+    return { ok: true, json: async () => ({ documents: [kwDoc("서면역", 35.1579, 129.0594)], meta: { is_end: true } }) };
+  };
+  const c = await geocode("부산 서면", { key: "test-key", fetchImpl });
+  assert.match(urls[0], /\/search\/keyword\.json\?query=/);
+  assert.match(decodeURIComponent(urls[0]), /query=부산 서면/);
+  assert.equal(urls.length, 1, "keyword hit does not fall back to address search");
+  assert.deepEqual({ lat: c.lat, lng: c.lng, name: c.name, source: c.source }, { lat: 35.1579, lng: 129.0594, name: "서면역", source: "keyword" });
+});
+
+test("geocode falls back to the address search when the keyword search finds nothing", async () => {
+  const urls = [];
+  const fetchImpl = async (url) => {
+    urls.push(url);
+    const body = /\/keyword\.json/.test(url)
+      ? { documents: [], meta: { is_end: true } }
+      : { documents: [{ address_name: "경기 오산시 오산동", road_address_name: "경기 오산시 오산로 1", y: "37.1498", x: "127.0695" }] };
+    return { ok: true, json: async () => body };
+  };
+  const c = await geocode("오산", { key: "test-key", fetchImpl });
+  assert.equal(urls.length, 2);
+  assert.match(urls[1], /\/search\/address\.json\?query=/);
+  assert.equal(c.source, "address");
+  assert.equal(c.lat, 37.1498);
+  assert.equal(c.lng, 127.0695);
+});
+
+test("geocode returns null when neither search knows the place, and rejects without a key", async () => {
+  const fetchImpl = async () => ({ ok: true, json: async () => ({ documents: [] }) });
+  assert.equal(await geocode("없는동네", { key: "k", fetchImpl }), null);
+  await assert.rejects(geocode("부산", { key: "", fetchImpl }), (e) => e.code === "not_configured");
+  await assert.rejects(geocode("   ", { key: "k", fetchImpl }), (e) => e.code === "bad_request");
+});
+
+test("handler: q search returns the resolved center together with the places of that type", async () => {
+  const urls = [];
+  const fetchImpl = async (url) => {
+    urls.push(url);
+    if (/\/keyword\.json\?query=%EB%B6%80%EC%82%B0|\/keyword\.json\?query=부산/.test(decodeURIComponent(url))) {
+      return { ok: true, json: async () => ({ documents: [kwDoc("서면역", 35.1579, 129.0594)], meta: { is_end: true } }) };
+    }
+    const brand = decodeURIComponent(url).includes("query=다이소") ? "다이소" : "올리브영";
+    return { ok: true, json: async () => ({ documents: [{ ...doc(1), place_name: `${brand} 서면점` }], meta: { is_end: true } }) };
+  };
+  const res = mockRes();
+  await makeHandler({ key: "k", fetchImpl })({ method: "GET", query: { q: "부산 서면", radius: "3000", type: "daiso" } }, res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.ok, true);
+  assert.equal(res.body.type, "daiso");
+  assert.deepEqual({ lat: res.body.center.lat, lng: res.body.center.lng, name: res.body.center.name }, { lat: 35.1579, lng: 129.0594, name: "서면역" });
+  assert.equal(res.body.places.length, 1);
+  assert.deepEqual(res.body.places, res.body.pharmacies);
+  const listed = urls.map(u => decodeURIComponent(u));
+  assert.ok(listed.some(u => /keyword\.json\?query=부산 서면/.test(u)), "geocode keyword call");
+  assert.ok(listed.some(u => /keyword\.json\?query=다이소/.test(u) && /radius=3000/.test(u)), "3km radius is passed to the place search");
+});
+
+test("handler: unknown area is 404, bad q/radius/type is 400, upstream failure is 502", async () => {
+  let res = mockRes();
+  await makeHandler({ key: "k", fetchImpl: async () => ({ ok: true, json: async () => ({ documents: [] }) }) })({ method: "GET", query: { q: "없는동네" } }, res);
+  assert.equal(res.statusCode, 404);
+  for (const query of [{ q: "" }, { q: "   " }, { q: "부산", radius: "5000" }, { q: "부산", type: "cvs" }]) {
+    res = mockRes();
+    await makeHandler({ key: "k", fetchImpl: async () => ({ ok: true, json: async () => ({ documents: [] }) }) })({ method: "GET", query }, res);
+    assert.equal(res.statusCode, 400, JSON.stringify(query));
+  }
+  res = mockRes();
+  await makeHandler({ key: "k", fetchImpl: async () => ({ ok: false, status: 401 }) })({ method: "GET", query: { q: "부산 서면" } }, res);
+  assert.equal(res.statusCode, 502);
+  res = mockRes();
+  await makeHandler({ key: "" })({ method: "GET", query: { q: "부산 서면" } }, res);
+  assert.equal(res.statusCode, 503);
+});
+
+test("handler mock mode answers a q search without a key (local dev)", async () => {
+  const res = mockRes();
+  await makeHandler({ key: "", mock: true })({ method: "GET", query: { q: "오산", radius: "3000", type: "daiso" } }, res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.center.lat, 37.5636);
+  assert.ok(res.body.places.length >= 2, "mock daiso within 3 km");
+  assert.ok(res.body.places.every(p => p.type === "daiso"));
+});

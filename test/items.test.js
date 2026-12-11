@@ -30,7 +30,7 @@ function matchBracket(src) {
 
 const ITEMS = extract("ITEMS");
 const UI = extract("UI");
-const EXTRA = ["UI_SCAN", "UI_MAP", "UI_V2", "UI_BEAUTY"].map(extract);
+const EXTRA = ["UI_SCAN", "UI_MAP", "UI_V2", "UI_BEAUTY", "UI_MAP_TYPES", "UI_MAP_NATIONAL"].map(extract);
 
 const TOP10 = ["rejuvenex", "noscarna", "acnon", "melatoning", "easyderm", "cold", "eyedrop", "coolpatch", "madecassol", "oypatch"];
 const DRUG = ["acnon", "melatoning", "cold", "eyedrop", "madecassol"]; // 이슈 #1에서 "의약품 → 링크 금지"로 확정된 것
@@ -84,4 +84,37 @@ test("all UI strings exist in all 7 languages", () => {
     for (const k of keys) assert.ok(merged[k] !== undefined && merged[k] !== "", `${l}.${k}`);
     assert.equal(Object.keys(merged.cats).sort().join(), "acne,all,care,skin", `${l}.cats`);
   }
+});
+
+test("national map search: 7-language labels, hot-place chips and 3 km radius", () => {
+  const N = extract("UI_MAP_NATIONAL");
+  for (const l of LANG_CODES) {
+    const d = N[l];
+    for (const k of ["searchPh", "searchBtn", "searching", "searchNotFound", "searchFail", "searchHint", "myLocation", "directions"]) {
+      assert.ok(typeof d[k] === "string" && d[k].trim(), `${l}.${k}`);
+    }
+    assert.match(d.centerFmt, /\{place\}/, `${l}.centerFmt`);
+    assert.match(d.centerFmt, /\{radius\}/, `${l}.centerFmt`);
+    assert.match(d.centerFmt, /\{type\}/, `${l}.centerFmt`);
+    assert.match(d.centerFmt, /\{n\}/, `${l}.centerFmt`);
+    assert.equal(d.hotPlaces.length, 6, `${l}.hotPlaces`);
+    assert.ok(d.hotPlaces.every(x => typeof x === "string" && x.trim()), `${l}.hotPlaces entries`);
+    assert.ok(!/최저가 보장|실시간/.test(JSON.stringify(d)), `${l} banned wording`);
+  }
+  // 핫플 칩 좌표는 지도 코드와 1:1
+  assert.match(script, /id: "busan-seomyeon", lat: 35\.1579, lng: 129\.0594/);
+  assert.match(html, /id="map-search-input"/);
+  assert.match(html, /id="map-search-form"/);
+  assert.match(html, /id="map-hot"/);
+  assert.match(html, /id="map-center-line"/);
+});
+
+test("national map UI: 3 km radius chip, area line, brand badges and a directions link", () => {
+  assert.match(script, /\[500, 1000, 2000, 3000\]/, "radius chips include 3 km");
+  assert.match(script, /\/api\/pharmacies\?q=\$\{encodeURIComponent\(q\)\}&radius=\$\{mapState\.radius\}&type=/);
+  assert.match(script, /function searchPlace\(/);
+  assert.match(script, /function renderMapCenter\(/);
+  assert.match(script, /type-badge \$\{esc\(p\.type\)\}/);
+  assert.match(script, /map\.kakao\.com\/link\/to\//);
+  assert.match(script, /showSeg\("map"\)|showSeg\('map'\)|seg === "map"/);
 });
