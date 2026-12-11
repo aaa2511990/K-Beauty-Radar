@@ -57,7 +57,8 @@ test("findPlaces: oliveyoung/daiso use keyword search and drop stores without th
       documents: [
         { ...doc(1), place_name: `${brand} 명동본점` },
         { ...doc(2), place_name: "명동 미용실" },
-        { ...doc(3), place_name: `${brand} 명동중앙점` }
+        { ...doc(3), place_name: `${brand} 명동중앙점` },
+        { ...doc(4), place_name: `하파크리스틴 ${brand}센트럴명동타운점` }
       ],
       meta: { is_end: true }
     }) };
@@ -68,7 +69,6 @@ test("findPlaces: oliveyoung/daiso use keyword search and drop stores without th
   assert.ok(!/category_group_code/.test(urls[0]));
   assert.deepEqual(oy.map(p => p.name), ["올리브영 명동본점", "올리브영 명동중앙점"]);
   assert.ok(oy.every(p => p.type === "oliveyoung"));
-
   urls.length = 0;
   const daiso = await findPlaces({ lat: 37.56, lng: 126.98, radius: 500, type: "daiso", key: "test-key", fetchImpl });
   assert.match(decodeURIComponent(urls[0]), /query=다이소/);
