@@ -1003,6 +1003,89 @@
     .cmp-table td .b-total { font-size: 14px; }
     .cmp-table .cmp-ing { display: flex; flex-wrap: wrap; gap: 4px; }
 
+    /* v7: 글로벌 셰이드·퍼스널컬러 파인더 */
+    .shade-step { font-size: 12.5px; font-weight: 800; color: var(--ink-muted); margin: 14px 0 6px; }
+    .shade-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .shade-grid.one { grid-template-columns: 1fr; }
+    .shade-pick {
+      text-align: left;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-family: inherit;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .shade-pick.active { border-color: var(--brand); box-shadow: 0 0 0 1.5px var(--brand); background: var(--brand-soft); }
+    .shade-pick .sp-t { display: block; font-size: 13.5px; font-weight: 800; }
+    .shade-pick .sp-s { display: block; font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; }
+    .shade-pick.active .sp-s { color: var(--ink); }
+    .shade-known { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+    .shade-known select {
+      flex: 1;
+      min-width: 130px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .season-card { border: 1px solid var(--brand); background: var(--brand-soft); border-radius: 16px; padding: 13px 14px; }
+    .season-card .se-t { font-size: 15px; font-weight: 800; }
+    .season-card .se-d { font-size: 12.5px; margin-top: 3px; }
+    .season-card .se-tip { font-size: 12.5px; margin-top: 6px; font-weight: 600; }
+    .line-card { border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; margin-top: 8px; background: var(--surface); }
+    .line-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+    .line-brand { font-size: 11.5px; font-weight: 800; color: var(--ink-muted); letter-spacing: 0.02em; }
+    .line-code { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+    .line-name { font-size: 12px; color: var(--ink-muted); }
+    .line-price { font-size: 11.5px; color: var(--ink-muted); margin-top: 4px; }
+    .line-card a { font-size: 12.5px; font-weight: 700; color: var(--brand-strong); text-decoration: none; }
+    .shade-tips { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+    .shade-tips li { font-size: 12.5px; background: var(--surface-2); border-radius: 10px; padding: 8px 10px; }
+    .shade-note { font-size: 11.5px; color: var(--ink-muted); margin-top: 10px; }
+    .store-row { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-top: 8px; background: var(--surface); }
+    .store-row .st-t { font-size: 13.5px; font-weight: 800; }
+    .store-row .st-a { font-size: 12px; color: var(--ink-muted); }
+    .store-row a { font-size: 12.5px; font-weight: 700; color: var(--brand-strong); }
+
+    /* v7: 택스프리 안내 · 남자/선물 픽 · 대체템 */
+    .tax-line {
+      display: flex;
+      gap: 7px;
+      align-items: flex-start;
+      font-size: 12px;
+      background: var(--warn-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin: 0 0 10px;
+    }
+    .tax-badge {
+      flex: 0 0 auto;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: var(--warn);
+      color: #fff;
+      border-radius: 6px;
+      padding: 2px 6px;
+      white-space: nowrap;
+    }
+    .pick-row { border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 11px 12px; margin-top: 8px; }
+    .pick-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+    .pick-title { font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+    .pick-kr { font-size: 12px; color: var(--ink-muted); overflow-wrap: anywhere; }
+    .pick-why { font-size: 12.5px; margin-top: 6px; }
+    .pick-meta { font-size: 11.5px; color: var(--ink-muted); margin-top: 4px; }
+    .pick-row .btn { width: auto; margin-top: 8px; padding: 9px 12px; font-size: 12.5px; }
+    .dupe-box { border: 1px dashed var(--line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 6px; }
+    .dupe-label { font-size: 11.5px; color: var(--ink-muted); font-weight: 700; }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1042,6 +1125,7 @@
       <div class="seg" role="tablist" id="guide-seg">
         <button class="seg-btn active" data-gtab="pharm" type="button" role="tab" id="gseg-pharm">💊</button>
         <button class="seg-btn" data-gtab="beauty" type="button" role="tab" id="gseg-beauty">💄</button>
+        <button class="seg-btn" data-gtab="shade" type="button" role="tab" id="gseg-shade">🎨</button>
       </div>
 
       <div class="search-wrap">
@@ -1061,6 +1145,8 @@
 
       <!-- 화장품·올영 핫템: 데이터는 전부 data/weekly-hot.json에서 온다 (index.html에 하드코딩 금지) -->
       <div id="guide-beauty" class="hidden">
+        <div class="chips tight" id="beauty-picks" role="group"></div>
+        <div class="tax-line hidden" id="tax-line"><span class="tax-badge" id="tax-badge"></span><span id="tax-text"></span></div>
         <div class="chips tight" id="beauty-skins" aria-label="skin type"></div>
         <div class="chips tight" id="beauty-cats" aria-label="category"></div>
         <div class="chips" id="beauty-prices" aria-label="price"></div>
@@ -1069,6 +1155,26 @@
         <ol class="top10-list" id="beauty-list"></ol>
         <ol class="top10-list hidden" id="beauty-more" style="margin-top:6px;"></ol>
         <button class="btn btn-ghost more-btn hidden" id="btn-beauty-more" type="button" aria-expanded="false"></button>
+        <!-- 👨 남자·🎁 선물 픽: data/gift-picks.json (큐레이션) -->
+        <div id="pick-view" class="hidden"></div>
+      </div>
+
+      <!-- 🎨 글로벌 셰이드·퍼스널컬러 파인더: data/shades.json -->
+      <div id="guide-shade" class="hidden">
+        <section class="panel">
+          <h2 id="shade-title"></h2>
+          <p id="shade-sub"></p>
+          <div class="shade-step" id="shade-depth-label"></div>
+          <div class="shade-grid" id="shade-depths" role="group"></div>
+          <div class="shade-step" id="shade-under-label"></div>
+          <div class="shade-grid" id="shade-unders" role="group"></div>
+          <div class="shade-step" id="shade-known-label"></div>
+          <div class="shade-known">
+            <select id="shade-anchor" aria-labelledby="shade-known-label"></select>
+            <button class="btn btn-ghost" id="btn-shade-reset" type="button"></button>
+          </div>
+        </section>
+        <section class="panel" id="shade-body" aria-live="polite"></section>
       </div>
       <div class="disclaimer-fixed bottom" data-disclaimer><span aria-hidden="true">ℹ️</span><span class="dtext"></span></div>
     </main>
@@ -1986,6 +2092,18 @@
     };
     for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V6[code] || UI_V6.en);
 
+    // v7 문자열: 셰이드·퍼스널컬러 파인더, 택스프리 안내, 남자/선물 픽, 대체템 (7개 국어)
+    const UI_V7 = {
+      "en": {"tabShade": "🎨 Shade", "shadeTitle": "Find your Korean cushion shade", "shadeSub": "Start from your skin depth and undertone, or jump from a MAC / Fenty shade you already wear.", "shadeDepth": "1 · Skin depth", "shadeUnder": "2 · Undertone", "shadeKnown": "Know your MAC or Fenty shade?", "shadeAny": "Choose a shade", "shadeResult": "Your match", "shadeSeason": "Personal color", "shadeLines": "Korean cushions to try", "shadeApprox": "Approximate match — swatch on your jawline in the store.", "shadeTips": "Before you buy", "shadeStores": "Where to test 25+ shades", "shadeStoresSub": "Small Olive Young branches often stock only 21–23. These flagship and town stores carry the widest tester ranges — check before you go.", "shadeMap": "Open in map", "shadeHours": "Hours", "shadeReset": "Reset", "shadePrice": "{won} · checked {date}", "shadeListPrice": "list {won}", "shadeLoading": "Loading the shade chart…", "shadeFail": "Couldn't load the shade chart.", "shadeDeepTag": "Deep 30+", "taxBadge": "TAX FREE", "taxNote": "Foreign visitors: spend ₩15,000 or more in one purchase at a tax-refund store (most big Olive Young stores), show your physical passport, and the VAT comes off at the counter — about 5–8%. Some items and branches are excluded; in pharmacies ask first.", "taxModal": "₩15,000+ in one purchase + your physical passport = instant tax refund at tax-refund stores (about 5–8%).", "dupeLabel": "Sold out? Try this instead", "dupeBtn": "See alternative", "pickAll": "All", "pickMen": "👨 Men's daily", "pickGift20": "🎁 Gifts under ₩30k", "pickGift30": "🎁 Gifts ₩30k+", "pickMenTitle": "Men's daily picks", "pickMenSub": "Non-sticky sun care, soothing basics and a simple cleanser — no makeup look needed.", "pickGiftTitle": "Winter gift picks", "pickGiftSub": "Hand cream, lip mask and best-sellers by budget, each with one reason to give it.", "pickWhy": "Why this pick", "pickBuy": "Open store page", "pickEmpty": "No picks here yet."},
+      "ja": {"tabShade": "🎨 色番", "shadeTitle": "韓国クッションの色番を探す", "shadeSub": "肌の明るさとアンダートーンから選ぶか、普段使っているMAC／Fentyの色番から始めましょう。", "shadeDepth": "1・肌の明るさ", "shadeUnder": "2・アンダートーン", "shadeKnown": "MAC・Fentyの色番が分かりますか？", "shadeAny": "色番を選ぶ", "shadeResult": "マッチ結果", "shadeSeason": "パーソナルカラー", "shadeLines": "試すべき韓国クッション", "shadeApprox": "近似マッチです。店頭であごのラインで必ずテスターを確認してください。", "shadeTips": "買う前に", "shadeStores": "25号以上を試せる店舗", "shadeStoresSub": "小さなオリーブヤングは21〜23号しか置かないことが多いです。旗艦店・タウン店はテスターの幅が最も広いので、行く前に確認を。", "shadeMap": "地図で開く", "shadeHours": "営業時間", "shadeReset": "リセット", "shadePrice": "{won}・{date}確認", "shadeListPrice": "定価 {won}", "shadeLoading": "色番表を読み込み中…", "shadeFail": "色番表を読み込めませんでした。", "shadeDeepTag": "ディープ30号+", "taxBadge": "免税", "taxNote": "外国人旅行者の方へ：免税対象店舗（大きなオリーブヤングなど）で1回15,000ウォン以上購入し、実物のパスポートを提示すると、レジでVATが差し引かれます（約5〜8%）。対象外の商品・店舗があります。薬局では先に確認を。", "taxModal": "1回15,000ウォン以上＋実物パスポートで、免税店舗ならレジで即時免税（約5〜8%）。", "dupeLabel": "品切れならこちら", "dupeBtn": "代替を見る", "pickAll": "すべて", "pickMen": "👨 メンズ定番", "pickGift20": "🎁 ギフト3万ウォン未満", "pickGift30": "🎁 ギフト3万ウォン以上", "pickMenTitle": "メンズの定番", "pickMenSub": "べたつかない日焼け止め、鎮静の基本、シンプルな洗顔。メイク感なしでOK。", "pickGiftTitle": "冬のギフトピック", "pickGiftSub": "ハンドクリーム、リップマスク、人気品を予算別に。贈る理由もひとこと。", "pickWhy": "おすすめの理由", "pickBuy": "販売ページを開く", "pickEmpty": "まだピックがありません。"},
+      "zh-CN": {"tabShade": "🎨 色号", "shadeTitle": "找到你的韩系气垫色号", "shadeSub": "从肤色深浅和冷暖调开始，或直接用你已有的 MAC／Fenty 色号跳转。", "shadeDepth": "1 · 肤色深浅", "shadeUnder": "2 · 冷暖调", "shadeKnown": "知道自己 MAC 或 Fenty 的色号？", "shadeAny": "选择色号", "shadeResult": "匹配结果", "shadeSeason": "个人色彩", "shadeLines": "值得试的韩系气垫", "shadeApprox": "近似匹配，购买前请在下颌线试色。", "shadeTips": "买之前", "shadeStores": "能试 25 号以上的门店", "shadeStoresSub": "小店通常只有 21–23 号。旗舰店和商圈大店试色最全，去之前先确认。", "shadeMap": "在地图打开", "shadeHours": "营业时间", "shadeReset": "重置", "shadePrice": "{won} · {date} 确认", "shadeListPrice": "原价 {won}", "shadeLoading": "正在加载色号表…", "shadeFail": "色号表加载失败。", "shadeDeepTag": "深色 30 号+", "taxBadge": "退税", "taxNote": "外国游客：在退税门店（多数大型 Olive Young）单笔满 15,000 韩元，出示实体护照，可在收银台直接扣除增值税（约 5–8%）。部分商品和门店不适用；药店请先询问。", "taxModal": "单笔满 15,000 韩元＋实体护照，在退税门店可直接免税（约 5–8%）。", "dupeLabel": "断货就试这个", "dupeBtn": "查看替代", "pickAll": "全部", "pickMen": "👨 男士日常", "pickGift20": "🎁 3万韩元以下礼物", "pickGift30": "🎁 3万韩元以上礼物", "pickMenTitle": "男士日常推荐", "pickMenSub": "不黏腻的防晒、舒缓基础款和简单洁面，不需要化妆感。", "pickGiftTitle": "冬季礼物推荐", "pickGiftSub": "护手霜、唇膜和热销品，按预算分组，每个都附一句推荐理由。", "pickWhy": "推荐理由", "pickBuy": "打开销售页面", "pickEmpty": "暂无推荐。"},
+      "zh-TW": {"tabShade": "🎨 色號", "shadeTitle": "找到你的韓系氣墊色號", "shadeSub": "從膚色深淺和冷暖調開始，或直接用你已有的 MAC／Fenty 色號跳轉。", "shadeDepth": "1 · 膚色深淺", "shadeUnder": "2 · 冷暖調", "shadeKnown": "知道自己 MAC 或 Fenty 的色號？", "shadeAny": "選擇色號", "shadeResult": "匹配結果", "shadeSeason": "個人色彩", "shadeLines": "值得試的韓系氣墊", "shadeApprox": "近似匹配，購買前請在下頜線試色。", "shadeTips": "買之前", "shadeStores": "能試 25 號以上的門市", "shadeStoresSub": "小店通常只有 21–23 號。旗艦店和商圈大店試色最全，去之前先確認。", "shadeMap": "在地圖開啟", "shadeHours": "營業時間", "shadeReset": "重置", "shadePrice": "{won} · {date} 確認", "shadeListPrice": "原價 {won}", "shadeLoading": "正在載入色號表…", "shadeFail": "色號表載入失敗。", "shadeDeepTag": "深色 30 號+", "taxBadge": "退稅", "taxNote": "外國旅客：在退稅門市（多數大型 Olive Young）單筆滿 15,000 韓元，出示實體護照，可在收銀台直接扣除營業稅（約 5–8%）。部分商品與門市不適用；藥局請先詢問。", "taxModal": "單筆滿 15,000 韓元＋實體護照，在退稅門市可直接免稅（約 5–8%）。", "dupeLabel": "缺貨就試這個", "dupeBtn": "查看替代", "pickAll": "全部", "pickMen": "👨 男士日常", "pickGift20": "🎁 3萬韓元以下禮物", "pickGift30": "🎁 3萬韓元以上禮物", "pickMenTitle": "男士日常推薦", "pickMenSub": "不黏膩的防曬、舒緩基礎款和簡單潔面，不需要化妝感。", "pickGiftTitle": "冬季禮物推薦", "pickGiftSub": "護手霜、唇膜和熱銷品，依預算分組，每個都附一句推薦理由。", "pickWhy": "推薦理由", "pickBuy": "開啟銷售頁面", "pickEmpty": "暫無推薦。"},
+      "vi": {"tabShade": "🎨 Màu cushion", "shadeTitle": "Tìm màu cushion Hàn Quốc của bạn", "shadeSub": "Bắt đầu từ độ sáng và tông da, hoặc từ mã MAC / Fenty bạn đang dùng.", "shadeDepth": "1 · Độ sáng da", "shadeUnder": "2 · Tông da", "shadeKnown": "Biết mã MAC hoặc Fenty của bạn?", "shadeAny": "Chọn mã", "shadeResult": "Kết quả", "shadeSeason": "Màu cá nhân", "shadeLines": "Cushion Hàn nên thử", "shadeApprox": "Khớp tương đối — hãy thử ở viền hàm tại cửa hàng.", "shadeTips": "Trước khi mua", "shadeStores": "Nơi thử được 25+", "shadeStoresSub": "Chi nhánh nhỏ thường chỉ có 21–23. Các cửa hàng flagship/town có dải tester rộng nhất — kiểm tra trước khi đến.", "shadeMap": "Mở bản đồ", "shadeHours": "Giờ mở cửa", "shadeReset": "Đặt lại", "shadePrice": "{won} · kiểm tra {date}", "shadeListPrice": "giá gốc {won}", "shadeLoading": "Đang tải bảng màu…", "shadeFail": "Không tải được bảng màu.", "shadeDeepTag": "Sẫm 30+", "taxBadge": "HOÀN THUẾ", "taxNote": "Du khách nước ngoài: mua từ 15.000₩ trở lên trong một lần tại cửa hàng hoàn thuế (phần lớn Olive Young lớn), xuất trình hộ chiếu bản gốc để được trừ VAT tại quầy — khoảng 5–8%. Một số mặt hàng và chi nhánh không áp dụng; ở nhà thuốc hãy hỏi trước.", "taxModal": "Một lần từ 15.000₩ + hộ chiếu bản gốc = hoàn thuế ngay tại cửa hàng hoàn thuế (khoảng 5–8%).", "dupeLabel": "Hết hàng? Thử món này", "dupeBtn": "Xem lựa chọn khác", "pickAll": "Tất cả", "pickMen": "👨 Nam dùng hằng ngày", "pickGift20": "🎁 Quà dưới 30.000₩", "pickGift30": "🎁 Quà từ 30.000₩", "pickMenTitle": "Gợi ý cho nam", "pickMenSub": "Chống nắng không dính, dưỡng dịu cơ bản và sữa rửa mặt đơn giản — không cần makeup.", "pickGiftTitle": "Quà tặng mùa đông", "pickGiftSub": "Kem tay, mặt nạ môi và món bán chạy theo ngân sách, kèm lý do nên tặng.", "pickWhy": "Vì sao nên chọn", "pickBuy": "Mở trang bán", "pickEmpty": "Chưa có gợi ý."},
+      "th": {"tabShade": "🎨 เบอร์สี", "shadeTitle": "หาเบอร์คุชชั่นเกาหลีที่ใช่", "shadeSub": "เริ่มจากระดับความสว่างและอันเดอร์โทน หรือใช้เบอร์ MAC / Fenty ที่ใช้อยู่ก็ได้", "shadeDepth": "1 · ความสว่างผิว", "shadeUnder": "2 · อันเดอร์โทน", "shadeKnown": "รู้เบอร์ MAC หรือ Fenty ของคุณไหม?", "shadeAny": "เลือกเบอร์", "shadeResult": "ผลลัพธ์", "shadeSeason": "โทนสีส่วนตัว", "shadeLines": "คุชชั่นเกาหลีที่ควรลอง", "shadeApprox": "เป็นการจับคู่โดยประมาณ ควรลองที่แนวกรามในร้านก่อนซื้อ", "shadeTips": "ก่อนซื้อ", "shadeStores": "ร้านที่ลองเบอร์ 25+ ได้", "shadeStoresSub": "สาขาเล็กมักมีแค่ 21–23 สาขาแฟล็กชิปและทาวน์มีเทสเตอร์ให้ลองกว้างที่สุด ตรวจสอบก่อนไป", "shadeMap": "เปิดในแผนที่", "shadeHours": "เวลาเปิด", "shadeReset": "เริ่มใหม่", "shadePrice": "{won} · ตรวจสอบ {date}", "shadeListPrice": "ราคาปกติ {won}", "shadeLoading": "กำลังโหลดตารางเบอร์สี…", "shadeFail": "โหลดตารางเบอร์สีไม่ได้", "shadeDeepTag": "ผิวเข้ม 30+", "taxBadge": "ยกเว้นภาษี", "taxNote": "นักท่องเที่ยวต่างชาติ: ซื้อครบ 15,000 วอนขึ้นไปต่อครั้งที่ร้านที่ร่วมคืนภาษี (Olive Young สาขาใหญ่ส่วนมาก) แสดงพาสปอร์ตตัวจริง จะหัก VAT ที่เคาน์เตอร์ ประมาณ 5–8% บางสินค้าและบางสาขาไม่ร่วม ร้านขายยาควรถามก่อน", "taxModal": "ซื้อครบ 15,000 วอนต่อครั้ง + พาสปอร์ตตัวจริง = คืนภาษีทันทีที่ร้านที่ร่วมรายการ (ประมาณ 5–8%)", "dupeLabel": "ของหมด? ลองสิ่งนี้", "dupeBtn": "ดูตัวเลือกอื่น", "pickAll": "ทั้งหมด", "pickMen": "👨 ผู้ชายใช้ทุกวัน", "pickGift20": "🎁 ของขวัญต่ำกว่า 30,000 วอน", "pickGift30": "🎁 ของขวัญ 30,000 วอนขึ้นไป", "pickMenTitle": "ของใช้ผู้ชายประจำวัน", "pickMenSub": "กันแดดไม่เหนอะ ตัวปลอบประโลมพื้นฐาน และโฟมล้างหน้าธรรมดา ไม่ต้องแต่งหน้า", "pickGiftTitle": "ของขวัญหน้าหนาว", "pickGiftSub": "ครีมทามือ มาสก์ริมฝีปาก และของขายดี แบ่งตามงบ พร้อมเหตุผลสั้น ๆ", "pickWhy": "เหตุผลที่แนะนำ", "pickBuy": "เปิดหน้าร้าน", "pickEmpty": "ยังไม่มีคำแนะนำ"},
+      "ko": {"tabShade": "🎨 셰이드", "shadeTitle": "내 K-쿠션 호수 찾기", "shadeSub": "피부 밝기와 언더톤으로 고르거나, 쓰던 MAC·Fenty 호수에서 바로 시작하세요.", "shadeDepth": "1 · 피부 밝기", "shadeUnder": "2 · 언더톤", "shadeKnown": "MAC·Fenty 호수를 아시나요?", "shadeAny": "호수 선택", "shadeResult": "매칭 결과", "shadeSeason": "퍼스널컬러", "shadeLines": "테스트해 볼 K-쿠션", "shadeApprox": "근사 매칭이에요. 매장에서 턱선에 꼭 테스트해 보세요.", "shadeTips": "사기 전에", "shadeStores": "25호 이상 테스트 가능한 매장", "shadeStoresSub": "작은 올리브영은 21~23호만 있는 경우가 많아요. 플래그십·타운 매장이 테스터가 가장 다양하니 방문 전 확인하세요.", "shadeMap": "지도에서 열기", "shadeHours": "영업시간", "shadeReset": "초기화", "shadePrice": "{won} · {date} 확인", "shadeListPrice": "정가 {won}", "shadeLoading": "셰이드 표를 불러오는 중…", "shadeFail": "셰이드 표를 불러오지 못했어요.", "shadeDeepTag": "딥 30호+", "taxBadge": "즉시 면세", "taxNote": "외국인 방문객: 택스리펀 매장(대형 올리브영 대부분)에서 1회 15,000원 이상 구매하고 실물 여권을 보여주면 계산대에서 부가세를 빼 줍니다(약 5~8%). 일부 상품·매장은 제외되니, 약국에서는 먼저 물어보세요.", "taxModal": "1회 15,000원 이상 + 실물 여권 = 택스리펀 매장에서 즉시 면세(약 5~8%).", "dupeLabel": "품절이면 대신 이거!", "dupeBtn": "대체템 보기", "pickAll": "전체", "pickMen": "👨 남자 데일리", "pickGift20": "🎁 선물 3만원 미만", "pickGift30": "🎁 선물 3만원 이상", "pickMenTitle": "남자 데일리 픽", "pickMenSub": "끈적이지 않는 선케어, 진정 기초, 심플한 클렌저. 메이크업 느낌 없이 쓰기 좋아요.", "pickGiftTitle": "겨울 선물 픽", "pickGiftSub": "핸드크림·립 마스크·베스트셀러를 예산별로, 선물 이유 한 줄과 함께.", "pickWhy": "추천 이유", "pickBuy": "판매 페이지 열기", "pickEmpty": "아직 추천이 없어요."}
+    };
+    for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V7[code] || UI_V7.en);
+
     let state = {
       lang: localStorage.getItem("kbr_lang") || "",
       cat: "all",
@@ -2004,7 +2122,18 @@
           const a = JSON.parse(localStorage.getItem("kbr_cmp") || "[]");
           return Array.isArray(a) ? a.filter(x => typeof x === "string").slice(0, 3) : [];
         } catch (_) { return []; }
-      })()
+      })(),
+      // v7: 셰이드 파인더 선택값 / 남자·선물 픽 필터
+      shade: (() => {
+        try {
+          const a = JSON.parse(localStorage.getItem("kbr_shade") || "null");
+          if (a && typeof a.depth === "string" && typeof a.undertone === "string") {
+            return { depth: a.depth, undertone: a.undertone, anchor: typeof a.anchor === "string" ? a.anchor : "" };
+          }
+        } catch (_) { /* 저장값이 깨졌으면 기본값 */ }
+        return { depth: "medium", undertone: "neutral", anchor: "" };
+      })(),
+      pick: ["men", "g20", "g30"].includes(localStorage.getItem("kbr_pick")) ? localStorage.getItem("kbr_pick") : "all"
     };
 
     // 주간 데이터: { status: "loading" | "ok" | "fail", data: sanitizeWeekly() 결과 }
@@ -2092,6 +2221,9 @@
       renderBeauty();
       renderSaleBar();
       renderCompareBar();
+      renderShade();
+      renderPicks();
+      renderTaxLine();
       renderTop10();
       renderMapFilters();
       renderMapTypes();
@@ -2133,6 +2265,7 @@
       const d = t();
       document.getElementById("gseg-pharm").textContent = d.tabPharm;
       document.getElementById("gseg-beauty").textContent = d.tabBeauty;
+      document.getElementById("gseg-shade").textContent = d.tabShade;
       document.querySelectorAll("#guide-seg .seg-btn").forEach(b => {
         const on = b.dataset.gtab === state.guideTab;
         b.classList.toggle("active", on);
@@ -2140,9 +2273,10 @@
       });
       document.getElementById("guide-pharm").classList.toggle("hidden", state.guideTab !== "pharm");
       document.getElementById("guide-beauty").classList.toggle("hidden", state.guideTab !== "beauty");
+      document.getElementById("guide-shade").classList.toggle("hidden", state.guideTab !== "shade");
     }
     function setGuideTab(tab) {
-      state.guideTab = tab === "beauty" ? "beauty" : "pharm";
+      state.guideTab = tab === "beauty" || tab === "shade" ? tab : "pharm";
       localStorage.setItem("kbr_guide_tab", state.guideTab);
       renderGuideTab();
     }
@@ -2237,6 +2371,7 @@
         } else {
           status.innerHTML = `<div class="status-box">${esc(d.weeklyLoading)}</div>`;
         }
+        renderPicks();
         return;
       }
       const filtered = filterBeauty(WEEKLY.data.beauty, { cat: state.bcat, band: state.pband, q: state.query, lang, skin: state.skin });
@@ -2257,6 +2392,224 @@
       document.querySelectorAll("#guide-beauty [data-share]").forEach(b => b.onclick = () => shareItem(b.dataset.share));
       document.querySelectorAll("#guide-beauty [data-cmp]").forEach(b => b.onclick = () => toggleCompare(b.dataset.cmp));
       renderCompareBar();
+      renderPicks();
+    }
+
+    // ---- v7: 🎨 글로벌 셰이드·퍼스널컬러 파인더 (data/shades.json) ----
+    const SHADES = { status: "loading", data: null };
+    async function loadShades() {
+      SHADES.status = "loading";
+      renderShade();
+      try {
+        const res = await fetch("./data/shades.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error(String(res.status));
+        const data = sanitizeShades(await res.json());
+        if (!data) throw new Error("invalid");
+        SHADES.data = data;
+        SHADES.status = "ok";
+      } catch (_) {
+        SHADES.status = "fail";
+        SHADES.data = null;
+      }
+      renderShade();
+    }
+
+    // ---- v7: 👨 남자·🎁 선물 픽 (data/gift-picks.json = 큐레이션) ----
+    const PICKS = { status: "loading", data: null };
+    async function loadPicks() {
+      PICKS.status = "loading";
+      try {
+        const res = await fetch("./data/gift-picks.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error(String(res.status));
+        PICKS.data = sanitizePicks(await res.json());
+        PICKS.status = PICKS.data ? "ok" : "fail";
+      } catch (_) {
+        PICKS.status = "fail";
+        PICKS.data = null;
+      }
+      renderPicks();
+    }
+
+    function setTone(patch) {
+      state.shade = { ...state.shade, ...patch };
+      try { localStorage.setItem("kbr_shade", JSON.stringify(state.shade)); } catch (_) { /* 저장 실패는 무시 */ }
+      renderShade();
+      if (patch.depth || patch.undertone) track("shade", `${state.shade.depth}-${state.shade.undertone}`);
+    }
+
+    function renderShade() {
+      const d = t();
+      const lang = state.lang || "en";
+      document.getElementById("shade-title").textContent = d.shadeTitle;
+      document.getElementById("shade-sub").textContent = d.shadeSub;
+      document.getElementById("shade-depth-label").textContent = d.shadeDepth;
+      document.getElementById("shade-under-label").textContent = d.shadeUnder;
+      document.getElementById("shade-known-label").textContent = d.shadeKnown;
+      const resetBtn = document.getElementById("btn-shade-reset");
+      resetBtn.textContent = d.shadeReset;
+      resetBtn.onclick = () => setTone({ depth: "medium", undertone: "neutral", anchor: "" });
+
+      const depthsEl = document.getElementById("shade-depths");
+      const undersEl = document.getElementById("shade-unders");
+      const sel = document.getElementById("shade-anchor");
+      const body = document.getElementById("shade-body");
+      if (SHADES.status !== "ok") {
+        depthsEl.innerHTML = undersEl.innerHTML = "";
+        sel.innerHTML = `<option value="">${esc(d.shadeAny)}</option>`;
+        body.innerHTML = SHADES.status === "fail"
+          ? `<div class="status-box error">${esc(d.shadeFail)}
+              <button class="btn btn-ghost" type="button" id="btn-shade-retry" style="margin-top:8px;width:100%;">${esc(d.retry)}</button></div>`
+          : `<div class="status-box">${esc(d.shadeLoading)}</div>`;
+        const retry = document.getElementById("btn-shade-retry");
+        if (retry) retry.onclick = loadShades;
+        return;
+      }
+      const sd = SHADES.data;
+      depthsEl.innerHTML = sd.depths.map(dp => `
+        <button class="shade-pick ${dp.id === state.shade.depth ? "active" : ""}" type="button" data-depth="${esc(dp.id)}" aria-pressed="${dp.id === state.shade.depth}">
+          <span class="sp-t">${esc(dp.label[lang] || dp.label.en)}</span>
+          <span class="sp-s">${esc(dp.hint[lang] || dp.hint.en)}</span>
+        </button>`).join("");
+      depthsEl.querySelectorAll("[data-depth]").forEach(b => b.onclick = () => setTone({ depth: b.dataset.depth }));
+      undersEl.innerHTML = sd.undertones.map(u => `
+        <button class="shade-pick ${u.id === state.shade.undertone ? "active" : ""}" type="button" data-under="${esc(u.id)}" aria-pressed="${u.id === state.shade.undertone}">
+          <span class="sp-t">${esc(u.label[lang] || u.label.en)}</span>
+          <span class="sp-s">${esc(u.desc[lang] || u.desc.en)}</span>
+        </button>`).join("");
+      undersEl.querySelectorAll("[data-under]").forEach(b => b.onclick = () => setTone({ undertone: b.dataset.under }));
+
+      sel.innerHTML = `<option value="">${esc(d.shadeAny)}</option>` + ["mac", "fenty"].map(sys => `<optgroup label="${sys === "mac" ? "MAC" : "Fenty"}">` +
+        sd.anchors.filter(a => a.system === sys).map(a => {
+          const v = `${sys}:${a.code}`;
+          return `<option value="${esc(v)}" ${state.shade.anchor === v ? "selected" : ""}>${sys === "mac" ? "MAC" : "Fenty"} ${esc(a.code)}</option>`;
+        }).join("") + `</optgroup>`).join("");
+      sel.onchange = () => {
+        const v = sel.value;
+        if (!v) { setTone({ anchor: "" }); return; }
+        const [sys, code] = v.split(":");
+        const tone = toneFromAnchor(sys, code, sd.anchors);
+        if (!tone) { setTone({ anchor: "" }); return; }
+        setTone({ depth: tone.depth, undertone: tone.undertone, anchor: v });
+      };
+
+      const seasonObj = sd.seasons.find(s => s.id === seasonOf(state.shade.depth, state.shade.undertone));
+      const matches = matchCushions(sd.lines, state.shade.depth, state.shade.undertone);
+      body.innerHTML = `
+        <div class="season-card">
+          <span class="b-sub">${esc(d.shadeSeason)}</span>
+          <div class="se-t">${esc(seasonObj ? (seasonObj.label[lang] || seasonObj.label.en) : "")}</div>
+          <div class="se-d">${esc(seasonObj ? (seasonObj.desc[lang] || seasonObj.desc.en) : "")}</div>
+          <div class="se-tip">💄 ${esc(seasonObj ? (seasonObj.tip[lang] || seasonObj.tip.en) : "")}</div>
+        </div>
+        <h2 style="margin:16px 0 4px; font-size:16px;">${esc(d.shadeLines)}</h2>
+        ${matches.map(m => {
+          const line = sd.lines.find(l => l.id === m.lineId);
+          return `<div class="line-card">
+            <div class="line-top">
+              <div>
+                <span class="line-brand">${esc(line.brand)}</span>
+                <div class="line-code">${esc(m.code)}</div>
+                <div class="line-name">${esc(m.name)}${lang === "ko" && line.nameKo ? " · " + esc(line.nameKo) : ""}</div>
+              </div>
+              <div style="text-align:right;">
+                <span class="b-total">${esc(won(line.price))}</span>
+                <span class="b-sub">${esc(d.shadeListPrice.replace("{won}", won(line.listPrice)))}</span>
+              </div>
+            </div>
+            <div class="line-price">${esc(line.name)} · ${esc(d.shadePrice.replace("{won}", won(line.price)).replace("{date}", line.checkedAt))}</div>
+            <a href="${esc(line.url)}" target="_blank" rel="noopener">${esc(d.pickBuy)} ↗</a>
+          </div>`;
+        }).join("")}
+        <div class="shade-note">* ${esc(d.shadeApprox)}</div>
+        <h2 style="margin:18px 0 4px; font-size:16px;">${esc(d.shadeTips)}</h2>
+        <ul class="shade-tips">${sd.tips.map(tp => `<li>${esc(tp.text[lang] || tp.text.en)}</li>`).join("")}</ul>
+        <h2 style="margin:18px 0 4px; font-size:16px;">${esc(d.shadeStores)}</h2>
+        <div class="b-sub">${esc(d.shadeStoresSub)}</div>
+        ${sd.stores.map(st => `<div class="store-row">
+          <div class="st-t">${esc(st.name[lang] || st.name.en)}</div>
+          <div class="st-a">${esc(st.area[lang] || st.area.en)}</div>
+          ${st.hours ? `<div class="st-a">🕒 ${esc(d.shadeHours)} · ${esc(st.hours)}</div>` : ""}
+          <a href="${esc(st.url)}" target="_blank" rel="noopener">📍 ${esc(d.shadeMap)}</a>
+        </div>`).join("")}
+        <div class="shade-note">${esc(sd.storeNote[lang] || sd.storeNote.en)}</div>`;
+    }
+
+    function setPick(k) {
+      state.pick = ["men", "g20", "g30"].includes(k) ? k : "all";
+      try { localStorage.setItem("kbr_pick", state.pick); } catch (_) { /* 무시 */ }
+      state.moreOpen = false;
+      renderBeauty();
+      if (state.pick !== "all") track("pick", state.pick);
+    }
+
+    function renderTaxLine() {
+      const d = t();
+      const lang = state.lang || "en";
+      const line = document.getElementById("tax-line");
+      const show = lang !== "ko";
+      line.classList.toggle("hidden", !show);
+      if (!show) return;
+      document.getElementById("tax-badge").textContent = d.taxBadge;
+      document.getElementById("tax-text").textContent = d.taxNote;
+    }
+
+    function renderPicks() {
+      const d = t();
+      const lang = state.lang || "en";
+      const chips = document.getElementById("beauty-picks");
+      const defs = [["all", d.pickAll], ["men", d.pickMen], ["g20", d.pickGift20], ["g30", d.pickGift30]];
+      chips.innerHTML = defs.map(([k, label]) => `<button class="chip ${state.pick === k ? "active" : ""}" type="button" data-pick="${k}" aria-pressed="${state.pick === k}">${esc(label)}</button>`).join("");
+      chips.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => setPick(b.dataset.pick));
+      const active = state.pick !== "all";
+      ["beauty-skins", "beauty-cats", "beauty-prices"].forEach(id => document.getElementById(id).classList.toggle("hidden", active));
+      document.getElementById("beauty-head").classList.toggle("hidden", active);
+      document.getElementById("beauty-list").classList.toggle("hidden", active);
+      if (active) document.getElementById("beauty-more").classList.add("hidden");
+      const view = document.getElementById("pick-view");
+      view.classList.toggle("hidden", !active);
+      if (!active) { view.innerHTML = ""; return; }
+      if (PICKS.status === "loading") { view.innerHTML = `<div class="status-box">${esc(d.weeklyLoading)}</div>`; return; }
+      if (PICKS.status !== "ok") { view.innerHTML = `<div class="status-box">${esc(d.pickEmpty)}</div>`; return; }
+      const isMen = state.pick === "men";
+      const list = isMen ? PICKS.data.men : PICKS.data.gifts.filter(g => g.band === state.pick);
+      const rows = list.map(p => {
+        const why = esc(p.why[lang] || p.why.en);
+        const beauty = findBeauty(p.id);
+        if (beauty) {
+          const name = beauty.title[lang] || beauty.title.en;
+          const pmin = compareOffers(beauty.offers).min;
+          const priceTxt = pmin !== null ? won(pmin) : (beauty.fixedPrice ? won(beauty.fixedPrice) : "");
+          return `<div class="pick-row">
+            <div class="pick-top">
+              <button class="b-main" type="button" data-pb="${esc(beauty.id)}">
+                <span class="pick-title">${esc(name)}</span>
+                <span class="pick-kr">${esc(beauty.krName)}</span>
+              </button>
+              ${priceTxt ? `<span class="b-total">${esc(priceTxt)}</span>` : ""}
+            </div>
+            <div class="pick-meta">💡 ${esc(d.pickWhy)}</div>
+            <div class="pick-why">${why}</div>
+          </div>`;
+        }
+        if (!p.name) return ""; // 카탈로그 데이터가 아직 없으면 건너뛴다
+        return `<div class="pick-row">
+          <div class="pick-top">
+            <div>
+              <span class="pick-title">${esc(p.name[lang] || p.name.en)}</span>
+              <span class="pick-kr">${esc(p.krName || "")}</span>
+            </div>
+            <span class="b-total">${esc(won(p.price))}</span>
+          </div>
+          <div class="pick-meta">${esc(p.storeLabel || (d.store && d.store[p.store]) || "")}</div>
+          <div class="pick-meta">💡 ${esc(d.pickWhy)}</div>
+          <div class="pick-why">${why}</div>
+          <a class="btn btn-ghost" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(d.pickBuy)} ↗</a>
+        </div>`;
+      }).join("");
+      view.innerHTML = `<h2 class="b-head">${esc(isMen ? d.pickMenTitle : d.pickGiftTitle)}</h2>
+        <div class="b-sub" style="margin-bottom:6px;">${esc(isMen ? d.pickMenSub : d.pickGiftSub)}</div>
+        ${rows || `<div class="status-box">${esc(d.pickEmpty)}</div>`}`;
+      view.querySelectorAll("[data-pb]").forEach(b => b.onclick = () => openCardModal(b.dataset.pb));
     }
 
     // ---- v6-1: 상단 할인행사 알림 바 + 전체 일정 팝업 (날짜 필터) ----
@@ -2828,6 +3181,191 @@
       return `${dt.getFullYear()}-${p(dt.getMonth() + 1)}-${p(dt.getDate())}`;
     }
 
+    // ---- v7 순수 함수: 셰이드 매칭 · 퍼스널컬러 · 대체템 · 선물 밴드 ----
+    const SHADE_DEPTHS = ["fair", "medium", "tan", "deep"];
+    const SHADE_UNDERS = ["cool", "neutral", "warm", "olive"];
+
+    // 쿠션 호수의 숫자 → 피부 밝기 밴드 (예: 21N → medium)
+    function depthOfNum(n, bands) {
+      if (!Number.isInteger(n)) return null;
+      const list = Array.isArray(bands) ? bands : [];
+      const hit = list.find(b => n >= b.min && n <= b.max);
+      return hit ? hit.id : null;
+    }
+
+    // 쿠션 호수의 알파벳 → 언더톤 (C=cool, N=neutral, W=warm). 21N1 같은 헤라 표기도 받는다
+    function underOfCode(code) {
+      const m = /^(\d{2})([CNW])(\d?)$/.exec(String(code || ""));
+      return m ? { num: Number(m[1]), under: m[2] === "C" ? "cool" : m[2] === "W" ? "warm" : "neutral" } : null;
+    }
+
+    // MAC/Fenty 앵커 → (밝기, 언더톤)
+    function toneFromAnchor(system, code, anchors) {
+      const list = Array.isArray(anchors) ? anchors : [];
+      const hit = list.find(a => a && a.system === system && String(a.code) === String(code));
+      return hit ? { depth: hit.depth, undertone: hit.undertone } : null;
+    }
+
+    function underGap(a, b) {
+      if (a === b) return 0;
+      if (a === "olive" || b === "olive") return a === "neutral" || b === "neutral" ? 1 : 1.5;
+      if (a === "neutral" || b === "neutral") return 1;
+      return 2; // cool ↔ warm
+    }
+
+    // 한 라인 안에서 (밝기, 언더톤)에 가장 가까운 호수 하나
+    function shadeForLine(line, depth, under) {
+      const shades = line && Array.isArray(line.shades) ? line.shades : [];
+      const di = SHADE_DEPTHS.indexOf(depth);
+      if (di < 0) return null;
+      let best = null, bestScore = Infinity;
+      for (const s of shades) {
+        const sdi = SHADE_DEPTHS.indexOf(s.depth);
+        if (sdi < 0) continue;
+        const score = Math.abs(sdi - di) * 3 + underGap(under, s.under);
+        if (score < bestScore) { bestScore = score; best = s; }
+      }
+      return best;
+    }
+
+    function matchCushions(lines, depth, under) {
+      return (Array.isArray(lines) ? lines : []).map(line => {
+        const s = shadeForLine(line, depth, under);
+        return s ? { lineId: line.id, brand: line.brand, code: s.code, name: s.name } : null;
+      }).filter(Boolean);
+    }
+
+    // 밝기 + 언더톤 → 퍼스널컬러 (4계절 + 뉴트럴·올리브)
+    function seasonOf(depth, under) {
+      if (under === "olive") return "olive";
+      if (under === "neutral") return "neutral";
+      const light = depth === "fair" || depth === "medium";
+      if (under === "cool") return light ? "summer" : "winter";
+      if (under === "warm") return light ? "spring" : "autumn";
+      return "neutral";
+    }
+
+    // 같은 "제형"(세럼·크림·선크림·쿠션 등)인지 보고 대체템 후보에 가점을 준다
+    const DUPE_FORMS = ["serum", "ampoule", "toner", "cream", "pad", "cleanser", "sunscreen", "sun serum", "cushion", "tint", "balm", "mask", "powder", "pact", "shading"];
+    function dupeForms(item) {
+      const t = String((item && item.title && item.title.en) || "").toLowerCase();
+      return DUPE_FORMS.filter(f => t.includes(f));
+    }
+
+    // 품절 대체템: 같은 카테고리 · 태그/핵심 성분/피부타입 겹침 · 가격이 가까운 순
+    function dupeOf(item, list) {
+      if (!item || !Array.isArray(list)) return null;
+      const keys = new Set([...(item.keyIngredients || []), ...(item.ing || [])].map(k => String(k).toLowerCase()));
+      const skins = new Set(item.skinTypes || []);
+      const tags = new Set(item.tags || []);
+      const forms = new Set(dupeForms(item));
+      const base = priceOf(item);
+      const others = list.filter(c => c && c.id !== item.id);
+      const sameCat = others.filter(c => c.category === item.category);
+      const pool = sameCat.length ? sameCat : others; // 같은 카테고리 안에서 먼저 찾는다
+      const formMatch = pool.filter(c => dupeForms(c).some(f => forms.has(f)));
+      const finalPool = formMatch.length ? formMatch : pool; // 같은 제형이 있으면 그 안에서
+      let best = null, bestScore = -Infinity;
+      for (const cand of finalPool) {
+        let score = 0;
+        if (cand.category === item.category) score += 3;
+        if (dupeForms(cand).some(f => forms.has(f))) score += 2;
+        const shared = [...new Set([...(cand.keyIngredients || []), ...(cand.ing || [])].map(k => String(k).toLowerCase()))]
+          .filter(k => keys.has(k)).length;
+        score += Math.min(shared, 2) * 1.5;
+        score += Math.min((cand.tags || []).filter(k => tags.has(k)).length, 2) * 1.5;
+        score += Math.min((cand.skinTypes || []).filter(k => skins.has(k)).length, 2);
+        const cp = priceOf(cand);
+        if (base !== null && cp !== null) score -= Math.min(Math.abs(cp - base) / 20000, 1.5);
+        if (score > bestScore) { bestScore = score; best = cand; }
+      }
+      return best && bestScore > 0 ? best : null;
+    }
+
+    // 선물 가격대: 3만원 미만(g20) / 3만원 이상(g30)
+    function pickBandOf(price) {
+      if (!Number.isInteger(price) || price <= 0) return null;
+      return price >= 30000 ? "g30" : price >= 10000 ? "g20" : null;
+    }
+
+    function sanitizeShades(raw) {
+      if (!raw || typeof raw !== "object") return null;
+      const isD = s => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
+      if (!isD(raw.updatedAt)) return null;
+      const depths = (Array.isArray(raw.depths) ? raw.depths : [])
+        .filter(dp => dp && SHADE_DEPTHS.includes(dp.id) && isLangMap(dp.label) && isLangMap(dp.hint));
+      const unders = (Array.isArray(raw.undertones) ? raw.undertones : [])
+        .filter(u => u && SHADE_UNDERS.includes(u.id) && isLangMap(u.label) && isLangMap(u.desc));
+      if (depths.length !== SHADE_DEPTHS.length || unders.length !== SHADE_UNDERS.length) return null;
+      const bands = (Array.isArray(raw.depthBands) ? raw.depthBands : [])
+        .filter(b => b && SHADE_DEPTHS.includes(b.id) && Number.isInteger(b.min) && Number.isInteger(b.max) && b.min <= b.max)
+        .slice().sort((a, b) => a.min - b.min);
+      if (bands.length !== SHADE_DEPTHS.length) return null;
+      const seasons = (Array.isArray(raw.seasons) ? raw.seasons : [])
+        .filter(s => s && typeof s.id === "string" && isLangMap(s.label) && isLangMap(s.desc) && isLangMap(s.tip));
+      const tips = (Array.isArray(raw.tips) ? raw.tips : [])
+        .filter(x => x && typeof x.id === "string" && isLangMap(x.text));
+      const anchors = (Array.isArray(raw.anchors) ? raw.anchors : [])
+        .filter(a => a && (a.system === "mac" || a.system === "fenty") && typeof a.code === "string" && a.code.trim() !== ""
+          && SHADE_DEPTHS.includes(a.depth) && SHADE_UNDERS.includes(a.undertone));
+      const lines = (Array.isArray(raw.lines) ? raw.lines : []).map(line => {
+        if (!line || typeof line.id !== "string") return null;
+        if (!(typeof line.brand === "string" && line.brand.trim())) return null;
+        if (!(Number.isInteger(line.price) && line.price > 0)) return null;
+        if (!(Number.isInteger(line.listPrice) && line.listPrice >= line.price)) return null;
+        if (!(typeof line.url === "string" && /^https?:\/\//.test(line.url))) return null;
+        if (!isD(line.checkedAt)) return null;
+        const seen = new Set();
+        const shades = (Array.isArray(line.shades) ? line.shades : []).filter(s => {
+          if (!s || typeof s.code !== "string" || seen.has(s.code)) return false;
+          const parsed = underOfCode(s.code);
+          if (!parsed) return false;
+          if (s.depth !== depthOfNum(parsed.num, bands) || s.under !== parsed.under) return false;
+          if (!(typeof s.name === "string" && s.name.trim())) return false;
+          seen.add(s.code);
+          return true;
+        });
+        if (shades.length < 4) return null;
+        return {
+          id: line.id, brand: line.brand,
+          name: typeof line.name === "string" ? line.name : line.brand,
+          nameKo: typeof line.nameKo === "string" ? line.nameKo : "",
+          store: line.store, price: line.price, listPrice: line.listPrice,
+          url: line.url, checkedAt: line.checkedAt, shades
+        };
+      }).filter(Boolean);
+      const stores = (Array.isArray(raw.stores) ? raw.stores : [])
+        .filter(s => s && typeof s.id === "string" && isLangMap(s.name) && isLangMap(s.area)
+          && typeof s.url === "string" && /^https?:\/\//.test(s.url) && Number.isFinite(s.lat) && Number.isFinite(s.lng))
+        .map(s => ({ id: s.id, name: s.name, area: s.area, hours: typeof s.hours === "string" && s.hours.trim() ? s.hours : null, url: s.url, lat: s.lat, lng: s.lng }));
+      if (!lines.length || !anchors.length || !seasons.length || !isLangMap(raw.storeNote)) return null;
+      return { updatedAt: raw.updatedAt, depthBands: bands, depths, undertones: unders, seasons, tips, anchors, lines, stores, storeNote: raw.storeNote };
+    }
+
+    function sanitizePicks(raw) {
+      if (!raw || typeof raw !== "object") return null;
+      const BANDS = ["g20", "g30"];
+      const one = (p, needBand) => {
+        if (!p || typeof p.id !== "string" || !isLangMap(p.why)) return null;
+        if (needBand && !BANDS.includes(p.band)) return null;
+        if (p.id.startsWith("ext_")) {
+          if (!(typeof p.brand === "string" && p.brand.trim())) return null;
+          if (!isLangMap(p.name)) return null;
+          if (!(Number.isInteger(p.price) && p.price > 0)) return null;
+          if (!(typeof p.url === "string" && /^https?:\/\//.test(p.url))) return null;
+          if (p.store !== "brand" && !OFFER_STORES.includes(p.store)) return null;
+          if (p.store === "brand" && !(typeof p.storeLabel === "string" && p.storeLabel.trim())) return null;
+          if (needBand && pickBandOf(p.price) !== p.band) return null;
+          return { ...p, band: needBand ? p.band : null };
+        }
+        return { ...p, band: needBand ? p.band : null };
+      };
+      const men = (Array.isArray(raw.men) ? raw.men : []).map(p => one(p, false)).filter(Boolean);
+      const gifts = (Array.isArray(raw.gifts) ? raw.gifts : []).map(p => one(p, true)).filter(Boolean);
+      if (!men.length && !gifts.length) return null;
+      return { updatedAt: typeof raw.updatedAt === "string" ? raw.updatedAt : "", men, gifts };
+    }
+
     function renderModalActions(item) {
       const d = t();
       const box = document.getElementById("modal-actions");
@@ -2901,6 +3439,13 @@
       if (item.fixedPrice) parts.push(`<div class="price-box"><span class="b-total">${esc(d.fixedPrice.replace("{won}", won(item.fixedPrice)))}</span></div>`);
       else if (item.price) parts.push(`<div class="b-sub">${esc(d.offlineRef)}: ${esc(item.price)}</div>`);
       if (item.tip) parts.push(`<div class="tip-box"><strong>💡 ${esc(d.tipLabel)}</strong><div>${esc(item.tip[lang] || item.tip.en)}</div></div>`);
+      // v7: 품절 대체템 + 택스프리 안내(외국인 언어 · 올리브영 상품)
+      const dupe = WEEKLY.data ? dupeOf(item, WEEKLY.data.beauty) : null;
+      if (dupe) parts.push(`<div class="dupe-box">
+        <span class="dupe-label">${esc(d.dupeLabel)}</span>
+        <button class="btn btn-ghost" type="button" data-dupe="${esc(dupe.id)}">🔁 ${esc(dupe.title[lang] || dupe.title.en)}</button>
+      </div>`);
+      if (item.channel === "oliveyoung" && lang !== "ko") parts.push(`<div class="tax-line"><span class="tax-badge">${esc(d.taxBadge)}</span><span>${esc(d.taxModal)}</span></div>`);
       parts.push(`<button class="btn btn-ghost" type="button" data-ing-detail="${esc(item.id)}">🧪 ${esc(d.ingDetail)}</button>`);
       parts.push(`<button class="btn btn-ghost" type="button" data-share="${esc(item.id)}">↗ ${esc(d.share)}</button>`);
       box.innerHTML = parts.join("");
@@ -2911,6 +3456,7 @@
         renderBeautyActions(item);
       };
       box.querySelectorAll("[data-aff]").forEach(a => a.onclick = () => track("aff", a.dataset.aff));
+      box.querySelectorAll("[data-dupe]").forEach(b => b.onclick = () => openCardModal(b.dataset.dupe));
       box.querySelector("[data-share]").onclick = () => shareItem(item.id);
       const idb = box.querySelector("[data-ing-detail]");
       if (idb) idb.onclick = () => openIngredientDetail(item);
@@ -3889,6 +4435,8 @@
     applyTranslations();
     loadWeekly();
     loadEvents();
+    loadShades();
+    loadPicks();
     renderCompareBar();
     window.addEventListener("hashchange", openFromHash);
     if (!state.lang) {

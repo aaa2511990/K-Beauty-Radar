@@ -1,0 +1,225 @@
+{
+  "updatedAt": "2026-12-12",
+  "men": [
+    {
+      "id": "cos_beautyofjoseon-rice-sunscreen",
+      "why": {
+        "en": "Thin cream sunscreen that sinks in without a sticky film — the easiest daily buy for men.",
+        "ja": "薄付きのクリーム日焼け止め。べたつかず、毎日使いやすい男性向けの定番。",
+        "zh-CN": "清爽乳霜型防晒，不黏腻，男生日常最容易上手的一款。",
+        "zh-TW": "清爽乳霜型防曬，不黏膩，男生日常最容易上手的一款。",
+        "vi": "Kem chống nắng dạng mỏng, thấm nhanh không dính — lựa chọn dễ dùng hằng ngày cho nam.",
+        "th": "กันแดดเนื้อครีมบางเบา ซึมไวไม่เหนอะ เหมาะใช้ทุกวันสำหรับผู้ชาย",
+        "ko": "얇게 스며들고 끈적이지 않는 크림 선크림. 남자 데일리로 가장 무난해요."
+      }
+    },
+    {
+      "id": "cos_skin1004-waterfit-sunserum",
+      "why": {
+        "en": "Watery sun serum with no tacky film — good under a mask or on oily skin.",
+        "ja": "水のような日焼け止めセラム。べたつかず、マスク下や脂性肌にも。",
+        "zh-CN": "水感防晒精华，不搓泥不黏，戴口罩或油皮都合适。",
+        "zh-TW": "水感防曬精華，不搓泥不黏，戴口罩或油皮都合適。",
+        "vi": "Tinh chất chống nắng dạng nước, không dính — hợp khi đeo khẩu trang hoặc da dầu.",
+        "th": "กันแดดเซรั่มเนื้อน้ำ ไม่เหนอะ เหมาะใส่ใต้หน้ากากหรือผิวมัน",
+        "ko": "물처럼 가벼운 선세럼. 마스크 밑이나 지성 피부에도 부담이 적어요."
+      }
+    },
+    {
+      "id": "cos_anua-heartleaf-77-toner",
+      "why": {
+        "en": "A big bottle of soothing toner — handy after shaving or when skin looks red.",
+        "ja": "大容量の鎮静化粧水。シェービング後や赤みが出たときに。",
+        "zh-CN": "大容量舒缓化妆水，刮胡子后或泛红时好用。",
+        "zh-TW": "大容量舒緩化妝水，刮鬍子後或泛紅時好用。",
+        "vi": "Chai toner làm dịu cỡ lớn — tiện sau khi cạo râu hoặc khi da ửng đỏ.",
+        "th": "โทนเนอร์ปลอบประโลมขวดใหญ่ ใช้หลังโกนหนวดหรือตอนผิวแดงได้",
+        "ko": "대용량 진정 토너. 면도 후나 피부가 붉어질 때 쓰기 좋아요."
+      }
+    },
+    {
+      "id": "cos_drg-redblemish-cream",
+      "why": {
+        "en": "Light gel-cream that calms redness without leaving shine.",
+        "ja": "軽いジェルクリーム。赤みを落ち着かせ、テカリを残しません。",
+        "zh-CN": "清爽凝霜，镇定泛红又不泛油光。",
+        "zh-TW": "清爽凝霜，鎮定泛紅又不泛油光。",
+        "vi": "Gel-kem nhẹ, làm dịu vùng đỏ mà không bóng nhờn.",
+        "th": "เจลครีมเนื้อเบา ลดรอยแดงโดยไม่ทิ้งความมัน",
+        "ko": "가벼운 젤크림. 붉은기를 진정시키고 번들거림이 적어요."
+      }
+    },
+    {
+      "id": "cos_torriden-divein-serum",
+      "why": {
+        "en": "Hydration with no grease — layers cleanly under sunscreen.",
+        "ja": "べたつかない保湿。日焼け止めの下に重ねやすい。",
+        "zh-CN": "补水不油腻，叠涂防晒也不搓泥。",
+        "zh-TW": "補水不油膩，疊擦防曬也不起屑。",
+        "vi": "Cấp ẩm không nhờn — dùng dưới kem chống nắng rất ổn.",
+        "th": "ให้ความชุ่มชื้นไม่มัน ใช้ใต้กันแดดได้เรียบเนียน",
+        "ko": "기름기 없이 수분만 채워요. 선크림 아래에 겹치기 좋아요."
+      }
+    },
+    {
+      "id": "cos_roundlab-1025-dokdo-cleanser",
+      "why": {
+        "en": "Simple low-irritation daily cleanser in a big pump bottle.",
+        "ja": "低刺激のシンプルな洗顔料。大容量ポンプ。",
+        "zh-CN": "温和简单的日常洁面，大容量按压瓶。",
+        "zh-TW": "溫和簡單的日常潔面，大容量按壓瓶。",
+        "vi": "Sữa rửa mặt dịu nhẹ hằng ngày, chai bơm lớn.",
+        "th": "โฟมล้างหน้าอ่อนโยนแบบง่าย ๆ ขวดปั๊มใหญ่",
+        "ko": "자극 적은 심플한 데일리 클렌저. 대용량 펌프형이에요."
+      }
+    }
+  ],
+  "gifts": [
+    {
+      "id": "cos_dalba-first-spray-serum",
+      "band": "g20",
+      "why": {
+        "en": "The mist serum everyone asks about — looks like a gift, hard to get wrong.",
+        "ja": "いま一番聞かれるミストセラム。贈り物らしく見えて失敗しにくい。",
+        "zh-CN": "最近最常被问到的喷雾精华，看着像礼物，送错概率低。",
+        "zh-TW": "最近最常被問到的噴霧精華，看著像禮物，送錯機率低。",
+        "vi": "Serum dạng xịt đang được hỏi nhiều — nhìn như quà tặng, khó chọn sai.",
+        "th": "เซรั่มสเปรย์ที่ถูกถามถึงบ่อย ดูเป็นของขวัญและเลือกผิดยาก",
+        "ko": "요즘 가장 많이 찾는 미스트 세럼. 선물처럼 보이고 실패가 적어요."
+      }
+    },
+    {
+      "id": "ext_laneige-lip-mask",
+      "band": "g20",
+      "brand": "LANEIGE",
+      "name": {
+        "en": "Lip Sleeping Mask 20g (Strawberry Shortcake)",
+        "ja": "リップスリーピングマスク 20g（ストロベリーショートケーキ）",
+        "zh-CN": "唇部睡眠面膜 20g（草莓蛋糕）",
+        "zh-TW": "唇部睡眠面膜 20g（草莓蛋糕）",
+        "vi": "Mặt nạ ngủ môi 20g (Strawberry Shortcake)",
+        "th": "ลิปสลีปปิ้งมาสก์ 20g (สตรอว์เบอร์รี)",
+        "ko": "립 슬리핑 마스크 20g 스트로베리 쇼트케이크"
+      },
+      "krName": "라네즈 립 슬리핑 마스크 20g 스트로베리 쇼트케이크",
+      "price": 18400,
+      "store": "oliveyoung",
+      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000232892",
+      "why": {
+        "en": "Korea's default winter lip gift — a night mask in a pretty jar.",
+        "ja": "韓国で定番の冬のリップギフト。かわいい容器のナイトマスク。",
+        "zh-CN": "韩国冬季送唇部护理的经典选择，漂亮罐装夜间唇膜。",
+        "zh-TW": "韓國冬季送唇部保養的經典選擇，漂亮罐裝夜間唇膜。",
+        "vi": "Món quà môi mùa đông quen thuộc ở Hàn — mặt nạ ngủ hũ xinh.",
+        "th": "ของขวัญลิปยอดนิยมหน้าหนาวของเกาหลี มาสก์บำรุงริมฝีปากกระปุกน่ารัก",
+        "ko": "한국에서 겨울 립 선물로 가장 무난한 야간 마스크. 용기도 예뻐요."
+      }
+    },
+    {
+      "id": "cos_mediheal-madecassoside-pad",
+      "band": "g20",
+      "why": {
+        "en": "Ready-to-use toner pads — easy to pack and easy to like.",
+        "ja": "すぐ使えるトナーパッド。持ち運びやすく、もらいやすい。",
+        "zh-CN": "开盖即用的棉片，好带走也不挑人。",
+        "zh-TW": "開蓋即用的棉片，好帶走也不挑人。",
+        "vi": "Miếng toner dùng ngay — dễ mang theo, dễ dùng.",
+        "th": "โทนเนอร์แพดพร้อมใช้ พกง่าย ใช้ไม่ยาก",
+        "ko": "바로 쓰는 토너 패드. 여행 가방에 넣기 좋고 호불호가 적어요."
+      }
+    },
+    {
+      "id": "cos_biodance-collagen-mask",
+      "band": "g20",
+      "why": {
+        "en": "A hydrogel mask that feels like a treat rather than a chore.",
+        "ja": "ご褒美感のあるハイドロゲルマスク。",
+        "zh-CN": "水凝胶面膜，敷起来像犒赏自己。",
+        "zh-TW": "水凝膠面膜，敷起來像犒賞自己。",
+        "vi": "Mặt nạ hydrogel — cảm giác như một món quà nhỏ.",
+        "th": "มาสก์ไฮโดรเจล ให้ความรู้สึกเหมือนของรางวัล",
+        "ko": "선물받은 기분이 나는 하이드로겔 마스크예요."
+      }
+    },
+    {
+      "id": "cos_numbuzin-no5-glutathione",
+      "band": "g20",
+      "why": {
+        "en": "A brightening ampoule that keeps showing up on Korean best-seller lists.",
+        "ja": "韓国の人気ランキングでよく見るトーンアップアンプル。",
+        "zh-CN": "常出现在韩国热销榜的提亮安瓶。",
+        "zh-TW": "常出現在韓國熱銷榜的提亮安瓶。",
+        "vi": "Ampoule sáng da thường xuyên có trên bảng bán chạy Hàn Quốc.",
+        "th": "แอมพูลปรับผิวสว่างที่ติดอันดับขายดีของเกาหลีบ่อย ๆ",
+        "ko": "한국 판매 순위에 자주 오르는 톤업 앰플."
+      }
+    },
+    {
+      "id": "cos_larocheposay-cicaplast-b5-balm",
+      "band": "g20",
+      "why": {
+        "en": "A winter balm for dry, chapped skin — safe gift for someone who has everything.",
+        "ja": "乾燥した肌のための冬のバーム。何でも持っている人にも渡しやすい。",
+        "zh-CN": "干燥冬季的修护膏，送给“什么都有”的人也安全。",
+        "zh-TW": "乾燥冬季的修護膏，送給「什麼都有」的人也安全。",
+        "vi": "Sáp dưỡng cho da khô mùa đông — món quà an toàn cho người đã có mọi thứ.",
+        "th": "บาล์มบำรุงผิวแห้งหน้าหนาว ให้ใครก็ไม่ผิด",
+        "ko": "건조한 겨울에 쓰는 멀티밤. 뭐든 가진 사람에게도 부담 없는 선물이에요."
+      }
+    },
+    {
+      "id": "ext_tamburins-hand",
+      "band": "g30",
+      "brand": "TAMBURINS",
+      "name": {
+        "en": "Shell Perfume Hand 30ml",
+        "ja": "シェル パフューム ハンド 30ml",
+        "zh-CN": "Shell 香氛护手霜 30ml",
+        "zh-TW": "Shell 香氛護手霜 30ml",
+        "vi": "Kem dưỡng tay Shell Perfume Hand 30ml",
+        "th": "ครีมทามือ Shell Perfume Hand 30ml",
+        "ko": "쉘 퍼퓸 핸드 30ml"
+      },
+      "krName": "탬버린즈 쉘 퍼퓸 핸드 30ml",
+      "price": 32000,
+      "store": "brand",
+      "storeLabel": "Tamburins official store",
+      "url": "https://www.tamburins.com/kr/item/12001791/",
+      "why": {
+        "en": "The hand cream that looks like a small luxury — perfume-grade scent, famous gift.",
+        "ja": "小さな贅沢に見えるハンドクリーム。香水級の香りで贈り物として人気。",
+        "zh-CN": "看着像小奢侈品的护手霜，香水级香气，送礼很受欢迎。",
+        "zh-TW": "看著像小奢侈品的護手霜，香水級香氣，送禮很受歡迎。",
+        "vi": "Kem dưỡng tay trông như món xa xỉ nhỏ — hương như nước hoa, rất được chọn làm quà.",
+        "th": "ครีมทามือที่ดูหรูเล็ก ๆ หอมระดับน้ำหอม เป็นของขวัญยอดนิยม",
+        "ko": "작은 명품처럼 보이는 핸드크림. 향수급 향이라 선물로 인기예요."
+      }
+    },
+    {
+      "id": "cos_espoir-protailor-beglow-cushion",
+      "band": "g30",
+      "why": {
+        "en": "A glow cushion — the safest gift for someone who already loves K-beauty.",
+        "ja": "ツヤ系クッション。Kビューティー好きへの安全な贈り物。",
+        "zh-CN": "水光气垫，送给已喜欢 K-beauty 的人最稳。",
+        "zh-TW": "水光氣墊，送給已喜歡 K-beauty 的人最穩。",
+        "vi": "Cushion glow — món quà an toàn cho người đã thích K-beauty.",
+        "th": "คุชชั่นโกลว์ ของขวัญที่ปลอดภัยสำหรับคนที่ชอบ K-beauty อยู่แล้ว",
+        "ko": "글로우 쿠션. 이미 K-뷰티를 좋아하는 사람에게 가장 무난한 선물이에요."
+      }
+    },
+    {
+      "id": "cos_seamskincare-skin-nuder-longwear-cushion",
+      "band": "g30",
+      "why": {
+        "en": "Long-wear cushion from a famous Korean makeup artist's brand.",
+        "ja": "韓国の有名メイクアップアーティストのブランドのロングウェアクッション。",
+        "zh-CN": "韩国著名化妆师品牌的持妆气垫。",
+        "zh-TW": "韓國著名彩妝師品牌的持妝氣墊。",
+        "vi": "Cushion lâu trôi của thương hiệu chuyên gia trang điểm nổi tiếng Hàn Quốc.",
+        "th": "คุชชั่นติดทนจากแบรนด์เมคอัพอาร์ติสต์ชื่อดังของเกาหลี",
+        "ko": "한국 유명 메이크업 아티스트 브랜드의 롱웨어 쿠션이에요."
+      }
+    }
+  ]
+}

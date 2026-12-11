@@ -1,0 +1,477 @@
+{
+  "updatedAt": "2026-12-12",
+  "depthBands": [
+    { "id": "fair", "min": 10, "max": 20 },
+    { "id": "medium", "min": 21, "max": 23 },
+    { "id": "tan", "min": 24, "max": 29 },
+    { "id": "deep", "min": 30, "max": 99 }
+  ],
+  "depths": [
+    {
+      "id": "fair",
+      "kRange": "13–19",
+      "label": { "en": "Fair · 13–19", "ja": "フェア・13〜19号", "zh-CN": "白皙 · 13–19号", "zh-TW": "白皙 · 13–19號", "vi": "Da sáng · 13–19", "th": "ผิวขาว · 13–19", "ko": "페일 · 13~19호" },
+      "hint": {
+        "en": "Light skin — where most Korean cushion lines start.",
+        "ja": "明るい肌。韓国クッションの多くはこの範囲から始まります。",
+        "zh-CN": "浅肤色，韩国气垫大多从这个范围开始。",
+        "zh-TW": "淺膚色，韓國氣墊大多是從這個範圍開始。",
+        "vi": "Da sáng — hầu hết dòng cushion Hàn Quốc bắt đầu từ đây.",
+        "th": "ผิวขาว — cushion เกาหลีส่วนใหญ่เริ่มจากช่วงนี้",
+        "ko": "밝은 피부. 대부분의 K-쿠션 라인이 여기서 시작해요."
+      }
+    },
+    {
+      "id": "medium",
+      "kRange": "21–23",
+      "label": { "en": "Medium · 21–23", "ja": "ミディアム・21〜23号", "zh-CN": "自然 · 21–23号", "zh-TW": "自然 · 21–23號", "vi": "Trung bình · 21–23", "th": "ผิวปานกลาง · 21–23", "ko": "미디엄 · 21~23호" },
+      "hint": {
+        "en": "The standard Korean tone — 21N is the shade sold most often here.",
+        "ja": "韓国の標準トーン。21Nがいちばんよく選ばれる色番です。",
+        "zh-CN": "韩国标准肤色，21N 是这里最常被选择的色号。",
+        "zh-TW": "韓國標準膚色，21N 是這裡最常被選擇的色號。",
+        "vi": "Tông chuẩn của Hàn Quốc — 21N là mã được chọn nhiều nhất.",
+        "th": "โทนมาตรฐานของเกาหลี — 21N คือเบอร์ที่ถูกเลือกมากที่สุด",
+        "ko": "표준 한국 톤. 21N이 가장 많이 나가는 호수예요."
+      }
+    },
+    {
+      "id": "tan",
+      "kRange": "24–29",
+      "label": { "en": "Tan · 24–29", "ja": "タン・24〜29号", "zh-CN": "小麦 · 24–29号", "zh-TW": "小麥 · 24–29號", "vi": "Da bánh mật · 24–29", "th": "ผิวสองสี · 24–29", "ko": "탠 · 24~29호" },
+      "hint": {
+        "en": "Golden tan — fewer shades per line, so test two steps before buying.",
+        "ja": "ゴールデンタン。色数が少ないので、2段階試してから買いましょう。",
+        "zh-CN": "金调小麦色，色号较少，购买前请试两个档位。",
+        "zh-TW": "金調小麥色，色號較少，購買前請試兩個檔位。",
+        "vi": "Da bánh mật — ít mã hơn, nên thử hai bước trước khi mua.",
+        "th": "ผิวสองสี — มีไม่กี่เบอร์ ลองสองระดับก่อนซื้อ",
+        "ko": "구릿빛 톤. 호수가 적어서 두 단계 테스트해 보세요."
+      }
+    },
+    {
+      "id": "deep",
+      "kRange": "30+",
+      "label": { "en": "Deep / Rich · 30+", "ja": "ディープ・30号〜", "zh-CN": "深色 · 30号以上", "zh-TW": "深色 · 30號以上", "vi": "Da sẫm · 30+", "th": "ผิวเข้ม · 30 ขึ้นไป", "ko": "딥·리치 · 30호+" },
+      "hint": {
+        "en": "Deep skin — most Korean lines stop near 27; TIRTIR goes to 55N.",
+        "ja": "深い肌。韓国ブランドは27号前後で終わることが多く、TIRTIRは55Nまであります。",
+        "zh-CN": "深肤色，韩国品牌多止于27号，TIRTIR 最到 55N。",
+        "zh-TW": "深膚色，韓國品牌多止於27號，TIRTIR 最到 55N。",
+        "vi": "Da sẫm — nhiều dòng Hàn dừng ở 27, TIRTIR có đến 55N.",
+        "th": "ผิวเข้ม — หลายแบรนด์เกาหลีจบที่ 27 แต่ TIRTIR มีถึง 55N",
+        "ko": "딥 스킨. 대부분 27호에서 끝나고, 티르티르는 55N까지 있어요."
+      }
+    }
+  ],
+  "undertones": [
+    {
+      "id": "cool",
+      "label": { "en": "Cool (pink)", "ja": "クール（ピンク）", "zh-CN": "冷调（粉）", "zh-TW": "冷調（粉）", "vi": "Tông lạnh (hồng)", "th": "โทนเย็น (ชมพู)", "ko": "쿨 (핑크)" },
+      "desc": {
+        "en": "Blue or purple veins, silver suits you, skin can look pink.",
+        "ja": "血管が青・紫っぽく、シルバーが似合う。肌がピンクに見えやすい。",
+        "zh-CN": "血管偏蓝紫，银色首饰更衬肤色，皮肤容易显粉。",
+        "zh-TW": "血管偏藍紫，銀色飾品更襯膚色，皮膚容易顯粉。",
+        "vi": "Gân tay xanh/tím, hợp bạc, da dễ ửng hồng.",
+        "th": "เส้นเลือดออกสีฟ้า/ม่วง ใส่เงินแล้วเข้ากว่า ผิวดูอมชมพู",
+        "ko": "혈관이 파랗거나 보라빛, 은색이 잘 어울리고 피부가 분홍빛으로 보여요."
+      }
+    },
+    {
+      "id": "neutral",
+      "label": { "en": "Neutral", "ja": "ニュートラル", "zh-CN": "中性", "zh-TW": "中性", "vi": "Trung tính", "th": "โทนกลาง", "ko": "뉴트럴" },
+      "desc": {
+        "en": "Both gold and silver work; veins look blue-green.",
+        "ja": "ゴールドもシルバーも似合う。血管は青緑に見える。",
+        "zh-CN": "金色和银色都合适，血管偏青绿。",
+        "zh-TW": "金色和銀色都合適，血管偏青綠。",
+        "vi": "Hợp cả vàng lẫn bạc, gân tay xanh lục.",
+        "th": "ใส่ได้ทั้งทองและเงิน เส้นเลือดออกเขียวอมฟ้า",
+        "ko": "금색·은색 둘 다 잘 어울리고 혈관이 청록빛이에요."
+      }
+    },
+    {
+      "id": "warm",
+      "label": { "en": "Warm (yellow)", "ja": "ウォーム（イエロー）", "zh-CN": "暖调（黄）", "zh-TW": "暖調（黃）", "vi": "Tông ấm (vàng)", "th": "โทนอุ่น (เหลือง)", "ko": "웜 (옐로)" },
+      "desc": {
+        "en": "Golden or yellow cast; gold brightens your skin.",
+        "ja": "ゴールド・黄色みがある。ゴールドが肌を明るく見せる。",
+        "zh-CN": "偏金黄，金色首饰让肤色更明亮。",
+        "zh-TW": "偏金黃，金色飾品讓膚色更明亮。",
+        "vi": "Da ngả vàng, vàng giúp da sáng hơn.",
+        "th": "ผิวออกเหลือง ทองช่วยให้ผิวดูสว่างขึ้น",
+        "ko": "노란기·골드빛이 돌고 금색이 피부를 밝게 보여 줘요."
+      }
+    },
+    {
+      "id": "olive",
+      "label": { "en": "Olive", "ja": "オリーブ", "zh-CN": "橄榄", "zh-TW": "橄欖", "vi": "Tông olive", "th": "โทนมะกอก", "ko": "올리브" },
+      "desc": {
+        "en": "Greenish or grey-green cast; bright pinks can turn grey.",
+        "ja": "緑み・灰緑みがある。鮮やかなピンクは灰色っぽく見えがち。",
+        "zh-CN": "偏绿或灰绿，亮粉色容易显灰。",
+        "zh-TW": "偏綠或灰綠，亮粉色容易顯灰。",
+        "vi": "Da ngả xanh hoặc xanh xám; hồng tươi dễ bị xám.",
+        "th": "ผิวออกเขียวหรือเขียวมะกอก ชมพูสดอาจดูเป็นสีเทา",
+        "ko": "녹색·회녹색 기가 돌고, 쨍한 핑크가 잿빛으로 떠 보여요."
+      }
+    }
+  ],
+  "seasons": [
+    {
+      "id": "summer",
+      "label": { "en": "Summer Cool", "ja": "サマークール", "zh-CN": "夏季冷调", "zh-TW": "夏季冷調", "vi": "Hè lạnh", "th": "ซัมเมอร์คูล", "ko": "여름 쿨" },
+      "desc": {
+        "en": "Cool undertone, light to medium depth.",
+        "ja": "クールアンダートーン、明るめ〜中間の明度。",
+        "zh-CN": "冷调，明度偏亮至中等。",
+        "zh-TW": "冷調，明度偏亮至中等。",
+        "vi": "Tông lạnh, độ sáng trung bình đến sáng.",
+        "th": "โทนเย็น ระดับผิวขาวถึงปานกลาง",
+        "ko": "쿨 언더톤, 밝은 편~중간 밝기."
+      },
+      "tip": {
+        "en": "Rose, mauve and cool-pink lips; soft pink blush.",
+        "ja": "ローズ、モーヴ、クールピンクのリップ。ソフトピンクのチーク。",
+        "zh-CN": "玫瑰、藕紫、冷粉色唇釉，浅粉腮红。",
+        "zh-TW": "玫瑰、藕紫、冷粉色唇釉，淺粉腮紅。",
+        "vi": "Son hồng rose, mauve, hồng lạnh; má hồng pastel.",
+        "th": "ลิปโทนกุหลาบ มอฟ ชมพูเย็น ปัดแก้มชมพูอ่อน",
+        "ko": "로즈·모브·쿨핑크 립, 연한 핑크 블러셔."
+      }
+    },
+    {
+      "id": "winter",
+      "label": { "en": "Winter Cool", "ja": "ウィンタークール", "zh-CN": "冬季冷调", "zh-TW": "冬季冷調", "vi": "Đông lạnh", "th": "วินเทอร์คูล", "ko": "겨울 쿨" },
+      "desc": {
+        "en": "Cool undertone, tan to deep depth.",
+        "ja": "クールアンダートーン、タン〜深めの明度。",
+        "zh-CN": "冷调，明度偏深至小麦色。",
+        "zh-TW": "冷調，明度偏深至小麥色。",
+        "vi": "Tông lạnh, độ sáng bánh mật đến sẫm.",
+        "th": "โทนเย็น ผิวสองสีถึงเข้ม",
+        "ko": "쿨 언더톤, 탠~딥 밝기."
+      },
+      "tip": {
+        "en": "Plum, deep berry and cool red lips.",
+        "ja": "プラム、ディープベリー、クールレッドのリップ。",
+        "zh-CN": "梅子、深莓、冷红色唇釉。",
+        "zh-TW": "梅子、深莓、冷紅色唇釉。",
+        "vi": "Son mận, berry đậm, đỏ lạnh.",
+        "th": "ลิปพลัม เบอร์รี่เข้ม แดงโทนเย็น",
+        "ko": "플럼·딥베리·쿨 레드 립."
+      }
+    },
+    {
+      "id": "spring",
+      "label": { "en": "Spring Warm", "ja": "スプリングウォーム", "zh-CN": "春季暖调", "zh-TW": "春季暖調", "vi": "Xuân ấm", "th": "สปริงวอร์ม", "ko": "봄 웜" },
+      "desc": {
+        "en": "Warm undertone, light to medium depth.",
+        "ja": "ウォームアンダートーン、明るめ〜中間の明度。",
+        "zh-CN": "暖调，明度偏亮至中等。",
+        "zh-TW": "暖調，明度偏亮至中等。",
+        "vi": "Tông ấm, độ sáng trung bình đến sáng.",
+        "th": "โทนอุ่น ผิวขาวถึงปานกลาง",
+        "ko": "웜 언더톤, 밝은 편~중간 밝기."
+      },
+      "tip": {
+        "en": "Coral, peach and warm-pink lips.",
+        "ja": "コーラル、ピーチ、ウォームピンクのリップ。",
+        "zh-CN": "珊瑚、蜜桃、暖粉色唇釉。",
+        "zh-TW": "珊瑚、蜜桃、暖粉色唇釉。",
+        "vi": "Son coral, đào, hồng ấm.",
+        "th": "ลิปคอรัล พีช ชมพูโทนอุ่น",
+        "ko": "코랄·피치·웜핑크 립."
+      }
+    },
+    {
+      "id": "autumn",
+      "label": { "en": "Autumn Warm", "ja": "オータムウォーム", "zh-CN": "秋季暖调", "zh-TW": "秋季暖調", "vi": "Thu ấm", "th": "ออทั่มวอร์ม", "ko": "가을 웜" },
+      "desc": {
+        "en": "Warm undertone, tan to deep depth.",
+        "ja": "ウォームアンダートーン、タン〜深めの明度。",
+        "zh-CN": "暖调，明度偏深至小麦色。",
+        "zh-TW": "暖調，明度偏深至小麥色。",
+        "vi": "Tông ấm, độ sáng bánh mật đến sẫm.",
+        "th": "โทนอุ่น ผิวสองสีถึงเข้ม",
+        "ko": "웜 언더톤, 탠~딥 밝기."
+      },
+      "tip": {
+        "en": "Terracotta, brick and warm brown lips.",
+        "ja": "テラコッタ、レンガ色、ウォームブラウンのリップ。",
+        "zh-CN": "陶土、砖红、暖棕色唇釉。",
+        "zh-TW": "陶土、磚紅、暖棕色唇釉。",
+        "vi": "Son terracotta, gạch, nâu ấm.",
+        "th": "ลิปเทอร์ราคอตตา อิฐ น้ำตาลอุ่น",
+        "ko": "테라코타·브릭·웜브라운 립."
+      }
+    },
+    {
+      "id": "neutral",
+      "label": { "en": "Neutral", "ja": "ニュートラル", "zh-CN": "中性调", "zh-TW": "中性調", "vi": "Trung tính", "th": "โทนกลาง", "ko": "뉴트럴" },
+      "desc": {
+        "en": "Balanced undertone — most shades work on you.",
+        "ja": "バランスのよいアンダートーン。多くの色が似合います。",
+        "zh-CN": "中性肤色，多数色号都合适。",
+        "zh-TW": "中性膚色，多數色號都合適。",
+        "vi": "Tông cân bằng — hầu hết màu đều hợp.",
+        "th": "โทนกลาง — ใส่ได้เกือบทุกสี",
+        "ko": "균형 잡힌 언더톤이라 대부분의 색이 잘 어울려요."
+      },
+      "tip": {
+        "en": "Start with a muted rose (MLBB) and build from there.",
+        "ja": "まずは落ち着いたローズ（MLBB）から。",
+        "zh-CN": "先从柔和的玫瑰色（MLBB）开始。",
+        "zh-TW": "先從柔和的玫瑰色（MLBB）開始。",
+        "vi": "Bắt đầu với hồng rose dịu (MLBB).",
+        "th": "เริ่มจากลิปโทนกุหลาบหม่น (MLBB)",
+        "ko": "무난한 로즈(MLBB)부터 시작해 보세요."
+      }
+    },
+    {
+      "id": "olive",
+      "label": { "en": "Olive · Muted", "ja": "オリーブ・マイルド", "zh-CN": "橄榄 · 柔和", "zh-TW": "橄欖 · 柔和", "vi": "Olive · Dịu", "th": "มะกอก · หม่น", "ko": "올리브·뮤트" },
+      "desc": {
+        "en": "Greenish, muted undertone.",
+        "ja": "緑みのある落ち着いたアンダートーン。",
+        "zh-CN": "偏绿、柔和的肤色。",
+        "zh-TW": "偏綠、柔和的膚色。",
+        "vi": "Tông ngả xanh, dịu.",
+        "th": "โทนออกเขียว หม่น",
+        "ko": "녹색기 도는 차분한 언더톤."
+      },
+      "tip": {
+        "en": "Fig, muted rose and soft brown lips; skip bright fuchsia.",
+        "ja": "フィグ、くすみローズ、ソフトブラウンのリップ。鮮やかなフクシアは避けて。",
+        "zh-CN": "无花果、柔玫瑰、浅棕色唇釉，避开亮紫红。",
+        "zh-TW": "無花果、柔玫瑰、淺棕色唇釉，避開亮紫紅。",
+        "vi": "Son fig, rose dịu, nâu nhạt; tránh hồng fuchsia.",
+        "th": "ลิปฟิก กุหลาบหม่น น้ำตาลอ่อน เลี่ยงชมพูบานเย็น",
+        "ko": "무화과·뮤트 로즈·소프트 브라운 립, 쨍한 푸시아는 피하세요."
+      }
+    }
+  ],
+  "tips": [
+    {
+      "id": "daylight",
+      "text": {
+        "en": "A shade that looks right in the store can turn ashy outside. Check it in daylight.",
+        "ja": "店内で合って見えても、外では白浮きすることがあります。日光の下で確認を。",
+        "zh-CN": "店里看着合适，出门可能发灰，请在自然光下确认。",
+        "zh-TW": "店裡看著合適，出門可能發灰，請在自然光下確認。",
+        "vi": "Mã hợp trong cửa hàng có thể bị xám khi ra nắng — hãy kiểm tra dưới ánh sáng ban ngày.",
+        "th": "เบอร์ที่ดูพอดีในร้านอาจดูเทาออกไปข้างนอก ลองดูในแสงธรรมชาติ",
+        "ko": "매장에서 맞아 보여도 밖에서 잿빛으로 뜰 수 있어요. 자연광에서 확인하세요."
+      }
+    },
+    {
+      "id": "oxidize",
+      "text": {
+        "en": "Cushions can darken one or two steps after a few hours (oxidation). Swatch, wait 30 minutes, then decide.",
+        "ja": "クッションは数時間で1〜2段階暗くなることがあります（酸化）。塗って30分待ってから決めましょう。",
+        "zh-CN": "气垫几小时后可能暗一到两档（氧化），试色后等30分钟再决定。",
+        "zh-TW": "氣墊幾小時後可能暗一到兩檔（氧化），試色後等30分鐘再決定。",
+        "vi": "Cushion có thể sẫm 1–2 tông sau vài giờ (oxy hóa). Thử rồi đợi 30 phút hãy quyết định.",
+        "th": "คุชชั่นอาจเข้มขึ้น 1–2 เบอร์หลังผ่านไปหลายชั่วโมง ลองแล้วรอ 30 นาทีก่อนตัดสินใจ",
+        "ko": "쿠션은 몇 시간 뒤 1~2호 어두워질 수 있어요(산화). 발라 보고 30분 뒤 결정하세요."
+      }
+    },
+    {
+      "id": "gray",
+      "text": {
+        "en": "Olive or muted skin: pink 'C' shades can look grey. Start from 'N' and go deeper, not lighter.",
+        "ja": "オリーブ・くすみ肌はピンク系の「C」が灰色っぽくなりがち。「N」から始めて、明るくではなく深く。",
+        "zh-CN": "橄榄皮或柔和肤色：粉色「C」容易显灰，从「N」开始，往深一档而不是浅一档。",
+        "zh-TW": "橄欖皮或柔和膚色：粉色「C」容易顯灰，從「N」開始，往深一檔而不是淺一檔。",
+        "vi": "Da olive hoặc hơi xỉn: mã 'C' hồng dễ bị xám. Bắt đầu từ 'N' và sẫm hơn, đừng sáng hơn.",
+        "th": "ผิวโทนมะกอกหรือหม่น: เบอร์ 'C' สีชมพูอาจดูเท เริ่มจาก 'N' แล้วเข้มขึ้น ไม่ใช่สว่างขึ้น",
+        "ko": "올리브·뮤트 피부는 핑크 'C' 계열이 잿빛으로 떠요. 'N'부터 시작하고, 밝게가 아니라 한 단계 어둡게."
+      }
+    },
+    {
+      "id": "finish",
+      "text": {
+        "en": "Matte hides pores but can look flat; glow shows dryness. Pick the finish for your skin, the number for your depth.",
+        "ja": "マットは毛穴を隠すが平坦に見えやすく、グロウは乾燥が出ます。仕上がりは肌質で、色番は明度で選びましょう。",
+        "zh-CN": "哑光遮毛孔但易显平，水光易显干纹。质地按肤质选，色号按明度选。",
+        "zh-TW": "霧面遮毛孔但易顯平，水光易顯乾紋。質地依膚質選，色號依明度選。",
+        "vi": "Matte che lỗ chân lông nhưng dễ phẳng; glow lộ nếp khô. Chọn finish theo da, chọn số theo độ sáng.",
+        "th": "แมตต์ช่วยปิดรูขุมขนแต่อาจดูแบน กลอว์เห็นความแห้ง เลือกเนื้อตามสภาพผิว เลือกเบอร์ตามความสว่าง",
+        "ko": "매트는 모공을 가리지만 평평해 보이고, 글로우는 건조함이 드러나요. 제형은 피부 타입으로, 호수는 밝기로 고르세요."
+      }
+    }
+  ],
+  "anchors": [
+    { "system": "mac", "code": "NW15", "depth": "fair", "undertone": "cool" },
+    { "system": "mac", "code": "NW20", "depth": "fair", "undertone": "cool" },
+    { "system": "mac", "code": "NC15", "depth": "fair", "undertone": "warm" },
+    { "system": "mac", "code": "NC20", "depth": "fair", "undertone": "warm" },
+    { "system": "mac", "code": "NW25", "depth": "medium", "undertone": "cool" },
+    { "system": "mac", "code": "NC25", "depth": "medium", "undertone": "warm" },
+    { "system": "mac", "code": "NC30", "depth": "medium", "undertone": "warm" },
+    { "system": "mac", "code": "NC35", "depth": "tan", "undertone": "warm" },
+    { "system": "mac", "code": "NC37", "depth": "tan", "undertone": "warm" },
+    { "system": "mac", "code": "NC40", "depth": "tan", "undertone": "warm" },
+    { "system": "mac", "code": "NC42", "depth": "tan", "undertone": "olive" },
+    { "system": "mac", "code": "NC45", "depth": "deep", "undertone": "warm" },
+    { "system": "mac", "code": "NC50", "depth": "deep", "undertone": "olive" },
+    { "system": "mac", "code": "NC55", "depth": "deep", "undertone": "warm" },
+    { "system": "fenty", "code": "110", "depth": "fair", "undertone": "cool" },
+    { "system": "fenty", "code": "150", "depth": "fair", "undertone": "neutral" },
+    { "system": "fenty", "code": "170", "depth": "fair", "undertone": "cool" },
+    { "system": "fenty", "code": "185", "depth": "medium", "undertone": "neutral" },
+    { "system": "fenty", "code": "210", "depth": "medium", "undertone": "neutral" },
+    { "system": "fenty", "code": "240", "depth": "medium", "undertone": "warm" },
+    { "system": "fenty", "code": "290", "depth": "medium", "undertone": "olive" },
+    { "system": "fenty", "code": "300", "depth": "medium", "undertone": "warm" },
+    { "system": "fenty", "code": "315", "depth": "medium", "undertone": "neutral" },
+    { "system": "fenty", "code": "345", "depth": "tan", "undertone": "olive" },
+    { "system": "fenty", "code": "360", "depth": "tan", "undertone": "neutral" },
+    { "system": "fenty", "code": "390", "depth": "tan", "undertone": "warm" },
+    { "system": "fenty", "code": "420", "depth": "tan", "undertone": "warm" },
+    { "system": "fenty", "code": "425", "depth": "tan", "undertone": "olive" },
+    { "system": "fenty", "code": "430", "depth": "deep", "undertone": "warm" },
+    { "system": "fenty", "code": "445", "depth": "deep", "undertone": "olive" },
+    { "system": "fenty", "code": "450", "depth": "deep", "undertone": "neutral" },
+    { "system": "fenty", "code": "480", "depth": "deep", "undertone": "warm" },
+    { "system": "fenty", "code": "498", "depth": "deep", "undertone": "neutral" }
+  ],
+  "lines": [
+    {
+      "id": "tirtir-red",
+      "brand": "TIRTIR",
+      "name": "Mask Fit Red Cushion",
+      "nameKo": "마스크 핏 레드 쿠션",
+      "store": "oliveyoung",
+      "price": 21750,
+      "listPrice": 29000,
+      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000254926",
+      "checkedAt": "2026-12-12",
+      "shades": [
+        { "code": "10C", "name": "Shell", "depth": "fair", "under": "cool" },
+        { "code": "13C", "name": "Fair", "depth": "fair", "under": "cool" },
+        { "code": "13N", "name": "Fair Ivory", "depth": "fair", "under": "neutral" },
+        { "code": "13W", "name": "Cream", "depth": "fair", "under": "warm" },
+        { "code": "15C", "name": "Fair Porcelain", "depth": "fair", "under": "cool" },
+        { "code": "17C", "name": "Porcelain", "depth": "fair", "under": "cool" },
+        { "code": "17N", "name": "Vanilla", "depth": "fair", "under": "neutral" },
+        { "code": "17W", "name": "French Vanilla", "depth": "fair", "under": "warm" },
+        { "code": "19C", "name": "Petal", "depth": "fair", "under": "cool" },
+        { "code": "19N", "name": "Nude Beige", "depth": "fair", "under": "neutral" },
+        { "code": "21C", "name": "Cool Ivory", "depth": "medium", "under": "cool" },
+        { "code": "21N", "name": "Ivory", "depth": "medium", "under": "neutral" },
+        { "code": "21W", "name": "Natural Ivory", "depth": "medium", "under": "warm" },
+        { "code": "22C", "name": "Peach Beige", "depth": "medium", "under": "cool" },
+        { "code": "22N", "name": "Shell Beige", "depth": "medium", "under": "neutral" },
+        { "code": "22W", "name": "Sheer Beige", "depth": "medium", "under": "warm" },
+        { "code": "23N", "name": "Sand", "depth": "medium", "under": "neutral" },
+        { "code": "24N", "name": "Latte", "depth": "tan", "under": "neutral" },
+        { "code": "24W", "name": "Soft Beige", "depth": "tan", "under": "warm" },
+        { "code": "25N", "name": "Mocha", "depth": "tan", "under": "neutral" },
+        { "code": "27C", "name": "Cool Beige", "depth": "tan", "under": "cool" },
+        { "code": "27N", "name": "Camel", "depth": "tan", "under": "neutral" },
+        { "code": "28N", "name": "Oats", "depth": "tan", "under": "neutral" },
+        { "code": "29C", "name": "Taupe Beige", "depth": "tan", "under": "cool" },
+        { "code": "29N", "name": "Natural Beige", "depth": "tan", "under": "neutral" },
+        { "code": "30N", "name": "Rich Honey", "depth": "deep", "under": "neutral" },
+        { "code": "31N", "name": "French Beige", "depth": "deep", "under": "neutral" },
+        { "code": "33C", "name": "Hazel", "depth": "deep", "under": "cool" },
+        { "code": "33N", "name": "Macchiato", "depth": "deep", "under": "neutral" },
+        { "code": "33W", "name": "Ginger", "depth": "deep", "under": "warm" },
+        { "code": "34C", "name": "Amber", "depth": "deep", "under": "cool" },
+        { "code": "34N", "name": "Pecan", "depth": "deep", "under": "neutral" },
+        { "code": "34W", "name": "Toffee", "depth": "deep", "under": "warm" },
+        { "code": "35N", "name": "Walnut", "depth": "deep", "under": "neutral" },
+        { "code": "37C", "name": "Almond", "depth": "deep", "under": "cool" },
+        { "code": "40N", "name": "Cinnamon", "depth": "deep", "under": "neutral" },
+        { "code": "43N", "name": "Deep Cocoa", "depth": "deep", "under": "neutral" },
+        { "code": "45N", "name": "Saddle Brown", "depth": "deep", "under": "neutral" },
+        { "code": "45W", "name": "Chestnut", "depth": "deep", "under": "warm" },
+        { "code": "47N", "name": "Ebony", "depth": "deep", "under": "neutral" },
+        { "code": "51N", "name": "Fudge", "depth": "deep", "under": "neutral" },
+        { "code": "55N", "name": "Espresso", "depth": "deep", "under": "neutral" }
+      ]
+    },
+    {
+      "id": "hera-black",
+      "brand": "HERA",
+      "name": "Black Cushion",
+      "nameKo": "블랙 쿠션",
+      "store": "oliveyoung",
+      "price": 62900,
+      "listPrice": 74000,
+      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000202777",
+      "checkedAt": "2026-12-12",
+      "shades": [
+        { "code": "13N1", "name": "Porcelain", "depth": "fair", "under": "neutral" },
+        { "code": "17N1", "name": "Ivory", "depth": "fair", "under": "neutral" },
+        { "code": "17C1", "name": "Petal Ivory", "depth": "fair", "under": "cool" },
+        { "code": "21N1", "name": "Vanilla", "depth": "medium", "under": "neutral" },
+        { "code": "21C1", "name": "Rosy Vanilla", "depth": "medium", "under": "cool" },
+        { "code": "23N1", "name": "Beige", "depth": "medium", "under": "neutral" },
+        { "code": "23C1", "name": "Pink Beige", "depth": "medium", "under": "cool" },
+        { "code": "25N1", "name": "Amber", "depth": "tan", "under": "neutral" },
+        { "code": "27N1", "name": "Honey", "depth": "tan", "under": "neutral" }
+      ]
+    },
+    {
+      "id": "laneige-neo",
+      "brand": "LANEIGE",
+      "name": "Neo Cushion The Matte",
+      "nameKo": "네오 쿠션 더 매트",
+      "store": "oliveyoung",
+      "price": 24000,
+      "listPrice": 30000,
+      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000249162",
+      "checkedAt": "2026-12-12",
+      "shades": [
+        { "code": "13C", "name": "Cool Porcelain", "depth": "fair", "under": "cool" },
+        { "code": "17N", "name": "Neutral Vanilla", "depth": "fair", "under": "neutral" },
+        { "code": "17W", "name": "Warm Ivory", "depth": "fair", "under": "warm" },
+        { "code": "21C", "name": "Cool Beige", "depth": "medium", "under": "cool" },
+        { "code": "21W", "name": "Warm Beige", "depth": "medium", "under": "warm" },
+        { "code": "23N", "name": "Neutral Sand", "depth": "medium", "under": "neutral" },
+        { "code": "25C", "name": "Cool Tan", "depth": "tan", "under": "cool" }
+      ]
+    }
+  ],
+  "stores": [
+    {
+      "id": "oy-myeongdong",
+      "name": { "en": "Olive Young Myeongdong Town", "ja": "オリーブヤング 明洞タウン", "zh-CN": "Olive Young 明洞Town", "zh-TW": "Olive Young 明洞Town", "vi": "Olive Young Myeongdong Town", "th": "Olive Young เมืองมยองดง", "ko": "올리브영 명동타운" },
+      "area": { "en": "53 Myeongdong-gil, Jung-gu, Seoul", "ja": "ソウル市中区明洞キル53", "zh-CN": "首尔中区明洞街53", "zh-TW": "首爾中區明洞街53", "vi": "53 Myeongdong-gil, Jung-gu, Seoul", "th": "53 มยองดง-กิล จุง-กู โซล", "ko": "서울 중구 명동길 53" },
+      "hours": "10:00–22:30",
+      "lat": 37.56398,
+      "lng": 126.98519,
+      "url": "http://place.map.kakao.com/23445796"
+    },
+    {
+      "id": "oy-central-myeongdong",
+      "name": { "en": "Olive Young Central Myeongdong Town", "ja": "オリーブヤング セントラル明洞タウン", "zh-CN": "Olive Young Central 明洞Town", "zh-TW": "Olive Young Central 明洞Town", "vi": "Olive Young Central Myeongdong", "th": "Olive Young เซ็นทรัลมยองดง", "ko": "올리브영 센트럴명동타운" },
+      "area": { "en": "27 Myeongdong 8-gil, Jung-gu, Seoul", "ja": "ソウル市中区明洞8キル27", "zh-CN": "首尔中区明洞8街27", "zh-TW": "首爾中區明洞8街27", "vi": "27 Myeongdong 8-gil, Jung-gu, Seoul", "th": "27 มยองดง 8-กิล จุง-กู โซล", "ko": "서울 중구 명동8길 27" },
+      "hours": null,
+      "lat": 37.56239,
+      "lng": 126.98509,
+      "url": "http://place.map.kakao.com/1176440931"
+    },
+    {
+      "id": "oy-hongdae",
+      "name": { "en": "Olive Young Hongdae Town", "ja": "オリーブヤング 弘大タウン", "zh-CN": "Olive Young 弘大Town", "zh-TW": "Olive Young 弘大Town", "vi": "Olive Young Hongdae Town", "th": "Olive Young ฮงแดทาวน์", "ko": "올리브영 홍대타운점" },
+      "area": { "en": "57 Hongik-ro 6-gil, Mapo-gu, Seoul", "ja": "ソウル市麻浦区弘益路6キル57", "zh-CN": "首尔麻浦区弘益路6街57", "zh-TW": "首爾麻浦區弘益路6街57", "vi": "57 Hongik-ro 6-gil, Mapo-gu, Seoul", "th": "57 ฮงอิก-โร 6-กิล มาพู-กู โซล", "ko": "서울 마포구 홍익로6길 57" },
+      "hours": null,
+      "lat": 37.55659,
+      "lng": 126.92433,
+      "url": "http://place.map.kakao.com/200330921"
+    }
+  ],
+  "storeNote": {
+    "en": "Shade names follow each brand's current lineup — swatch before you buy. TIRTIR's own Hongdae store has closed; its shades are sold at these stores and at department-store counters.",
+    "ja": "色番は各ブランドの現行ラインナップです。購入前に必ずテスターで確認を。TIRTIRの弘大店は閉店し、現在はこれらの店舗や百貨店カウンターで購入できます。",
+    "zh-CN": "色号为各品牌当前在售系列，购买前请务必试用。TIRTIR 弘大店已停业，现可在这些门店及百货柜台购买。",
+    "zh-TW": "色號為各品牌目前販售系列，購買前請務必試用。TIRTIR 弘大店已停業，現可在這些門市及百貨櫃位購買。",
+    "vi": "Mã màu theo danh mục hiện hành của từng hãng — hãy thử trước khi mua. Cửa hàng TIRTIR Hongdae đã đóng; mã của hãng được bán tại các cửa hàng này và quầy bách hóa.",
+    "th": "เบอร์สีอ้างอิงจากไลน์ปัจจุบันของแต่ละแบรนด์ โปรดลองก่อนซื้อ สาขา TIRTIR ฮงแดปิดแล้ว ปัจจุบันขายที่ร้านเหล่านี้และเคาน์เตอร์ห้าง",
+    "ko": "호수는 각 브랜드의 현재 라인업 기준이며, 구매 전 테스터로 확인하세요. 티르티르 홍대 매장은 운영이 종료되어 이 매장들과 백화점 카운터에서 판매합니다."
+  }
+}
