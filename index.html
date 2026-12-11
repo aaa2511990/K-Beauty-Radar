@@ -2693,7 +2693,7 @@
     const STALE_MS = 7 * 24 * 3600 * 1000;   // 7일 지나면 흐리게
     const FLAG_HIDE = 3;                      // 오류 신고 3건 이상이면 숨김
     const mapState = {
-      center: null, centerName: "", hotId: null, radius: 1000, soldOutOnly: false,
+      center: null, centerName: "", centerKind: "", hotId: null, radius: 1000, soldOutOnly: false,
       type: "pharmacy",
       pharmacies: [], reports: [], reportsEnabled: null,
       selected: null, openForm: null, flagged: new Set(JSON.parse(localStorage.getItem("kbr_flagged") || "[]")),
@@ -2833,7 +2833,7 @@
         const i = HOT_PLACES.findIndex(x => x.id === b.dataset.hot);
         if (i < 0) return;
         mapState.hotId = HOT_PLACES[i].id;
-        moveTo(HOT_PLACES[i], names[i] || "");
+        moveTo(HOT_PLACES[i], names[i] || "", "hot");
       });
     }
 
@@ -2844,17 +2844,26 @@
       const d = t();
       if (!mapState.center || !mapState.centerName) { el.textContent = ""; return; }
       const n = mapState.loading ? "…" : String(visiblePharmacies().length);
+      // 언어를 바꿔도 핫플 칩·내 위치 이름은 지금 언어로 보여 준다(검색어는 입력한 그대로)
+      let place = mapState.centerName;
+      if (mapState.centerKind === "hot") {
+        const hi = HOT_PLACES.findIndex(p => p.id === mapState.hotId);
+        if (hi >= 0 && Array.isArray(d.hotPlaces) && d.hotPlaces[hi]) place = d.hotPlaces[hi];
+      } else if (mapState.centerKind === "self") {
+        place = d.myLocation;
+      }
       el.textContent = d.centerFmt
-        .replace("{place}", mapState.centerName)
+        .replace("{place}", place)
         .replace("{radius}", radiusLabel(mapState.radius))
         .replace("{type}", placeTypeName())
         .replace("{n}", n);
     }
 
     /** 좌표로 지도를 옮기고 그 주변 매장을 다시 불러온다(핫플 칩·내 주변·검색 공통). */
-    function moveTo(center, name) {
+    function moveTo(center, name, kind) {
       mapState.center = { lat: center.lat, lng: center.lng };
       if (name !== undefined) mapState.centerName = name;
+      mapState.centerKind = kind || "";
       if (mapState.map) mapState.map.setCenter(new window.kakao.maps.LatLng(center.lat, center.lng));
       loadPharmacies();
     }
@@ -2869,6 +2878,7 @@
       mapState.failed = false;
       mapState.hotId = null;
       mapState.centerName = q;
+      mapState.centerKind = "search";
       mapState.selected = null;
       mapState.openForm = null;
       setMapStatus(d.searching, false);
@@ -2902,6 +2912,7 @@
       }
       mapState.center = { lat: Number(data.center.lat), lng: Number(data.center.lng) };
       mapState.centerName = data.center.name || q;
+      mapState.centerKind = "search";
       mapState.pharmacies = Array.isArray(data.places) ? data.places : (Array.isArray(data.pharmacies) ? data.pharmacies : []);
       if (mapState.type === "pharmacy") await loadReports();
       else { mapState.reports = []; mapState.reportsEnabled = null; }
@@ -3289,6 +3300,7 @@
       const fallback = () => {
         mapState.center = { ...MYEONGDONG };
         mapState.centerName = d.myLocation;
+        mapState.centerKind = "self";
         loadPharmacies().then(() => { if (mapState.pharmacies.length) setMapStatus(d.locFallback, false); });
       };
       if (!navigator.geolocation) return fallback();
@@ -3296,6 +3308,7 @@
         pos => {
           mapState.center = { lat: pos.coords.latitude, lng: pos.coords.longitude };
           mapState.centerName = d.myLocation;
+          mapState.centerKind = "self";
           loadPharmacies();
         },
         fallback,
@@ -3315,7 +3328,7 @@
           // 처음 열면 명동을 중심으로 바로 보여 준다(빈 화면 대신 결과가 먼저 보이게)
           const d = t();
           mapState.hotId = HOT_PLACES[0].id;
-          moveTo(HOT_PLACES[0], (Array.isArray(d.hotPlaces) && d.hotPlaces[0]) || "Myeongdong");
+          moveTo(HOT_PLACES[0], (Array.isArray(d.hotPlaces) && d.hotPlaces[0]) || "Myeongdong", "hot");
         } else if (mapState.map) mapState.map.relayout();
         else if (mapState.pharmacies.length) showMap();
       }
