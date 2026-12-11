@@ -2637,7 +2637,7 @@
                 const stale = Date.now() - new Date(r.created_at).getTime() > STALE_MS;
                 const flagged = mapState.flagged.has(r.id);
                 return `<div class="rep ${stale ? "stale" : ""}">
-                  <span class="rep-stock">${r.in_stock ? "🟢" : "🔴"} ${esc(freshLabel(r))}</span>
+                  <span class="rep-stock">${isInt(r.price_krw, 1) ? esc(won(r.price_krw)) + " · " : ""}${r.in_stock ? "🟢" : "🔴"} ${esc(freshLabel(r))}</span>
                   <span>· ${esc(itemTitle(r.product_id))}</span>
                   <button class="link-btn" type="button" data-flag="${esc(r.id)}" ${flagged ? "disabled" : ""}>⚑ ${esc(flagged ? d.flagOk : d.flagBtn)}</button>
                   ${r.note ? `<span class="rep-note">“${esc(r.note)}”</span>` : ""}
@@ -2671,7 +2671,7 @@
       const d = t();
       const f = mapState.openForm;
       const lang = state.lang || "en";
-      return `<form class="report-form" data-form="${esc(pid)}">
+      return `<form class="report-form" data-form="${esc(pid)}" novalidate>
         <label style="font-size:12.5px; font-weight:700;">${esc(d.product)}
           <select name="product">${ITEMS.map(i => `<option value="${i.id}" ${f.product === i.id ? "selected" : ""}>${esc(i.title[lang] || i.title.en)}</option>`).join("")}</select>
         </label>
@@ -2681,6 +2681,11 @@
           <button type="button" class="toggle-opt ${f.inStock === false ? "on" : ""}" data-stock="0" aria-pressed="${f.inStock === false}">🔴 ${esc(d.outStock)}</button>
         </div>
         <input name="note" maxlength="140" placeholder="${esc(d.notePh)}" value="${esc(f.note || "")}" />
+        <label style="font-size:12.5px; font-weight:700;">${esc(d.priceLabel)}
+          <input name="price" type="number" inputmode="numeric" min="1" max="1000000" step="1000" placeholder="${esc(d.pricePh)}" value="${esc(f.price || "")}" />
+        </label>
+        <div class="price-preview" data-price-preview aria-live="polite"></div>
+        ${lang === "ko" ? `<div class="b-sub">💡 ${esc(d.priceTipKo)}</div>` : ""}
         <div class="stock-pick">
           <button type="button" class="btn btn-ghost" data-cancel="1">${esc(d.cancel)}</button>
           <button type="submit" class="btn btn-primary" ${f.inStock === null || f.sending ? "disabled" : ""}>${esc(d.submit)}</button>
@@ -2694,14 +2699,29 @@
       const sync = () => {
         mapState.openForm.product = form.product.value;
         mapState.openForm.note = form.note.value;
+        mapState.openForm.price = form.price.value;
       };
+      const preview = form.querySelector("[data-price-preview]");
+      const showPrice = () => {
+        const r = parsePrice(form.price.value);
+        preview.classList.toggle("error", !r.ok);
+        preview.textContent = !r.ok ? t().priceInvalid : (r.value ? won(r.value) : "");
+        return r;
+      };
+      form.price.oninput = () => { mapState.openForm.price = form.price.value; showPrice(); };
+      showPrice();
       form.querySelectorAll("[data-stock]").forEach(b => b.onclick = () => {
         sync();
         mapState.openForm.inStock = b.dataset.stock === "1";
         renderPharmacies();
       });
       form.querySelector("[data-cancel]").onclick = () => { mapState.openForm = null; renderPharmacies(); };
-      form.onsubmit = (e) => { e.preventDefault(); sync(); submitReport(form.dataset.form); };
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        sync();
+        if (!showPrice().ok) { form.price.focus(); return; }
+        submitReport(form.dataset.form);
+      };
     }
 
     function setMapStatus(msg, isError) {
@@ -2713,6 +2733,8 @@
       const f = mapState.openForm;
       const p = mapState.pharmacies.find(x => x.id === pid);
       if (!f || f.inStock === null || !p) return;
+      const price = parsePrice(f.price);
+      if (!price.ok) { setMapStatus(d.priceInvalid, true); return; }
       const cfg = await getConfig();
       f.sending = true;
       renderPharmacies();
@@ -2728,7 +2750,8 @@
             lat: p.lat, lng: p.lng,
             in_stock: f.inStock,
             note: (f.note || "").trim().slice(0, 140) || null,
-            device_id: deviceId()
+            device_id: deviceId(),
+            ...(price.value ? { price_krw: price.value } : {}) // 빈칸이면 키 자체를 보내지 않는다
           })
         });
         ok = res.ok;
