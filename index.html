@@ -2564,7 +2564,10 @@
       ["beauty-skins", "beauty-cats", "beauty-prices"].forEach(id => document.getElementById(id).classList.toggle("hidden", active));
       document.getElementById("beauty-head").classList.toggle("hidden", active);
       document.getElementById("beauty-list").classList.toggle("hidden", active);
-      if (active) document.getElementById("beauty-more").classList.add("hidden");
+      if (active) {
+        document.getElementById("beauty-more").classList.add("hidden");
+        document.getElementById("btn-beauty-more").classList.add("hidden");
+      }
       const view = document.getElementById("pick-view");
       view.classList.toggle("hidden", !active);
       if (!active) { view.innerHTML = ""; return; }
