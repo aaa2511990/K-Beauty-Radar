@@ -90,7 +90,7 @@ test("national map search: 7-language labels, hot-place chips and 3 km radius", 
   const N = extract("UI_MAP_NATIONAL");
   for (const l of LANG_CODES) {
     const d = N[l];
-    for (const k of ["searchPh", "searchBtn", "searching", "searchNotFound", "searchFail", "searchHint", "myLocation", "directions"]) {
+    for (const k of ["searchAreaPh", "searchBtn", "searching", "searchNotFound", "searchFail", "searchHint", "myLocation", "directions"]) {
       assert.ok(typeof d[k] === "string" && d[k].trim(), `${l}.${k}`);
     }
     assert.match(d.centerFmt, /\{place\}/, `${l}.centerFmt`);

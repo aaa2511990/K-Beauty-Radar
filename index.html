@@ -1659,7 +1659,7 @@
     // 전국 검색(지역·역·주소) · 빠른 이동 칩 · 현재 지역 표시 — 7개 국어
     const UI_MAP_NATIONAL = {
       en: {
-        searchPh: "Area, station or address (e.g. Busan Seomyeon)", searchBtn: "Search",
+        searchAreaPh: "Area, station or address (e.g. Busan Seomyeon)", searchBtn: "Search",
         searching: "Finding this area…", searchNotFound: "Couldn't find that place. Try a station or district name.",
         searchFail: "Couldn't search this area. Please try again.",
         searchHint: "Search an area or tap a quick chip to see pharmacies, Olive Young and Daiso around it.",
@@ -1669,7 +1669,7 @@
         hotPlaces: ["Myeongdong", "Hongdae", "Seongsu", "Gangnam", "Busan Seomyeon", "Jeju"]
       },
       ja: {
-        searchPh: "エリア・駅・住所（例：釜山 西面）", searchBtn: "検索",
+        searchAreaPh: "エリア・駅・住所（例：釜山 西面）", searchBtn: "検索",
         searching: "このエリアを探しています…", searchNotFound: "場所が見つかりませんでした。駅名や地名で試してください。",
         searchFail: "このエリアを検索できませんでした。もう一度お試しください。",
         searchHint: "エリアを検索するか、クイックチップを押すと、周辺の薬局・オリーブヤング・ダイソーが表示されます。",
@@ -1679,7 +1679,7 @@
         hotPlaces: ["明洞", "弘大", "聖水", "江南", "釜山 西面", "済州"]
       },
       "zh-CN": {
-        searchPh: "输入地区、车站或地址（例：釜山西面）", searchBtn: "搜索",
+        searchAreaPh: "输入地区、车站或地址（例：釜山西面）", searchBtn: "搜索",
         searching: "正在查找这个地区…", searchNotFound: "没找到这个地方。请试试车站或地区名称。",
         searchFail: "无法搜索这个地区，请重试。",
         searchHint: "搜索地区或点选快捷标签，即可看到周边的药店、Olive Young和大创。",
@@ -1689,7 +1689,7 @@
         hotPlaces: ["明洞", "弘大", "圣水", "江南", "釜山西面", "济州"]
       },
       "zh-TW": {
-        searchPh: "輸入地區、車站或地址（例：釜山西面）", searchBtn: "搜尋",
+        searchAreaPh: "輸入地區、車站或地址（例：釜山西面）", searchBtn: "搜尋",
         searching: "正在尋找這個地區…", searchNotFound: "找不到這個地方。請試試車站或地區名稱。",
         searchFail: "無法搜尋這個地區，請再試一次。",
         searchHint: "搜尋地區或點選快捷標籤，即可看到附近的藥局、Olive Young和大創。",
@@ -1699,7 +1699,7 @@
         hotPlaces: ["明洞", "弘大", "聖水", "江南", "釜山西面", "濟州"]
       },
       vi: {
-        searchPh: "Khu vực, ga hoặc địa chỉ (vd: Busan Seomyeon)", searchBtn: "Tìm",
+        searchAreaPh: "Khu vực, ga hoặc địa chỉ (vd: Busan Seomyeon)", searchBtn: "Tìm",
         searching: "Đang tìm khu vực này…", searchNotFound: "Không tìm thấy địa điểm này. Hãy thử tên ga hoặc tên quận.",
         searchFail: "Không tìm kiếm được khu vực này. Vui lòng thử lại.",
         searchHint: "Hãy tìm một khu vực hoặc chạm vào gợi ý để xem nhà thuốc, Olive Young và Daiso xung quanh.",
@@ -1709,7 +1709,7 @@
         hotPlaces: ["Myeongdong", "Hongdae", "Seongsu", "Gangnam", "Busan Seomyeon", "Jeju"]
       },
       th: {
-        searchPh: "พื้นที่ สถานี หรือที่อยู่ (เช่น ปูซาน ซอมยอน)", searchBtn: "ค้นหา",
+        searchAreaPh: "พื้นที่ สถานี หรือที่อยู่ (เช่น ปูซาน ซอมยอน)", searchBtn: "ค้นหา",
         searching: "กำลังค้นหาพื้นที่นี้…", searchNotFound: "ไม่พบสถานที่นี้ ลองใช้ชื่อสถานีหรือชื่อเขต",
         searchFail: "ค้นหาพื้นที่นี้ไม่ได้ กรุณาลองใหม่",
         searchHint: "ค้นหาพื้นที่หรือแตะปุ่มลัด เพื่อดูร้านขายยา Olive Young และ Daiso รอบๆ",
@@ -1719,7 +1719,7 @@
         hotPlaces: ["มยองดง", "ฮงแด", "ซองซู", "คังนัม", "ปูซาน ซอมยอน", "เชจู"]
       },
       ko: {
-        searchPh: "지역·역·주소 (예: 부산 서면)", searchBtn: "검색",
+        searchAreaPh: "지역·역·주소 (예: 부산 서면)", searchBtn: "검색",
         searching: "이 지역을 찾는 중…", searchNotFound: "그 장소를 찾지 못했어요. 역 이름이나 동네 이름으로 검색해 보세요.",
         searchFail: "이 지역을 검색하지 못했어요. 다시 시도해 주세요.",
         searchHint: "지역을 검색하거나 빠른 이동 칩을 누르면 주변 약국·올리브영·다이소가 나와요.",
@@ -1884,8 +1884,8 @@
       document.getElementById("ui-map-title").textContent = d.mapTitle; // 타입별 제목은 renderMapHeader가 덮어쓴다
       document.getElementById("ui-map-desc").textContent = d.mapDesc;
       document.getElementById("btn-locate").textContent = d.locate;
-      document.getElementById("map-search-input").placeholder = d.searchPh;
-      document.getElementById("map-search-input").setAttribute("aria-label", d.searchPh);
+      document.getElementById("map-search-input").placeholder = d.searchAreaPh;
+      document.getElementById("map-search-input").setAttribute("aria-label", d.searchAreaPh);
       document.getElementById("map-search-btn").textContent = d.searchBtn;
       document.getElementById("ui-map-privacy").textContent = d.privacy;
       document.getElementById("ui-top10-title").textContent = d.top10Title;
