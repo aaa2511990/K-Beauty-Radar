@@ -25,6 +25,17 @@
 
 ## 2. 현재 상태 (Current state)
 
+> **주간 핫템 · 화장품 탭 (2026-12-11, 이슈 #2)**
+> - **화장품 데이터는 `data/weekly-hot.json`에만** 있다(`index.html` 하드코딩 금지). 갱신 루틴·스키마·legalType 근거는 `data/README.md`
+> - `pharm.order`가 약국 핫템 순서(틀리거나 로드 실패 시 `ITEMS` 순서 폴백). `beauty[]` 배열 순서 = 노출 순위, 앞 10개 TOP 10 + "대표템 더보기"
+> - 가이드 탭 세그먼트 `state.guideTab` / `localStorage["kbr_guide_tab"]`(`pharm`|`beauty`). 검색창은 공용. 하단 3탭 그대로
+> - 순수 함수(`sanitizeWeekly`, `compareOffers`, `priceOf`, `filterBeauty`, `parsePrice`, `affiliateOf(item, offer)`)는 `userCountry()`~`renderModalActions` 사이에 둔다 — `test/weekly-hot.test.js`가 그 구간을 잘라 실행한다
+> - 총액 = 상품가 + 배송비, `shipping: null`은 맨 뒤·최저 제외, 동률은 "동일 총액". "최저가 보장/실시간" 표현·환율 환산 금지
+> - 화장품 카드: 약국 찾기·재고 제보 진입점 없음, 공유 버튼(`#item=<id>` 딥링크). `beauty`에 `legalType: "drug"`는 앱이 버린다
+> - 재고 제보 가격(선택) `price_krw`: 빈칸이면 키 생략, 정수 1–1,000,000. 기존 DB는 `supabase/migration_v2_price.sql`, `report_feed` 새 컬럼은 항상 **맨 끝**
+> - 새 문자열은 `UI_BEAUTY`(7개 국어, 중첩 `store`/`channel`/`bcats`/`pbands` 포함)
+> - 현재 `offers`는 전부 비어 있고 다이소 `fixedPrice`는 `null` — 판매처 가격을 이 환경에서 확인할 수 없어 추정값을 넣지 않았다(월요일 루틴으로 채움)
+>
 > **2차 마무리 (2026-12-11, 이슈 #1)** — 3-1·3-2 완료, 3-3은 **무료 개방 + 제휴 링크(가드)만**. 결제는 보류.
 > - 아이템 **TOP 10**: `ITEMS` 배열 순서 = 노출 순위("많이 찾는 순서", 판매 순위 아님). 가이드 탭 상단 `#top10-list`
 > - 각 아이템에 `legalType`(`drug`/`quasi-drug`/`cosmetic`/`device`)과 `affiliateUrl`(문자열 또는 국가별 `{default, US, JP…}`).
