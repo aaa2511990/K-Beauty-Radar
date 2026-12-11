@@ -15,11 +15,25 @@ create table if not exists public.reports (
   in_stock      boolean not null,
   note          text check (note is null or char_length(note) <= 140),
   device_id     uuid not null,
-  created_at    timestamptz not null default now()
+  created_at    timestamptz not null default now(),
+  price_krw     integer  -- 선택: 약국에서 실제로 산 가격(원). 제약은 아래 reports_price_krw_check (이슈 #2)
 );
 create index if not exists reports_pharmacy_idx on public.reports (pharmacy_id, created_at desc);
 create index if not exists reports_geo_idx on public.reports (lat, lng);
 create index if not exists reports_device_idx on public.reports (device_id, created_at desc);
+
+-- 구매 가격(선택) — migration_v2_price.sql과 같은 최종 상태. 이미 있는 DB에서 다시 실행해도 안전.
+alter table public.reports add column if not exists price_krw integer;
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint
+    where conrelid = 'public.reports'::regclass and conname = 'reports_price_krw_check'
+  ) then
+    alter table public.reports add constraint reports_price_krw_check
+      check (price_krw is null or (price_krw > 0 and price_krw <= 1000000));
+  end if;
+end $$;
 
 -- 제품 id 제약: TOP 10 확정 목록 (이슈 #1). 이미 적용한 DB에서도 이 블록만 다시 실행하면 제약이 교체된다(데이터 보존).
 -- id를 바꾸지 말 것. 새 제품을 추가할 때만 목록에 덧붙인다.
@@ -52,15 +66,17 @@ create policy "anon insert flags" on public.report_flags
 -- 테이블 직접 조회/수정/삭제 권한은 주지 않는다.
 revoke all on public.reports from anon, authenticated;
 revoke all on public.report_flags from anon, authenticated;
-grant insert (product_id, pharmacy_id, pharmacy_name, lat, lng, in_stock, note, device_id) on public.reports to anon;
+grant insert (product_id, pharmacy_id, pharmacy_name, lat, lng, in_stock, note, device_id, price_krw) on public.reports to anon;
 grant insert (report_id, device_id) on public.report_flags to anon;
 
 -- 공개 조회용 뷰: device_id 제외, 최근 30일, 오류 신고 수 포함.
 -- 뷰는 소유자(postgres) 권한으로 실행되므로 anon은 이 뷰만 읽을 수 있다.
+-- create or replace view는 컬럼을 맨 끝에만 추가할 수 있다: 새 컬럼은 항상 마지막에 둘 것(price_krw).
 create or replace view public.report_feed as
   select r.id, r.product_id, r.pharmacy_id, r.pharmacy_name, r.lat, r.lng,
          r.in_stock, r.note, r.created_at,
-         (select count(*) from public.report_flags f where f.report_id = r.id)::int as flag_count
+         (select count(*) from public.report_flags f where f.report_id = r.id)::int as flag_count,
+         r.price_krw
   from public.reports r
   where r.created_at > now() - interval '30 days';
 

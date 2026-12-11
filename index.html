@@ -763,6 +763,84 @@
     .quota-out { background: var(--warn-soft); border-radius: 14px; padding: 14px; margin-bottom: 12px; font-size: 13.5px; font-weight: 600; }
     .quota-out .btn { width: 100%; margin-top: 10px; }
 
+    /* 주간 핫템 (이슈 #2): 기준일 배지 · 화장품 탭 · 가격 비교 */
+    .weekly-badge {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 11px;
+      margin: 0 0 10px;
+    }
+    .chips.tight { margin-bottom: 8px; }
+    .chips .chip { min-height: 40px; }
+    .b-head { margin: 6px 0 8px; font-size: 16px; font-weight: 800; }
+    .b-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 11px 12px;
+      min-width: 0;
+    }
+    .b-main { flex: 1; min-width: 0; text-align: left; background: none; border: none; padding: 0; color: inherit; font-family: inherit; cursor: pointer; }
+    .b-title { display: block; font-size: 14.5px; font-weight: 700; overflow-wrap: anywhere; }
+    .b-kr { display: block; font-size: 12px; color: var(--ink-muted); overflow-wrap: anywhere; }
+    .b-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+    .b-tag { font-size: 11.5px; color: var(--ink-muted); }
+    .chan { display: inline-block; font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 6px; background: var(--surface-2); color: var(--ink); margin-right: 4px; vertical-align: 1px; }
+    .chan.daiso { background: var(--accent-soft); color: var(--accent); }
+    .b-price { flex: 0 0 auto; max-width: 42%; text-align: right; }
+    .b-total { display: block; font-size: 16px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+    .b-total.pending { font-size: 12.5px; font-weight: 700; color: var(--ink-muted); white-space: normal; }
+    .b-sub { display: block; font-size: 11.5px; color: var(--ink-muted); }
+    .icon-btn {
+      flex: 0 0 auto;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .more-btn { width: 100%; margin-top: 10px; }
+    .offers { display: grid; gap: 8px; margin-top: 8px; }
+    .offer { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--bg); }
+    .offer.best { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
+    .offer-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .offer-total { font-size: 17px; font-weight: 800; }
+    .offer-total.pending { font-size: 12.5px; font-weight: 700; color: var(--ink-muted); }
+    .best-badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: var(--brand); color: #fff; margin-left: 6px; }
+    .offer small { display: block; font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+    .offer a { font-size: 12.5px; font-weight: 700; color: var(--brand-strong); }
+    .price-box { margin-top: 12px; }
+    .tip-box { margin-top: 10px; font-size: 13px; background: var(--accent-soft); border-radius: 12px; padding: 10px 12px; }
+    .price-preview { font-size: 12px; color: var(--ink-muted); min-height: 1em; }
+    .price-preview.error { color: var(--warn); font-weight: 700; }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(84px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      z-index: 200;
+      max-width: calc(100% - 32px);
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -790,19 +868,38 @@
         <p id="ui-hero-desc">Tap a trending K-pharmacy item or symptom to open a large Korean communication card.</p>
       </section>
 
-      <section class="top10" aria-labelledby="ui-top10-title">
-        <h2 class="top10-h" id="ui-top10-title">K-Pharmacy &amp; Olive Young Top 10</h2>
-        <p class="top10-sub" id="ui-top10-sub">Most-requested at Korean pharmacies</p>
-        <ol class="top10-list" id="top10-list"></ol>
-      </section>
+      <!-- 주간 기준일 배지 (data/weekly-hot.json updatedAt) — 두 탭 공통 -->
+      <div class="weekly-badge hidden" id="weekly-badge"></div>
+      <div class="seg" role="tablist" id="guide-seg">
+        <button class="seg-btn active" data-gtab="pharm" type="button" role="tab" id="gseg-pharm">💊</button>
+        <button class="seg-btn" data-gtab="beauty" type="button" role="tab" id="gseg-beauty">💄</button>
+      </div>
 
       <div class="search-wrap">
         <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input class="search-input" id="search-box" type="search" placeholder="Search acne, scar, PDRN, melasma, cold..." />
       </div>
 
-      <div class="chips" id="category-chips"></div>
-      <div class="grid" id="item-grid"></div>
+      <div id="guide-pharm">
+        <section class="top10" aria-labelledby="ui-top10-title">
+          <h2 class="top10-h" id="ui-top10-title">K-Pharmacy &amp; Olive Young Top 10</h2>
+          <p class="top10-sub" id="ui-top10-sub">Most-requested at Korean pharmacies</p>
+          <ol class="top10-list" id="top10-list"></ol>
+        </section>
+        <div class="chips" id="category-chips"></div>
+        <div class="grid" id="item-grid"></div>
+      </div>
+
+      <!-- 화장품·올영 핫템: 데이터는 전부 data/weekly-hot.json에서 온다 (index.html에 하드코딩 금지) -->
+      <div id="guide-beauty" class="hidden">
+        <div class="chips tight" id="beauty-cats" aria-label="category"></div>
+        <div class="chips" id="beauty-prices" aria-label="price"></div>
+        <div id="beauty-status" aria-live="polite"></div>
+        <h2 class="b-head" id="beauty-head"></h2>
+        <ol class="top10-list" id="beauty-list"></ol>
+        <ol class="top10-list hidden" id="beauty-more" style="margin-top:6px;"></ol>
+        <button class="btn btn-ghost more-btn hidden" id="btn-beauty-more" type="button" aria-expanded="false"></button>
+      </div>
       <div class="disclaimer-fixed bottom" data-disclaimer><span aria-hidden="true">ℹ️</span><span class="dtext"></span></div>
     </main>
 
@@ -858,6 +955,8 @@
     </main>
   </div>
 
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="guide" type="button">
       <span>💊</span>
@@ -882,7 +981,7 @@
       </div>
 
       <div class="kr-card-box">
-        <div class="kr-card-label">약사님께 보여주세요 · SHOW TO PHARMACIST</div>
+        <div class="kr-card-label" id="modal-kr-label">약사님께 보여주세요 · SHOW TO PHARMACIST</div>
         <p class="kr-card-speech" id="modal-kr-speech"></p>
         <div class="kr-card-product" id="modal-kr-product"></div>
         <div id="modal-kr-extra" style="margin-top:10px; font-size:14px; font-weight:700; color:#be123c;"></div>
@@ -1529,14 +1628,53 @@
     };
     for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V2[code] || UI_V2.en);
 
+    // 3차(이슈 #2) 문자열: 주간 핫템 · 화장품 탭 · 가격 비교 · 가격 제보 · 공유 (7개 국어)
+    const UI_BEAUTY = {
+      "en": {"tabPharm": "💊 Pharmacy picks", "tabBeauty": "💄 Beauty · Olive Young", "updatedOn": "Updated {date}", "top10Week": "This week's Top 10", "rankTitle": "{cat} ranking", "moreBtn": "See more picks (+{n})", "showLess": "Show less", "bestTotal": "Lowest total", "bestHint": "Lowest total among the stores we checked — not a lowest-price guarantee.", "sameTotal": "Same total", "totalFmt": "Item {p} + shipping {s} = {t}", "itemOnly": "Item {p}", "shipFree": "Free shipping", "shipFee": "Shipping {won}", "freeOverTxt": "Free over {won}", "shipUnknown": "Shipping fee being checked", "offerChecking": "Price being checked", "offerNone": "Price info coming soon", "compareOpen": "Compare prices", "compareClose": "Hide", "priceNote": "Prices as checked on {date}; the amount at checkout may differ.", "checkedOn": "Checked {date}", "fixedPrice": "Fixed price {won} (same at every store)", "offlineRef": "In-store reference price", "tipLabel": "Store tip", "sourceLink": "Page where the price was checked", "weeklyFail": "Couldn't load this week's list.", "weeklyLoading": "Loading this week's list…", "retry": "Try again", "noMatch": "No items match your search.", "priceNoMatch": "No items with a confirmed price in this range yet.", "share": "Share", "shareFmt": "{name} — lowest total incl. shipping {won}", "shareFixed": "{name} — fixed price {won}", "shareNoPrice": "{name} — KBeauty Radar", "copied": "Link copied.", "copyFail": "Couldn't copy the link.", "pricePh": "Price paid (optional, e.g. 25000)", "priceLabel": "Price you paid at the pharmacy (₩)", "priceInvalid": "Enter an amount above ₩0 and up to ₩1,000,000.", "priceTipKo": "Sharing the price you actually paid helps other travelers.", "store": {"oliveyoung": "Olive Young", "coupang": "Coupang", "naver": "Naver Shopping"}, "channel": {"pharmacy": "Pharmacy", "oliveyoung": "Olive Young", "daiso": "Daiso"}, "bcats": {"all": "All", "skincare": "Skincare", "suncare": "Sun care", "cushion": "Cushion & compact", "powder": "Powder", "lip": "Lip & tint", "cleansing": "Cleansing", "mask": "Masks & patches", "daiso": "Daiso"}, "pbands": {"all": "Any price", "b5k": "Up to ₩5,000", "b10k": "₩5,000–9,999", "b10s": "₩10,000–19,999", "b20s": "₩20,000–29,999", "b30": "₩30,000+"}},
+      "ja": {"tabPharm": "💊 薬局の人気アイテム", "tabBeauty": "💄 コスメ・オリヤン", "updatedOn": "{date} 更新", "top10Week": "今週のTOP10", "rankTitle": "{cat} 人気ランキング", "moreBtn": "代表アイテムをもっと見る（+{n}）", "showLess": "閉じる", "bestTotal": "最安合計", "bestHint": "確認できた販売店の中での最安合計で、最安値を保証するものではありません。", "sameTotal": "同額", "totalFmt": "商品 {p} + 送料 {s} = {t}", "itemOnly": "商品 {p}", "shipFree": "送料無料", "shipFee": "送料 {won}", "freeOverTxt": "{won}以上で送料無料", "shipUnknown": "送料確認中", "offerChecking": "価格確認中", "offerNone": "価格情報準備中", "compareOpen": "価格を比較", "compareClose": "閉じる", "priceNote": "価格は{date}時点の確認値で、決済画面の金額と異なる場合があります。", "checkedOn": "{date} 確認", "fixedPrice": "定価 {won}（全国同一価格）", "offlineRef": "店頭参考価格", "tipLabel": "店舗のヒント", "sourceLink": "価格を確認したページ", "weeklyFail": "今週のリストを読み込めませんでした。", "weeklyLoading": "今週のリストを読み込み中…", "retry": "再試行", "noMatch": "該当するアイテムがありません。", "priceNoMatch": "この価格帯で価格が確認できたアイテムはまだありません。", "share": "共有", "shareFmt": "{name} 送料込み最安合計 {won}", "shareFixed": "{name} 定価 {won}", "shareNoPrice": "{name} — KBeauty Radar", "copied": "リンクをコピーしました。", "copyFail": "リンクをコピーできませんでした。", "pricePh": "購入価格（任意、例：25000）", "priceLabel": "薬局で買った価格（ウォン）", "priceInvalid": "0ウォンより大きく100万ウォン以下で入力してください。", "priceTipKo": "実際に買った価格を報告すると、他の旅行者の役に立ちます。", "store": {"oliveyoung": "オリーブヤング", "coupang": "クーパン", "naver": "NAVERショッピング"}, "channel": {"pharmacy": "薬局", "oliveyoung": "オリーブヤング", "daiso": "ダイソー"}, "bcats": {"all": "すべて", "skincare": "スキンケア", "suncare": "日焼け止め", "cushion": "クッション・パクト", "powder": "パウダー", "lip": "リップ・ティント", "cleansing": "クレンジング", "mask": "マスク・パッチ", "daiso": "ダイソー"}, "pbands": {"all": "すべての価格", "b5k": "₩5,000以下", "b10k": "₩5,000〜9,999", "b10s": "₩1万台", "b20s": "₩2万台", "b30": "₩3万以上"}},
+      "zh-CN": {"tabPharm": "💊 药店热门", "tabBeauty": "💄 美妆·Olive Young", "updatedOn": "{date} 更新", "top10Week": "本周 TOP 10", "rankTitle": "{cat} 人气排行", "moreBtn": "查看更多代表单品（+{n}）", "showLess": "收起", "bestTotal": "最低总价", "bestHint": "这是已核实商家中的最低总价，并不保证是最低价。", "sameTotal": "总价相同", "totalFmt": "商品 {p} + 运费 {s} = {t}", "itemOnly": "商品 {p}", "shipFree": "包邮", "shipFee": "运费 {won}", "freeOverTxt": "满{won}包邮", "shipUnknown": "运费确认中", "offerChecking": "价格确认中", "offerNone": "价格信息准备中", "compareOpen": "比较价格", "compareClose": "收起", "priceNote": "价格为{date}核实时的金额，可能与结算页面不同。", "checkedOn": "{date} 核实", "fixedPrice": "定价 {won}（全国统一价）", "offlineRef": "门店参考价", "tipLabel": "购买小贴士", "sourceLink": "核实价格的页面", "weeklyFail": "无法加载本周榜单。", "weeklyLoading": "正在加载本周榜单…", "retry": "重试", "noMatch": "没有符合条件的商品。", "priceNoMatch": "此价格区间暂无已核实价格的商品。", "share": "分享", "shareFmt": "{name} 含运费最低总价 {won}", "shareFixed": "{name} 定价 {won}", "shareNoPrice": "{name} — KBeauty Radar", "copied": "链接已复制。", "copyFail": "无法复制链接。", "pricePh": "购买价格（选填，例如：25000）", "priceLabel": "在药店购买的价格（韩元）", "priceInvalid": "请输入大于0且不超过100万韩元的金额。", "priceTipKo": "分享实际购买价格，可以帮助其他游客。", "store": {"oliveyoung": "Olive Young", "coupang": "Coupang", "naver": "Naver购物"}, "channel": {"pharmacy": "药店", "oliveyoung": "Olive Young", "daiso": "大创"}, "bcats": {"all": "全部", "skincare": "护肤", "suncare": "防晒", "cushion": "气垫·粉饼", "powder": "散粉", "lip": "唇釉·唇彩", "cleansing": "洁面·卸妆", "mask": "面膜·贴片", "daiso": "大创"}, "pbands": {"all": "全部价格", "b5k": "₩5,000以下", "b10k": "₩5,000–9,999", "b10s": "₩1万多", "b20s": "₩2万多", "b30": "₩3万以上"}},
+      "zh-TW": {"tabPharm": "💊 藥局熱門", "tabBeauty": "💄 美妝·Olive Young", "updatedOn": "{date} 更新", "top10Week": "本週 TOP 10", "rankTitle": "{cat} 人氣排行", "moreBtn": "查看更多代表單品（+{n}）", "showLess": "收合", "bestTotal": "最低總價", "bestHint": "這是已確認商家中的最低總價，並不保證是最低價。", "sameTotal": "總價相同", "totalFmt": "商品 {p} + 運費 {s} = {t}", "itemOnly": "商品 {p}", "shipFree": "免運", "shipFee": "運費 {won}", "freeOverTxt": "滿{won}免運", "shipUnknown": "運費確認中", "offerChecking": "價格確認中", "offerNone": "價格資訊準備中", "compareOpen": "比較價格", "compareClose": "收合", "priceNote": "價格為{date}確認時的金額，可能與結帳頁面不同。", "checkedOn": "{date} 確認", "fixedPrice": "定價 {won}（全國統一價）", "offlineRef": "門市參考價", "tipLabel": "購買小提醒", "sourceLink": "確認價格的頁面", "weeklyFail": "無法載入本週清單。", "weeklyLoading": "正在載入本週清單…", "retry": "重試", "noMatch": "沒有符合條件的商品。", "priceNoMatch": "此價格區間尚無已確認價格的商品。", "share": "分享", "shareFmt": "{name} 含運最低總價 {won}", "shareFixed": "{name} 定價 {won}", "shareNoPrice": "{name} — KBeauty Radar", "copied": "連結已複製。", "copyFail": "無法複製連結。", "pricePh": "購買價格（選填，例如：25000）", "priceLabel": "在藥局購買的價格（韓元）", "priceInvalid": "請輸入大於0且不超過100萬韓元的金額。", "priceTipKo": "分享實際購買價格，可以幫助其他旅客。", "store": {"oliveyoung": "Olive Young", "coupang": "Coupang", "naver": "Naver購物"}, "channel": {"pharmacy": "藥局", "oliveyoung": "Olive Young", "daiso": "大創"}, "bcats": {"all": "全部", "skincare": "保養", "suncare": "防曬", "cushion": "氣墊·粉餅", "powder": "蜜粉", "lip": "唇釉·唇彩", "cleansing": "洗臉·卸妝", "mask": "面膜·貼片", "daiso": "大創"}, "pbands": {"all": "全部價格", "b5k": "₩5,000以下", "b10k": "₩5,000–9,999", "b10s": "₩1萬多", "b20s": "₩2萬多", "b30": "₩3萬以上"}},
+      "vi": {"tabPharm": "💊 Hàng hot nhà thuốc", "tabBeauty": "💄 Mỹ phẩm · Olive Young", "updatedOn": "Cập nhật {date}", "top10Week": "Top 10 tuần này", "rankTitle": "Xếp hạng {cat}", "moreBtn": "Xem thêm sản phẩm tiêu biểu (+{n})", "showLess": "Thu gọn", "bestTotal": "Tổng thấp nhất", "bestHint": "Tổng thấp nhất trong các cửa hàng đã kiểm tra — không đảm bảo là giá rẻ nhất.", "sameTotal": "Cùng tổng", "totalFmt": "Sản phẩm {p} + phí ship {s} = {t}", "itemOnly": "Sản phẩm {p}", "shipFree": "Miễn phí ship", "shipFee": "Phí ship {won}", "freeOverTxt": "Miễn phí ship từ {won}", "shipUnknown": "Đang kiểm tra phí ship", "offerChecking": "Đang kiểm tra giá", "offerNone": "Thông tin giá đang được chuẩn bị", "compareOpen": "So sánh giá", "compareClose": "Thu gọn", "priceNote": "Giá được kiểm tra ngày {date}; số tiền khi thanh toán có thể khác.", "checkedOn": "Kiểm tra {date}", "fixedPrice": "Giá cố định {won} (như nhau ở mọi cửa hàng)", "offlineRef": "Giá tham khảo tại cửa hàng", "tipLabel": "Mẹo mua hàng", "sourceLink": "Trang đã kiểm tra giá", "weeklyFail": "Không tải được danh sách tuần này.", "weeklyLoading": "Đang tải danh sách tuần này…", "retry": "Thử lại", "noMatch": "Không có sản phẩm phù hợp.", "priceNoMatch": "Chưa có sản phẩm nào đã xác nhận giá trong khoảng này.", "share": "Chia sẻ", "shareFmt": "{name} — tổng thấp nhất gồm phí ship {won}", "shareFixed": "{name} — giá cố định {won}", "shareNoPrice": "{name} — KBeauty Radar", "copied": "Đã sao chép liên kết.", "copyFail": "Không sao chép được liên kết.", "pricePh": "Giá đã mua (tuỳ chọn, vd: 25000)", "priceLabel": "Giá bạn đã mua ở nhà thuốc (₩)", "priceInvalid": "Hãy nhập số tiền lớn hơn ₩0 và tối đa ₩1.000.000.", "priceTipKo": "Chia sẻ giá bạn thực sự đã trả sẽ giúp ích cho du khách khác.", "store": {"oliveyoung": "Olive Young", "coupang": "Coupang", "naver": "Naver Shopping"}, "channel": {"pharmacy": "Nhà thuốc", "oliveyoung": "Olive Young", "daiso": "Daiso"}, "bcats": {"all": "Tất cả", "skincare": "Dưỡng da", "suncare": "Chống nắng", "cushion": "Cushion & phấn nén", "powder": "Phấn phủ", "lip": "Son & tint", "cleansing": "Làm sạch", "mask": "Mặt nạ & miếng dán", "daiso": "Daiso"}, "pbands": {"all": "Mọi mức giá", "b5k": "Đến ₩5.000", "b10k": "₩5.000–9.999", "b10s": "₩10.000–19.999", "b20s": "₩20.000–29.999", "b30": "Từ ₩30.000"}},
+      "th": {"tabPharm": "💊 ของฮิตร้านขายยา", "tabBeauty": "💄 บิวตี้ · Olive Young", "updatedOn": "อัปเดต {date}", "top10Week": "TOP 10 ประจำสัปดาห์", "rankTitle": "อันดับ {cat}", "moreBtn": "ดูไอเทมเด่นเพิ่มเติม (+{n})", "showLess": "แสดงน้อยลง", "bestTotal": "ยอดรวมต่ำสุด", "bestHint": "ยอดรวมต่ำสุดในร้านที่ตรวจสอบแล้ว ไม่ได้รับประกันว่าเป็นราคาต่ำที่สุด", "sameTotal": "ยอดรวมเท่ากัน", "totalFmt": "สินค้า {p} + ค่าส่ง {s} = {t}", "itemOnly": "สินค้า {p}", "shipFree": "ส่งฟรี", "shipFee": "ค่าส่ง {won}", "freeOverTxt": "ส่งฟรีเมื่อซื้อครบ {won}", "shipUnknown": "กำลังตรวจสอบค่าส่ง", "offerChecking": "กำลังตรวจสอบราคา", "offerNone": "กำลังเตรียมข้อมูลราคา", "compareOpen": "เปรียบเทียบราคา", "compareClose": "ซ่อน", "priceNote": "ราคาตรวจสอบ ณ วันที่ {date} ยอดเงินตอนชำระอาจแตกต่าง", "checkedOn": "ตรวจสอบ {date}", "fixedPrice": "ราคาตายตัว {won} (เท่ากันทุกสาขา)", "offlineRef": "ราคาอ้างอิงหน้าร้าน", "tipLabel": "เคล็ดลับซื้อของ", "sourceLink": "หน้าที่ใช้ตรวจสอบราคา", "weeklyFail": "โหลดรายการประจำสัปดาห์ไม่ได้", "weeklyLoading": "กำลังโหลดรายการประจำสัปดาห์…", "retry": "ลองอีกครั้ง", "noMatch": "ไม่พบสินค้าที่ตรงกัน", "priceNoMatch": "ยังไม่มีสินค้าที่ยืนยันราคาในช่วงนี้", "share": "แชร์", "shareFmt": "{name} ยอดรวมต่ำสุดรวมค่าส่ง {won}", "shareFixed": "{name} ราคาตายตัว {won}", "shareNoPrice": "{name} — KBeauty Radar", "copied": "คัดลอกลิงก์แล้ว", "copyFail": "คัดลอกลิงก์ไม่ได้", "pricePh": "ราคาที่ซื้อ (ไม่บังคับ เช่น 25000)", "priceLabel": "ราคาที่ซื้อจากร้านขายยา (วอน)", "priceInvalid": "กรุณาใส่จำนวนมากกว่า ₩0 และไม่เกิน ₩1,000,000", "priceTipKo": "การแชร์ราคาที่จ่ายจริงจะช่วยนักท่องเที่ยวคนอื่น", "store": {"oliveyoung": "Olive Young", "coupang": "Coupang", "naver": "Naver Shopping"}, "channel": {"pharmacy": "ร้านขายยา", "oliveyoung": "Olive Young", "daiso": "Daiso"}, "bcats": {"all": "ทั้งหมด", "skincare": "สกินแคร์", "suncare": "กันแดด", "cushion": "คุชชั่น·แป้งพัฟ", "powder": "แป้งฝุ่น", "lip": "ลิป·ทินท์", "cleansing": "คลีนซิ่ง", "mask": "มาสก์·แผ่นแปะ", "daiso": "Daiso"}, "pbands": {"all": "ทุกราคา", "b5k": "ไม่เกิน ₩5,000", "b10k": "₩5,000–9,999", "b10s": "₩10,000–19,999", "b20s": "₩20,000–29,999", "b30": "₩30,000 ขึ้นไป"}},
+      "ko": {"tabPharm": "💊 약국 핫템", "tabBeauty": "💄 화장품·올영 핫템", "updatedOn": "{date} 기준 업데이트", "top10Week": "이번 주 TOP 10", "rankTitle": "{cat} 인기순위", "moreBtn": "대표템 더보기 (+{n})", "showLess": "접기", "bestTotal": "최저 총액", "bestHint": "확인된 판매처 중 최저 총액이며, 최저가를 보장하지 않습니다.", "sameTotal": "동일 총액", "totalFmt": "상품 {p} + 배송 {s} = {t}", "itemOnly": "상품 {p}", "shipFree": "무료배송", "shipFee": "배송비 {won}", "freeOverTxt": "{won} 이상 무료", "shipUnknown": "배송비 확인 중", "offerChecking": "가격 확인 중", "offerNone": "가격 정보 준비 중", "compareOpen": "가격 비교 보기", "compareClose": "접기", "priceNote": "가격은 {date} 확인 기준이며 결제 화면과 다를 수 있습니다.", "checkedOn": "{date} 확인", "fixedPrice": "정가 {won} (전국 동일)", "offlineRef": "오프라인 참고가", "tipLabel": "매장 팁", "sourceLink": "가격 확인 페이지", "weeklyFail": "주간 데이터를 불러오지 못했어요", "weeklyLoading": "이번 주 목록을 불러오는 중…", "retry": "다시 시도", "noMatch": "조건에 맞는 제품이 없어요.", "priceNoMatch": "이 가격대에서 가격이 확인된 제품이 아직 없어요.", "share": "공유", "shareFmt": "{name} 배송비 포함 최저가 {won}", "shareFixed": "{name} 정가 {won}", "shareNoPrice": "{name} — KBeauty Radar", "copied": "링크를 복사했어요.", "copyFail": "링크를 복사하지 못했어요.", "pricePh": "구매 가격 (선택, 예: 25,000원)", "priceLabel": "약국에서 산 가격", "priceInvalid": "0원보다 크고 100만 원 이하로 입력해 주세요.", "priceTipKo": "약국에서 실제로 산 가격을 제보하면 다른 사람에게 도움이 됩니다.", "store": {"oliveyoung": "올리브영", "coupang": "쿠팡", "naver": "네이버"}, "channel": {"pharmacy": "약국", "oliveyoung": "올리브영", "daiso": "다이소"}, "bcats": {"all": "전체", "skincare": "스킨케어", "suncare": "선케어", "cushion": "쿠션·팩트", "powder": "파우더", "lip": "립·틴트", "cleansing": "클렌징", "mask": "마스크·패치", "daiso": "다이소"}, "pbands": {"all": "전체 가격", "b5k": "5천원 이하", "b10k": "5천~1만원", "b10s": "1만원대", "b20s": "2만원대", "b30": "3만원 이상"}}
+    };
+    for (const code of Object.keys(UI)) Object.assign(UI[code], UI_BEAUTY[code] || UI_BEAUTY.en);
+
     let state = {
       lang: localStorage.getItem("kbr_lang") || "",
       cat: "all",
       query: "",
       saved: JSON.parse(localStorage.getItem("kbr_saved") || "[]"),
       activeItem: null,
-      toggles: new Set()
+      toggles: new Set(),
+      guideTab: localStorage.getItem("kbr_guide_tab") === "beauty" ? "beauty" : "pharm",
+      bcat: "all",
+      pband: "all",
+      moreOpen: false,
+      compareOpen: null
     };
+
+    // 주간 데이터: { status: "loading" | "ok" | "fail", data: sanitizeWeekly() 결과 }
+    const WEEKLY = { status: "loading", data: null };
+    async function loadWeekly() {
+      WEEKLY.status = "loading";
+      renderBeauty();
+      try {
+        const res = await fetch("./data/weekly-hot.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error(String(res.status));
+        const data = sanitizeWeekly(await res.json(), ITEMS.map(i => i.id));
+        if (!data) throw new Error("invalid");
+        WEEKLY.data = data;
+        WEEKLY.status = "ok";
+      } catch (_) {
+        WEEKLY.status = "fail"; // 약국 핫템 탭은 ITEMS만으로 계속 동작한다
+      }
+      renderWeeklyBadge();
+      renderTop10();
+      renderItems();
+      renderBeauty();
+      openFromHash();
+    }
 
     function t() { return UI[state.lang || "en"] || UI.en; }
 
@@ -1575,6 +1713,9 @@
       document.querySelectorAll("[data-disclaimer] .dtext").forEach(el => { el.textContent = d.disclaimerFixed; });
       document.documentElement.lang = state.lang || "en";
       renderQuota();
+      renderGuideTab();
+      renderWeeklyBadge();
+      renderBeauty();
       renderTop10();
       renderMapFilters();
       renderPharmacies();
@@ -1585,12 +1726,17 @@
     }
 
     // ---- TOP 10 (ITEMS 순서 = 많이 찾는 순서) ----
-    function rankOf(id) { return ITEMS.findIndex(x => x.id === id) + 1; }
+    // 약국 핫템 순서: 주간 파일의 pharm.order → 없거나 틀리면 ITEMS 순서
+    function orderedItems() {
+      const order = WEEKLY.data && WEEKLY.data.order;
+      return order ? order.map(id => ITEMS.find(x => x.id === id)) : ITEMS.slice();
+    }
+    function rankOf(id) { return orderedItems().findIndex(x => x.id === id) + 1; }
 
     function renderTop10() {
       const lang = state.lang || "en";
       const el = document.getElementById("top10-list");
-      el.innerHTML = ITEMS.slice(0, 10).map((item, i) => `
+      el.innerHTML = orderedItems().slice(0, 10).map((item, i) => `
         <li><button class="top10-row" type="button" data-show="${item.id}">
           <span class="rank ${i < 3 ? "top3" : ""}" aria-hidden="true">${i + 1}</span>
           <span class="top10-text">
@@ -1600,6 +1746,185 @@
           <span class="top10-price">${esc(item.price)}</span>
         </button></li>`).join("");
       el.querySelectorAll("[data-show]").forEach(b => b.onclick = () => openCardModal(b.dataset.show));
+    }
+
+    // ---- 가이드 탭: [약국 핫템] / [화장품·올영 핫템] ----
+    function renderGuideTab() {
+      const d = t();
+      document.getElementById("gseg-pharm").textContent = d.tabPharm;
+      document.getElementById("gseg-beauty").textContent = d.tabBeauty;
+      document.querySelectorAll("#guide-seg .seg-btn").forEach(b => {
+        const on = b.dataset.gtab === state.guideTab;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on);
+      });
+      document.getElementById("guide-pharm").classList.toggle("hidden", state.guideTab !== "pharm");
+      document.getElementById("guide-beauty").classList.toggle("hidden", state.guideTab !== "beauty");
+    }
+    function setGuideTab(tab) {
+      state.guideTab = tab === "beauty" ? "beauty" : "pharm";
+      localStorage.setItem("kbr_guide_tab", state.guideTab);
+      renderGuideTab();
+    }
+
+    function renderWeeklyBadge() {
+      const el = document.getElementById("weekly-badge");
+      const ok = WEEKLY.status === "ok";
+      el.classList.toggle("hidden", !ok);
+      if (ok) el.textContent = `🗓️ ${t().updatedOn.replace("{date}", WEEKLY.data.updatedAt)}`;
+    }
+
+    function tagText(key) {
+      const m = WEEKLY.data && WEEKLY.data.tagDict[key];
+      return m ? (m[state.lang || "en"] || m.en) : "";
+    }
+
+    // 행 오른쪽: 배송비 포함 최저 총액을 가장 크게 (이슈 #2 코멘트 "UI 방향")
+    function priceSummaryHtml(item) {
+      const d = t();
+      const ko = (state.lang || "en") === "ko";
+      const cmp = compareOffers(item.offers);
+      if (cmp.min !== null) {
+        const best = cmp.rows.filter(r => r.best);
+        const stores = best.map(r => d.store[r.store]).join(" / ");
+        const ship = best[0].shipping === 0 ? d.shipFree : d.shipFee.replace("{won}", won(best[0].shipping));
+        const sub = ko ? `${stores} · ${ship}` : `${d.bestTotal}${cmp.tie ? " · " + d.sameTotal : ""}`;
+        return `<span class="b-total">${esc(won(cmp.min))}</span><span class="b-sub">${esc(sub)}</span>`;
+      }
+      if (item.fixedPrice) {
+        return `<span class="b-total">${esc(won(item.fixedPrice))}</span><span class="b-sub">${esc(d.channel[item.channel])}</span>`;
+      }
+      const msg = item.channel === "daiso" || item.offers.length ? d.offerChecking : d.offerNone;
+      return `<span class="b-total pending">${esc(msg)}</span>`;
+    }
+
+    function beautyRowHtml(item, rank) {
+      const lang = state.lang || "en";
+      const d = t();
+      const chan = item.channel !== "oliveyoung" ? `<span class="chan ${item.channel}">${esc(d.channel[item.channel])}</span>` : "";
+      const tags = item.tags.map(k => `<span class="b-tag">#${esc(tagText(k))}</span>`).join("");
+      return `<li><div class="b-row">
+        <span class="rank ${rank <= 3 ? "top3" : ""}" aria-hidden="true">${rank}</span>
+        <button class="b-main" type="button" data-bshow="${esc(item.id)}">
+          <span class="b-title">${chan}${esc(item.title[lang] || item.title.en)}</span>
+          ${(item.title[lang] || item.title.en) === item.krName ? "" : `<span class="b-kr" lang="ko">${esc(item.krName)}</span>`}
+          ${tags ? `<span class="b-tags">${tags}</span>` : ""}
+        </button>
+        <span class="b-price">${priceSummaryHtml(item)}</span>
+        <button class="icon-btn" type="button" data-share="${esc(item.id)}" aria-label="${esc(d.share)}" title="${esc(d.share)}">↗</button>
+      </div></li>`;
+    }
+
+    function renderBeautyChips() {
+      const d = t();
+      const cats = ["all", ...BEAUTY_CATS, "daiso"];
+      const catEl = document.getElementById("beauty-cats");
+      catEl.innerHTML = cats.map(k =>
+        `<button class="chip ${state.bcat === k ? "active" : ""}" data-bcat="${k}" type="button" aria-pressed="${state.bcat === k}">${esc(d.bcats[k])}</button>`).join("");
+      catEl.querySelectorAll("[data-bcat]").forEach(b => b.onclick = () => { state.bcat = b.dataset.bcat; state.moreOpen = false; renderBeauty(); });
+      const pEl = document.getElementById("beauty-prices");
+      pEl.innerHTML = Object.keys(PRICE_BANDS).map(k =>
+        `<button class="chip ${state.pband === k ? "active" : ""}" data-pband="${k}" type="button" aria-pressed="${state.pband === k}">${esc(d.pbands[k])}</button>`).join("");
+      pEl.querySelectorAll("[data-pband]").forEach(b => b.onclick = () => { state.pband = b.dataset.pband; state.moreOpen = false; renderBeauty(); });
+    }
+
+    function renderBeauty() {
+      const d = t();
+      const lang = state.lang || "en";
+      const status = document.getElementById("beauty-status");
+      const head = document.getElementById("beauty-head");
+      const listEl = document.getElementById("beauty-list");
+      const moreEl = document.getElementById("beauty-more");
+      const moreBtn = document.getElementById("btn-beauty-more");
+      renderBeautyChips();
+      if (WEEKLY.status !== "ok") {
+        head.textContent = "";
+        listEl.innerHTML = moreEl.innerHTML = "";
+        moreBtn.classList.add("hidden");
+        if (WEEKLY.status === "fail") {
+          status.innerHTML = `<div class="status-box error">${esc(d.weeklyFail)}
+            <button class="btn btn-ghost" type="button" id="btn-weekly-retry" style="margin-top:8px; width:100%;">${esc(d.retry)}</button></div>`;
+          document.getElementById("btn-weekly-retry").onclick = loadWeekly;
+        } else {
+          status.innerHTML = `<div class="status-box">${esc(d.weeklyLoading)}</div>`;
+        }
+        return;
+      }
+      const filtered = filterBeauty(WEEKLY.data.beauty, { cat: state.bcat, band: state.pband, q: state.query, lang });
+      const filtering = state.bcat !== "all" || state.pband !== "all" || state.query.trim();
+      head.textContent = state.bcat === "all" && !filtering ? d.top10Week
+        : d.rankTitle.replace("{cat}", d.bcats[state.bcat]);
+      status.innerHTML = filtered.length ? ""
+        : `<div class="status-box">${esc(state.pband !== "all" ? d.priceNoMatch : d.noMatch)}</div>`;
+      listEl.innerHTML = filtered.slice(0, TOP_N).map((b, i) => beautyRowHtml(b, i + 1)).join("");
+      const rest = filtered.slice(TOP_N);
+      moreEl.innerHTML = rest.map((b, i) => beautyRowHtml(b, TOP_N + i + 1)).join("");
+      moreEl.classList.toggle("hidden", !state.moreOpen || !rest.length);
+      moreBtn.classList.toggle("hidden", !rest.length);
+      moreBtn.textContent = state.moreOpen ? d.showLess : d.moreBtn.replace("{n}", rest.length);
+      moreBtn.setAttribute("aria-expanded", state.moreOpen);
+      document.querySelectorAll("#guide-beauty [data-bshow]").forEach(b => b.onclick = () => openCardModal(b.dataset.bshow));
+      document.querySelectorAll("#guide-beauty [data-share]").forEach(b => b.onclick = () => shareItem(b.dataset.share));
+    }
+
+    // ---- 공유: Web Share API → 클립보드 → execCommand 폴백 ----
+    function findBeauty(id) { return WEEKLY.data ? WEEKLY.data.beauty.find(b => b.id === id) : null; }
+
+    function shareText(item) {
+      const d = t();
+      const name = item.title[state.lang || "en"] || item.title.en;
+      const { min } = compareOffers(item.offers);
+      if (min !== null) return d.shareFmt.replace("{name}", name).replace("{won}", won(min));
+      if (item.fixedPrice) return d.shareFixed.replace("{name}", name).replace("{won}", won(item.fixedPrice));
+      return d.shareNoPrice.replace("{name}", name);
+    }
+
+    let toastTimer = null;
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    async function shareItem(id) {
+      const item = findBeauty(id);
+      if (!item || item.legalType === "drug") return; // 의약품은 가격 공유 대상 아님
+      const d = t();
+      const url = `${location.origin}${location.pathname}#item=${encodeURIComponent(id)}`;
+      const text = shareText(item);
+      track("share", id);
+      if (navigator.share) {
+        try { await navigator.share({ title: "KBeauty Radar", text, url }); return; }
+        catch (e) { if (e && e.name === "AbortError") return; }
+      }
+      const full = `${text}\n${url}`;
+      try {
+        await navigator.clipboard.writeText(full);
+        toast(d.copied);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = full;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+        ta.remove();
+        toast(ok ? d.copied : d.copyFail);
+      }
+    }
+
+    // 공유 링크(#item=cos_...)로 들어오면 해당 카드를 연다
+    function openFromHash() {
+      const m = /^#item=([a-z0-9_-]+)$/i.exec(location.hash || "");
+      if (!m) return;
+      const id = decodeURIComponent(m[1]);
+      if (findBeauty(id)) { goTab("guide"); setGuideTab("beauty"); openCardModal(id); }
+      else if (ITEMS.some(x => x.id === id)) { goTab("guide"); setGuideTab("pharm"); openCardModal(id); }
     }
 
     function renderCategories() {
@@ -1617,7 +1942,7 @@
       const lang = state.lang || "en";
       const d = t();
       const q = state.query.trim().toLowerCase();
-      const list = ITEMS.filter(item => {
+      const list = orderedItems().filter(item => {
         if (state.cat !== "all" && item.cat !== state.cat) return false;
         if (!q) return true;
         const hay = [
@@ -1699,16 +2024,25 @@
     }
 
     function openCardModal(id) {
-      const item = ITEMS.find(x => x.id === id);
+      const item = ITEMS.find(x => x.id === id) || findBeauty(id);
       if (!item) return;
       state.activeItem = item;
+      state.compareOpen = null;
       const lang = state.lang || "en";
+      const beauty = item.kind === "beauty";
       document.getElementById("modal-item-title").textContent = item.title[lang] || item.title.en;
+      document.getElementById("modal-kr-label").textContent = beauty && item.channel !== "pharmacy"
+        ? "직원분께 보여주세요 · SHOW TO STAFF" : "약사님께 보여주세요 · SHOW TO PHARMACIST";
       document.getElementById("modal-kr-speech").textContent = item.krSpeech;
-      document.getElementById("modal-kr-product").textContent = `제품명: ${item.krName} (${item.price})`;
-      document.getElementById("modal-usage-note").textContent = `💡 ${item.note[lang] || item.note.en}`;
+      document.getElementById("modal-kr-product").textContent = item.price ? `제품명: ${item.krName} (${item.price})` : `제품명: ${item.krName}`;
+      const noteEl = document.getElementById("modal-usage-note");
+      if (beauty) {
+        noteEl.innerHTML = `<div>${esc(item.desc[lang] || item.desc.en)}</div><div style="margin-top:6px;">💡 ${esc(item.note[lang] || item.note.en)}</div>`;
+      } else {
+        noteEl.textContent = `💡 ${item.note[lang] || item.note.en}`;
+      }
       renderModalToggles();
-      renderModalActions(item);
+      if (beauty) renderBeautyActions(item); else renderModalActions(item);
       document.getElementById("card-modal").classList.add("open");
       track("card", item.id);
     }
@@ -1723,12 +2057,117 @@
       }
       return "";
     }
-    function affiliateOf(item) {
+    // offer를 넘기면 판매처별 제휴 링크(offers[].affiliateUrl)를 같은 규칙으로 처리한다(이슈 #2 §4-2).
+    function affiliateOf(item, offer) {
       if (!item || item.legalType === "drug" || !item.legalType) return null;
-      const a = item.affiliateUrl;
+      const a = offer ? offer.affiliateUrl : item.affiliateUrl;
       if (!a) return null;
       const url = typeof a === "string" ? a : (a[userCountry()] || a.default || null);
       return typeof url === "string" && /^https:\/\//.test(url) ? url : null;
+    }
+
+    // ---- 주간 핫템 데이터 (data/weekly-hot.json) 검증·가격 계산: 순수 함수 (test/weekly-hot.test.js에서 그대로 실행) ----
+    const BEAUTY_LEGAL = ["cosmetic", "quasi-drug"];               // 화장품 탭에 drug 금지
+    const BEAUTY_CHANNELS = ["pharmacy", "oliveyoung", "daiso"];
+    const BEAUTY_CATS = ["skincare", "suncare", "cushion", "powder", "lip", "cleansing", "mask"]; // + 필터 전용 "daiso"(channel 기준)
+    const OFFER_STORES = ["oliveyoung", "coupang", "naver"];
+    const PRICE_BANDS = { all: [0, Infinity], b5k: [0, 5000], b10k: [5001, 9999], b10s: [10000, 19999], b20s: [20000, 29999], b30: [30000, Infinity] };
+    const WEEKLY_LANGS = ["en", "ja", "zh-CN", "zh-TW", "vi", "th", "ko"];
+    const TOP_N = 10;
+
+    function isDate(s) { return typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s); }
+    function isInt(n, min) { return Number.isInteger(n) && n >= min; }
+    function isLangMap(o) { return !!o && typeof o === "object" && WEEKLY_LANGS.every(l => typeof o[l] === "string" && o[l].trim() !== ""); }
+    function won(n) { return "₩" + Number(n).toLocaleString("en-US"); }
+
+    /** 제보 가격 입력 → { ok, value }. 빈칸이면 value null(키 생략). 쉼표·공백·원/₩ 허용, 정수 1~1,000,000만 통과. */
+    function parsePrice(raw) {
+      const s = String(raw ?? "").replace(/[\s,₩원]/g, "");
+      if (s === "") return { ok: true, value: null };
+      if (!/^\d+$/.test(s)) return { ok: false, value: null };
+      const n = Number(s);
+      return n >= 1 && n <= 1000000 ? { ok: true, value: n } : { ok: false, value: null };
+    }
+
+    function sanitizeOffer(o) {
+      if (!o || typeof o !== "object" || !OFFER_STORES.includes(o.store)) return null;
+      if (!isInt(o.productPrice, 1)) return null;
+      if (!(o.shipping === null || isInt(o.shipping, 0))) return null;
+      if (!(o.freeOver === null || o.freeOver === undefined || isInt(o.freeOver, 0))) return null;
+      if (typeof o.url !== "string" || !/^https:\/\//.test(o.url)) return null; // 가격을 확인한 페이지 필수
+      if (!isDate(o.checkedAt)) return null;
+      return {
+        store: o.store, productPrice: o.productPrice, shipping: o.shipping,
+        freeOver: o.shipping === 0 ? null : (o.freeOver ?? null),
+        url: o.url, affiliateUrl: o.affiliateUrl || null, checkedAt: o.checkedAt
+      };
+    }
+
+    function sanitizeBeauty(b, tagDict) {
+      if (!b || typeof b !== "object" || typeof b.id !== "string" || !/^cos_[a-z0-9-]+$/.test(b.id)) return null;
+      if (!BEAUTY_LEGAL.includes(b.legalType)) return null;
+      if (!BEAUTY_CATS.includes(b.category)) return null;
+      if (!["title", "desc", "note"].every(k => isLangMap(b[k]))) return null;
+      if (typeof b.krName !== "string" || typeof b.krSpeech !== "string" || !Array.isArray(b.ing)) return null;
+      return {
+        id: b.id, kind: "beauty", brand: String(b.brand || ""), legalType: b.legalType,
+        channel: BEAUTY_CHANNELS.includes(b.channel) ? b.channel : "oliveyoung",
+        category: b.category, krName: b.krName, krSpeech: b.krSpeech,
+        price: typeof b.price === "string" && b.price ? b.price : null,
+        fixedPrice: isInt(b.fixedPrice, 1) ? b.fixedPrice : null,
+        ing: b.ing.filter(x => typeof x === "string").slice(0, 3),
+        tags: (Array.isArray(b.tags) ? b.tags : []).filter(k => tagDict && isLangMap(tagDict[k])).slice(0, 3),
+        offers: (Array.isArray(b.offers) ? b.offers : []).map(sanitizeOffer).filter(Boolean),
+        title: b.title, desc: b.desc, note: b.note,
+        tip: isLangMap(b.tip) ? b.tip : null
+      };
+    }
+
+    /** 주간 파일 전체 검증. updatedAt이 틀리면 null(파일 전체 무시). order가 ITEMS와 다르면 order만 null(ITEMS 순서 폴백). */
+    function sanitizeWeekly(raw, itemIds) {
+      if (!raw || typeof raw !== "object" || !isDate(raw.updatedAt)) return null;
+      const order = raw.pharm && Array.isArray(raw.pharm.order) ? raw.pharm.order : null;
+      const orderOk = !!order && order.length === itemIds.length && new Set(order).size === order.length && order.every(id => itemIds.includes(id));
+      const tagDict = raw.tagDict && typeof raw.tagDict === "object" ? raw.tagDict : {};
+      const seen = new Set();
+      const beauty = (Array.isArray(raw.beauty) ? raw.beauty : [])
+        .map(b => sanitizeBeauty(b, tagDict))
+        .filter(b => b && !seen.has(b.id) && seen.add(b.id));
+      return { updatedAt: raw.updatedAt, order: orderOk ? order.slice() : null, tagDict, beauty };
+    }
+
+    /** 총액 = 상품가 + 배송비. 확인된 총액 오름차순, 배송비 미확인(null)은 맨 뒤·최저 후보 제외. 동률은 모두 best. */
+    function compareOffers(offers) {
+      const rows = (offers || []).map(o => ({ ...o, total: o.shipping === null ? null : o.productPrice + o.shipping, best: false }));
+      const known = rows.filter(r => r.total !== null).sort((a, b) => a.total - b.total);
+      const unknown = rows.filter(r => r.total === null);
+      const min = known.length ? known[0].total : null;
+      known.forEach(r => { r.best = r.total === min; });
+      return { rows: known.concat(unknown), min, tie: known.filter(r => r.best).length > 1 };
+    }
+
+    /** 가격 필터·공유에 쓰는 대표 가격: 확인된 최저 총액 → 없으면 다이소 등 정가 → 없으면 null */
+    function priceOf(item) {
+      const { min } = compareOffers(item.offers);
+      return min !== null ? min : (item.fixedPrice || null);
+    }
+
+    function inBand(item, band) {
+      if (!band || band === "all") return true;
+      const p = priceOf(item);
+      const r = PRICE_BANDS[band];
+      return p !== null && !!r && p >= r[0] && p <= r[1];
+    }
+
+    /** 카테고리("all" | BEAUTY_CATS | "daiso"=채널) · 가격대 · 검색어로 거른다. 순서(=인기순위)는 유지. */
+    function filterBeauty(list, { cat = "all", band = "all", q = "", lang = "en" } = {}) {
+      const query = q.trim().toLowerCase();
+      return list.filter(b => {
+        if (cat === "daiso" ? b.channel !== "daiso" : (cat !== "all" && b.category !== cat)) return false;
+        if (!inBand(b, band)) return false;
+        if (!query) return true;
+        return [b.title[lang], b.title.en, b.desc[lang], b.krName, b.brand].join(" ").toLowerCase().includes(query);
+      });
     }
 
     function renderModalActions(item) {
@@ -1753,6 +2192,65 @@
       };
       const a = box.querySelector("[data-aff]");
       if (a) a.onclick = () => track("aff", a.dataset.aff);
+    }
+
+    // ---- 화장품 카드: 가격 비교표 → 제휴 표기 → 오프라인 참고가/정가 → 매장 팁 → 공유 ----
+    // 약국 찾기·재고 제보 진입점은 두지 않는다(이슈 #2 §3-4). drug는 sanitizeBeauty에서 이미 걸러짐.
+    function offerRowHtml(item, r) {
+      const d = t();
+      const ship = r.shipping === null ? d.shipUnknown
+        : r.shipping === 0 ? d.shipFree : d.shipFee.replace("{won}", won(r.shipping));
+      const freeOver = r.shipping > 0 && r.freeOver ? ` · ${d.freeOverTxt.replace("{won}", won(r.freeOver))}` : "";
+      const total = r.total === null ? `<span class="offer-total pending">${esc(d.shipUnknown)}</span>`
+        : `<span class="offer-total">${esc(won(r.total))}</span>`;
+      const badge = r.best ? `<span class="best-badge">${esc(r.tie ? d.sameTotal : d.bestTotal)}</span>` : "";
+      const aff = affiliateOf(item, r);
+      const link = aff
+        ? `<a href="${esc(aff)}" target="_blank" rel="sponsored noopener noreferrer" data-aff="${esc(item.id)}">${esc(d.store[r.store])} ↗</a>`
+        : `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(d.sourceLink)} ↗</a>`;
+      return `<li class="offer ${r.best ? "best" : ""}">
+        <div class="offer-top"><strong>${esc(d.store[r.store])}</strong>${badge}${total}</div>
+        <small>${esc(d.itemOnly.replace("{p}", won(r.productPrice)))} · ${esc(ship)}${esc(freeOver)}</small>
+        <small>${esc(d.checkedOn.replace("{date}", r.checkedAt))} · ${link}</small>
+      </li>`;
+    }
+
+    function renderBeautyActions(item) {
+      const d = t();
+      const lang = state.lang || "en";
+      const box = document.getElementById("modal-actions");
+      const cmp = compareOffers(item.offers);
+      const parts = [];
+      if (!item.offers.length) {
+        if (!item.fixedPrice) parts.push(`<div class="price-box"><span class="b-total pending">${esc(item.channel === "daiso" ? d.offerChecking : d.offerNone)}</span></div>`);
+      } else {
+        const open = state.compareOpen === null ? lang === "ko" : state.compareOpen; // 한국어는 기본 펼침
+        const dates = [...new Set(cmp.rows.map(r => r.checkedAt))].sort();
+        const head = cmp.min !== null
+          ? `<div class="price-box"><span class="b-sub">${esc(d.bestTotal)}</span> <span class="b-total">${esc(won(cmp.min))}</span></div>`
+          : `<div class="price-box"><span class="b-total pending">${esc(d.offerChecking)}</span></div>`;
+        parts.push(head);
+        parts.push(`<button class="btn btn-ghost" type="button" id="btn-compare" aria-expanded="${open}">${esc(open ? d.compareClose : d.compareOpen)}</button>`);
+        if (open) {
+          parts.push(`<ol class="offers">${cmp.rows.map(r => offerRowHtml(item, r)).join("")}</ol>`);
+          if (cmp.min !== null) parts.push(`<div class="b-sub">ⓘ ${esc(d.bestHint)}</div>`);
+          parts.push(`<div class="b-sub">${esc(d.priceNote.replace("{date}", dates[dates.length - 1]))}</div>`);
+        }
+        if (item.offers.some(o => affiliateOf(item, o))) parts.push(`<div class="aff-label">ⓘ ${esc(d.affLabel)}</div>`);
+      }
+      if (item.fixedPrice) parts.push(`<div class="price-box"><span class="b-total">${esc(d.fixedPrice.replace("{won}", won(item.fixedPrice)))}</span></div>`);
+      else if (item.price) parts.push(`<div class="b-sub">${esc(d.offlineRef)}: ${esc(item.price)}</div>`);
+      if (item.tip) parts.push(`<div class="tip-box"><strong>💡 ${esc(d.tipLabel)}</strong><div>${esc(item.tip[lang] || item.tip.en)}</div></div>`);
+      parts.push(`<button class="btn btn-ghost" type="button" data-share="${esc(item.id)}">↗ ${esc(d.share)}</button>`);
+      box.innerHTML = parts.join("");
+      const cb = box.querySelector("#btn-compare");
+      if (cb) cb.onclick = () => {
+        const cur = state.compareOpen === null ? lang === "ko" : state.compareOpen;
+        state.compareOpen = !cur;
+        renderBeautyActions(item);
+      };
+      box.querySelectorAll("[data-aff]").forEach(a => a.onclick = () => track("aff", a.dataset.aff));
+      box.querySelector("[data-share]").onclick = () => shareItem(item.id);
     }
 
     // ---- 최소 지표: 개인정보 없이 기기 로컬 집계만 (외부 전송 없음) ----
@@ -2139,7 +2637,7 @@
                 const stale = Date.now() - new Date(r.created_at).getTime() > STALE_MS;
                 const flagged = mapState.flagged.has(r.id);
                 return `<div class="rep ${stale ? "stale" : ""}">
-                  <span class="rep-stock">${r.in_stock ? "🟢" : "🔴"} ${esc(freshLabel(r))}</span>
+                  <span class="rep-stock">${isInt(r.price_krw, 1) ? esc(won(r.price_krw)) + " · " : ""}${r.in_stock ? "🟢" : "🔴"} ${esc(freshLabel(r))}</span>
                   <span>· ${esc(itemTitle(r.product_id))}</span>
                   <button class="link-btn" type="button" data-flag="${esc(r.id)}" ${flagged ? "disabled" : ""}>⚑ ${esc(flagged ? d.flagOk : d.flagBtn)}</button>
                   ${r.note ? `<span class="rep-note">“${esc(r.note)}”</span>` : ""}
@@ -2173,7 +2671,7 @@
       const d = t();
       const f = mapState.openForm;
       const lang = state.lang || "en";
-      return `<form class="report-form" data-form="${esc(pid)}">
+      return `<form class="report-form" data-form="${esc(pid)}" novalidate>
         <label style="font-size:12.5px; font-weight:700;">${esc(d.product)}
           <select name="product">${ITEMS.map(i => `<option value="${i.id}" ${f.product === i.id ? "selected" : ""}>${esc(i.title[lang] || i.title.en)}</option>`).join("")}</select>
         </label>
@@ -2183,6 +2681,11 @@
           <button type="button" class="toggle-opt ${f.inStock === false ? "on" : ""}" data-stock="0" aria-pressed="${f.inStock === false}">🔴 ${esc(d.outStock)}</button>
         </div>
         <input name="note" maxlength="140" placeholder="${esc(d.notePh)}" value="${esc(f.note || "")}" />
+        <label style="font-size:12.5px; font-weight:700;">${esc(d.priceLabel)}
+          <input name="price" type="number" inputmode="numeric" min="1" max="1000000" step="1000" placeholder="${esc(d.pricePh)}" value="${esc(f.price || "")}" />
+        </label>
+        <div class="price-preview" data-price-preview aria-live="polite"></div>
+        ${lang === "ko" ? `<div class="b-sub">💡 ${esc(d.priceTipKo)}</div>` : ""}
         <div class="stock-pick">
           <button type="button" class="btn btn-ghost" data-cancel="1">${esc(d.cancel)}</button>
           <button type="submit" class="btn btn-primary" ${f.inStock === null || f.sending ? "disabled" : ""}>${esc(d.submit)}</button>
@@ -2196,14 +2699,29 @@
       const sync = () => {
         mapState.openForm.product = form.product.value;
         mapState.openForm.note = form.note.value;
+        mapState.openForm.price = form.price.value;
       };
+      const preview = form.querySelector("[data-price-preview]");
+      const showPrice = () => {
+        const r = parsePrice(form.price.value);
+        preview.classList.toggle("error", !r.ok);
+        preview.textContent = !r.ok ? t().priceInvalid : (r.value ? won(r.value) : "");
+        return r;
+      };
+      form.price.oninput = () => { mapState.openForm.price = form.price.value; showPrice(); };
+      showPrice();
       form.querySelectorAll("[data-stock]").forEach(b => b.onclick = () => {
         sync();
         mapState.openForm.inStock = b.dataset.stock === "1";
         renderPharmacies();
       });
       form.querySelector("[data-cancel]").onclick = () => { mapState.openForm = null; renderPharmacies(); };
-      form.onsubmit = (e) => { e.preventDefault(); sync(); submitReport(form.dataset.form); };
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        sync();
+        if (!showPrice().ok) { form.price.focus(); return; }
+        submitReport(form.dataset.form);
+      };
     }
 
     function setMapStatus(msg, isError) {
@@ -2215,6 +2733,8 @@
       const f = mapState.openForm;
       const p = mapState.pharmacies.find(x => x.id === pid);
       if (!f || f.inStock === null || !p) return;
+      const price = parsePrice(f.price);
+      if (!price.ok) { setMapStatus(d.priceInvalid, true); return; }
       const cfg = await getConfig();
       f.sending = true;
       renderPharmacies();
@@ -2230,7 +2750,8 @@
             lat: p.lat, lng: p.lng,
             in_stock: f.inStock,
             note: (f.note || "").trim().slice(0, 140) || null,
-            device_id: deviceId()
+            device_id: deviceId(),
+            ...(price.value ? { price_krw: price.value } : {}) // 빈칸이면 키 자체를 보내지 않는다
           })
         });
         ok = res.ok;
@@ -2372,7 +2893,7 @@
     }
 
     function showSeg(seg) {
-      document.querySelectorAll(".seg-btn").forEach(b => {
+      document.querySelectorAll(".seg-btn[data-seg]").forEach(b => {
         b.classList.toggle("active", b.dataset.seg === seg);
         b.setAttribute("aria-selected", b.dataset.seg === seg);
       });
@@ -2382,12 +2903,16 @@
     }
 
     // Events
-    document.querySelectorAll(".seg-btn").forEach(b => b.onclick = () => showSeg(b.dataset.seg));
+    document.querySelectorAll(".seg-btn[data-seg]").forEach(b => b.onclick = () => showSeg(b.dataset.seg));
     document.getElementById("btn-locate").onclick = locate;
     document.getElementById("search-box").oninput = (e) => {
       state.query = e.target.value;
+      state.moreOpen = false;
       renderItems();
+      renderBeauty();
     };
+    document.querySelectorAll("#guide-seg .seg-btn").forEach(b => b.onclick = () => setGuideTab(b.dataset.gtab));
+    document.getElementById("btn-beauty-more").onclick = () => { state.moreOpen = !state.moreOpen; renderBeauty(); };
     document.getElementById("btn-open-lang").onclick = openLangModal;
     document.getElementById("btn-close-card").onclick = () => document.getElementById("card-modal").classList.remove("open");
     document.getElementById("card-modal").onclick = (e) => {
@@ -2428,6 +2953,8 @@
     // Init
     renderQuickIngChips();
     applyTranslations();
+    loadWeekly();
+    window.addEventListener("hashchange", openFromHash);
     if (!state.lang) {
       openLangModal();
     }

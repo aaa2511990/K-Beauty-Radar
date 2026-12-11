@@ -30,7 +30,7 @@ function matchBracket(src) {
 
 const ITEMS = extract("ITEMS");
 const UI = extract("UI");
-const EXTRA = ["UI_SCAN", "UI_MAP", "UI_V2"].map(extract);
+const EXTRA = ["UI_SCAN", "UI_MAP", "UI_V2", "UI_BEAUTY"].map(extract);
 
 const TOP10 = ["rejuvenex", "noscarna", "acnon", "melatoning", "easyderm", "cold", "eyedrop", "coolpatch", "madecassol", "oypatch"];
 const DRUG = ["acnon", "melatoning", "cold", "eyedrop", "madecassol"]; // 이슈 #1에서 "의약품 → 링크 금지"로 확정된 것
