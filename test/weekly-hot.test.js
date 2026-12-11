@@ -1,0 +1,181 @@
+// data/weekly-hot.json 검증 + index.html의 주간 데이터 순수 함수(sanitizeWeekly·compareOffers·filterBeauty·affiliateOf) 실행 테스트 (이슈 #2)
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import vm from "node:vm";
+import { LANG_CODES } from "../lib/ingredients.js";
+
+const raw = fs.readFileSync(new URL("../data/weekly-hot.json", import.meta.url), "utf8");
+const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const script = html.slice(html.indexOf("<script>") + 8, html.lastIndexOf("</script>"));
+
+// index.html의 ITEMS id (약국 핫템 순서 비교용)
+const ITEM_IDS = [...script.slice(script.indexOf("const ITEMS = "), script.indexOf("const ING_DB") > 0 ? script.indexOf("const ING_DB") : undefined)
+  .matchAll(/^\s{8}id: "([a-z0-9]+)"/gm)].map(m => m[1]);
+
+// 순수 함수 블록: userCountry() ~ renderModalActions 직전
+const start = script.indexOf("function userCountry()");
+const end = script.indexOf("function renderModalActions");
+const ctx = { navigator: { languages: ["en-US"] } };
+vm.runInNewContext(script.slice(start, end) +
+  "\n;Object.assign(globalThis, { affiliateOf, sanitizeWeekly, compareOffers, filterBeauty, priceOf, parsePrice, won, BEAUTY_CATS, BEAUTY_CHANNELS, OFFER_STORES });", ctx);
+
+const data = JSON.parse(raw);
+const ISSUE_TOP10 = [
+  "cos_torriden-divein-serum", "cos_anua-heartleaf-77-toner", "cos_mediheal-madecassoside-pad",
+  "cos_dalba-first-spray-serum", "cos_beautyofjoseon-rice-sunscreen", "cos_roundlab-birch-sunscreen",
+  "cos_skin1004-centella-ampoule", "cos_drg-redblemish-cream", "cos_beplain-mungbean-cleanser",
+  "cos_numbuzin-no5-glutathione"
+];
+const isDate = s => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s));
+
+test("weekly-hot.json parses and updatedAt is YYYY-MM-DD", () => {
+  assert.ok(isDate(data.updatedAt), data.updatedAt);
+});
+
+test("pharm.order is exactly the ITEMS ids (no missing, no duplicates)", () => {
+  assert.equal(ITEM_IDS.length, 10, "ITEMS ids extracted");
+  const order = data.pharm.order;
+  assert.equal(new Set(order).size, order.length, "duplicates");
+  assert.deepEqual([...order].sort(), [...ITEM_IDS].sort());
+});
+
+test("beauty ids are unique, cos_-prefixed, and the first 10 match the issue table", () => {
+  const ids = data.beauty.map(b => b.id);
+  assert.equal(new Set(ids).size, ids.length, "duplicate beauty id");
+  for (const id of ids) assert.match(id, /^cos_[a-z0-9-]+$/);
+  assert.deepEqual(ids.slice(0, 10), ISSUE_TOP10);
+  assert.ok(ids.length > 10, "more than TOP 10 (대표템 더보기)");
+  for (const id of ids) assert.ok(!ITEM_IDS.includes(id), `${id} collides with pharmacy ITEMS`);
+});
+
+test("beauty never contains drug; legalType/channel/category are known", () => {
+  for (const b of data.beauty) {
+    assert.ok(["cosmetic", "quasi-drug"].includes(b.legalType), `${b.id}.legalType=${b.legalType}`);
+    assert.ok(ctx.BEAUTY_CHANNELS.includes(b.channel), `${b.id}.channel`);
+    assert.ok(ctx.BEAUTY_CATS.includes(b.category), `${b.id}.category`);
+  }
+});
+
+test("every beauty item and tag is filled in all 7 languages", () => {
+  for (const b of data.beauty) {
+    for (const f of ["title", "desc", "note", ...(b.tip ? ["tip"] : [])]) {
+      for (const l of LANG_CODES) assert.ok(b[f][l] && b[f][l].trim(), `${b.id}.${f}.${l}`);
+    }
+    for (const f of ["krName", "krSpeech"]) assert.ok(b[f] && b[f].trim(), `${b.id}.${f}`);
+    assert.ok(Array.isArray(b.ing) && b.ing.length >= 1 && b.ing.length <= 3, `${b.id}.ing`);
+    assert.ok(Array.isArray(b.tags) && b.tags.length >= 2 && b.tags.length <= 3, `${b.id}.tags`);
+    for (const k of b.tags) assert.ok(data.tagDict[k], `${b.id} tag ${k} not in tagDict`);
+  }
+  for (const [k, m] of Object.entries(data.tagDict)) for (const l of LANG_CODES) assert.ok(m[l] && m[l].trim(), `tagDict.${k}.${l}`);
+});
+
+test("no efficacy claims or banned wording in beauty copy", () => {
+  const banned = /치료|완치|미백 보장|최저가 보장|실시간/;
+  for (const b of data.beauty) {
+    const text = [b.krSpeech, b.desc.ko, b.note.ko, b.tip && b.tip.ko].join(" ");
+    assert.ok(!banned.test(text), `${b.id}: ${text.match(banned)}`);
+  }
+});
+
+test("offers follow the integer/url rules; shipping null is allowed; checkedAt = updatedAt", () => {
+  for (const b of data.beauty) {
+    assert.ok(Array.isArray(b.offers), `${b.id}.offers`);
+    if (b.fixedPrice !== undefined) assert.ok(b.fixedPrice === null || (Number.isInteger(b.fixedPrice) && b.fixedPrice > 0), `${b.id}.fixedPrice`);
+    for (const o of b.offers) {
+      assert.ok(ctx.OFFER_STORES.includes(o.store), `${b.id}.store`);
+      assert.ok(Number.isInteger(o.productPrice) && o.productPrice >= 1, `${b.id}.productPrice`);
+      assert.ok(o.shipping === null || (Number.isInteger(o.shipping) && o.shipping >= 0), `${b.id}.shipping`);
+      assert.ok(o.freeOver === null || Number.isInteger(o.freeOver), `${b.id}.freeOver`);
+      assert.match(o.url, /^https:\/\//, `${b.id}.url`);
+      assert.ok(o.affiliateUrl === null || /^https:\/\//.test(o.affiliateUrl), `${b.id}.affiliateUrl`);
+      assert.equal(o.checkedAt, data.updatedAt, `${b.id}.checkedAt`);
+    }
+  }
+});
+
+test("sanitizeWeekly keeps every item of the real file and falls back on a broken pharm.order", () => {
+  const w = ctx.sanitizeWeekly(data, ITEM_IDS);
+  assert.ok(w);
+  assert.equal(w.beauty.length, data.beauty.length, "an item was dropped by sanitizeBeauty");
+  assert.deepEqual([...w.order], data.pharm.order);
+  const broken = ctx.sanitizeWeekly({ ...data, pharm: { order: ITEM_IDS.slice(1) } }, ITEM_IDS);
+  assert.equal(broken.order, null);
+  assert.equal(ctx.sanitizeWeekly({ ...data, updatedAt: "12/11" }, ITEM_IDS), null);
+  const withDrug = ctx.sanitizeWeekly({ ...data, beauty: [{ ...data.beauty[0], legalType: "drug" }] }, ITEM_IDS);
+  assert.equal(withDrug.beauty.length, 0, "drug must be dropped from beauty");
+});
+
+const offer = (store, productPrice, shipping) =>
+  ({ store, productPrice, shipping, freeOver: null, url: "https://example.com/p", affiliateUrl: null, checkedAt: "2026-12-11" });
+
+test("compareOffers: total = price + shipping, ascending, null shipping last and never best", () => {
+  const r = ctx.compareOffers([offer("naver", 20000, null), offer("coupang", 21000, 0), offer("oliveyoung", 18000, 2500)]);
+  assert.equal(r.min, 20500);
+  assert.deepEqual(r.rows.map(x => x.store), ["oliveyoung", "coupang", "naver"]);
+  assert.deepEqual(r.rows.map(x => x.best), [true, false, false]);
+  assert.equal(r.rows[2].total, null);
+  assert.equal(r.tie, false);
+});
+
+test("compareOffers: ties mark every tied row; no known total → no best", () => {
+  const tie = ctx.compareOffers([offer("coupang", 20000, 0), offer("oliveyoung", 17500, 2500)]);
+  assert.equal(tie.tie, true);
+  assert.ok(tie.rows.every(x => x.best));
+  const none = ctx.compareOffers([offer("naver", 9000, null)]);
+  assert.equal(none.min, null);
+  assert.ok(!none.rows.some(x => x.best));
+  assert.equal(ctx.compareOffers([]).min, null);
+});
+
+test("a best total can be determined for every item that has an offer with known shipping", () => {
+  for (const b of ctx.sanitizeWeekly(data, ITEM_IDS).beauty) {
+    if (b.offers.some(o => o.shipping !== null)) assert.ok(ctx.compareOffers(b.offers).min > 0, b.id);
+  }
+});
+
+test("filterBeauty: category, daiso channel, price band and search keep ranking order", () => {
+  const list = ctx.sanitizeWeekly(data, ITEM_IDS).beauty;
+  const sun = ctx.filterBeauty(list, { cat: "suncare" });
+  assert.ok(sun.length >= 2 && sun.every(b => b.category === "suncare"));
+  assert.deepEqual(sun.map(b => b.id), list.filter(b => b.category === "suncare").map(b => b.id));
+  const daiso = ctx.filterBeauty(list, { cat: "daiso" });
+  assert.ok(daiso.length >= 3 && daiso.every(b => b.channel === "daiso"));
+  const priced = [{ ...list[0], offers: [offer("coupang", 4500, 0)] }, { ...list[1], offers: [offer("coupang", 12000, 3000)] }, list[2]];
+  assert.deepEqual(ctx.filterBeauty(priced, { band: "b5k" }).map(b => b.id), [list[0].id]);
+  assert.deepEqual(ctx.filterBeauty(priced, { band: "b10s" }).map(b => b.id), [list[1].id]);
+  assert.equal(ctx.filterBeauty(list, { q: "zzzz-none" }).length, 0);
+  assert.ok(ctx.filterBeauty(list, { q: list[0].krName.slice(0, 3) }).some(b => b.id === list[0].id));
+});
+
+test("affiliateOf(item, offer): drug never links; null affiliateUrl never looks like an affiliate link", () => {
+  const o = { ...offer("coupang", 10000, 0), affiliateUrl: "https://link.example/aff" };
+  assert.equal(ctx.affiliateOf({ legalType: "drug" }, o), null);
+  assert.equal(ctx.affiliateOf({ legalType: "cosmetic" }, o), "https://link.example/aff");
+  assert.equal(ctx.affiliateOf({ legalType: "cosmetic" }, offer("coupang", 10000, 0)), null);
+  assert.equal(ctx.affiliateOf({ legalType: "cosmetic" }, { ...o, affiliateUrl: "http://insecure.example" }), null);
+  for (const b of data.beauty) for (const x of b.offers) assert.equal(x.affiliateUrl, null, `${b.id}: affiliate not confirmed yet`);
+});
+
+test("parsePrice: empty → omitted, integer 1–1,000,000 only", () => {
+  assert.deepEqual({ ...ctx.parsePrice("") }, { ok: true, value: null });
+  assert.deepEqual({ ...ctx.parsePrice("25,000") }, { ok: true, value: 25000 });
+  assert.deepEqual({ ...ctx.parsePrice("1000000") }, { ok: true, value: 1000000 });
+  for (const bad of ["0", "-1", "1000001", "12.5", "abc", "1e4"]) assert.equal(ctx.parsePrice(bad).ok, false, bad);
+  assert.equal(ctx.won(25000), "₩25,000");
+});
+
+test("UI_BEAUTY nested label maps cover every store/channel/category/price band in 7 languages", () => {
+  const s = script.indexOf("const UI_BEAUTY = ");
+  const e = script.indexOf("for (const code of Object.keys(UI)) Object.assign(UI[code], UI_BEAUTY", s);
+  const UI_BEAUTY = vm.runInNewContext(script.slice(s, e) + ";UI_BEAUTY");
+  const bands = Object.keys(vm.runInNewContext(script.slice(script.indexOf("const PRICE_BANDS"), script.indexOf("const WEEKLY_LANGS")) + ";PRICE_BANDS"));
+  for (const l of LANG_CODES) {
+    const d = UI_BEAUTY[l];
+    for (const k of ctx.OFFER_STORES) assert.ok(d.store[k], `${l}.store.${k}`);
+    for (const k of ctx.BEAUTY_CHANNELS) assert.ok(d.channel[k], `${l}.channel.${k}`);
+    for (const k of ["all", ...ctx.BEAUTY_CATS, "daiso"]) assert.ok(d.bcats[k], `${l}.bcats.${k}`);
+    for (const k of bands) assert.ok(d.pbands[k], `${l}.pbands.${k}`);
+    assert.ok(!/최저가 보장|실시간/.test(JSON.stringify(d)), `${l} banned wording`);
+  }
+});
