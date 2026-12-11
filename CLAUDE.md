@@ -25,6 +25,15 @@
 
 ## 2. 현재 상태 (Current state)
 
+> **할인행사 · 화해 벤치마킹 (2026-12-12, v6)**
+> - **할인행사는 `data/events.json` 하나로만 관리**한다(`index.html` 하드코딩 금지). `loadEvents()` → `sanitizeEvents()` 검증 → `splitEvents(events, todayISO())`로 **진행 중/곧 시작만** 노출하고 끝난 행사는 자동으로 사라진다. 오늘 날짜는 기기 로컬 날짜(`todayISO()`), 서버 시각 아님
+> - 상단 `#sale-bar`(컴팩트 1줄, 클릭 시 `#sale-modal`) — 마감 임박 행사가 맨 앞, 나머지 건수는 `+N`
+> - 행사 스키마: `id`(소문자·숫자·하이픈), `channel`(`oliveyoung`|`pharmacy`|`daiso`), `title`·`note`(7개 국어), `start`/`end`(YYYY-MM-DD, `always: true`면 둘 다 `null`), `url`(https 공식 페이지). 날짜 역전·링크 없음·모르는 채널은 검증에서 버린다
+> - **피부타입**: `skinTypes`(`dry`|`oily`|`sensitive`|`trouble`, 1–3개) — 화장품 탭 칩 `#beauty-skins`(전체 피부 + 4종). `filterBeauty(list, {cat, band, q, lang, skin})`
+> - **화해식 요약**: 47종 모두 `pros`(좋은 점)·`cons`(주의할 점) 7개 국어 1줄 + `keyIngredients`(한국어 1–3개). 카드 모달 상단 `👍 좋은 점 / ⚠️ 주의할 점 / 핵심 성분` + **`🧪 성분 상세 보기`**(성분 탭에 핵심 성분을 채워 바로 분석)
+> - **비교함**: 상품 행 `⚖️` 토글(최대 3개, `localStorage["kbr_cmp"]`), 하단 플로팅 `#cmp-bar` → `#cmp-modal` 표(채널·배송비 포함 총액·추천 피부·핵심 성분·좋은 점·주의할 점). 순수 함수 `cmpToggle`·`cmpItems`(`CMP_MAX = 3`)
+> - 새 문자열은 `UI_V6`(7개 국어, 중첩 `skin` 포함). 테스트: `test/v6.test.js`
+>
 > **주간 핫템 · 화장품 탭 (2026-12-11, 이슈 #2)**
 > - **화장품 데이터는 `data/weekly-hot.json`에만** 있다(`index.html` 하드코딩 금지). 갱신 루틴·스키마·legalType 근거는 `data/README.md`
 > - `pharm.order`가 약국 핫템 순서(틀리거나 로드 실패 시 `ITEMS` 순서 폴백). `beauty[]` 배열 순서 = 노출 순위, 앞 10개 TOP 10 + "대표템 더보기"

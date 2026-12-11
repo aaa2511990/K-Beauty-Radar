@@ -215,6 +215,32 @@
         "vi": "Có nhiều dung tích và bộ set — hãy so sánh theo ml trước khi mua.",
         "th": "มีหลายขนาดและหลายเซ็ต เทียบราคาต่อ ml ก่อนซื้อ",
         "ko": "용량·기획세트가 여러 가지라 ml 기준으로 비교해 보세요."
+      },
+      "skinTypes": [
+        "dry",
+        "sensitive"
+      ],
+      "keyIngredients": [
+        "히알루론산",
+        "판테놀"
+      ],
+      "pros": {
+        "en": "Watery texture that layers easily under makeup.",
+        "ja": "水のようなテクスチャーで、メイク前にも重ねやすい。",
+        "zh-CN": "水感质地，妆前也能轻松叠加。",
+        "zh-TW": "水感質地，妝前也能輕鬆疊擦。",
+        "vi": "Kết cấu nước, dễ dùng lớp dưới trang điểm.",
+        "th": "เนื้อน้ำ ทาง่าย ซ้อนกับเมคอัพได้",
+        "ko": "물처럼 가벼워 메이크업 전에도 겹치기 좋아요."
+      },
+      "cons": {
+        "en": "Very light moisture — dry skin may need a cream on top.",
+        "ja": "保湿は軽め。乾燥肌はクリームで蓋をするのがおすすめ。",
+        "zh-CN": "保湿偏轻，干性肌肤建议再涂面霜。",
+        "zh-TW": "保濕偏輕，乾性肌建議再上乳霜。",
+        "vi": "Dưỡng ẩm nhẹ, da khô nên thêm kem dưỡng.",
+        "th": "保湿เบา ผิวแห้งควรทาครีมทับ",
+        "ko": "보습이 가벼워 건성은 크림을 덧발라야 할 수 있어요."
       }
     },
     {
@@ -270,6 +296,31 @@
         "vi": "Thường có chai lớn và bộ refill — hãy kiểm tra dung tích.",
         "th": "มักมีขวดใหญ่และเซ็ตรีฟิล ตรวจสอบปริมาณก่อนซื้อ",
         "ko": "대용량·리필 기획이 많으니 용량을 확인하세요."
+      },
+      "skinTypes": [
+        "oily",
+        "sensitive"
+      ],
+      "keyIngredients": [
+        "어성초추출물"
+      ],
+      "pros": {
+        "en": "Big watery toner that calms redness right after cleansing.",
+        "ja": "洗顔後すぐに赤みを落ち着ける、大容量の水状トナー。",
+        "zh-CN": "大容量水状爽肤水，洁面后立即舒缓泛红。",
+        "zh-TW": "大容量水狀化妝水，洗臉後立即舒緩泛紅。",
+        "vi": "Toner nước dung tích lớn, làm dịu mẩn đỏ ngay sau rửa mặt.",
+        "th": "โทนเนอร์เนื้อน้ำขนาดใหญ่ ช่วยลดรอยแดงหลังล้างหน้า",
+        "ko": "세안 직후 붉은 기를 가라앉히는 대용량 수분 토너예요."
+      },
+      "cons": {
+        "en": "Water-light formula; not enough moisture on its own in winter.",
+        "ja": "水のように軽いので、冬はこれだけでは保湿が足りません。",
+        "zh-CN": "质地像水，冬天单用保湿不够。",
+        "zh-TW": "質地如水，冬天單用保濕不足。",
+        "vi": "Kết cấu như nước, mùa đông dùng một mình không đủ ẩm.",
+        "th": "เนื้อบางเหมือนน้ำ หน้าหนาวใช้เดี่ยว ๆ ไม่พอ",
+        "ko": "물처럼 가벼워서 겨울엔 이것만으로 보습이 부족해요."
       }
     },
     {
@@ -325,6 +376,32 @@
         "vi": "Số miếng khác nhau giữa các gói (thường/refill) — hãy so theo giá mỗi miếng.",
         "th": "จำนวนแผ่นต่างกันในแต่ละแพ็ก (ปกติ/รีฟิล) เทียบราคาต่อแผ่น",
         "ko": "본품·리필 구성마다 매수가 달라 1매당 가격으로 비교해 보세요."
+      },
+      "skinTypes": [
+        "sensitive",
+        "trouble"
+      ],
+      "keyIngredients": [
+        "마데카소이드",
+        "판테놀"
+      ],
+      "pros": {
+        "en": "Toner pad that soothes skin and gently clears flakes.",
+        "ja": "肌を鎮静しながら角質をやさしく拭き取るトナーパッド。",
+        "zh-CN": "舒缓肌肤、温和擦拭角质的爽肤棉片。",
+        "zh-TW": "舒緩肌膚、溫和擦拭角質的化妝棉片。",
+        "vi": "Pad toner làm dịu da và nhẹ nhàng loại bỏ tế bào chết.",
+        "th": "โทนเนอร์แพดที่ปลอบประโลมผิวและเช็ดขุยผิวอย่างอ่อนโยน",
+        "ko": "피부를 진정시키면서 각질을 부드럽게 닦아내는 패드예요."
+      },
+      "cons": {
+        "en": "Rubbing hard on irritated skin feels scratchy — pat instead.",
+        "ja": "荒れた肌を強く拭くと刺激になるので、押さえるように使って。",
+        "zh-CN": "敏感时用力擦拭会刺激，建议轻拍使用。",
+        "zh-TW": "敏感時用力擦拭會刺激，建議輕拍使用。",
+        "vi": "Chà mạnh lên da kích ứng dễ gây rát, nên vỗ nhẹ.",
+        "th": "ถูแรงบนผิวที่ระคายเคืองจะแสบ ควรแตะ ๆ แทน",
+        "ko": "자극받은 피부를 세게 닦으면 따가우니 두드리듯 써 주세요."
       }
     },
     {
@@ -380,6 +457,32 @@
         "vi": "Hành lý xách tay có giới hạn chất lỏng (thường 100 ml mỗi chai) — hãy kiểm tra trước chuyến bay.",
         "th": "สัมภาระถือขึ้นเครื่องมีข้อจำกัดของเหลว (ปกติไม่เกิน 100 ml ต่อขวด) ตรวจสอบก่อนบิน",
         "ko": "기내 반입은 액체 용량 제한(보통 용기당 100ml 이하)이 있으니 탑승 전에 확인하세요."
+      },
+      "skinTypes": [
+        "dry",
+        "oily"
+      ],
+      "keyIngredients": [
+        "화이트트러플추출물",
+        "오일층"
+      ],
+      "pros": {
+        "en": "A few sprays give a quick dewy glow before makeup.",
+        "ja": "数回スプレーするだけで、メイク前にツヤが出る。",
+        "zh-CN": "喷几下就有水光感，妆前用很方便。",
+        "zh-TW": "噴幾下就有水光感，妝前很方便。",
+        "vi": "Vài lần xịt là có ngay lớp sáng bóng trước khi trang điểm.",
+        "th": "ฉีดสองสามครั้งก็ได้ผิวโกลว์ก่อนแต่งหน้า",
+        "ko": "두세 번 뿌리면 메이크업 전에 윤기가 돌아요."
+      },
+      "cons": {
+        "en": "The oil layer can feel heavy on very oily skin.",
+        "ja": "オイル層があるので、脂性肌には重く感じることがある。",
+        "zh-CN": "含油层，非常油的肌肤可能会觉得厚重。",
+        "zh-TW": "含油層，非常油的肌膚可能會覺得厚重。",
+        "vi": "Lớp dầu có thể hơi nặng với da rất dầu.",
+        "th": "มีชั้นออยล์ ผิวมันมากอาจรู้สึกหนัก",
+        "ko": "오일층이 있어서 지성 피부엔 다소 무겁게 느껴질 수 있어요."
       }
     },
     {
@@ -436,6 +539,32 @@
         "vi": "Có cả bản mini và bản thường — hãy kiểm tra dung tích.",
         "th": "มีทั้งขนาดมินิและขนาดปกติ ตรวจสอบปริมาณก่อนซื้อ",
         "ko": "미니·본품 용량이 모두 있으니 용량을 확인하세요."
+      },
+      "skinTypes": [
+        "dry",
+        "sensitive"
+      ],
+      "keyIngredients": [
+        "쌀추출물",
+        "징크옥사이드"
+      ],
+      "pros": {
+        "en": "Creamy mineral sunscreen that spreads softly without pilling.",
+        "ja": "やわらかく伸びるクリーム状のミネラル日焼け止め。",
+        "zh-CN": "柔滑易推的乳霜型矿物防晒，不易搓泥。",
+        "zh-TW": "柔滑易推的乳霜型礦物防曬，不易起屑。",
+        "vi": "Kem chống nắng khoáng dạng kem, tán mềm, không vón.",
+        "th": "กันแดดเนื้อครีมเกลี่ยง่าย ไม่เป็นขุย",
+        "ko": "부드럽게 발리는 크림형 무기자차 선크림이에요."
+      },
+      "cons": {
+        "en": "Can leave a white cast on deeper skin tones; needs double cleansing.",
+        "ja": "肌色が濃いと白浮きすることがあり、クレンジングは必須。",
+        "zh-CN": "肤色较深可能有白痕，需要二次清洁。",
+        "zh-TW": "膚色較深可能有白痕，需要二次清潔。",
+        "vi": "Có thể để lại vệt trắng trên da sẫm màu, cần tẩy trang kỹ.",
+        "th": "ผิวเข้มอาจมีคราบขาว ต้องทำความสะอาดสองขั้น",
+        "ko": "피부가 어두우면 백탁이 남을 수 있고, 이중 세안이 필요해요."
       }
     },
     {
@@ -492,6 +621,31 @@
         "vi": "Thường bán dạng 1+1 hoặc combo — hãy so theo tổng dung tích.",
         "th": "มักขายแบบ 1+1 หรือเป็นเซ็ต เทียบจากปริมาณรวม",
         "ko": "1+1·기획세트가 잦으니 총용량으로 비교해 보세요."
+      },
+      "skinTypes": [
+        "dry",
+        "sensitive"
+      ],
+      "keyIngredients": [
+        "자작나무수액"
+      ],
+      "pros": {
+        "en": "Moist gel-cream finish that sits well under makeup.",
+        "ja": "しっとりジェルクリームで、メイク下地にもなじむ。",
+        "zh-CN": "水润凝胶乳霜质地，妆前也很好搭。",
+        "zh-TW": "水潤凝膠乳霜質地，妝前也很好搭。",
+        "vi": "Kết cấu gel-kem ẩm, hợp làm lớp lót trang điểm.",
+        "th": "เนื้อเจลครีมชุ่มชื้น เข้ากับเมคอัพดี",
+        "ko": "촉촉한 젤크림 제형이라 메이크업 전에 쓰기 좋아요."
+      },
+      "cons": {
+        "en": "Rich in moisture and can feel sticky in hot, humid weather.",
+        "ja": "保湿寄りなので、蒸し暑い日は少しベタつく。",
+        "zh-CN": "保湿偏重，闷热天气可能略黏。",
+        "zh-TW": "保濕偏重，悶熱天氣可能略黏。",
+        "vi": "Dưỡng ẩm nhiều nên hơi dính khi trời nóng ẩm.",
+        "th": "ชุ่มชื้นสูง อาจเหนียวในอากาศร้อนชื้น",
+        "ko": "보습이 많아 덥고 습한 날엔 조금 끈적일 수 있어요."
       }
     },
     {
@@ -547,6 +701,31 @@
         "vi": "Có nhiều dung tích và bộ set — hãy so sánh theo ml trước khi mua.",
         "th": "มีหลายขนาดและหลายเซ็ต เทียบราคาต่อ ml ก่อนซื้อ",
         "ko": "용량·기획세트가 여러 가지라 ml 기준으로 비교해 보세요."
+      },
+      "skinTypes": [
+        "sensitive",
+        "oily"
+      ],
+      "keyIngredients": [
+        "센텔라추출물"
+      ],
+      "pros": {
+        "en": "Single-ingredient ampoule that is easy to layer when skin is upset.",
+        "ja": "肌がゆらいだ時に重ねやすい、単一成分のアンプル。",
+        "zh-CN": "肌肤不稳定时很好叠加的单成分安瓶。",
+        "zh-TW": "肌膚不穩定時很好疊擦的單一成分安瓶。",
+        "vi": "Ampoule một thành phần, dễ dùng lớp khi da đang yếu.",
+        "th": "แอมพูลส่วนผสมเดียว ใช้ซ้อนได้ง่ายเวลาผิวแย่",
+        "ko": "피부가 예민할 때 겹쳐 쓰기 좋은 단일 성분 앰플이에요."
+      },
+      "cons": {
+        "en": "Very watery — hardly moisturizing on its own.",
+        "ja": "とても水っぽく、これだけでは保湿力が足りない。",
+        "zh-CN": "非常水感，单用几乎没有保湿力。",
+        "zh-TW": "非常水感，單用幾乎沒有保濕力。",
+        "vi": "Rất loãng, dùng một mình gần như không đủ ẩm.",
+        "th": "เหลวมาก ใช้เดี่ยว ๆ แทบไม่ให้ความชุ่มชื้น",
+        "ko": "되게 묽어서 이것만으로는 보습이 거의 안 돼요."
       }
     },
     {
@@ -602,6 +781,32 @@
         "vi": "Thường bán dạng 1+1 hoặc combo — hãy so theo tổng dung tích.",
         "th": "มักขายแบบ 1+1 หรือเป็นเซ็ต เทียบจากปริมาณรวม",
         "ko": "1+1·기획세트가 잦으니 총용량으로 비교해 보세요."
+      },
+      "skinTypes": [
+        "sensitive",
+        "trouble"
+      ],
+      "keyIngredients": [
+        "센텔라",
+        "판테놀"
+      ],
+      "pros": {
+        "en": "Light gel cream that calms red, heated skin.",
+        "ja": "赤みやほてりを鎮める、軽いジェルクリーム。",
+        "zh-CN": "镇静泛红发热肌肤的清爽凝胶霜。",
+        "zh-TW": "鎮靜泛紅發熱肌膚的清爽凝膠霜。",
+        "vi": "Kem gel nhẹ làm dịu da đỏ và nóng.",
+        "th": "เจลครีมเบา ๆ ช่วยลดรอยแดงและความร้อนบนผิว",
+        "ko": "붉고 열감 있는 피부를 진정시키는 가벼운 젤크림이에요."
+      },
+      "cons": {
+        "en": "Not rich enough for very dry skin in winter.",
+        "ja": "冬の非常に乾燥した肌には保湿が足りない。",
+        "zh-CN": "冬天对极干肌肤来说保湿不够。",
+        "zh-TW": "冬天對極乾肌膚來說保濕不足。",
+        "vi": "Không đủ dưỡng cho da rất khô vào mùa đông.",
+        "th": "หน้าหนาวผิวแห้งมากอาจไม่พอ",
+        "ko": "겨울철 매우 건조한 피부엔 보습이 부족해요."
       }
     },
     {
@@ -658,6 +863,31 @@
         "vi": "Thường bán dạng 1+1 hoặc combo — hãy so theo tổng dung tích.",
         "th": "มักขายแบบ 1+1 หรือเป็นเซ็ต เทียบจากปริมาณรวม",
         "ko": "1+1·기획세트가 잦으니 총용량으로 비교해 보세요."
+      },
+      "skinTypes": [
+        "oily",
+        "sensitive"
+      ],
+      "keyIngredients": [
+        "녹두추출물"
+      ],
+      "pros": {
+        "en": "Weakly acidic foam that cleanses without the tight feeling.",
+        "ja": "洗い上がりがつっぱらない弱酸性フォーム。",
+        "zh-CN": "弱酸性泡沫，洗后不紧绷。",
+        "zh-TW": "弱酸性泡沫，洗後不緊繃。",
+        "vi": "Bọt rửa pH yếu, rửa xong không bị khô căng.",
+        "th": "โฟมกรดอ่อน ล้างแล้วไม่ตึงหน้า",
+        "ko": "세안 후 당김이 적은 약산성 폼이에요."
+      },
+      "cons": {
+        "en": "Thick foam may not lift heavy waterproof makeup alone.",
+        "ja": "濃密な泡なので、ウォータープルーフの濃いメイクは落ちにくい。",
+        "zh-CN": "泡沫浓密，浓重防水彩妆单用它可能卸不净。",
+        "zh-TW": "泡沫濃密，濃重防水彩妝單用可能卸不乾淨。",
+        "vi": "Bọt dày, khó làm sạch lớp trang điểm chống nước đậm.",
+        "th": "ฟองหนา อาจล้างเมคอัพกันน้ำหนัก ๆ ออกไม่หมด",
+        "ko": "거품이 진해서 진한 워터프루프 메이크업은 덜 지워질 수 있어요."
       }
     },
     {
@@ -713,6 +943,32 @@
         "vi": "Có nhiều dung tích và bộ set — hãy so sánh theo ml trước khi mua.",
         "th": "มีหลายขนาดและหลายเซ็ต เทียบราคาต่อ ml ก่อนซื้อ",
         "ko": "용량·기획세트가 여러 가지라 ml 기준으로 비교해 보세요."
+      },
+      "skinTypes": [
+        "dry",
+        "sensitive"
+      ],
+      "keyIngredients": [
+        "글루타치온",
+        "나이아신아마이드"
+      ],
+      "pros": {
+        "en": "Brightening ampoule that layers without stickiness.",
+        "ja": "ベタつかずに重ねられる、くすみケア用アンプル。",
+        "zh-CN": "提亮安瓶，叠加也不黏腻。",
+        "zh-TW": "提亮安瓶，疊擦也不黏膩。",
+        "vi": "Ampoule làm sáng, dùng lớp mà không dính.",
+        "th": "แอมพูลเพื่อผิวกระจ่างใส ใช้ซ้อนได้ไม่เหนียว",
+        "ko": "끈적임 없이 겹쳐 바르는 톤업 앰플이에요."
+      },
+      "cons": {
+        "en": "Results build slowly — not a quick fix for dark spots.",
+        "ja": "効果はゆっくり。シミがすぐ消えるわけではない。",
+        "zh-CN": "效果循序渐进，不是快速淡斑产品。",
+        "zh-TW": "效果循序漸進，不是快速淡斑產品。",
+        "vi": "Hiệu quả từ từ, không phải sản phẩm làm mờ thâm nhanh.",
+        "th": "เห็นผลช้า ไม่ใช่ตัวช่วยลดรอยดำแบบเร่งด่วน",
+        "ko": "효과가 천천히 나타나서 잡티를 금방 없애 주진 않아요."
       }
     },
     {
@@ -762,6 +1018,32 @@
         "vi": "Bán theo từng miếng, không phải hộp. Cửa hàng đông khách hay hết — kiểm tra tồn kho trên ứng dụng Daiso Mall trước.",
         "th": "ขายเป็นแผ่น ไม่ใช่กล่อง สาขายอดนิยมมักหมด เช็กสต็อกในแอป Daiso Mall ก่อน",
         "ko": "낱장으로 팔아요(박스 아님). 인기 매장은 금방 품절되니 방문 전 다이소몰 앱에서 매장 재고를 확인하세요."
+      },
+      "skinTypes": [
+        "dry",
+        "sensitive"
+      ],
+      "keyIngredients": [
+        "PDRN",
+        "히알루론산"
+      ],
+      "pros": {
+        "en": "A ₩1,000 sheet mask with a moist, non-sticky finish.",
+        "ja": "1,000ウォンで買える、しっとり軽い仕上がりのシートマスク。",
+        "zh-CN": "1,000韩元的片状面膜，水润不黏腻。",
+        "zh-TW": "1,000韓元的片狀面膜，水潤不黏膩。",
+        "vi": "Mặt nạ giấy 1.000 won, ẩm mà không dính.",
+        "th": "มาส์กชีทราคา 1,000 วอน ชุ่มชื้นไม่เหนียว",
+        "ko": "1,000원짜리 시트 마스크인데 촉촉하고 끈적이지 않아요."
+      },
+      "cons": {
+        "en": "Often sold out; it is a one-time sheet mask.",
+        "ja": "欠品になりやすく、使い切りタイプ。",
+        "zh-CN": "经常售罄，且为一次性面膜。",
+        "zh-TW": "經常售完，且為一次性面膜。",
+        "vi": "Hay hết hàng và chỉ dùng một lần.",
+        "th": "มักของหมด และเป็นแบบใช้ครั้งเดียว",
+        "ko": "자주 품절되고 한 번 쓰는 마스크예요."
       }
     },
     {
@@ -810,6 +1092,31 @@
         "vi": "01 Soft Warm hợp tông ấm, 02 Mono Cool hợp tông lạnh. Không có lõi thay.",
         "th": "01 Soft Warm เหมาะกับโทนอุ่น 02 Mono Cool เหมาะกับโทนเย็น ไม่มีตลับรีฟิล",
         "ko": "01 소프트웜은 웜톤, 02 모노쿨은 쿨톤용이에요. 리필은 없어요."
+      },
+      "skinTypes": [
+        "oily"
+      ],
+      "keyIngredients": [
+        "탈크",
+        "마이카"
+      ],
+      "pros": {
+        "en": "Two shading tones in one compact for nose and jaw.",
+        "ja": "1つのコンパクトに2色のシェーディング。鼻と輪郭に使える。",
+        "zh-CN": "一盘两色阴影，鼻影和下颌都能用。",
+        "zh-TW": "一盤兩色陰影，鼻影和下顎都能用。",
+        "vi": "Hai tông tạo khối trong một hộp cho mũi và xương hàm.",
+        "th": "สองเฉดในตลับเดียว ใช้ได้ทั้งจมูกและกราม",
+        "ko": "두 가지 음영이 한 팩트에 들어 있어 코와 턱선에 쓰기 좋아요."
+      },
+      "cons": {
+        "en": "Powder can look patchy over base makeup if not set first.",
+        "ja": "ベースの上に直接置くとムラになりやすい。",
+        "zh-CN": "在底妆上直接涂容易斑驳，建议先定妆。",
+        "zh-TW": "在底妝上直接塗容易斑駁，建議先定妝。",
+        "vi": "Dễ bị loang nếu thoa trực tiếp lên lớp nền chưa set.",
+        "th": "ทาทับเบสทันทีอาจเป็นปื้น ควรเซ็ตก่อน",
+        "ko": "베이스 위에 바로 올리면 뭉칠 수 있어 한 번 정돈하고 쓰세요."
       }
     },
     {
@@ -859,6 +1166,32 @@
         "vi": "Kem retinol dùng ban đêm: bắt đầu cách đêm một lần và nhớ chống nắng vào sáng hôm sau.",
         "th": "ครีมเรตินอลใช้ตอนกลางคืน เริ่มใช้เว้นคืน แล้วเช้าวันรุ่งขึ้นทากันแดด",
         "ko": "밤에 쓰는 레티놀 크림이에요. 처음엔 이틀에 한 번부터 시작하고 다음 날 아침엔 자외선 차단제를 바르세요."
+      },
+      "skinTypes": [
+        "oily",
+        "trouble"
+      ],
+      "keyIngredients": [
+        "레티놀",
+        "아데노신"
+      ],
+      "pros": {
+        "en": "Low-dose retinol at a Daiso price for a first try.",
+        "ja": "ダイソー価格で試せる低濃度レチノール。",
+        "zh-CN": "大创价格就能试用的低浓度视黄醇。",
+        "zh-TW": "大創價格就能試用的低濃度視黃醇。",
+        "vi": "Retinol nồng độ thấp, giá Daiso để thử lần đầu.",
+        "th": "เรตินอลความเข้มข้นต่ำ ราคา Daiso ให้ลองครั้งแรก",
+        "ko": "다이소 가격으로 처음 써 보는 저농도 레티놀이에요."
+      },
+      "cons": {
+        "en": "Retinol can sting sensitive skin — start twice a week at night.",
+        "ja": "敏感肌には刺激になり得る。夜に週2回から。",
+        "zh-CN": "敏感肌可能有刺激，建议夜间每周两次起用。",
+        "zh-TW": "敏感肌可能有刺激，建議夜間每週兩次起用。",
+        "vi": "Retinol có thể gây rát da nhạy cảm, đầu tiên dùng 2 lần/tuần buổi tối.",
+        "th": "เรตินอลอาจแสบผิวแพ้ง่าย เริ่มคืนละ 2 ครั้ง/สัปดาห์",
+        "ko": "레티놀이 민감성 피부엔 자극일 수 있어 밤에 주 2회부터 시작하세요."
       }
     },
     {
@@ -914,6 +1247,31 @@
         "vi": "Số tông Hàn (vd 21, 23) thường khá sáng — hãy thử tester trước.",
         "th": "เบอร์สีเกาหลี (เช่น 21, 23) มักค่อนข้างสว่าง ลองเทสเตอร์ก่อน",
         "ko": "호수는 21·23호처럼 나뉘니 테스터로 먼저 맞춰 보세요."
+      },
+      "skinTypes": [
+        "oily",
+        "trouble"
+      ],
+      "keyIngredients": [
+        "쿠션파운데이션"
+      ],
+      "pros": {
+        "en": "High coverage that holds through a long day.",
+        "ja": "高いカバー力で、長時間よれにくい。",
+        "zh-CN": "高遮瑕，能撑住一整天。",
+        "zh-TW": "高遮瑕，能撐住一整天。",
+        "vi": "Che phủ cao, giữ được cả ngày dài.",
+        "th": "ปกปิดสูง อยู่ทนตลอดวัน",
+        "ko": "커버력이 높고 하루 종일 잘 버텨요."
+      },
+      "cons": {
+        "en": "Matte finish can cling to dry patches.",
+        "ja": "マットな仕上がりで、乾燥した部分は粉っぽくなる。",
+        "zh-CN": "哑光妆效，干皮处容易卡粉。",
+        "zh-TW": "霧面妝效，乾皮處容易卡粉。",
+        "vi": "Lớp finish lì dễ bám vào vùng da khô.",
+        "th": "เนื้อแมตต์อาจติดขุยผิวแห้ง",
+        "ko": "매트한 마무리라 건조한 부위에 들뜰 수 있어요."
       }
     },
     {
@@ -969,6 +1327,30 @@
         "vi": "Số tông Hàn (vd 21, 23) thường khá sáng — hãy thử tester trước.",
         "th": "เบอร์สีเกาหลี (เช่น 21, 23) มักค่อนข้างสว่าง ลองเทสเตอร์ก่อน",
         "ko": "호수는 21·23호처럼 나뉘니 테스터로 먼저 맞춰 보세요."
+      },
+      "skinTypes": [
+        "dry"
+      ],
+      "keyIngredients": [
+        "쿠션파운데이션"
+      ],
+      "pros": {
+        "en": "Glowy, thin layers that look like bare skin.",
+        "ja": "薄付きでツヤが出て、素肌っぽく見える。",
+        "zh-CN": "薄薄一层就有光泽，像原生肌肤。",
+        "zh-TW": "薄薄一層就有光澤，像原生肌膚。",
+        "vi": "Lớp mỏng, sáng bóng như da thật.",
+        "th": "บางเบาพร้อมผิวโกลว์ ดูเหมือนผิวจริง",
+        "ko": "얇게 발라도 윤기가 살아서 맨살처럼 보여요."
+      },
+      "cons": {
+        "en": "The glow can look oily by afternoon on oily skin.",
+        "ja": "脂性肌は午後になるとテカリに見えることがある。",
+        "zh-CN": "油性肌到下午光泽可能像出油。",
+        "zh-TW": "油性肌到下午光澤可能像出油。",
+        "vi": "Da dầu có thể thấy bóng như dầu vào buổi chiều.",
+        "th": "ผิวมันอาจดูมันเยิ้มช่วงบ่าย",
+        "ko": "지성 피부는 오후에 번들거리는 것처럼 보일 수 있어요."
       }
     },
     {
@@ -1017,6 +1399,30 @@
         "vi": "Chỉ có hai tông (1 Pale Light, 2 Nude Light) và không có lõi thay — nên thử tông tại cửa hàng.",
         "th": "มีสองเฉด (1 Pale Light, 2 Nude Light) ไม่มีรีฟิล ควรลองเฉดที่ร้านก่อน",
         "ko": "1호 페일라이트·2호 누드라이트 두 색뿐이고 리필은 없어요. 매장에서 색을 먼저 확인하세요."
+      },
+      "skinTypes": [
+        "oily"
+      ],
+      "keyIngredients": [
+        "티타늄디옥사이드"
+      ],
+      "pros": {
+        "en": "Velvet matte finish at ₩5,000.",
+        "ja": "5,000ウォンでベルベットマットな仕上がり。",
+        "zh-CN": "5,000韩元就有丝绒哑光妆效。",
+        "zh-TW": "5,000韓元就有絲絨霧面妝效。",
+        "vi": "Lớp finish lì mịn với giá 5.000 won.",
+        "th": "เนื้อแมตต์ velvet ในราคา 5,000 วอน",
+        "ko": "5,000원에 벨벳 매트 마무리가 나와요."
+      },
+      "cons": {
+        "en": "Shade range is limited.",
+        "ja": "色展開が少ない。",
+        "zh-CN": "色号选择较少。",
+        "zh-TW": "色號選擇較少。",
+        "vi": "Ít tông màu lựa chọn.",
+        "th": "มีเฉดสีให้เลือกน้อย",
+        "ko": "호수 선택지가 적어요."
       }
     },
     {
@@ -1065,6 +1471,31 @@
         "vi": "Da khô chọn bản này, da dầu chọn Velvet Cover. Không có lõi thay.",
         "th": "ผิวแห้งเลือกตัวนี้ ผิวมันเลือก Velvet Cover ไม่มีรีฟิล",
         "ko": "건성은 이쪽, 지성은 벨벳 커버 쪽이 맞아요. 리필은 없어요."
+      },
+      "skinTypes": [
+        "dry"
+      ],
+      "keyIngredients": [
+        "티타늄디옥사이드",
+        "히알루론산"
+      ],
+      "pros": {
+        "en": "Dewy finish at a very low price.",
+        "ja": "とても安いのにツヤ肌になれる。",
+        "zh-CN": "价格很低却能打造水光肌。",
+        "zh-TW": "價格很低卻能打造水光肌。",
+        "vi": "Lớp finish căng bóng với giá rất rẻ.",
+        "th": "ผิวโกลว์ในราคาย่อมเยา",
+        "ko": "아주 저렴한데 촉촉한 광이 나요."
+      },
+      "cons": {
+        "en": "Less coverage and staying power than brand cushions.",
+        "ja": "ブランドのクッションよりカバー力と持ちが劣る。",
+        "zh-CN": "遮瑕与持久度不如品牌气垫。",
+        "zh-TW": "遮瑕與持久度不如品牌氣墊。",
+        "vi": "Che phủ và độ bền kém hơn cushion thương hiệu.",
+        "th": "ปกปิดและติดทนน้อยกว่าคุชชั่นแบรนด์",
+        "ko": "커버력과 지속력은 브랜드 쿠션보다 아쉬워요."
       }
     },
     {
@@ -1122,6 +1553,32 @@
         "vi": "Số tông không giống các cushion Rom&nd khác — hãy thử tester.",
         "th": "เลขเฉดไม่เหมือนคุชชั่น Rom&nd รุ่นอื่น ลองเทสเตอร์ก่อน",
         "ko": "다른 롬앤 쿠션과 호수가 달라요. 테스터로 확인하세요."
+      },
+      "skinTypes": [
+        "oily",
+        "trouble"
+      ],
+      "keyIngredients": [
+        "티타늄디옥사이드",
+        "나이아신아마이드"
+      ],
+      "pros": {
+        "en": "Matte cover that keeps redness hidden.",
+        "ja": "赤みをしっかり隠せるマットカバー。",
+        "zh-CN": "哑光遮瑕，能盖住泛红。",
+        "zh-TW": "霧面遮瑕，能蓋住泛紅。",
+        "vi": "Lớp lì che phủ tốt, giấu được vết đỏ.",
+        "th": "เนื้อแมตต์ปกปิดรอยแดงได้ดี",
+        "ko": "붉은 기를 잘 가려 주는 매트 커버예요."
+      },
+      "cons": {
+        "en": "Can feel drying after several hours.",
+        "ja": "数時間経つと乾燥を感じることがある。",
+        "zh-CN": "几小时后可能觉得干。",
+        "zh-TW": "幾小時後可能覺得乾。",
+        "vi": "Có thể thấy khô sau vài giờ.",
+        "th": "ผ่านไปหลายชั่วโมงอาจรู้สึกแห้ง",
+        "ko": "몇 시간 지나면 건조하게 느껴질 수 있어요."
       }
     },
     {
@@ -1171,6 +1628,32 @@
         "vi": "Trộn bước 1 vào bước 2 và dùng hết trong vài ngày; bảo quản nơi mát.",
         "th": "ผสมขั้นที่ 1 ลงในขั้นที่ 2 แล้วใช้ให้หมดภายในไม่กี่วัน เก็บในที่เย็น",
         "ko": "1제를 2제에 섞은 뒤 며칠 안에 다 쓰고 서늘한 곳에 두세요."
+      },
+      "skinTypes": [
+        "dry",
+        "oily"
+      ],
+      "keyIngredients": [
+        "비타민C",
+        "나이아신아마이드"
+      ],
+      "pros": {
+        "en": "Fresh-mixed vitamin C in a two-step kit.",
+        "ja": "2ステップで混ぜて使うフレッシュなビタミンC。",
+        "zh-CN": "两步混合的新鲜维生素C。",
+        "zh-TW": "兩步混合的新鮮維生素C。",
+        "vi": "Vitamin C pha tươi theo quy trình hai bước.",
+        "th": "วิตตามินซีผสมสด ๆ แบบสองขั้นตอน",
+        "ko": "두 단계로 섞어 쓰는 신선한 비타민C예요."
+      },
+      "cons": {
+        "en": "Mix right before use; an opened ampoule doesn't keep long.",
+        "ja": "使う直前に混ぜる。開封後は長持ちしない。",
+        "zh-CN": "用前再混合，开封后不耐放。",
+        "zh-TW": "用前再混合，開封後不耐放。",
+        "vi": "Pha ngay trước khi dùng, ống đã mở không để lâu được.",
+        "th": "ผสมก่อนใช้ เปิดแล้วเก็บได้ไม่นาน",
+        "ko": "쓰기 직전에 섞어야 하고, 개봉한 앰플은 오래 못 써요."
       }
     },
     {
@@ -1228,6 +1711,31 @@
         "vi": "Bộ tiêu chuẩn có lõi thay; bộ Awards tặng thêm kem lót mini.",
         "th": "เซ็ตปกติมีตลับรีฟิล เซ็ตรางวัลแถมบลอว์ขนาดเล็ก",
         "ko": "기본 세트는 리필이 들어 있고, 어워즈 기획은 미니 블러가 함께 와요."
+      },
+      "skinTypes": [
+        "oily"
+      ],
+      "keyIngredients": [
+        "티타늄디옥사이드",
+        "판테놀"
+      ],
+      "pros": {
+        "en": "Long-wear coverage that survives heat and masks.",
+        "ja": "暑さやマスクでも崩れにくいロングウェア。",
+        "zh-CN": "耐热耐口罩，长时间不易脱妆。",
+        "zh-TW": "耐熱耐口罩，長時間不易脫妝。",
+        "vi": "Che phủ lâu trôi, chịu được nóng và khẩu trang.",
+        "th": "ติดทน ผ่านความร้อนและหน้ากาก",
+        "ko": "더위와 마스크에도 잘 버티는 롱웨어 커버예요."
+      },
+      "cons": {
+        "en": "Higher price, and the shade has to match your neck.",
+        "ja": "価格は高め。色選びは首の色まで合わせたい。",
+        "zh-CN": "价格偏高，色号要连脖子一起对色。",
+        "zh-TW": "價格偏高，色號要連脖子一起對色。",
+        "vi": "Giá cao hơn, cần chọn tông khớp cả vùng cổ.",
+        "th": "ราคาสูงกว่า ควรเลือกเฉดให้เข้ากับลำคอ",
+        "ko": "가격대가 있고, 호수는 목 색까지 맞춰야 해요."
       }
     },
     {
@@ -1276,6 +1784,32 @@
         "vi": "Đây là 4 gói nhỏ, không phải mặt nạ giấy. Món được nhận tại cửa hàng Daiso ưa chuộng.",
         "th": "เป็นซองขนาด 4 มล. 4 ซอง ไม่ใช่มาสก์ชีต เป็นสินค้าขายดีแบบรับที่สาขา",
         "ko": "시트 마스크가 아니라 4ml 소포장 4개입이에요. 매장 픽업 인기 품목이에요."
+      },
+      "skinTypes": [
+        "sensitive",
+        "trouble"
+      ],
+      "keyIngredients": [
+        "센텔라",
+        "판테놀"
+      ],
+      "pros": {
+        "en": "Cooling cica mask that calms skin after sun.",
+        "ja": "紫外線を浴びた肌を冷やして鎮静するシカマスク。",
+        "zh-CN": "晒后降温舒缓的积雪草面膜。",
+        "zh-TW": "曬後降溫舒緩的積雪草面膜。",
+        "vi": "Mặt nạ rau má làm mát, làm dịu da sau nắng.",
+        "th": "มาส์กใบบัวบกเย็น ช่วยปลอบประโลมผิวหลังโดนแดด",
+        "ko": "햇볕에 달아오른 피부를 식혀 주는 시카 마스크예요."
+      },
+      "cons": {
+        "en": "Sheet size runs small for larger faces.",
+        "ja": "シートがやや小さめ。",
+        "zh-CN": "面膜纸偏小。",
+        "zh-TW": "面膜紙偏小。",
+        "vi": "Miếng mask hơi nhỏ so với mặt lớn.",
+        "th": "แผ่นมาส์กเล็กไปหน่อย",
+        "ko": "시트지가 조금 작은 편이에요."
       }
     },
     {
@@ -1323,6 +1857,32 @@
         "vi": "2.000 won cho một miếng 28 g; hộp 20 miếng là mặt hàng khác.",
         "th": "2,000 วอนต่อ 1 แผ่น 28 ก. กล่อง 20 แผ่นเป็นสินค้าอีกตัว",
         "ko": "28g 한 장에 2,000원이고, 20매 박스는 다른 상품이에요."
+      },
+      "skinTypes": [
+        "sensitive",
+        "dry"
+      ],
+      "keyIngredients": [
+        "아줄렌",
+        "판테놀"
+      ],
+      "pros": {
+        "en": "Soft blue sheet that soothes heated skin.",
+        "ja": "ほてった肌を鎮める、やわらかな青いシート。",
+        "zh-CN": "舒缓发热肌肤的柔蓝色面膜。",
+        "zh-TW": "舒緩發熱肌膚的柔藍色面膜。",
+        "vi": "Miếng mask xanh mềm làm dịu da nóng.",
+        "th": "มาส์กชีทสีฟ้านุ่ม ช่วยลดความร้อนบนผิว",
+        "ko": "열감 있는 피부를 진정시키는 부드러운 파란 시트예요."
+      },
+      "cons": {
+        "en": "Light essence — dry skin needs cream afterwards.",
+        "ja": "エッセンスは軽め。乾燥肌は後にクリームを。",
+        "zh-CN": "精华偏轻，干性肌后续要涂面霜。",
+        "zh-TW": "精華偏輕，乾性肌後續要塗乳霜。",
+        "vi": "Tinh chất nhẹ, da khô cần kem sau đó.",
+        "th": "เอสเซนส์เบา ผิวแห้งควรทาครีมต่อ",
+        "ko": "에센스가 가벼워서 건성은 크림을 덧발라야 해요."
       }
     },
     {
@@ -1378,6 +1938,30 @@
         "vi": "Nhẹ và gọn, nhưng phấn bột dễ đổ — hãy đậy chặt nắp khi xếp hành lý.",
         "th": "เบาพกง่าย แต่แป้งฝุ่นหกง่าย ปิดฝาให้แน่นตอนจัดกระเป๋า",
         "ko": "가볍고 작지만 가루가 샐 수 있으니 짐 쌀 때 뚜껑을 꼭 닫아 두세요."
+      },
+      "skinTypes": [
+        "oily"
+      ],
+      "keyIngredients": [
+        "미네랄파우더"
+      ],
+      "pros": {
+        "en": "Classic sebum control for the T-zone and hairline.",
+        "ja": "Tゾーンと生え際のテカリを抑える定番パウダー。",
+        "zh-CN": "控油经典款，T区和发际线都能用。",
+        "zh-TW": "控油經典款，T區和髮際線都能用。",
+        "vi": "Kiểm dầu kinh điển cho vùng chữ T và chân tóc.",
+        "th": "คุมมันรุ่นคลาสสิก ใช้ได้ทั้งทีโซนและไรผม",
+        "ko": "T존과 헤어라인 유분을 잡아 주는 스테디셀러예요."
+      },
+      "cons": {
+        "en": "White cast if you apply too much at once.",
+        "ja": "一度に塗りすぎると白浮きする。",
+        "zh-CN": "一次涂太多会有白痕。",
+        "zh-TW": "一次塗太多會有白痕。",
+        "vi": "Bị vệt trắng nếu thoa quá nhiều một lúc.",
+        "th": "ทาเยอะเกินจะเห็นคราบขาว",
+        "ko": "한 번에 너무 많이 바르면 하얗게 뜰 수 있어요."
       }
     },
     {
@@ -1426,6 +2010,31 @@
         "vi": "Tím làm sáng da xỉn, xanh làm dịu vết đỏ. Chọn một loại.",
         "th": "ลาเวนเดอร์ช่วยให้ผิวหมองดูสว่าง เขียวช่วยลดรอยแดง เลือกอย่างใดอย่างหนึ่ง",
         "ko": "라벤더는 칙칙한 톤, 그린은 붉은기에 맞아요. 하나만 고르세요."
+      },
+      "skinTypes": [
+        "oily"
+      ],
+      "keyIngredients": [
+        "라벤더추출물",
+        "라즈베리추출물"
+      ],
+      "pros": {
+        "en": "Purple-toned pact that brightens dull skin.",
+        "ja": "くすみを飛ばすパープル系パクト。",
+        "zh-CN": "紫色调粉饼，提亮暗沉肌肤。",
+        "zh-TW": "紫色調粉餅，提亮暗沉肌膚。",
+        "vi": "Phấn nén tông tím giúp da sáng lên.",
+        "th": "แป้งพัคโทนม่วงช่วยให้ผิวดูสว่าง",
+        "ko": "칙칙한 피부를 밝게 잡아 주는 퍼플 톤 팩트예요."
+      },
+      "cons": {
+        "en": "The blur effect doesn't replace coverage.",
+        "ja": "ぼかし効果はあるが、カバー力の代わりにはならない。",
+        "zh-CN": "柔焦效果不能代替遮瑕。",
+        "zh-TW": "柔焦效果不能代替遮瑕。",
+        "vi": "Hiệu ứng làm mờ không thay được che phủ.",
+        "th": "เอฟเฟกต์เบลอไม่แทนการปกปิด",
+        "ko": "블러 효과는 있어도 커버력을 대신하진 못해요."
       }
     },
     {
@@ -1473,6 +2082,30 @@
         "vi": "Dạng bột 4 g giá 3.000 won; bản nén giá 5.000 won.",
         "th": "แบบฝุ่น 4 ก. 3,000 วอน แบบตลับอัด 5,000 วอน",
         "ko": "루스 파우더 4g에 3,000원, 팩트형은 5,000원이에요."
+      },
+      "skinTypes": [
+        "oily"
+      ],
+      "keyIngredients": [
+        "실리카"
+      ],
+      "pros": {
+        "en": "Tiny, cheap powder for touch-ups on the go.",
+        "ja": "持ち歩きやすい、安いミニパウダー。",
+        "zh-CN": "便宜小包装，方便随身补妆。",
+        "zh-TW": "便宜小包裝，方便隨身補妝。",
+        "vi": "Hộp phấn nhỏ, rẻ, tiện mang theo.",
+        "th": "แป้งตลับเล็ก ราคาถูก พกพาง่าย",
+        "ko": "휴대하기 좋은 저렴한 미니 파우더예요."
+      },
+      "cons": {
+        "en": "Small amount and no puff included.",
+        "ja": "量が少なく、パフは付いていない。",
+        "zh-CN": "分量少，且不含粉扑。",
+        "zh-TW": "分量少，且不含粉撲。",
+        "vi": "Lượng ít và không kèm bông phấn.",
+        "th": "ปริมาณน้อย แถมไม่แถมพัฟ",
+        "ko": "양이 적고 퍼프가 들어 있지 않아요."
       }
     },
     {
@@ -1530,6 +2163,31 @@
         "vi": "Cũng có bộ mini; hãy xem số gram trước khi so giá.",
         "th": "มีเซ็ตมินิด้วย ดูน้ำหนักกรัมก่อนเทียบราคา",
         "ko": "미니 기획 세트도 있어요. 가격을 비교할 땐 g 수를 확인하세요."
+      },
+      "skinTypes": [
+        "dry"
+      ],
+      "keyIngredients": [
+        "시어버터",
+        "비타민E"
+      ],
+      "pros": {
+        "en": "Balm texture that conditions lips with a glossy finish.",
+        "ja": "リップを保湿しながらツヤを出すバーム。",
+        "zh-CN": "滋润双唇并带光泽的润唇膏。",
+        "zh-TW": "滋潤雙唇並帶光澤的潤唇膏。",
+        "vi": "Dạng balm dưỡng môi và tạo độ bóng.",
+        "th": "บาล์มบำรุงริมฝีปากพร้อมความเงา",
+        "ko": "입술을 촉촉하게 감싸고 윤기를 주는 밤이에요."
+      },
+      "cons": {
+        "en": "Soft formula can melt in a hot bag.",
+        "ja": "柔らかいので、暑い場所では溶けやすい。",
+        "zh-CN": "质地偏软，放热处容易融化。",
+        "zh-TW": "質地偏軟，放熱處容易融化。",
+        "vi": "Công thức mềm dễ chảy trong túi nóng.",
+        "th": "เนื้อนุ่มอาจละลายในกระเป๋าร้อน ๆ",
+        "ko": "제형이 무른 편이라 더운 가방 안에서 녹을 수 있어요."
       }
     },
     {
@@ -1585,6 +2243,30 @@
         "vi": "Tên màu ghi bằng tiếng Hàn — hãy đưa thẻ này kèm ảnh màu bạn muốn.",
         "th": "ชื่อสีเป็นภาษาเกาหลี ยื่นการ์ดนี้พร้อมรูปสีที่ต้องการ",
         "ko": "색상명이 한글로 되어 있어요. 원하는 색 사진을 함께 보여 주세요."
+      },
+      "skinTypes": [
+        "dry"
+      ],
+      "keyIngredients": [
+        "립틴트"
+      ],
+      "pros": {
+        "en": "Watery tint that leaves a long-lasting stain.",
+        "ja": "水っぽいティントで、色が長く残る。",
+        "zh-CN": "水感染唇液，颜色持久。",
+        "zh-TW": "水感染唇液，顏色持久。",
+        "vi": "Tint nước để lại màu lâu trôi.",
+        "th": "ทินท์เนื้อน้ำ สีติดทน",
+        "ko": "물처럼 발리고 색이 오래 남는 틴트예요."
+      },
+      "cons": {
+        "en": "Can highlight dry flakes on the lips.",
+        "ja": "唇の乾燥や皮むけが目立つことがある。",
+        "zh-CN": "容易显唇部干皮。",
+        "zh-TW": "容易顯唇部乾皮。",
+        "vi": "Có thể làm lộ vảy khô trên môi.",
+        "th": "อาจทำให้เห็นขุยปากชัดขึ้น",
+        "ko": "입술 각질이 도드라져 보일 수 있어요."
       }
     },
     {
@@ -1640,6 +2322,30 @@
         "vi": "Tên màu ghi bằng tiếng Hàn — hãy đưa thẻ này kèm ảnh màu bạn muốn.",
         "th": "ชื่อสีเป็นภาษาเกาหลี ยื่นการ์ดนี้พร้อมรูปสีที่ต้องการ",
         "ko": "색상명이 한글로 되어 있어요. 원하는 색 사진을 함께 보여 주세요."
+      },
+      "skinTypes": [
+        "dry"
+      ],
+      "keyIngredients": [
+        "립틴트"
+      ],
+      "pros": {
+        "en": "Glossy finish at an easy price.",
+        "ja": "手に取りやすい価格でツヤ唇に。",
+        "zh-CN": "价格亲民，打造水光唇。",
+        "zh-TW": "價格親民，打造水光唇。",
+        "vi": "Lớp finish bóng với giá dễ mua.",
+        "th": "ผิวปากเงาในราคาจับต้องได้",
+        "ko": "부담 없는 가격에 윤기 나는 입술을 만들어 줘요."
+      },
+      "cons": {
+        "en": "Transfers when eating or drinking.",
+        "ja": "食事や飲み物で色移りする。",
+        "zh-CN": "吃喝时容易掉色沾杯。",
+        "zh-TW": "吃喝時容易掉色沾杯。",
+        "vi": "Dễ trôi khi ăn uống.",
+        "th": "สีติดแก้วเวลากินหรือดื่ม",
+        "ko": "먹고 마실 때 묻어날 수 있어요."
       }
     },
     {
@@ -1687,6 +2393,31 @@
         "vi": "Tông: 02 Warm Salmon, 03 Ash Beige, 04 Cool Strawberry. Cần gọt bút.",
         "th": "เฉด 02 Warm Salmon, 03 Ash Beige, 04 Cool Strawberry ต้องเหลาดินสอ",
         "ko": "02 웜 살몬·03 애쉬 베이지·04 쿨 스트로베리 색이 있어요. 깎아 쓰는 펜슬이라 샤프너가 필요해요."
+      },
+      "skinTypes": [
+        "dry"
+      ],
+      "keyIngredients": [
+        "카나우바왁스",
+        "비타민E"
+      ],
+      "pros": {
+        "en": "Cheap liner for sharp lip edges.",
+        "ja": "唇の輪郭を整える安価なライナー。",
+        "zh-CN": "便宜好用的唇线笔，勾勒唇形。",
+        "zh-TW": "便宜好用的唇線筆，勾勒唇形。",
+        "vi": "Chì kẻ môi rẻ, giúp viền môi gọn.",
+        "th": "ดินสอปากราคาถูก เขียนขอบปากได้คม",
+        "ko": "입술 윤곽을 잡아 주는 저렴한 라이너예요."
+      },
+      "cons": {
+        "en": "Needs sharpening and the pigment is on the lighter side.",
+        "ja": "削る手間があり、発色は控えめ。",
+        "zh-CN": "需要削，显色偏淡。",
+        "zh-TW": "需要削，顯色偏淡。",
+        "vi": "Cần gọt, màu lên khá nhẹ.",
+        "th": "ต้องเหลา และสีออกอ่อน",
+        "ko": "깎아 써야 하고 발색은 옅은 편이에요."
       }
     },
     {
@@ -1744,6 +2475,31 @@
         "vi": "27 màu — chọn theo tông ấm hoặc lạnh; mã số ở đáy.",
         "th": "27 เฉด เลือกตามโทนอุ่นหรือเย็น เลขเฉดอยู่ที่ก้นตลับ",
         "ko": "27가지 색이에요. 웜톤·쿨톤에 맞춰 고르고, 색 번호는 바닥에 적혀 있어요."
+      },
+      "skinTypes": [
+        "dry",
+        "oily"
+      ],
+      "keyIngredients": [
+        "히알루론산"
+      ],
+      "pros": {
+        "en": "Muted, blurry color that suits daily looks.",
+        "ja": "毎日使いになじむ、落ち着いたぼかしカラー。",
+        "zh-CN": "柔雾色调，适合日常。",
+        "zh-TW": "柔霧色調，適合日常。",
+        "vi": "Màu nhẹ, mờ, hợp dùng hằng ngày.",
+        "th": "สีออกนวล ๆ เบลอ ๆ เหมาะใช้ทุกวัน",
+        "ko": "데일리로 쓰기 좋은 차분한 블러 컬러예요."
+      },
+      "cons": {
+        "en": "Blur tints can settle into lip lines.",
+        "ja": "ぼかし系は唇のしわに入り込みやすい。",
+        "zh-CN": "雾面染唇容易卡唇纹。",
+        "zh-TW": "霧面染唇容易卡唇紋。",
+        "vi": "Tint mờ dễ đọng vào rãnh môi.",
+        "th": "ทินท์เบลออาจตกร่องปาก",
+        "ko": "블러 틴트는 입술 주름에 낄 수 있어요."
       }
     },
     {
@@ -1801,6 +2557,31 @@
         "vi": "Bản Glow bóng hơn Juicy Dewy thường — nhớ đọc tên sản phẩm.",
         "th": "รุ่น Glow เงากว่ารุ่น Juicy Dewy ปกติ ตรวจชื่อสินค้าก่อน",
         "ko": "글로우 버전은 기본 쥬시 듀이보다 유분감이 더 있어요. 상품명을 확인하세요."
+      },
+      "skinTypes": [
+        "dry"
+      ],
+      "keyIngredients": [
+        "히알루론산",
+        "비타민E"
+      ],
+      "pros": {
+        "en": "Dewy, plump look with a comfortable feel.",
+        "ja": "ツヤとふっくら感が出て、付け心地が軽い。",
+        "zh-CN": "水润饱满，上唇舒适。",
+        "zh-TW": "水潤飽滿，上唇舒適。",
+        "vi": "Vẻ căng mọng, cảm giác dễ chịu.",
+        "th": "ดูฉ่ำอิ่มและใส่สบายปาก",
+        "ko": "촉촉하게 부풀어 보이고 사용감이 편해요."
+      },
+      "cons": {
+        "en": "Needs reapplication after meals.",
+        "ja": "食後は塗り直しが必要。",
+        "zh-CN": "饭后需要补涂。",
+        "zh-TW": "飯後需要補擦。",
+        "vi": "Cần thoa lại sau khi ăn.",
+        "th": "ต้องทับใหม่หลังมื้ออาหาร",
+        "ko": "식사 후엔 다시 발라야 해요."
       }
     },
     {
@@ -1858,6 +2639,32 @@
         "vi": "Màng lọc khoáng có thể để lại vệt trắng — nên thử ở đường viền hàm.",
         "th": "ฟิลเตอร์แบบมินเนอรัลอาจทิ้งคราบขาว ลองที่แนวกรามก่อน",
         "ko": "무기자차라 흰 기가 돌 수 있어요. 턱선에 먼저 발라 보세요."
+      },
+      "skinTypes": [
+        "sensitive",
+        "oily"
+      ],
+      "keyIngredients": [
+        "징크옥사이드",
+        "센텔라"
+      ],
+      "pros": {
+        "en": "Mineral sunscreen for sensitive, easily flushed skin.",
+        "ja": "敏感で赤みが出やすい肌向けのミネラル日焼け止め。",
+        "zh-CN": "适合敏感易泛红肌肤的矿物防晒。",
+        "zh-TW": "適合敏感易泛紅肌膚的礦物防曬。",
+        "vi": "Kem chống nắng khoáng cho da nhạy cảm, dễ đỏ.",
+        "th": "กันแดดแร่ธาตุสำหรับผิวแพ้ง่ายที่แดงง่าย",
+        "ko": "민감하고 쉽게 붉어지는 피부를 위한 무기자차예요."
+      },
+      "cons": {
+        "en": "Slight white cast; can feel thick in summer.",
+        "ja": "少し白浮きし、夏は重く感じる。",
+        "zh-CN": "略有白痕，夏天可能觉得厚。",
+        "zh-TW": "略有白痕，夏天可能覺得厚。",
+        "vi": "Hơi có vệt trắng, mùa hè có thể thấy nặng.",
+        "th": "มีคราบขาวเล็กน้อย หน้าร้อนอาจรู้สึกหนัก",
+        "ko": "약간 백탁이 있고 여름엔 다소 두껍게 느껴져요."
       }
     },
     {
@@ -1916,6 +2723,32 @@
         "vi": "Chỉ 50 ml; bộ kèm mini là sản phẩm khác.",
         "th": "ขนาด 50 มล. เซ็ตที่มีมินิเป็นสินค้าอีกตัว",
         "ko": "50ml 단품이에요. 미니가 든 기획은 다른 상품이에요."
+      },
+      "skinTypes": [
+        "oily",
+        "sensitive"
+      ],
+      "keyIngredients": [
+        "센텔라",
+        "히알루론산"
+      ],
+      "pros": {
+        "en": "Light serum sunscreen with no greasy film.",
+        "ja": "べたつかない、軽いセラム状日焼け止め。",
+        "zh-CN": "清爽精华型防晒，不油腻。",
+        "zh-TW": "清爽精華型防曬，不油膩。",
+        "vi": "Kem chống nắng dạng serum nhẹ, không bóng dầu.",
+        "th": "กันแดดเนื้อเซรั่มเบา ไม่เหนียว",
+        "ko": "기름기 없이 가벼운 세럼형 선크림이에요."
+      },
+      "cons": {
+        "en": "Thin formula needs a generous amount for full SPF.",
+        "ja": "伸びが軽いので、SPF相当量をしっかり塗る必要がある。",
+        "zh-CN": "质地轻薄，需涂足量才有标注的防晒力。",
+        "zh-TW": "質地輕薄，需塗足量才有標示的防曬力。",
+        "vi": "Công thức mỏng nên cần thoa đủ lượng để đạt SPF.",
+        "th": "เนื้อบาง ต้องทาให้พอจึงจะได้ SPF ตามที่ระบุ",
+        "ko": "얇게 발리니 표시된 자외선 차단을 위해 충분히 발라야 해요."
       }
     },
     {
@@ -1974,6 +2807,32 @@
         "vi": "Bộ hai tuýp — chia một tuýp cho bạn. Lớp nền hơi khô.",
         "th": "เซ็ตสองหลอด แบ่งให้เพื่อนได้ เนื้อค่อนข้างแมตต์",
         "ko": "1+1 두 개입이라 친구와 나눠 쓰기 좋아요. 마무리가 살짝 보송해요."
+      },
+      "skinTypes": [
+        "sensitive",
+        "dry"
+      ],
+      "keyIngredients": [
+        "어성초추출물",
+        "징크옥사이드"
+      ],
+      "pros": {
+        "en": "Calming mineral filter that suits reactive skin.",
+        "ja": "敏感になりがちな肌に合う、鎮静系ミネラル処方。",
+        "zh-CN": "舒缓型矿物配方，适合易敏感肌。",
+        "zh-TW": "舒緩型礦物配方，適合易敏感肌。",
+        "vi": "Màng lọc khoáng làm dịu, hợp da dễ kích ứng.",
+        "th": "สารกรองแร่ธาตุพร้อมส่วนปลอบประโลม เหมาะผิวแพ้ง่าย",
+        "ko": "예민해진 피부에 맞는 진정형 무기자차예요."
+      },
+      "cons": {
+        "en": "White cast on deeper tones and slower to spread.",
+        "ja": "肌色が濃いと白浮きし、伸びはやや重い。",
+        "zh-CN": "肤色深会有白痕，延展偏慢。",
+        "zh-TW": "膚色深會有白痕，延展偏慢。",
+        "vi": "Để lại vệt trắng trên da sẫm màu, tán hơi chậm.",
+        "th": "ผิวเข้มอาจเห็นคราบขาว เกลี่ยค่อนข้างช้า",
+        "ko": "피부가 어두우면 백탁이 있고, 펴 바르기가 조금 무거워요."
       }
     },
     {
@@ -2029,6 +2888,31 @@
         "vi": "Thường bán dạng 1+1 hoặc combo — hãy so theo tổng dung tích.",
         "th": "มักขายแบบ 1+1 หรือเป็นเซ็ต เทียบจากปริมาณรวม",
         "ko": "1+1·기획세트가 잦으니 총용량으로 비교해 보세요."
+      },
+      "skinTypes": [
+        "oily",
+        "trouble"
+      ],
+      "keyIngredients": [
+        "티트리잎추출물"
+      ],
+      "pros": {
+        "en": "Tea tree sheet for oily, blemish-prone days.",
+        "ja": "脂っぽくニキビが気になる日に使うティーツリーシート。",
+        "zh-CN": "油光冒痘时用的茶树面膜。",
+        "zh-TW": "油光冒痘時用的茶樹面膜。",
+        "vi": "Mặt nạ tràm cho ngày da nhiều dầu, dễ nổi mụn.",
+        "th": "มาส์กทีทรีสำหรับวันผิวมันและมีสิว",
+        "ko": "유분이 많고 트러블이 올라온 날 쓰는 티트리 마스크예요."
+      },
+      "cons": {
+        "en": "The tea tree scent can feel strong.",
+        "ja": "ティーツリーの香りが強め。",
+        "zh-CN": "茶树香味偏浓。",
+        "zh-TW": "茶樹香味偏濃。",
+        "vi": "Mùi tràm có thể khá nồng.",
+        "th": "กลิ่นทีทรีค่อนข้างแรง",
+        "ko": "티트리 향이 꽤 강한 편이에요."
       }
     },
     {
@@ -2085,6 +2969,31 @@
         "vi": "Thường bán dạng 1+1 hoặc combo — hãy so theo tổng dung tích.",
         "th": "มักขายแบบ 1+1 หรือเป็นเซ็ต เทียบจากปริมาณรวม",
         "ko": "1+1·기획세트가 잦으니 총용량으로 비교해 보세요."
+      },
+      "skinTypes": [
+        "dry"
+      ],
+      "keyIngredients": [
+        "콜라겐",
+        "하이드로젤시트"
+      ],
+      "pros": {
+        "en": "Hydrogel mask that stays on for hours without drying.",
+        "ja": "乾かずに数時間つけられるハイドロゲルマスク。",
+        "zh-CN": "水凝胶面膜，敷几小时也不干。",
+        "zh-TW": "水凝膠面膜，敷幾小時也不乾。",
+        "vi": "Mặt nạ hydrogel đắp được nhiều giờ mà không khô.",
+        "th": "มาส์กไฮโดรเจลที่ติดได้หลายชั่วโมงโดยไม่แห้ง",
+        "ko": "몇 시간 붙여도 마르지 않는 하이드로겔 마스크예요."
+      },
+      "cons": {
+        "en": "Leaves a film and takes 3–4 hours to finish.",
+        "ja": "膜が残るタイプで、3～4時間かかる。",
+        "zh-CN": "会留一层膜，需要敷3~4小时。",
+        "zh-TW": "會留一層膜，需要敷3~4小時。",
+        "vi": "Để lại lớp màng, cần 3–4 tiếng mới xong.",
+        "th": "ทิ้งฟิล์มไว้ ต้องรอ 3–4 ชั่วโมง",
+        "ko": "막이 남는 타입이라 3~4시간 붙여야 해요."
       }
     },
     {
@@ -2143,6 +3052,32 @@
         "vi": "Bản 150 ml rẻ hơn; hãy so theo giá mỗi 10 ml.",
         "th": "รุ่น 150 มล. ถูกกว่า เทียบราคาต่อ 10 มล.",
         "ko": "150ml가 더 싸 보여도 10ml당 가격으로 비교해 보세요."
+      },
+      "skinTypes": [
+        "oily",
+        "sensitive"
+      ],
+      "keyIngredients": [
+        "해양심층수",
+        "판테놀"
+      ],
+      "pros": {
+        "en": "Big 250ml tube that lasts and rinses clean.",
+        "ja": "250mlの大容量で長持ちし、すすぎもさっぱり。",
+        "zh-CN": "250ml大容量，耐用且易冲净。",
+        "zh-TW": "250ml大容量，耐用且易沖淨。",
+        "vi": "Tuýp 250ml dùng lâu, xả sạch nhanh.",
+        "th": "หลอดใหญ่ 250ml ใช้ได้นาน ล้างออกง่าย",
+        "ko": "250ml 대용량이라 오래 쓰고 헹굼도 깔끔해요."
+      },
+      "cons": {
+        "en": "Mild formula may not suit heavy makeup days.",
+        "ja": "マイルドなので、濃いメイクの日は物足りない。",
+        "zh-CN": "温和配方，浓妆日可能不够。",
+        "zh-TW": "溫和配方，濃妝日可能不夠。",
+        "vi": "Công thức dịu, ngày trang điểm đậm có thể không đủ.",
+        "th": "สูตรอ่อนโยน วันแต่งหน้าheavy อาจไม่พอ",
+        "ko": "순한 편이라 진한 화장을 한 날엔 부족할 수 있어요."
       }
     },
     {
@@ -2200,6 +3135,32 @@
         "vi": "Bản mini 25 ml giá 4.500 won — hợp cho chuyến đi ngắn.",
         "th": "มินิ 25 มล. 4,500 วอน เหมาะกับทริปสั้น",
         "ko": "25ml 미니는 4,500원이에요. 짧은 여행엔 미니가 편해요."
+      },
+      "skinTypes": [
+        "dry",
+        "sensitive"
+      ],
+      "keyIngredients": [
+        "미네랄오일",
+        "비타민E"
+      ],
+      "pros": {
+        "en": "Melts sunscreen and makeup without tugging.",
+        "ja": "日焼け止めやメイクをこすらず落とせる。",
+        "zh-CN": "不拉扯肌肤就能卸掉防晒和彩妆。",
+        "zh-TW": "不拉扯肌膚就能卸掉防曬和彩妝。",
+        "vi": "Tan chảy kem chống nắng và trang điểm, không phải kéo da.",
+        "th": "ละลายกันแดดและเมคอัพโดยไม่ต้องถูแรง",
+        "ko": "잡아당기지 않고 선크림과 화장을 녹여 지워요."
+      },
+      "cons": {
+        "en": "Mineral oil can clog pores for some; emulsify well before rinsing.",
+        "ja": "ミネラルオイルが合わない人も。乳化してから流すこと。",
+        "zh-CN": "部分人可能因矿物油闷痘，冲洗前要充分乳化。",
+        "zh-TW": "部分人可能因礦物油悶痘，沖洗前要充分乳化。",
+        "vi": "Dầu khoáng có thể gây bít lỗ chân lông, cần nhũ hóa kỹ.",
+        "th": "น้ำมันแร่อาจอุดตันรูขุมขน ต้องอิมัลซิไฟล์ก่อนล้าง",
+        "ko": "미네랄오일이 맞지 않는 피부도 있으니 충분히 유화한 뒤 헹구세요."
       }
     },
     {
@@ -2258,6 +3219,32 @@
         "vi": "Kết cấu đặc, chỉ cần một lượng nhỏ. Hỏi dược sĩ nếu bạn có dị ứng.",
         "th": "เนื้อเข้มข้นใช้เพียงเล็กน้อย หากแพ้อะไรให้ถามเภสัชกร",
         "ko": "제형이 되직해서 조금만 써도 돼요. 알레르기가 있으면 약사에게 물어보세요."
+      },
+      "skinTypes": [
+        "dry",
+        "sensitive"
+      ],
+      "keyIngredients": [
+        "판테놀",
+        "마데카소이드"
+      ],
+      "pros": {
+        "en": "Thick repair balm for dry, flaky patches.",
+        "ja": "乾燥して皮むけした部分に塗る濃厚リペアバーム。",
+        "zh-CN": "针对干燥脱皮部位的浓润修护膏。",
+        "zh-TW": "針對乾燥脫皮部位的濃潤修護膏。",
+        "vi": "Balm phục hồi đặc cho vùng da khô bong tróc.",
+        "th": "บาล์มบำรุงเข้มข้นสำหรับผิวแห้งลอก",
+        "ko": "건조하고 각질이 일어난 부위에 바르는 진한 리페어 밤이에요."
+      },
+      "cons": {
+        "en": "Too heavy for oily or acne-prone skin.",
+        "ja": "脂性肌やニキビ肌には重すぎる。",
+        "zh-CN": "对油性或痘痘肌来说太厚重。",
+        "zh-TW": "對油性或痘痘肌來說太厚重。",
+        "vi": "Quá nặng với da dầu hoặc da mụn.",
+        "th": "หนักเกินไปสำหรับผิวมันหรือผิวเป็นสิว",
+        "ko": "지성이나 트러블 피부엔 너무 무거워요."
       }
     },
     {
@@ -2316,6 +3303,32 @@
         "vi": "Kem màu trắng có thể để lại vệt — hợp dùng ban đêm.",
         "th": "ครีมสีขาวอาจทิ้งคราบ เหมาะใช้ตอนกลางคืน",
         "ko": "흰 크림이라 살짝 뜰 수 있어요. 밤에 쓰기 좋아요."
+      },
+      "skinTypes": [
+        "dry",
+        "sensitive"
+      ],
+      "keyIngredients": [
+        "판테놀",
+        "징크옥사이드"
+      ],
+      "pros": {
+        "en": "Barrier cream for irritated, tight skin.",
+        "ja": "刺激を受けてつっぱる肌のためのバリアクリーム。",
+        "zh-CN": "为受刺激紧绷肌肤准备的屏障霜。",
+        "zh-TW": "為受刺激緊繃肌膚準備的屏障霜。",
+        "vi": "Kem hàng rào cho da kích ứng, căng.",
+        "th": "ครีมเสริมเกราะผิวสำหรับผิวระคายเคืองและตึง",
+        "ko": "자극받아 당기는 피부를 위한 장벽 크림이에요."
+      },
+      "cons": {
+        "en": "Thick texture takes time to absorb.",
+        "ja": "濃厚なので、なじむまで時間がかかる。",
+        "zh-CN": "质地厚，吸收较慢。",
+        "zh-TW": "質地厚，吸收較慢。",
+        "vi": "Kết cấu đặc, cần thời gian thấm.",
+        "th": "เนื้อหนา ใช้เวลาซึม",
+        "ko": "제형이 두꺼워서 흡수에 시간이 걸려요."
       }
     },
     {
@@ -2371,6 +3384,30 @@
         "vi": "Hành lý xách tay có giới hạn chất lỏng (thường 100 ml mỗi chai) — hãy kiểm tra trước chuyến bay.",
         "th": "สัมภาระถือขึ้นเครื่องมีข้อจำกัดของเหลว (ปกติไม่เกิน 100 ml ต่อขวด) ตรวจสอบก่อนบิน",
         "ko": "기내 반입은 액체 용량 제한(보통 용기당 100ml 이하)이 있으니 탑승 전에 확인하세요."
+      },
+      "skinTypes": [
+        "dry"
+      ],
+      "keyIngredients": [
+        "클렌징오일"
+      ],
+      "pros": {
+        "en": "Light oil that removes makeup quickly.",
+        "ja": "軽いオイルでメイクを素早く落とせる。",
+        "zh-CN": "轻盈油质，彩妆卸得快。",
+        "zh-TW": "輕盈油質，彩妝卸得快。",
+        "vi": "Dầu nhẹ, tẩy trang nhanh.",
+        "th": "ออยล์เบา ล้างเมคอัพได้เร็ว",
+        "ko": "가벼운 오일이라 화장이 빨리 지워져요."
+      },
+      "cons": {
+        "en": "Can leave residue if not emulsified with water first.",
+        "ja": "水で乳化させないと残りやすい。",
+        "zh-CN": "不先加水乳化容易残留。",
+        "zh-TW": "不先加水乳化容易殘留。",
+        "vi": "Dễ để lại dư nếu không nhũ hóa với nước.",
+        "th": "อาจเหลือคราบถ้าไม่ผสมน้ำให้乳化",
+        "ko": "물로 유화하지 않으면 잔여감이 남을 수 있어요."
       }
     },
     {
@@ -2426,6 +3463,31 @@
         "vi": "Có nhiều dung tích và bộ set — hãy so sánh theo ml trước khi mua.",
         "th": "มีหลายขนาดและหลายเซ็ต เทียบราคาต่อ ml ก่อนซื้อ",
         "ko": "용량·기획세트가 여러 가지라 ml 기준으로 비교해 보세요."
+      },
+      "skinTypes": [
+        "dry",
+        "oily"
+      ],
+      "keyIngredients": [
+        "해양심층수"
+      ],
+      "pros": {
+        "en": "Big watery toner for layering morning and night.",
+        "ja": "朝晩重ねられる大容量の水状トナー。",
+        "zh-CN": "早晚都能叠擦的大容量爽肤水。",
+        "zh-TW": "早晚都能疊擦的大容量化妝水。",
+        "vi": "Toner nước dung tích lớn để dùng lớp sáng và tối.",
+        "th": "โทนเนอร์เนื้อน้ำขนาดใหญ่ ใช้ซ้อนได้เช้าเย็น",
+        "ko": "아침저녁 여러 겹 바르기 좋은 대용량 수분 토너예요."
+      },
+      "cons": {
+        "en": "Almost no texture — not enough moisture alone in winter.",
+        "ja": "ほぼ水状なので、冬はこれだけでは保湿不足。",
+        "zh-CN": "几乎像水，冬天单用保湿不够。",
+        "zh-TW": "幾乎像水，冬天單用保濕不足。",
+        "vi": "Gần như nước, mùa đông dùng một mình không đủ ẩm.",
+        "th": "เกือบเป็นน้ำ หน้าหนาวใช้เดี่ยว ๆ ไม่พอ",
+        "ko": "거의 물 같아서 겨울엔 이것만으로 보습이 부족해요."
       }
     },
     {
@@ -2482,6 +3544,32 @@
         "vi": "Thường hết hàng. Hãy kiểm tra tồn kho cửa hàng trên ứng dụng Daiso Mall trước khi đến. Nên thử các cửa hàng ngoài khu du lịch.",
         "th": "มักหมดบ่อย เช็กสต็อกสาขาในแอป Daiso Mall ก่อนไป ลองสาขานอกย่านท่องเที่ยวดู",
         "ko": "품절이 잦아요. 방문 전 다이소몰 앱에서 매장 재고를 확인하세요. 관광지보다 주택가 매장을 노려 보세요."
+      },
+      "skinTypes": [
+        "oily",
+        "trouble"
+      ],
+      "keyIngredients": [
+        "리들샷",
+        "센텔라"
+      ],
+      "pros": {
+        "en": "Micro-spicule ampoule that helps the next step absorb.",
+        "ja": "次のスキンケアのなじみを助けるマイクロニードルアンプル。",
+        "zh-CN": "帮助后续护肤品吸收的微针安瓶。",
+        "zh-TW": "幫助後續保養吸收的微針安瓶。",
+        "vi": "Ampoule vi kim giúp bước dưỡng sau thấm tốt hơn.",
+        "th": "แอมพูลไมโครนีดเดิลช่วยให้สกินแคร์ขั้นต่อไปซึมดีขึ้น",
+        "ko": "다음 단계 흡수를 돕는 마이크로니들 앰플이에요."
+      },
+      "cons": {
+        "en": "Tingling and redness are normal at first; not for very sensitive skin.",
+        "ja": "最初はチクチク感や赤みが出る。非常に敏感な肌には不向き。",
+        "zh-CN": "初期有刺痛泛红属正常，极敏感肌不适合。",
+        "zh-TW": "初期有刺痛泛紅屬正常，極敏感肌不適合。",
+        "vi": "Lúc đầu hơi châm chích và đỏ là bình thường, không hợp da rất nhạy cảm.",
+        "th": "ช่วงแรกจะมีอาการแสบและแดง เป็นปกติ ไม่เหมาะผิวแพ้ง่ายมาก",
+        "ko": "처음엔 따끔함과 붉은 기가 정상이며, 아주 예민한 피부엔 맞지 않아요."
       }
     },
     {
@@ -2537,6 +3625,30 @@
         "vi": "Mỗi cửa hàng nhập hàng khác nhau. Hãy kiểm tra tồn kho cửa hàng trên ứng dụng Daiso Mall trước khi đến.",
         "th": "แต่ละสาขาเติมของไม่พร้อมกัน เช็กสต็อกสาขาในแอป Daiso Mall ก่อนไป",
         "ko": "입고 시점이 매장마다 달라요. 방문 전 다이소몰 앱에서 매장 재고를 확인하세요."
+      },
+      "skinTypes": [
+        "dry"
+      ],
+      "keyIngredients": [
+        "컬러밤"
+      ],
+      "pros": {
+        "en": "One balm for lips and cheeks at Daiso price.",
+        "ja": "ダイソー価格で唇にも頬にも使える1本。",
+        "zh-CN": "大创价格，一支唇颊两用。",
+        "zh-TW": "大創價格，一支唇頰兩用。",
+        "vi": "Một tuýp dùng cho môi và má, giá Daiso.",
+        "th": "แท่งเดียวใช้ได้ทั้งปากและแก้ม ราคา Daiso",
+        "ko": "다이소 가격에 입술과 볼에 같이 쓰는 컬러밤이에요."
+      },
+      "cons": {
+        "en": "Frequently sold out; colour payoff is sheer.",
+        "ja": "欠品が多く、発色はシアー。",
+        "zh-CN": "经常售罄，显色偏透。",
+        "zh-TW": "經常售完，顯色偏透。",
+        "vi": "Hay hết hàng, màu lên khá trong.",
+        "th": "มักของหมด สีออกโปร่ง",
+        "ko": "자주 품절되고 발색은 맑게 올라와요."
       }
     },
     {
@@ -2592,6 +3704,32 @@
         "vi": "Dòng này có nhiều sản phẩm (kem, ampoule…) — hãy xác định món cần mua trước khi đi. Hãy kiểm tra tồn kho cửa hàng trên ứng dụng Daiso Mall trước khi đến.",
         "th": "มีหลายชนิด (ครีม แอมพูล ฯลฯ) ตัดสินใจก่อนว่าจะซื้อตัวไหน เช็กสต็อกสาขาในแอป Daiso Mall ก่อนไป",
         "ko": "크림·앰플 등 종류가 여러 개라 살 제품을 미리 정해 가세요. 방문 전 다이소몰 앱에서 매장 재고를 확인하세요."
+      },
+      "skinTypes": [
+        "sensitive",
+        "trouble"
+      ],
+      "keyIngredients": [
+        "TECA",
+        "센텔라"
+      ],
+      "pros": {
+        "en": "Concentrated cica care in a small tube.",
+        "ja": "小さなチューブに濃縮シカケア。",
+        "zh-CN": "小管装的高浓缩积雪草护理。",
+        "zh-TW": "小管裝的高濃縮積雪草護理。",
+        "vi": "Tinh chất rau má đậm đặc trong tuýp nhỏ.",
+        "th": "ใบบัวบกเข้มข้นในหลอดเล็ก",
+        "ko": "작은 튜브에 시카 케어가 진하게 담겨 있어요."
+      },
+      "cons": {
+        "en": "Small volume and a strong herbal scent.",
+        "ja": "容量が少なめで、ハーブの香りが強め。",
+        "zh-CN": "容量偏少，草本香味较浓。",
+        "zh-TW": "容量偏少，草本香味較濃。",
+        "vi": "Dung tích nhỏ, mùi thảo mộc khá nồng.",
+        "th": "ปริมาณน้อย และกลิ่นสมุนไพรค่อนข้างแรง",
+        "ko": "양이 적고 허브 향이 강한 편이에요."
       }
     },
     {
@@ -2647,6 +3785,31 @@
         "vi": "Có nhiều dung tích và bộ set — hãy so sánh theo ml trước khi mua.",
         "th": "มีหลายขนาดและหลายเซ็ต เทียบราคาต่อ ml ก่อนซื้อ",
         "ko": "용량·기획세트가 여러 가지라 ml 기준으로 비교해 보세요."
+      },
+      "skinTypes": [
+        "dry",
+        "sensitive"
+      ],
+      "keyIngredients": [
+        "세라마이드"
+      ],
+      "pros": {
+        "en": "Ceramide cream that keeps skin from feeling tight.",
+        "ja": "セラミド配合で、つっぱり感を防ぐクリーム。",
+        "zh-CN": "含神经酰胺，防止紧绷感。",
+        "zh-TW": "含神經醯胺，防止緊繃感。",
+        "vi": "Kem ceramide giúp da không bị căng.",
+        "th": "ครีมเซรามายด์ช่วยไม่ให้ผิวตึง",
+        "ko": "세라마이드가 들어 있어 당김을 막아 주는 크림이에요."
+      },
+      "cons": {
+        "en": "Rich enough to feel heavy under makeup.",
+        "ja": "保湿が濃く、メイク下では重く感じる。",
+        "zh-CN": "滋润度高，妆前会觉得厚重。",
+        "zh-TW": "滋潤度高，妝前會覺得厚重。",
+        "vi": "Dưỡng ẩm đậm, dưới lớp trang điểm thấy nặng.",
+        "th": "ชุ่มชื้นสูง ใต้เมคอัพอาจรู้สึกหนัก",
+        "ko": "보습이 진해서 메이크업 전엔 무겁게 느껴질 수 있어요."
       }
     },
     {
@@ -2702,6 +3865,32 @@
         "vi": "Có nhiều dung tích và bộ set — hãy so sánh theo ml trước khi mua.",
         "th": "มีหลายขนาดและหลายเซ็ต เทียบราคาต่อ ml ก่อนซื้อ",
         "ko": "용량·기획세트가 여러 가지라 ml 기준으로 비교해 보세요."
+      },
+      "skinTypes": [
+        "dry",
+        "sensitive"
+      ],
+      "keyIngredients": [
+        "세라마이드",
+        "판테놀"
+      ],
+      "pros": {
+        "en": "Pharmacy moisturizer that calms dry, sensitive skin.",
+        "ja": "乾燥して敏感な肌を落ち着ける薬局の保湿クリーム。",
+        "zh-CN": "药妆店买的保湿霜，安抚干燥敏感肌。",
+        "zh-TW": "藥妝店買的保濕霜，安撫乾燥敏感肌。",
+        "vi": "Kem dưỡng bán ở hiệu thuốc, làm dịu da khô nhạy cảm.",
+        "th": "ครีมบำรุงจากร้านขายยา ช่วยปลอบประโลมผิวแห้งแพ้ง่าย",
+        "ko": "약국에서 파는, 건조하고 예민한 피부를 달래 주는 보습 크림이에요."
+      },
+      "cons": {
+        "en": "Basic texture and only sold in larger sizes.",
+        "ja": "テクスチャーはシンプル。大きいサイズ中心。",
+        "zh-CN": "质地基础，主要卖大容量。",
+        "zh-TW": "質地基礎，主要賣大容量。",
+        "vi": "Kết cấu cơ bản, chủ yếu bán cỡ lớn.",
+        "th": "เนื้อเรียบง่าย ส่วนมากมีแต่ขนาดใหญ่",
+        "ko": "제형이 무난하고 큰 용량 위주로 팔아요."
       }
     }
   ]

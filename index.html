@@ -886,6 +886,118 @@
       max-width: calc(100% - 32px);
     }
 
+    /* ---- v6: 할인행사 공지 바 · 피부타입 칩 · 좋은점/주의점 · 비교함 (화해 벤치마킹) ---- */
+    .sale-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 6px 10px;
+      margin: 0 0 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .sale-flag {
+      flex: 0 0 auto;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #fff;
+      background: var(--accent);
+      border-radius: 6px;
+      padding: 2px 6px;
+    }
+    .sale-line {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .sale-dday-inline { color: var(--accent); }
+    .sale-more { flex: 0 0 auto; font-size: 11.5px; color: var(--ink-muted); font-weight: 800; }
+
+    .sale-item {
+      display: grid;
+      gap: 4px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: var(--bg);
+    }
+    .sale-item + .sale-item { margin-top: 8px; }
+    .sale-item h4 { margin: 0; font-size: 13.5px; font-weight: 800; line-height: 1.35; }
+    .sale-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11.5px; color: var(--ink-muted); font-weight: 600; }
+    .sale-dday { font-size: 10.5px; font-weight: 800; color: #fff; background: var(--accent); border-radius: 6px; padding: 1px 6px; }
+    .sale-dday.soon { background: var(--warn); }
+    .sale-dday.always { background: var(--brand); }
+    .sale-item a { font-size: 12.5px; font-weight: 700; color: var(--brand-strong); }
+    .sale-sec { font-size: 11.5px; font-weight: 800; color: var(--ink-muted); letter-spacing: 0.04em; margin: 14px 0 6px; }
+
+    .pv-box { margin-top: 12px; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--bg); display: grid; gap: 7px; }
+    .pv-line { display: flex; gap: 7px; align-items: flex-start; font-size: 13px; line-height: 1.4; }
+    .pv-line .pv-k { flex: 0 0 auto; font-weight: 800; }
+    .pv-line.good .pv-k { color: var(--brand-strong); }
+    .pv-line.warn .pv-k { color: var(--warn); }
+    .pv-ing-label { font-size: 11.5px; font-weight: 800; color: var(--ink-muted); }
+
+    .cmp-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 4px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-muted);
+      border-radius: 8px;
+      padding: 2px 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      line-height: 1.3;
+    }
+    .cmp-mini.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .cmp-bar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(74px + env(safe-area-inset-bottom));
+      width: calc(100% - 24px);
+      max-width: 560px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 8px 10px;
+      box-shadow: 0 12px 30px rgba(15, 31, 28, 0.18);
+      z-index: 45;
+    }
+    .cmp-bar .cmp-count { flex: 1; min-width: 0; font-size: 12.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cmp-bar .btn { flex: 0 0 auto; padding: 9px 12px; font-size: 12.5px; }
+    body.has-cmp .app { padding-bottom: calc(168px + env(safe-area-inset-bottom)); }
+    body.has-cmp .toast { bottom: calc(150px + env(safe-area-inset-bottom)); }
+
+    .cmp-wrap { overflow-x: auto; margin-top: 10px; }
+    .cmp-table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+    .cmp-table th, .cmp-table td { border-bottom: 1px solid var(--line); padding: 8px 6px; vertical-align: top; text-align: left; }
+    .cmp-table thead th { font-size: 12px; font-weight: 800; line-height: 1.3; }
+    .cmp-table thead th .cmp-x { display: inline-block; margin-top: 4px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 8px; font-size: 11px; font-weight: 700; padding: 2px 6px; cursor: pointer; }
+    .cmp-table tbody th { position: sticky; left: 0; background: var(--surface); color: var(--ink-muted); font-weight: 700; white-space: nowrap; width: 62px; font-size: 11.5px; }
+    .cmp-table td { min-width: 104px; }
+    .cmp-table td .b-total { font-size: 14px; }
+    .cmp-table .cmp-ing { display: flex; flex-wrap: wrap; gap: 4px; }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -904,6 +1016,13 @@
         <span id="current-lang-name">English</span>
       </button>
     </header>
+
+    <!-- 상단 세일 알림 바: 진행 중/곧 시작 행사만 (data/events.json). 누르면 전체 일정 팝업 -->
+    <button class="sale-bar hidden" id="sale-bar" type="button" aria-haspopup="dialog" aria-controls="sale-modal">
+      <span class="sale-flag" id="sale-flag">SALE</span>
+      <span class="sale-line" id="sale-line"></span>
+      <span class="sale-more" id="sale-more"></span>
+    </button>
 
     <!-- Tab 1: Pharmacy Cards & Popular K-Pharmacy Items -->
     <main id="tab-guide">
@@ -937,6 +1056,7 @@
 
       <!-- 화장품·올영 핫템: 데이터는 전부 data/weekly-hot.json에서 온다 (index.html에 하드코딩 금지) -->
       <div id="guide-beauty" class="hidden">
+        <div class="chips tight" id="beauty-skins" aria-label="skin type"></div>
         <div class="chips tight" id="beauty-cats" aria-label="category"></div>
         <div class="chips" id="beauty-prices" aria-label="price"></div>
         <div id="beauty-status" aria-live="polite"></div>
@@ -1011,6 +1131,13 @@
 
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- 비교함 (최대 3개): 화해 '비교함'을 약국+올영+다이소 통합 비교로 특화 -->
+  <div class="cmp-bar hidden" id="cmp-bar">
+    <span class="cmp-count" id="cmp-count"></span>
+    <button class="btn btn-primary" id="btn-cmp-open" type="button"></button>
+    <button class="btn btn-ghost" id="btn-cmp-clear" type="button">🗑</button>
+  </div>
+
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="guide" type="button">
       <span>💊</span>
@@ -1047,6 +1174,30 @@
       <div style="font-size:13px; color:var(--ink-muted); background:var(--surface-2); padding:12px; border-radius:12px;" id="modal-usage-note"></div>
       <div class="modal-actions" id="modal-actions"></div>
       <div class="disclaimer-fixed bottom" data-disclaimer><span aria-hidden="true">ℹ️</span><span class="dtext"></span></div>
+    </div>
+  </div>
+
+  <!-- 할인행사 전체 일정 팝업 -->
+  <div class="modal-backdrop" id="sale-modal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <strong id="sale-title" style="font-size:16px;"></strong>
+        <button class="btn btn-ghost" id="btn-close-sale" type="button" style="padding:6px 12px;">✕</button>
+      </div>
+      <p class="b-sub" id="sale-sub" style="margin:6px 0 10px;"></p>
+      <div id="sale-list"></div>
+      <div class="b-sub" id="sale-note" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- 비교함 표 팝업 -->
+  <div class="modal-backdrop" id="cmp-modal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <strong id="cmp-title" style="font-size:16px;"></strong>
+        <button class="btn btn-ghost" id="btn-close-cmp" type="button" style="padding:6px 12px;">✕</button>
+      </div>
+      <div id="cmp-body"></div>
     </div>
   </div>
 
@@ -1818,6 +1969,18 @@
     };
     for (const code of Object.keys(UI)) Object.assign(UI[code], UI_BEAUTY[code] || UI_BEAUTY.en);
 
+    // v6(화해 벤치마킹) 문자열: 할인행사 바·모달, 피부타입 칩, 좋은 점/주의할 점, 비교함 (7개 국어)
+    const UI_V6 = {
+      "en": {"saleFlag": "SALE", "saleTitle": "December 2026 sale notices", "saleSub": "Only events we checked on official pages; finished ones drop off automatically.", "saleActive": "Happening now", "saleUpcoming": "Starting soon", "saleAlways": "Ongoing", "saleEndsToday": "Ends today", "saleEndsTomorrow": "Ends tomorrow!", "saleDaysLeft": "{n} days left", "saleLink": "Official page", "saleNote": "Dates and conditions follow the official pages — check the store page again before you visit.", "saleNone": "No events running right now.", "saleMoreFmt": "+{n}", "skinAll": "All skin", "skin": {"dry": "Dry", "oily": "Oily", "sensitive": "Sensitive", "trouble": "Acne-prone"}, "prosLabel": "Good points", "consLabel": "Watch out", "keyIngLabel": "Key ingredients", "ingDetail": "See ingredient details", "cmpBtn": "Compare", "cmpAdded": "Added to the compare box.", "cmpRemoved": "Removed from the compare box.", "cmpFull": "You can compare up to 3 items.", "cmpBarFmt": "Compare box {n}/3", "cmpOpen": "Compare", "cmpTitle": "Compare at a glance", "cmpChannel": "Channel", "cmpTotal": "Total incl. shipping", "cmpSkin": "Best for", "cmpIng": "Key ingredients", "cmpPros": "Good points", "cmpCons": "Watch out", "cmpEmpty": "Nothing in the compare box yet.", "cmpHint": "Tap the scale on up to 3 items, then compare them here.", "cmpRemove": "Remove", "cmpClear": "Clear all"},
+      "ja": {"saleFlag": "SALE", "saleTitle": "2026年12月のセール情報", "saleSub": "公式ページで確認したイベントのみ。終了したものは自動で消えます。", "saleActive": "開催中", "saleUpcoming": "まもなく開始", "saleAlways": "常時", "saleEndsToday": "本日終了", "saleEndsTomorrow": "明日終了！", "saleDaysLeft": "残り{n}日", "saleLink": "公式ページ", "saleNote": "日程・条件は公式ページの情報です。来店前に店舗ページをもう一度確認してください。", "saleNone": "現在開催中のお知らせはありません。", "saleMoreFmt": "+{n}", "skinAll": "すべての肌", "skin": {"dry": "乾燥肌", "oily": "脂性肌", "sensitive": "敏感肌", "trouble": "ニキビ肌"}, "prosLabel": "良いところ", "consLabel": "注意点", "keyIngLabel": "主な成分", "ingDetail": "成分の詳細を見る", "cmpBtn": "比較", "cmpAdded": "比較ボックスに追加しました。", "cmpRemoved": "比較ボックスから外しました。", "cmpFull": "比較は最大3つまでです。", "cmpBarFmt": "比較 {n}/3", "cmpOpen": "比較する", "cmpTitle": "まとめて比較", "cmpChannel": "チャネル", "cmpTotal": "送料込み合計", "cmpSkin": "おすすめ肌タイプ", "cmpIng": "主な成分", "cmpPros": "良いところ", "cmpCons": "注意点", "cmpEmpty": "比較ボックスはまだ空です。", "cmpHint": "最大3つの商品で⚖️を押すと、ここで比較できます。", "cmpRemove": "外す", "cmpClear": "すべて外す"},
+      "zh-CN": {"saleFlag": "SALE", "saleTitle": "2026年12月优惠活动", "saleSub": "仅列出已在官网确认的活动，结束的活动会自动消失。", "saleActive": "进行中", "saleUpcoming": "即将开始", "saleAlways": "长期", "saleEndsToday": "今日结束", "saleEndsTomorrow": "明天结束！", "saleDaysLeft": "剩 {n} 天", "saleLink": "官方页面", "saleNote": "日期与条件以官方页面为准，前往门店前请再看一次活动页。", "saleNone": "目前没有进行中的活动。", "saleMoreFmt": "+{n}", "skinAll": "全部肤质", "skin": {"dry": "干性", "oily": "油性", "sensitive": "敏感", "trouble": "痘痘肌"}, "prosLabel": "优点", "consLabel": "注意", "keyIngLabel": "核心成分", "ingDetail": "查看成分详情", "cmpBtn": "比较", "cmpAdded": "已加入比较清单。", "cmpRemoved": "已从比较清单移除。", "cmpFull": "最多只能比较3个商品。", "cmpBarFmt": "比较 {n}/3", "cmpOpen": "开始比较", "cmpTitle": "并排比较", "cmpChannel": "渠道", "cmpTotal": "含运费总价", "cmpSkin": "推荐肤质", "cmpIng": "核心成分", "cmpPros": "优点", "cmpCons": "注意", "cmpEmpty": "比较清单还是空的。", "cmpHint": "在最多3个商品上点⚖️，就能在这里比较。", "cmpRemove": "移除", "cmpClear": "全部清除"},
+      "zh-TW": {"saleFlag": "SALE", "saleTitle": "2026年12月優惠活動", "saleSub": "僅列出已在官網確認的活動，結束的活動會自動消失。", "saleActive": "進行中", "saleUpcoming": "即將開始", "saleAlways": "長期", "saleEndsToday": "今日結束", "saleEndsTomorrow": "明天結束！", "saleDaysLeft": "剩 {n} 天", "saleLink": "官方頁面", "saleNote": "日期與條件以官方頁面為準，前往門市前請再看一次活動頁。", "saleNone": "目前沒有進行中的活動。", "saleMoreFmt": "+{n}", "skinAll": "全部膚質", "skin": {"dry": "乾性", "oily": "油性", "sensitive": "敏感", "trouble": "痘痘肌"}, "prosLabel": "優點", "consLabel": "注意", "keyIngLabel": "核心成分", "ingDetail": "查看成分詳情", "cmpBtn": "比較", "cmpAdded": "已加入比較清單。", "cmpRemoved": "已從比較清單移除。", "cmpFull": "最多只能比較3個商品。", "cmpBarFmt": "比較 {n}/3", "cmpOpen": "開始比較", "cmpTitle": "並排比較", "cmpChannel": "渠道", "cmpTotal": "含運費總價", "cmpSkin": "推薦膚質", "cmpIng": "核心成分", "cmpPros": "優點", "cmpCons": "注意", "cmpEmpty": "比較清單還是空的。", "cmpHint": "在最多3個商品上點⚖️，就能在這裡比較。", "cmpRemove": "移除", "cmpClear": "全部清除"},
+      "vi": {"saleFlag": "SALE", "saleTitle": "Khuyến mãi tháng 12/2026", "saleSub": "Chỉ các chương trình đã kiểm tra trên trang chính thức; chương trình đã kết thúc sẽ tự ẩn.", "saleActive": "Đang diễn ra", "saleUpcoming": "Sắp bắt đầu", "saleAlways": "Thường xuyên", "saleEndsToday": "Kết thúc hôm nay", "saleEndsTomorrow": "Mai là hết!", "saleDaysLeft": "Còn {n} ngày", "saleLink": "Trang chính thức", "saleNote": "Ngày và điều kiện theo trang chính thức — hãy xem lại trang cửa hàng trước khi đến.", "saleNone": "Hiện không có chương trình nào.", "saleMoreFmt": "+{n}", "skinAll": "Mọi loại da", "skin": {"dry": "Da khô", "oily": "Da dầu", "sensitive": "Da nhạy cảm", "trouble": "Da mụn"}, "prosLabel": "Điểm hay", "consLabel": "Lưu ý", "keyIngLabel": "Thành phần chính", "ingDetail": "Xem chi tiết thành phần", "cmpBtn": "So sánh", "cmpAdded": "Đã thêm vào giỏ so sánh.", "cmpRemoved": "Đã bỏ khỏi giỏ so sánh.", "cmpFull": "Chỉ so sánh được tối đa 3 sản phẩm.", "cmpBarFmt": "So sánh {n}/3", "cmpOpen": "So sánh", "cmpTitle": "So sánh nhanh", "cmpChannel": "Kênh", "cmpTotal": "Tổng gồm phí ship", "cmpSkin": "Phù hợp với", "cmpIng": "Thành phần chính", "cmpPros": "Điểm hay", "cmpCons": "Lưu ý", "cmpEmpty": "Giỏ so sánh đang trống.", "cmpHint": "Chạm ⚖️ ở tối đa 3 sản phẩm để so sánh tại đây.", "cmpRemove": "Bỏ", "cmpClear": "Xóa tất cả"},
+      "th": {"saleFlag": "SALE", "saleTitle": "โปรโมชันธันวาคม 2026", "saleSub": "เฉพาะกิจกรรมที่ตรวจสอบจากหน้าทางการแล้ว กิจกรรมที่จบแล้วจะหายไปเอง", "saleActive": "กำลังจัดอยู่", "saleUpcoming": "กำลังจะเริ่ม", "saleAlways": "ตลอดทั้งปี", "saleEndsToday": "สิ้นสุดวันนี้", "saleEndsTomorrow": "พรุ่งนี้หมดเขต!", "saleDaysLeft": "เหลือ {n} วัน", "saleLink": "หน้าทางการ", "saleNote": "วันและเงื่อนไขมาจากหน้าทางการ ตรวจสอบหน้าของร้านอีกครั้งก่อนไป", "saleNone": "ตอนนี้ไม่มีกิจกรรมที่จัดอยู่", "saleMoreFmt": "+{n}", "skinAll": "ทุกสภาพผิว", "skin": {"dry": "ผิวแห้ง", "oily": "ผิวมัน", "sensitive": "ผิวแพ้ง่าย", "trouble": "ผิวเป็นสิว"}, "prosLabel": "ข้อดี", "consLabel": "ข้อควรระวัง", "keyIngLabel": "ส่วนผสมหลัก", "ingDetail": "ดูรายละเอียดส่วนผสม", "cmpBtn": "เปรียบเทียบ", "cmpAdded": "เพิ่มในรายการเปรียบเทียบแล้ว", "cmpRemoved": "นำออกจากรายการแล้ว", "cmpFull": "เปรียบเทียบได้สูงสุด 3 รายการ", "cmpBarFmt": "เปรียบเทียบ {n}/3", "cmpOpen": "เปรียบเทียบ", "cmpTitle": "เทียบให้เห็นชัด ๆ", "cmpChannel": "ช่องทาง", "cmpTotal": "รวมค่าส่ง", "cmpSkin": "เหมาะกับ", "cmpIng": "ส่วนผสมหลัก", "cmpPros": "ข้อดี", "cmpCons": "ข้อควรระวัง", "cmpEmpty": "รายการเปรียบเทียบยังว่างอยู่", "cmpHint": "แตะ ⚖️ ที่สินค้าสูงสุด 3 ชิ้น แล้วมาเทียบกันที่นี่", "cmpRemove": "นำออก", "cmpClear": "ล้างทั้งหมด"},
+      "ko": {"saleFlag": "SALE", "saleTitle": "2026년 12월 할인행사", "saleSub": "공식 페이지에서 확인한 행사만 보여드려요. 끝난 행사는 자동으로 사라집니다.", "saleActive": "진행 중", "saleUpcoming": "곧 시작", "saleAlways": "상시", "saleEndsToday": "오늘 마감", "saleEndsTomorrow": "내일 마감!", "saleDaysLeft": "{n}일 남음", "saleLink": "공식 페이지", "saleNote": "일정·조건은 공식 페이지 기준이며, 방문 전 매장 페이지에서 한 번 더 확인하세요.", "saleNone": "지금 진행 중인 행사가 없어요.", "saleMoreFmt": "+{n}", "skinAll": "전체 피부", "skin": {"dry": "건성", "oily": "지성", "sensitive": "민감성", "trouble": "트러블"}, "prosLabel": "좋은 점", "consLabel": "주의할 점", "keyIngLabel": "핵심 성분", "ingDetail": "성분 상세 보기", "cmpBtn": "비교", "cmpAdded": "비교함에 담았어요.", "cmpRemoved": "비교함에서 뺐어요.", "cmpFull": "비교는 최대 3개까지 할 수 있어요.", "cmpBarFmt": "비교함 {n}/3", "cmpOpen": "비교하기", "cmpTitle": "나란히 비교", "cmpChannel": "채널", "cmpTotal": "배송비 포함 총액", "cmpSkin": "추천 피부", "cmpIng": "핵심 성분", "cmpPros": "좋은 점", "cmpCons": "주의할 점", "cmpEmpty": "비교함이 비어 있어요.", "cmpHint": "상품에서 ⚖️를 눌러 최대 3개까지 담으면 여기서 비교할 수 있어요.", "cmpRemove": "빼기", "cmpClear": "비교함 비우기"}
+    };
+    for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V6[code] || UI_V6.en);
+
     let state = {
       lang: localStorage.getItem("kbr_lang") || "",
       cat: "all",
@@ -1829,7 +1992,14 @@
       bcat: "all",
       pband: "all",
       moreOpen: false,
-      compareOpen: null
+      compareOpen: null,
+      skin: "all",
+      cmp: (() => {
+        try {
+          const a = JSON.parse(localStorage.getItem("kbr_cmp") || "[]");
+          return Array.isArray(a) ? a.filter(x => typeof x === "string").slice(0, 3) : [];
+        } catch (_) { return []; }
+      })()
     };
 
     // 주간 데이터: { status: "loading" | "ok" | "fail", data: sanitizeWeekly() 결과 }
@@ -1852,6 +2022,24 @@
       renderItems();
       renderBeauty();
       openFromHash();
+    }
+
+    // 할인행사: data/events.json 하나로 관리하고, 오늘 날짜로 진행 중/곧 시작만 남긴다
+    const EVENTS = { status: "loading", data: null };
+    async function loadEvents() {
+      EVENTS.status = "loading";
+      try {
+        const res = await fetch("./data/events.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error(String(res.status));
+        const data = sanitizeEvents(await res.json());
+        if (!data) throw new Error("invalid");
+        EVENTS.data = data;
+        EVENTS.status = "ok";
+      } catch (_) {
+        EVENTS.status = "fail"; // 행사 바는 숨기고 나머지 화면은 그대로 쓴다
+        EVENTS.data = null;
+      }
+      renderSaleBar();
     }
 
     function t() { return UI[state.lang || "en"] || UI.en; }
@@ -1897,6 +2085,8 @@
       renderGuideTab();
       renderWeeklyBadge();
       renderBeauty();
+      renderSaleBar();
+      renderCompareBar();
       renderTop10();
       renderMapFilters();
       renderMapTypes();
@@ -1988,6 +2178,7 @@
       const d = t();
       const chan = item.channel !== "oliveyoung" ? `<span class="chan ${item.channel}">${esc(d.channel[item.channel])}</span>` : "";
       const tags = item.tags.map(k => `<span class="b-tag">#${esc(tagText(k))}</span>`).join("");
+      const inCmp = state.cmp.includes(item.id);
       return `<li><div class="b-row">
         <span class="rank ${rank <= 3 ? "top3" : ""}" aria-hidden="true">${rank}</span>
         <button class="b-main" type="button" data-bshow="${esc(item.id)}">
@@ -1995,13 +2186,18 @@
           ${(item.title[lang] || item.title.en) === item.krName ? "" : `<span class="b-kr" lang="ko">${esc(item.krName)}</span>`}
           ${tags ? `<span class="b-tags">${tags}</span>` : ""}
         </button>
-        <span class="b-price">${priceSummaryHtml(item)}</span>
+        <span class="b-price">${priceSummaryHtml(item)}<button class="cmp-mini ${inCmp ? "on" : ""}" type="button" data-cmp="${esc(item.id)}" aria-pressed="${inCmp}" aria-label="${esc(d.cmpBtn)}" title="${esc(d.cmpBtn)}">⚖️ ${esc(d.cmpBtn)}</button></span>
         <button class="icon-btn" type="button" data-share="${esc(item.id)}" aria-label="${esc(d.share)}" title="${esc(d.share)}">↗</button>
       </div></li>`;
     }
 
     function renderBeautyChips() {
       const d = t();
+      const skinEl = document.getElementById("beauty-skins");
+      const skins = ["all", ...SKIN_TYPES];
+      skinEl.innerHTML = skins.map(k =>
+        `<button class="chip ${state.skin === k ? "active" : ""}" data-skin="${k}" type="button" aria-pressed="${state.skin === k}">${esc(k === "all" ? d.skinAll : (d.skin[k] || k))}</button>`).join("");
+      skinEl.querySelectorAll("[data-skin]").forEach(b => b.onclick = () => { state.skin = b.dataset.skin; state.moreOpen = false; renderBeauty(); });
       const cats = ["all", ...BEAUTY_CATS, "daiso"];
       const catEl = document.getElementById("beauty-cats");
       catEl.innerHTML = cats.map(k =>
@@ -2035,9 +2231,10 @@
         }
         return;
       }
-      const filtered = filterBeauty(WEEKLY.data.beauty, { cat: state.bcat, band: state.pband, q: state.query, lang });
-      const filtering = state.bcat !== "all" || state.pband !== "all" || state.query.trim();
-      head.textContent = state.bcat === "all" && !filtering ? d.top10Week
+      const filtered = filterBeauty(WEEKLY.data.beauty, { cat: state.bcat, band: state.pband, q: state.query, lang, skin: state.skin });
+      const filtering = state.bcat !== "all" || state.pband !== "all" || state.query.trim() || state.skin !== "all";
+      head.textContent = !filtering ? d.top10Week
+        : state.bcat === "all" && state.skin !== "all" ? d.rankTitle.replace("{cat}", d.skin[state.skin] || state.skin)
         : d.rankTitle.replace("{cat}", d.bcats[state.bcat]);
       status.innerHTML = filtered.length ? ""
         : `<div class="status-box">${esc(state.pband !== "all" ? d.priceNoMatch : d.noMatch)}</div>`;
@@ -2050,6 +2247,187 @@
       moreBtn.setAttribute("aria-expanded", state.moreOpen);
       document.querySelectorAll("#guide-beauty [data-bshow]").forEach(b => b.onclick = () => openCardModal(b.dataset.bshow));
       document.querySelectorAll("#guide-beauty [data-share]").forEach(b => b.onclick = () => shareItem(b.dataset.share));
+      document.querySelectorAll("#guide-beauty [data-cmp]").forEach(b => b.onclick = () => toggleCompare(b.dataset.cmp));
+      renderCompareBar();
+    }
+
+    // ---- v6-1: 상단 할인행사 알림 바 + 전체 일정 팝업 (날짜 필터) ----
+    function ddayLabel(ev, d, today) {
+      if (ev.always) return { text: d.saleAlways, cls: "always" };
+      const n = dDayOf(ev, today || todayISO());
+      if (n === null) return null;
+      if (n <= 0) return { text: d.saleEndsToday, cls: "soon" };
+      if (n === 1) return { text: d.saleEndsTomorrow, cls: "soon" };
+      return { text: d.saleDaysLeft.replace("{n}", n), cls: "" };
+    }
+
+    function renderSaleBar() {
+      const bar = document.getElementById("sale-bar");
+      if (!bar) return;
+      const d = t();
+      if (EVENTS.status !== "ok" || !EVENTS.data) { bar.classList.add("hidden"); return; }
+      const today = todayISO();
+      const { active, upcoming } = splitEvents(EVENTS.data.events, today);
+      document.getElementById("sale-flag").textContent = d.saleFlag;
+      if (!active.length && !upcoming.length) { bar.classList.add("hidden"); return; }
+      const lead = active[0] || upcoming[0];
+      const lang = state.lang || "en";
+      const title = lead.title[lang] || lead.title.en;
+      const dd = ddayLabel(lead, d, today);
+      document.getElementById("sale-line").innerHTML = `${esc(title)}${dd ? ` <span class="sale-dday-inline">· ${esc(dd.text)}</span>` : ""}`;
+      const rest = active.length + upcoming.length - 1;
+      document.getElementById("sale-more").textContent = rest > 0 ? d.saleMoreFmt.replace("{n}", rest) : "›";
+      bar.classList.remove("hidden");
+    }
+
+    function saleItemHtml(ev, d, lang, today) {
+      const dd = ddayLabel(ev, d, today);
+      const dates = ev.always ? d.saleAlways : `${ev.start} ~ ${ev.end}`;
+      return `<div class="sale-item">
+        <h4>${esc(ev.title[lang] || ev.title.en)}</h4>
+        <div class="sale-meta">
+          <span class="chan ${esc(ev.channel)}">${esc(d.channel[ev.channel] || ev.channel)}</span>
+          <span>${esc(dates)}</span>
+          ${dd ? `<span class="sale-dday ${dd.cls}">${esc(dd.text)}</span>` : ""}
+          <a href="${esc(ev.url)}" target="_blank" rel="noopener noreferrer">${esc(d.saleLink)} ↗</a>
+        </div>
+        ${ev.note ? `<div class="b-sub">${esc(ev.note[lang] || ev.note.en)}</div>` : ""}
+      </div>`;
+    }
+
+    function openSaleModal() {
+      const d = t();
+      const lang = state.lang || "en";
+      const today = todayISO();
+      document.getElementById("sale-title").textContent = d.saleTitle;
+      document.getElementById("sale-sub").textContent = EVENTS.data
+        ? d.saleSub + ` (${d.updatedOn.replace("{date}", EVENTS.data.updatedAt)})` : d.saleSub;
+      const list = document.getElementById("sale-list");
+      if (!EVENTS.data || (EVENTS.status !== "ok")) {
+        list.innerHTML = `<div class="status-box">${esc(d.saleNone)}</div>`;
+      } else {
+        const { active, upcoming } = splitEvents(EVENTS.data.events, today);
+        const parts = [];
+        if (active.length) {
+          parts.push(`<div class="sale-sec">${esc(d.saleActive)}</div>`);
+          parts.push(active.map(ev => saleItemHtml(ev, d, lang, today)).join(""));
+        }
+        if (upcoming.length) {
+          parts.push(`<div class="sale-sec">${esc(d.saleUpcoming)}</div>`);
+          parts.push(upcoming.map(ev => saleItemHtml(ev, d, lang, today)).join(""));
+        }
+        if (!active.length && !upcoming.length) parts.push(`<div class="status-box">${esc(d.saleNone)}</div>`);
+        list.innerHTML = parts.join("");
+      }
+      document.getElementById("sale-note").textContent = `ℹ️ ${d.saleNote}`;
+      document.getElementById("sale-modal").classList.add("open");
+    }
+
+    // ---- v6-2: 좋은 점/주의할 점 · 핵심 성분 칩 (화해 리뷰토픽 스타일) ----
+    function ingChips(item, lang) {
+      const ko = (item.keyIngredients || []).filter(Boolean);
+      const en = (item.ing || []).filter(Boolean);
+      const list = lang === "ko" ? (ko.length ? ko : en) : (en.length ? en : ko);
+      return list.slice(0, 3).map(x => `<span class="ing-pill">${esc(x)}</span>`).join("");
+    }
+
+    function beautyInfoHtml(item) {
+      const d = t();
+      const lang = state.lang || "en";
+      if (!item.pros && !item.cons && !(item.keyIngredients || []).length) return "";
+      const parts = [];
+      if (item.pros) parts.push(`<div class="pv-line good"><span class="pv-k">👍 ${esc(d.prosLabel)}</span><span>${esc(item.pros[lang] || item.pros.en)}</span></div>`);
+      if (item.cons) parts.push(`<div class="pv-line warn"><span class="pv-k">⚠️ ${esc(d.consLabel)}</span><span>${esc(item.cons[lang] || item.cons.en)}</span></div>`);
+      const chips = ingChips(item, lang);
+      if (chips) parts.push(`<div><div class="pv-ing-label">${esc(d.keyIngLabel)}</div><div class="ing-row" style="margin-top:4px;">${chips}</div></div>`);
+      return `<div class="pv-box">${parts.join("")}</div>`;
+    }
+
+    function openIngredientDetail(item) {
+      document.getElementById("card-modal").classList.remove("open");
+      goTab("scan");
+      const names = (item.keyIngredients && item.keyIngredients.length) ? item.keyIngredients : (item.ing || []);
+      const box = document.getElementById("ing-input");
+      box.value = names.join(", ");
+      analyzeIngredients();
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+      track("ingdetail", item.id);
+    }
+
+    // ---- v6-3: 비교함 (최대 3개) — 약국·올영·다이소 통합 비교 ----
+    function toggleCompare(id) {
+      const d = t();
+      const r = cmpToggle(state.cmp, id);
+      if (r.reason === "full") { toast(d.cmpFull); return; }
+      if (r.reason === "invalid") return;
+      state.cmp = r.list;
+      localStorage.setItem("kbr_cmp", JSON.stringify(state.cmp));
+      renderCompareBar();
+      renderBeauty();
+      if (state.activeItem && state.activeItem.kind === "beauty" && state.activeItem.id === id) renderBeautyActions(state.activeItem);
+      toast(r.added ? d.cmpAdded : d.cmpRemoved);
+      track("cmp", id);
+    }
+
+    function renderCompareBar() {
+      const bar = document.getElementById("cmp-bar");
+      if (!bar) return;
+      const d = t();
+      const items = cmpItems(state.cmp, WEEKLY.data ? WEEKLY.data.beauty : []);
+      if (items.length !== state.cmp.length && WEEKLY.status === "ok") {
+        state.cmp = items.map(x => x.id);
+        localStorage.setItem("kbr_cmp", JSON.stringify(state.cmp));
+      }
+      document.body.classList.toggle("has-cmp", items.length > 0);
+      bar.classList.toggle("hidden", items.length === 0);
+      if (!items.length) return;
+      document.getElementById("cmp-count").textContent = d.cmpBarFmt.replace("{n}", items.length);
+      document.getElementById("btn-cmp-open").textContent = d.cmpOpen;
+      document.getElementById("btn-cmp-clear").setAttribute("aria-label", d.cmpClear);
+    }
+
+    function openCompareModal() {
+      const d = t();
+      const lang = state.lang || "en";
+      const items = cmpItems(state.cmp, WEEKLY.data ? WEEKLY.data.beauty : []);
+      document.getElementById("cmp-title").textContent = d.cmpTitle;
+      const body = document.getElementById("cmp-body");
+      if (!items.length) { body.innerHTML = `<div class="status-box">${esc(d.cmpEmpty)}</div>`; }
+      else {
+        const head = items.map(it => `<th>${esc(it.title[lang] || it.title.en)}
+          <br><button class="cmp-x" type="button" data-cmpx="${esc(it.id)}">${esc(d.cmpRemove)} ✕</button></th>`).join("");
+        const row = (label, cells) => `<tr><th>${esc(label)}</th>${cells}</tr>`;
+        const chan = items.map(it => `<td>${esc(d.channel[it.channel])}</td>`).join("");
+        const total = items.map(it => {
+          const p = priceOf(it);
+          return p === null ? `<td><span class="b-total pending">${esc(d.offerChecking)}</span></td>` : `<td><span class="b-total">${esc(won(p))}</span></td>`;
+        }).join("");
+        const skin = items.map(it => `<td>${esc((it.skinTypes || []).map(k => d.skin[k] || k).join(", ") || "—")}</td>`).join("");
+        const ing = items.map(it => `<td><span class="cmp-ing">${ingChips(it, lang) || "—"}</span></td>`).join("");
+        const pros = items.map(it => `<td>${it.pros ? esc(it.pros[lang] || it.pros.en) : "—"}</td>`).join("");
+        const cons = items.map(it => `<td>${it.cons ? esc(it.cons[lang] || it.cons.en) : "—"}</td>`).join("");
+        const dated = (WEEKLY.data && WEEKLY.data.updatedAt) || todayISO();
+        body.innerHTML = `<div class="cmp-wrap"><table class="cmp-table">
+          <thead><tr><th></th>${head}</tr></thead>
+          <tbody>
+            ${row(d.cmpChannel, chan)}
+            ${row(d.cmpTotal, total)}
+            ${row(d.cmpSkin, skin)}
+            ${row(d.cmpIng, ing)}
+            ${row(d.cmpPros, pros)}
+            ${row(d.cmpCons, cons)}
+          </tbody></table></div>
+          <div class="b-sub" style="margin-top:10px;">ⓘ ${esc(d.priceNote.replace("{date}", dated))}</div>`;
+        body.querySelectorAll("[data-cmpx]").forEach(b => b.onclick = () => {
+          state.cmp = state.cmp.filter(x => x !== b.dataset.cmpx);
+          localStorage.setItem("kbr_cmp", JSON.stringify(state.cmp));
+          renderCompareBar();
+          renderBeauty();
+          if (!state.cmp.length) document.getElementById("cmp-modal").classList.remove("open");
+          else openCompareModal();
+        });
+      }
+      document.getElementById("cmp-modal").classList.add("open");
     }
 
     // ---- 공유: Web Share API → 클립보드 → execCommand 폴백 ----
@@ -2300,6 +2678,10 @@
         category: b.category, krName: b.krName, krSpeech: b.krSpeech,
         price: typeof b.price === "string" && b.price ? b.price : null,
         fixedPrice: isInt(b.fixedPrice, 1) ? b.fixedPrice : null,
+        skinTypes: (Array.isArray(b.skinTypes) ? b.skinTypes : []).filter(k => SKIN_TYPES.includes(k)).slice(0, 3),
+        keyIngredients: (Array.isArray(b.keyIngredients) ? b.keyIngredients : []).filter(x => typeof x === "string" && x.trim()).slice(0, 3),
+        pros: isLangMap(b.pros) ? b.pros : null,
+        cons: isLangMap(b.cons) ? b.cons : null,
         ing: b.ing.filter(x => typeof x === "string").slice(0, 3),
         tags: (Array.isArray(b.tags) ? b.tags : []).filter(k => tagDict && isLangMap(tagDict[k])).slice(0, 3),
         offers: (Array.isArray(b.offers) ? b.offers : []).map(sanitizeOffer).filter(Boolean),
@@ -2344,15 +2726,96 @@
       return p !== null && !!r && p >= r[0] && p <= r[1];
     }
 
-    /** 카테고리("all" | BEAUTY_CATS | "daiso"=채널) · 가격대 · 검색어로 거른다. 순서(=인기순위)는 유지. */
-    function filterBeauty(list, { cat = "all", band = "all", q = "", lang = "en" } = {}) {
+    /** 카테고리("all" | BEAUTY_CATS | "daiso"=채널) · 가격대 · 검색어 · 피부타입으로 거른다. 순서(=인기순위)는 유지. */
+    function filterBeauty(list, { cat = "all", band = "all", q = "", lang = "en", skin = "all" } = {}) {
       const query = q.trim().toLowerCase();
       return list.filter(b => {
         if (cat === "daiso" ? b.channel !== "daiso" : (cat !== "all" && b.category !== cat)) return false;
         if (!inBand(b, band)) return false;
+        if (!skinMatches(b, skin)) return false;
         if (!query) return true;
         return [b.title[lang], b.title.en, b.desc[lang], b.krName, b.brand].join(" ").toLowerCase().includes(query);
       });
+    }
+
+    // ---- v6(화해 벤치마킹): 할인행사 날짜 필터 · 피부타입 · 비교함 — 순수 함수 (test/v6.test.js)
+    const EVENTS_CHANNELS = ["oliveyoung", "pharmacy", "daiso"];
+    const SKIN_TYPES = ["dry", "oily", "sensitive", "trouble"];
+    const CMP_MAX = 3;
+
+    /** data/events.json 검증. 날짜가 틀리거나 링크가 없는 행사는 버린다. */
+    function sanitizeEvents(raw) {
+      if (!raw || typeof raw !== "object" || !isDate(raw.updatedAt) || !Array.isArray(raw.events)) return null;
+      const seen = new Set();
+      const events = raw.events.map(e => {
+        if (!e || typeof e !== "object" || typeof e.id !== "string" || !/^[a-z0-9-]+$/.test(e.id)) return null;
+        if (!EVENTS_CHANNELS.includes(e.channel) || !isLangMap(e.title)) return null;
+        if (typeof e.url !== "string" || !/^https:\/\//.test(e.url)) return null;
+        const always = e.always === true;
+        if (!always && !(isDate(e.start) && isDate(e.end) && e.start <= e.end)) return null;
+        return { id: e.id, channel: e.channel, title: e.title, url: e.url,
+          start: always ? null : e.start, end: always ? null : e.end, always,
+          note: isLangMap(e.note) ? e.note : null };
+      }).filter(e => e && !seen.has(e.id) && seen.add(e.id));
+      return { updatedAt: raw.updatedAt, events };
+    }
+
+    /** 오늘 기준 상태: active(진행 중) | upcoming(곧 시작) | ended(끝남 → 화면에서 숨김) */
+    function eventStatus(ev, today) {
+      if (!ev) return "ended";
+      if (ev.always) return "active";
+      if (isDate(today) && today < ev.start) return "upcoming";
+      if (isDate(today) && today > ev.end) return "ended";
+      return "active";
+    }
+
+    /** 종료까지 남은 일수(오늘=0). 상시 행사는 null */
+    function dDayOf(ev, today) {
+      if (!ev || ev.always || !isDate(today)) return null;
+      const diff = Math.round((Date.parse(ev.end) - Date.parse(today)) / 86400000);
+      return Number.isNaN(diff) ? null : diff;
+    }
+
+    /** 진행 중은 마감 임박 순, 곧 시작은 시작일 순. 끝난 행사는 뺀다. */
+    function splitEvents(events, today) {
+      const live = (Array.isArray(events) ? events : []).filter(e => e && eventStatus(e, today) !== "ended");
+      const endKey = e => (e.always ? Number.MAX_SAFE_INTEGER : (dDayOf(e, today) ?? Number.MAX_SAFE_INTEGER));
+      const active = live.filter(e => eventStatus(e, today) === "active").sort((a, b) => endKey(a) - endKey(b));
+      const upcoming = live.filter(e => eventStatus(e, today) === "upcoming").sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0));
+      return { active, upcoming };
+    }
+
+    function skinMatches(item, skin) {
+      if (!skin || skin === "all") return true;
+      return !!item && Array.isArray(item.skinTypes) && item.skinTypes.includes(skin);
+    }
+
+    /** 비교함 토글: 있으면 빼고, 없으면 3개까지 담는다. */
+    function cmpToggle(list, id) {
+      const cur = (Array.isArray(list) ? list : []).filter(x => typeof x === "string");
+      if (typeof id !== "string" || !id) return { list: cur, added: false, full: false, reason: "invalid" };
+      if (cur.includes(id)) return { list: cur.filter(x => x !== id), added: false, full: false, reason: "removed" };
+      if (cur.length >= CMP_MAX) return { list: cur, added: false, full: true, reason: "full" };
+      return { list: cur.concat([id]), added: true, full: false, reason: "added" };
+    }
+
+    /** 비교함 id 목록 → 실제 상품(없는 id는 버리고, 최대 3개) */
+    function cmpItems(list, all) {
+      const ids = (Array.isArray(list) ? list : []).filter(x => typeof x === "string");
+      const out = [];
+      for (const id of ids) {
+        const hit = Array.isArray(all) ? all.find(x => x && x.id === id) : null;
+        if (hit && !out.includes(hit)) out.push(hit);
+        if (out.length >= CMP_MAX) break;
+      }
+      return out;
+    }
+
+    /** 기기 로컬 날짜(YYYY-MM-DD). UTC가 아니라 사용자가 보고 있는 날짜 기준. */
+    function todayISO(date) {
+      const dt = date || new Date();
+      const p = n => String(n).padStart(2, "0");
+      return `${dt.getFullYear()}-${p(dt.getMonth() + 1)}-${p(dt.getDate())}`;
     }
 
     function renderModalActions(item) {
@@ -2406,6 +2869,8 @@
       const box = document.getElementById("modal-actions");
       const cmp = compareOffers(item.offers);
       const parts = [];
+      const info = beautyInfoHtml(item);
+      if (info) parts.push(info);
       if (!item.offers.length) {
         if (!item.fixedPrice) parts.push(`<div class="price-box"><span class="b-total pending">${esc(item.channel === "daiso" ? d.offerChecking : d.offerNone)}</span></div>`);
       } else {
@@ -2426,6 +2891,7 @@
       if (item.fixedPrice) parts.push(`<div class="price-box"><span class="b-total">${esc(d.fixedPrice.replace("{won}", won(item.fixedPrice)))}</span></div>`);
       else if (item.price) parts.push(`<div class="b-sub">${esc(d.offlineRef)}: ${esc(item.price)}</div>`);
       if (item.tip) parts.push(`<div class="tip-box"><strong>💡 ${esc(d.tipLabel)}</strong><div>${esc(item.tip[lang] || item.tip.en)}</div></div>`);
+      parts.push(`<button class="btn btn-ghost" type="button" data-ing-detail="${esc(item.id)}">🧪 ${esc(d.ingDetail)}</button>`);
       parts.push(`<button class="btn btn-ghost" type="button" data-share="${esc(item.id)}">↗ ${esc(d.share)}</button>`);
       box.innerHTML = parts.join("");
       const cb = box.querySelector("#btn-compare");
@@ -2436,6 +2902,8 @@
       };
       box.querySelectorAll("[data-aff]").forEach(a => a.onclick = () => track("aff", a.dataset.aff));
       box.querySelector("[data-share]").onclick = () => shareItem(item.id);
+      const idb = box.querySelector("[data-ing-detail]");
+      if (idb) idb.onclick = () => openIngredientDetail(item);
     }
 
     // ---- 최소 지표: 개인정보 없이 기기 로컬 집계만 (외부 전송 없음) ----
@@ -3353,6 +3821,23 @@
     document.querySelectorAll("#guide-seg .seg-btn").forEach(b => b.onclick = () => setGuideTab(b.dataset.gtab));
     document.getElementById("btn-beauty-more").onclick = () => { state.moreOpen = !state.moreOpen; renderBeauty(); };
     document.getElementById("btn-open-lang").onclick = openLangModal;
+    document.getElementById("sale-bar").onclick = openSaleModal;
+    document.getElementById("btn-close-sale").onclick = () => document.getElementById("sale-modal").classList.remove("open");
+    document.getElementById("sale-modal").onclick = (e) => {
+      if (e.target.id === "sale-modal") e.target.classList.remove("open");
+    };
+    document.getElementById("btn-cmp-open").onclick = openCompareModal;
+    document.getElementById("btn-close-cmp").onclick = () => document.getElementById("cmp-modal").classList.remove("open");
+    document.getElementById("cmp-modal").onclick = (e) => {
+      if (e.target.id === "cmp-modal") e.target.classList.remove("open");
+    };
+    document.getElementById("btn-cmp-clear").onclick = () => {
+      state.cmp = [];
+      localStorage.setItem("kbr_cmp", JSON.stringify([]));
+      renderCompareBar();
+      renderBeauty();
+      document.getElementById("cmp-modal").classList.remove("open");
+    };
     document.getElementById("btn-close-card").onclick = () => document.getElementById("card-modal").classList.remove("open");
     document.getElementById("card-modal").onclick = (e) => {
       if (e.target.id === "card-modal") e.target.classList.remove("open");
@@ -3393,6 +3878,8 @@
     renderQuickIngChips();
     applyTranslations();
     loadWeekly();
+    loadEvents();
+    renderCompareBar();
     window.addEventListener("hashchange", openFromHash);
     if (!state.lang) {
       openLangModal();
