@@ -3231,13 +3231,18 @@
       const kk = window.kakao.maps;
       const center = new kk.LatLng(mapState.center.lat, mapState.center.lng);
       if (!mapState.map) {
-        mapState.map = new kk.Map(el, { center, level: mapState.radius <= 500 ? 4 : 5 });
+        mapState.map = new kk.Map(el, { center, level: radiusLevel() });
       } else {
         mapState.map.relayout();
         mapState.map.setCenter(center);
-        mapState.map.setLevel(mapState.radius <= 500 ? 4 : 5);
+        mapState.map.setLevel(radiusLevel());
       }
       renderMarkers();
+    }
+
+    // 반경에 맞춰 지도 확대 단계를 고른다(500m→4, 1km→5, 2km→6, 3km→7)
+    function radiusLevel() {
+      return mapState.radius <= 500 ? 4 : mapState.radius <= 1000 ? 5 : mapState.radius <= 2000 ? 6 : 7;
     }
 
     function renderMarkers() {
