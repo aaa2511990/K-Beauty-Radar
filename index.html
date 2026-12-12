@@ -854,7 +854,7 @@
       padding: 11px 12px;
       min-width: 0;
     }
-    .b-main { flex: 1; min-width: 0; text-align: left; background: none; border: none; padding: 0; color: inherit; font-family: inherit; cursor: pointer; }
+    .b-main { grid-column: 2; grid-row: 1; min-width: 0; text-align: left; background: none; border: none; padding: 0; color: inherit; font-family: inherit; cursor: pointer; }
     .b-title { display: block; font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.35; overflow-wrap: anywhere; }
     .b-kr { display: block; font-size: 12px; font-weight: 500; color: var(--ink-muted); margin-top: 2px; overflow-wrap: anywhere; line-height: 1.4; }
     .b-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
@@ -864,6 +864,7 @@
     /* 가격 줄: 배송비 포함 총액이 한눈에 보이도록 행 아래 전체 폭을 쓴다 */
     .b-price {
       grid-column: 1 / -1;
+      grid-row: 2;
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
@@ -1044,7 +1045,7 @@
     .pv-line.warn .pv-k { color: var(--warn); }
     .pv-ing-label { font-size: 11.5px; font-weight: 800; color: var(--ink-muted); }
 
-    .b-acts { flex: 0 0 auto; display: grid; gap: 4px; }
+    .b-acts { flex: 0 0 auto; display: grid; gap: 4px; grid-column: 3; grid-row: 1; align-self: start; justify-self: end; }
     .mini-btn {
       width: 34px;
       height: 28px;
@@ -2445,8 +2446,14 @@
         const stores = best.map(r => d.store[r.store]).join(" / ");
         const ship = b.shipping === 0 ? d.shipFree : d.shipFee.replace("{won}", won(b.shipping));
         const n = cmp.rows.length;
+        const others = cmp.rows.filter(r => !r.best);
+        // 2곳이면 가게 이름을 둘 다 보여 주고, 3곳 이상이면 ‘{첫 가게} 외 N곳’
+        const chipText = n === 2
+          ? (best.length >= 2 ? `${d.store[best[0].store]} · ${d.store[best[1].store]} ›`
+            : `${d.store[best[0].store]} · ${d.store[others[0].store]} ›`)
+          : d.cmpChip.replace("{s}", d.store[b.store]).replace("{n}", String(n - 1));
         const chip = n >= 2
-          ? `<button class="b-cmp-hint" type="button" data-bcmp="${esc(item.id)}" aria-label="${esc(d.cmpOnlyHead)}">${esc(d.cmpChip.replace("{s}", d.store[b.store]).replace("{n}", String(n - 1)))}</button>`
+          ? `<button class="b-cmp-hint" type="button" data-bcmp="${esc(item.id)}" aria-label="${esc(d.cmpOnlyHead)}">${esc(chipText)}</button>`
           : "";
         return `<span class="b-label">${esc(d.inclShip)}</span><span class="b-total">${esc(won(cmp.min))}</span>${chip}` +
           `<span class="b-sub">${esc(stores)} · ${esc(d.itemOnly.replace("{p}", won(b.productPrice)))} · ${esc(ship)}</span>`;
