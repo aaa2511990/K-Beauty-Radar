@@ -73,6 +73,7 @@ function bindRowActions(root) {
   root.querySelectorAll("[data-bcmp]").forEach(b => b.onclick = (e) => { e.stopPropagation(); openCardModal(b.dataset.bcmp, { compare: true }); });
   root.querySelectorAll("[data-share]").forEach(b => b.onclick = () => shareItem(b.dataset.share));
   root.querySelectorAll("[data-cmp]").forEach(b => b.onclick = () => toggleCompare(b.dataset.cmp));
+  root.querySelectorAll("[data-save]").forEach(b => b.onclick = () => toggleSave(b.dataset.save));
 }
 
 function renderPriceTab() {
@@ -128,7 +129,13 @@ function priceSummaryHtml(item) {
     const chip = n >= 2
       ? `<button class="b-cmp-hint" type="button" data-bcmp="${esc(item.id)}" aria-label="${esc(d.cmpOnlyHead)}">${esc(chipText)}</button>`
       : "";
-    // v9: 2곳 이상이면 모달 없이 카드 안에서 판매처별 총66액을 한 줄로 바로 비교한다
+    // v9: 2곳 이상이면 모달 없이 카드 안에서 판매처별 총액을 한 줄로 바로 비교한다
+    // v12: 외국어 화면은 관광객이 실제로 내는 올리브영 매장가를 크게, 온라인 최저가(배송비 포함)는 작게
+    if (showsStorePrice(state.lang || "en", item)) {
+      const sp = storePriceOf(item);
+      const online = cmp.min < sp ? `<span class="b-sub">${esc(d.onlineLow.replace("{won}", won(cmp.min)))}</span>` : "";
+      return `<span class="b-label store">${esc(d.storePriceLabel)}</span><span class="b-total">${esc(won(sp))}</span>${chip}${online}`;
+    }
     const offerLine = n >= 2
       ? offerLineHtml(cmp)
       : `<span class="b-sub">${esc(stores)} · ${esc(d.itemOnly.replace("{p}", won(b.productPrice)))} · ${esc(ship)}</span>`;
@@ -171,20 +178,20 @@ function beautyRowHtml(item, rank) {
     </button>
     <span class="b-price">${priceSummaryHtml(item)}</span>
     <span class="b-acts">
+      ${saveBtnHtml(item.id, "mini-btn")}
       <button class="mini-btn ${inCmp ? "on" : ""}" type="button" data-cmp="${esc(item.id)}" aria-pressed="${inCmp}" aria-label="${esc(d.cmpBtn)}" title="${esc(d.cmpBtn)}">⚖️</button>
       <button class="mini-btn" type="button" data-share="${esc(item.id)}" aria-label="${esc(d.share)}" title="${esc(d.share)}">↗</button>
     </span>
   </div></li>`;
 }
 
-// v8: 인기 검색어 칩 — 한국인 사용자가 자기 쓰던 브랜드·제품을 바로 찾게 한다.
-// 값은 데이터(krName·brand)에 실제로 있는 낱말만 쓴다(누르면 결과가 바로 나온다).
-const SEARCH_SUGGESTS = ["마녀공장", "일리윤", "아토베리어", "리들샷", "헤라", "토리든", "조선미녀", "세라마이드", "다이소"];
+// v8: 인기 검색어 칩 — 자기가 쓰던 브랜드·제품을 바로 찾게 한다. 목록은 05-pure.js의 SEARCH_SUGGESTS
+// (v12: 외국어 화면은 영어 표기로 보여 준다).
 function renderSearchSuggests() {
   const el = document.getElementById("search-suggests");
   if (!el) return;
   const cur = state.query.trim();
-  el.innerHTML = SEARCH_SUGGESTS.map(k =>
+  el.innerHTML = suggestTerms(state.lang || "en").map(k =>
     `<button class="chip sugg ${cur === k ? "active" : ""}" type="button" data-sugg="${esc(k)}" aria-pressed="${cur === k}">${esc(k)}</button>`).join("");
   el.querySelectorAll("[data-sugg]").forEach(b => b.onclick = () => {
     state.query = state.query.trim() === b.dataset.sugg ? "" : b.dataset.sugg;
@@ -320,6 +327,7 @@ function renderBeauty() {
   document.querySelectorAll("#guide-beauty [data-bshow]").forEach(b => b.onclick = () => openCardModal(b.dataset.bshow));
   document.querySelectorAll("#guide-beauty [data-share]").forEach(b => b.onclick = () => shareItem(b.dataset.share));
   document.querySelectorAll("#guide-beauty [data-cmp]").forEach(b => b.onclick = () => toggleCompare(b.dataset.cmp));
+  document.querySelectorAll("#guide-beauty [data-save]").forEach(b => b.onclick = () => toggleSave(b.dataset.save));
   document.querySelectorAll("#guide-beauty [data-bcmp]").forEach(b => b.onclick = (e) => { e.stopPropagation(); openCardModal(b.dataset.bcmp, { compare: true }); });
   renderCompareBar();
   renderPicks();

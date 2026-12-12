@@ -176,7 +176,8 @@ function filterBeauty(list, { cat = "all", band = "all", q = "", lang = "en", sk
     return rows.slice().sort((a, b) => ratingScore(b) - ratingScore(a) || reviewCount(b) - reviewCount(a));
   }
   if (sort === "price") {
-    const p = x => { const v = priceOf(x); return v === null ? Infinity : v; };
+    // v12: 외국어 화면은 카드에 매장가를 크게 보여 주므로 정렬도 그 값으로(없으면 최저 총액)
+    const p = x => { const v = (!isKo(lang) && storePriceOf(x)) || priceOf(x); return v === null ? Infinity : v; };
     return rows.slice().sort((a, b) => p(a) - p(b));
   }
   return rows; // popular = 배열 순서(노출 순위)
@@ -464,3 +465,29 @@ function sanitizePicks(raw) {
   if (!men.length && !gifts.length) return null;
   return { updatedAt: typeof raw.updatedAt === "string" ? raw.updatedAt : "", men, gifts };
 }
+
+// ---- v12: 관광객 편의 (찜·매장가·인기 검색어) — test/ui-v12.test.js ----
+/** 매장에서 내는 값: 올리브영 판매가(배송비 없음). 올리브영 판매처가 없으면 null */
+function storePriceOf(item) {
+  const offers = item && Array.isArray(item.offers) ? item.offers : [];
+  const o = offers.find(x => x && x.store === "oliveyoung" && Number.isInteger(x.productPrice) && x.productPrice > 0);
+  return o ? o.productPrice : null;
+}
+/** 외국어 화면에서는 매장가를 크게 보여 준다(관광객은 매장에서 산다). 한국어는 배송비 포함 최저가 그대로 */
+function showsStorePrice(lang, item) { return !isKo(lang) && storePriceOf(item) !== null; }
+/** 찜 목록: 저장된 id를 약국 품목(items)과 화장품(beauty)에서 찾아 저장한 순서대로. 못 찾는 id는 건너뛴다 */
+function savedEntries(ids, items, beauty) {
+  const out = [];
+  for (const id of Array.isArray(ids) ? ids : []) {
+    const hit = (items || []).find(x => x.id === id) || (beauty || []).find(x => x.id === id);
+    if (hit) out.push(hit);
+  }
+  return out;
+}
+// 인기 검색어: 한국어는 한글, 다른 언어는 영어 표기(제목·브랜드에 실제로 있는 낱말이라 누르면 결과가 나온다)
+const SEARCH_SUGGESTS = [
+  { ko: "마녀공장", en: "ma:nyo" }, { ko: "일리윤", en: "Illiyoon" }, { ko: "아토베리어", en: "Atobarrier" },
+  { ko: "리들샷", en: "Reedle Shot" }, { ko: "헤라", en: "HERA" }, { ko: "토리든", en: "Torriden" },
+  { ko: "조선미녀", en: "Beauty of Joseon" }, { ko: "세라마이드", en: "Ceramide" }, { ko: "다이소", en: "Daiso" }
+];
+function suggestTerms(lang) { return SEARCH_SUGGESTS.map(s => isKo(lang) ? s.ko : s.en); }

@@ -4,7 +4,7 @@
 function renderModalActions(item) {
   const d = t();
   const box = document.getElementById("modal-actions");
-  const parts = [`<button class="btn btn-ghost" type="button" data-find-pharm="1">${esc(d.locate)}</button>`];
+  const parts = [saveBtnHtml(item.id, "btn btn-ghost save-wide"), `<button class="btn btn-ghost" type="button" data-find-pharm="1">${esc(d.locate)}</button>`];
   const aff = affiliateOf(item);
   if (item.legalType === "drug") {
     parts.push(`<div class="drug-note">💊 ${esc(d.drugOnly)}</div>`);
@@ -22,6 +22,7 @@ function renderModalActions(item) {
   };
   const a = box.querySelector("[data-aff]");
   if (a) a.onclick = () => track("aff", a.dataset.aff);
+  box.querySelectorAll("[data-save]").forEach(b => b.onclick = () => toggleSave(b.dataset.save));
 }
 
 // ---- 화장품 카드: 가격 비교표 → 제휴 표기 → 오프라인 참고가/정가 → 매장 팁 → 공유 ----
@@ -193,6 +194,14 @@ function renderBeautyActions(item) {
           <span class="ph-sub">${esc(d.itemOnly.replace("{p}", won(best.productPrice)))} + ${esc(shipTextOf(d, best))}</span>
         </div>`
       : `<div class="price-box"><span class="b-total pending">${esc(d.offerChecking)}</span></div>`;
+    // v12: 외국어 화면은 매장에서 내는 올리브영 판매가를 먼저(관광객은 매장에서 산다)
+    if (!ko && storePriceOf(item) !== null) {
+      price.push(`<div class="price-hero store">
+          <span class="ph-label">${esc(d.storePriceLabel)}</span>
+          <span class="ph-total">${esc(won(storePriceOf(item)))}</span>
+          <span class="ph-sub">${esc(d.storePriceNote)}</span>
+        </div>`);
+    }
     price.push(head);
     // 접혀 있어도 판매처별 총액은 한 줄로 보여 준다(한눈에 비교)
     const offerLine = offerLineHtml(cmp);
@@ -228,6 +237,7 @@ function renderBeautyActions(item) {
   parts.push(reviewSectionHtml(item));
   parts.push(`<button class="btn btn-ghost" type="button" data-ing-detail="${esc(item.id)}">🧪 ${esc(d.ingDetail)}</button>`);
   parts.push(`<button class="btn btn-ghost" type="button" data-share="${esc(item.id)}">↗ ${esc(d.share)}</button>`);
+  parts.unshift(saveBtnHtml(item.id, "btn btn-ghost save-wide"));   // v12: 화장품도 모달에서 바로 찜
   box.innerHTML = parts.join("");
   const cb = box.querySelector("#btn-compare");
   if (cb) cb.onclick = () => {
@@ -237,6 +247,7 @@ function renderBeautyActions(item) {
   };
   box.querySelectorAll("[data-aff]").forEach(a => a.onclick = () => track("aff", a.dataset.aff));
   box.querySelectorAll("[data-dupe]").forEach(b => b.onclick = () => openCardModal(b.dataset.dupe));
+  box.querySelectorAll("[data-save]").forEach(b => b.onclick = () => toggleSave(b.dataset.save));
   box.querySelector("[data-share]").onclick = () => shareItem(item.id);
   bindReviewBox(item);
   const idb = box.querySelector("[data-ing-detail]");
