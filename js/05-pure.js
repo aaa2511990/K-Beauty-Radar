@@ -162,6 +162,44 @@ function compareOffers(offers) {
   return { rows: known.concat(unknown), min, tie: known.filter(r => r.best).length > 1 };
 }
 
+// ---- v17: 모달 '판매처 구매' 버튼 — '가격 비교 보기'를 펼치지 않아도 최저가 판매처로 바로 간다 ----
+/**
+ * 구매 버튼이 갈 판매처: url이 https인 판매처 중 배송비 포함 최저 총액(같은 총액이면 데이터 순서).
+ * 확인된 총액이 하나도 없으면 첫 번째 유효 판매처.
+ * skipStores에 든 판매처는 뺀다 — 모달에 이미 그 판매처 버튼(쿠팡 파트너스)이 있을 때 같은 링크를 두 번 두지 않으려고.
+ */
+function buyOfferOf(item, skipStores) {
+  const skip = Array.isArray(skipStores) ? skipStores : [];
+  const offers = (item && Array.isArray(item.offers) ? item.offers : [])
+    .filter(o => o && typeof o.url === "string" && /^https:\/\//.test(o.url) && !skip.includes(o.store));
+  if (!offers.length) return null;
+  let best = null, bestTotal = null;
+  for (const o of offers) {
+    if (!isInt(o.productPrice, 1)) continue;
+    if (!isInt(o.shipping, 0)) continue;          // 배송비 확인 중(null)인 곳은 최저가 계산에서 뺀다
+    const total = o.productPrice + o.shipping;
+    if (bestTotal === null || total < bestTotal) { best = o; bestTotal = total; }
+  }
+  return best || offers[0];
+}
+
+/**
+ * 구매 버튼 HTML(순수 문자열). labels는 t() 사전의 일부({ buyAt, store, channel }).
+ * opts.ghost = 보조 버튼(btn-ghost) · opts.skipStores = 구매 대상에서 뺄 판매처
+ * 판매처 이름: store → channel(다이소·백화점 등) → 키 그대로.
+ */
+function buyButtonHtml(item, labels, opts) {
+  const o = buyOfferOf(item, opts && opts.skipStores);
+  if (!o) return "";
+  const d = labels || {};
+  const name = (d.store && d.store[o.store]) || (d.channel && d.channel[o.store]) || o.store;
+  const text = String(d.buyAt || "🛒 Buy at {store} ↗").replace("{store}", name);
+  const href = affiliateOf(item, o) || o.url;
+  const rel = affiliateOf(item, o) ? "sponsored noopener noreferrer" : "noopener noreferrer";
+  const cls = opts && opts.ghost ? "btn btn-ghost" : "btn btn-primary";
+  return `<a class="${cls}" href="${esc(href)}" target="_blank" rel="${rel}" data-buy="${esc(String((item && item.id) || ""))}" data-store="${esc(o.store)}">${esc(text)}</a>`;
+}
+
 /** 가격 필터·공유에 쓰는 대표 가격: 확인된 최저 총액 → 없으면 다이소 등 정가 → 없으면 null */
 function priceOf(item) {
   const { min } = compareOffers(item.offers);

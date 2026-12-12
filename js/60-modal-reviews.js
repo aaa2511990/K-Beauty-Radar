@@ -177,12 +177,14 @@ function renderBeautyActions(item) {
   const ko = isKo(lang);
   const box = document.getElementById("modal-actions");
   const cmp = compareOffers(item.offers);
+  const aff = affiliateOf(item);
   const parts = [];
   const info = beautyInfoHtml(item);
   const rating = item.rating ? ratingLineHtml(item) : "";
   const price = [];
   if (!item.offers.length) {
     if (!item.fixedPrice) price.push(`<div class="price-box"><span class="b-total pending">${esc(OWN_TAB_CHANNELS.includes(item.channel) ? d.offerChecking : d.offerNone)}</span></div>`);
+    if (aff) price.push(affBoxHtml(item, aff, d));   // 판매처 가격이 아직 없어도 쿠팡 제휴 버튼은 그대로
   } else {
     const open = state.compareOpen === null ? false : state.compareOpen; // 기본은 접힘 — 바로 아래에 한 줄 비교가 보인다
     const dates = [...new Set(cmp.rows.map(r => r.checkedAt))].sort();
@@ -206,6 +208,12 @@ function renderBeautyActions(item) {
     // 접혀 있어도 판매처별 총액은 한 줄로 보여 준다(한눈에 비교)
     const offerLine = offerLineHtml(cmp);
     if (offerLine) price.push(`<div class="price-line">${offerLine}</div>`);
+    // v17: '가격 비교 보기'를 펼쳤는지와 상관없이 최저가 판매처로 바로 가는 구매 버튼을 먼저 보여 준다
+    if (aff) price.push(affBoxHtml(item, aff, d));
+    else {
+      const buy = buyButtonHtml(item, { buyAt: d.buyAt, store: d.store, channel: d.channel });
+      if (buy) price.push(buy);
+    }
     price.push(`<button class="btn btn-ghost" type="button" id="btn-compare" aria-expanded="${open}">${esc(open ? d.compareClose : d.compareOpen)}</button>`);
     if (open) {
       price.push(`<ol class="offers">${cmp.rows.map(r => offerRowHtml(item, r)).join("")}</ol>`);
@@ -226,12 +234,6 @@ function renderBeautyActions(item) {
     if (rating) parts.push(rating);
     price.forEach(x => parts.push(x));
   }
-  // v16: 확인된 쿠팡 파트너스 링크 — 버튼만 노출하고(가격 미확인 상품은 추정가 없음) 공정위 필수 문구를 함께 둔다.
-  const aff = affiliateOf(item);
-  if (aff) parts.push(`<div class="aff-box">
-    <a class="btn btn-primary" href="${esc(aff)}" target="_blank" rel="sponsored noopener noreferrer" data-aff="${esc(item.id)}">${esc(d.coupangBtn)}</a>
-    <div class="aff-label">ⓘ ${esc(d.coupangDisc)}</div>
-  </div>`);
   if (item.tip) parts.push(`<div class="tip-box"><strong>💡 ${esc(d.tipLabel)}</strong><div>${esc(item.tip[lang] || item.tip.en)}</div></div>`);
   // v7: 품절 대체템 + 택스프리 안내(외국인 언어 · 올리브영 상품)
   const dupe = WEEKLY.data ? dupeOf(item, WEEKLY.data.beauty) : null;
@@ -253,6 +255,8 @@ function renderBeautyActions(item) {
     renderBeautyActions(item);
   };
   box.querySelectorAll("[data-aff]").forEach(a => a.onclick = () => track("aff", a.dataset.aff));
+  // v17: 구매 버튼 클릭도 기기 로컬에만 센다(판매처별) — 접힌 상태에서도 눌린다
+  box.querySelectorAll("[data-buy]").forEach(a => a.onclick = () => track("buy", a.dataset.store));
   box.querySelectorAll("[data-dupe]").forEach(b => b.onclick = () => openCardModal(b.dataset.dupe));
   box.querySelectorAll("[data-save]").forEach(b => b.onclick = () => toggleSave(b.dataset.save));
   box.querySelector("[data-share]").onclick = () => shareItem(item.id);
@@ -261,8 +265,19 @@ function renderBeautyActions(item) {
   if (idb) idb.onclick = () => openIngredientDetail(item);
 }
 
+// v17: 쿠팡 파트너스 상품 — 녹색 '쿠팡에서 보기' 버튼과 공정위 문구는 그대로 두고,
+//      최저가 판매처(네이버·올영 등) 구매 버튼을 보조 버튼으로 함께 둔다. 같은 링크를 두 번 두지 않는다.
+function affBoxHtml(item, aff, d) {
+  const ghost = buyButtonHtml(item, { buyAt: d.buyAt, store: d.store, channel: d.channel }, { ghost: true, skipStores: ["coupang"] });
+  return `<div class="aff-box">
+    <a class="btn btn-primary" href="${esc(aff)}" target="_blank" rel="sponsored noopener noreferrer" data-aff="${esc(item.id)}">${esc(d.coupangBtn)}</a>
+    ${ghost}
+    <div class="aff-label">ⓘ ${esc(d.coupangDisc)}</div>
+  </div>`;
+}
+
 // ---- 최소 지표: 개인정보 없이 기기 로컬 집계만 (외부 전송 없음) ----
-// 이벤트: lang(언어 선택), card(카드 열람), scan(ok/fail), aff(제휴 링크 클릭)
+// 이벤트: lang(언어 선택), card(카드 열람), scan(ok/fail), aff(제휴 링크 클릭), buy(판매처 구매 버튼 클릭)
 function track(ev, key) {
   try {
     const m = JSON.parse(localStorage.getItem("kbr_metrics") || "{}");

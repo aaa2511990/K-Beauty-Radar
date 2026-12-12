@@ -685,3 +685,15 @@ const UI_V14 = {
 for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V14[code] || UI_V14.en);
 // 직원에게 보여주는 문장은 항상 한국어(언어와 상관없이 같은 문장)
 const STAFF_PHRASES_KO = { "tester": "테스터 있어요?", "taxfree": "즉시 택스리펀 되나요? 여권 있어요.", "shade": "이거 다른 색(호수)도 있어요?", "card": "카드 결제 돼요?", "bag": "봉투 하나 주세요.", "receipt": "영수증 주세요." };
+
+// v17: 모달 구매 버튼 — '가격 비교 보기'를 펼치지 않아도 최저가(또는 첫 유효) 판매처로 바로 이동 (7개 국어)
+const UI_V17 = {
+  "en": { "buyAt": "🛒 Buy at {store} ↗" },
+  "ja": { "buyAt": "🛒 {store}で買う ↗" },
+  "zh-CN": { "buyAt": "🛒 在{store}购买 ↗" },
+  "zh-TW": { "buyAt": "🛒 在{store}購買 ↗" },
+  "vi": { "buyAt": "🛒 Mua tại {store} ↗" },
+  "th": { "buyAt": "🛒 ซื้อที่ {store} ↗" },
+  "ko": { "buyAt": "🛒 {store}에서 구매하기 ↗" }
+};
+for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V17[code] || UI_V17.en);
