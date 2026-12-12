@@ -48,6 +48,17 @@ function affiliateOf(item, offer) {
   return typeof url === "string" && /^https:\/\//.test(url) ? url : null;
 }
 
+// v16: 상품 단위 제휴 링크(쿠팡 파트너스 등) 값 검증 — https 문자열 하나 또는 국가별 객체만 통과
+function sanitizeAffiliate(a) {
+  if (typeof a === "string") return /^https:\/\//.test(a) ? a : null;
+  if (a && typeof a === "object" && !Array.isArray(a)) {
+    const out = {};
+    for (const k of Object.keys(a)) if (typeof a[k] === "string" && /^https:\/\//.test(a[k])) out[k] = a[k];
+    return Object.keys(out).length ? out : null;
+  }
+  return null;
+}
+
 // ---- 주간 핫템 데이터 (data/weekly-hot.json) 검증·가격 계산: 순수 함수 (test/weekly-hot.test.js에서 그대로 실행) ----
 const BEAUTY_LEGAL = ["cosmetic", "quasi-drug"];               // 화장품 탭에 drug 금지
 const BEAUTY_CHANNELS = ["pharmacy", "oliveyoung", "daiso", "department"];
@@ -119,6 +130,8 @@ function sanitizeBeauty(b, tagDict) {
     ing: b.ing.filter(x => typeof x === "string").slice(0, 3),
     tags: (Array.isArray(b.tags) ? b.tags : []).filter(k => tagDict && isLangMap(tagDict[k])).slice(0, 3),
     offers: (Array.isArray(b.offers) ? b.offers : []).map(sanitizeOffer).filter(Boolean),
+    // v16: 쿠팡 파트너스 등 상품 단위 제휴 링크. 실제 판매가를 확인하지 못한 상품은 링크만 두고 가격은 넣지 않는다.
+    affiliateUrl: sanitizeAffiliate(b.affiliateUrl),
     title: b.title, desc: b.desc, note: b.note,
     tip: isLangMap(b.tip) ? b.tip : null,
     // v13: 상자 바코드(EAN-13/8, UPC). 체크숫자가 맞는 것만, 최대 5개. 없으면 [] → 스캔해도 ‘아직 연결 안 됨’

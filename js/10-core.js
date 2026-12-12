@@ -125,6 +125,8 @@ function applyTranslations() {
   document.getElementById("ui-top10-sub").textContent = d.top10Sub;
   document.getElementById("btn-type-ing").textContent = d.typeBtn;
   document.querySelectorAll("[data-disclaimer] .dtext").forEach(el => { el.textContent = d.disclaimerFixed; });
+  const affNote = document.getElementById("aff-disclosure");
+  if (affNote) affNote.textContent = "ⓘ " + d.coupangDisc;
   document.documentElement.lang = state.lang || "en";
   // 한국어는 큰 배너 대신 1줄 안내(.hero.slim), 기본 탭도 한국인 기준으로(올영)
   const heroEl = document.getElementById("hero");

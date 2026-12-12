@@ -226,6 +226,12 @@ function renderBeautyActions(item) {
     if (rating) parts.push(rating);
     price.forEach(x => parts.push(x));
   }
+  // v16: 확인된 쿠팡 파트너스 링크 — 버튼만 노출하고(가격 미확인 상품은 추정가 없음) 공정위 필수 문구를 함께 둔다.
+  const aff = affiliateOf(item);
+  if (aff) parts.push(`<div class="aff-box">
+    <a class="btn btn-primary" href="${esc(aff)}" target="_blank" rel="sponsored noopener noreferrer" data-aff="${esc(item.id)}">${esc(d.coupangBtn)}</a>
+    <div class="aff-label">ⓘ ${esc(d.coupangDisc)}</div>
+  </div>`);
   if (item.tip) parts.push(`<div class="tip-box"><strong>💡 ${esc(d.tipLabel)}</strong><div>${esc(item.tip[lang] || item.tip.en)}</div></div>`);
   // v7: 품절 대체템 + 택스프리 안내(외국인 언어 · 올리브영 상품)
   const dupe = WEEKLY.data ? dupeOf(item, WEEKLY.data.beauty) : null;
