@@ -43,13 +43,13 @@
   "tagDict": { "hydrating": { "en": "…", "ja": "…", "zh-CN": "…", "zh-TW": "…", "vi": "…", "th": "…", "ko": "…" } },
   "beauty": [{
     "id": "cos_<slug>",                    // 소문자·숫자·하이픈. ITEMS id와 겹치면 안 됨
-    "channel": "oliveyoung" | "pharmacy" | "daiso",
-    "category": "skincare" | "suncare" | "cushion" | "powder" | "lip" | "cleansing" | "mask",
+    "channel": "oliveyoung" | "pharmacy" | "daiso" | "department", // v14: department = ✨ 백화점 탭
+    "category": "skincare" | "suncare" | "cushion" | "powder" | "lip" | "cleansing" | "mask" | "eye" | "haircare",
     "brand": "…",
     "legalType": "cosmetic" | "quasi-drug",// drug 금지(약사법). 앱도 drug 항목은 버린다
     "krName": "…", "krSpeech": "…있나요?",// 매장 직원에게 보여줄 자연스러운 존댓말
     "price": null,                         // 오프라인 참고가(문자열). 확인 안 됐으면 null
-    "fixedPrice": null,                    // 다이소 정가(정수, 예 3000·5000). 확인 안 됐으면 null
+    "fixedPrice": null,                    // 다이소 정가(정수, 예 3000·5000) · 백화점 브랜드 정가(v14). 확인 안 됐으면 null
     "ing": ["…"],                          // 대표 성분 1–3개(영문)
     "keyIngredients": ["히알루론산"],         // 핵심 성분 1–3개(한국어). 성분 상세 보기 prefill에 쓰인다
     "skinTypes": ["dry", "sensitive"],      // dry|oily|sensitive|trouble 1–3개. 피부타입 필터 칩
@@ -98,6 +98,18 @@
   달바·마데카21·헤라·에스트라 = 30대, 아이오페·바이오더마·라로슈포제·세타필 = 40대+)이다. 추정을 넓게 붙이지 말고 1–2개로 좁게 적는다.
 - 앱은 `10s`~`40s` 밖의 값과 3개를 넘는 값(앞 3개만)을 버린다. 키가 없으면 그 품목은 `전체`에서만 보인다.
 
+### 백화점 채널 (v14, 2026-12-12)
+
+- `channel: "department"` 20종은 **✨ 백화점 탭에만** 나온다(올영 탭에 섞이지 않음, 검색하면 채널을 넘어 찾음). 배열 맨 끝에 있고, 그 안의 순서가 백화점 탭 순위다.
+- **가격은 아직 비어 있다**(`offers: []`, `fixedPrice: null`, `price: null`). 작업 환경에서 쇼핑몰 접속이 막혀 직접 확인할 수 없어 추정값을 넣지 않았다. 화면에는 "가격 확인 중"으로 나온다.
+- 채우는 방법(머지 전 수동 확인):
+  - **백화점 정가** → `fixedPrice`(정수, 원). 브랜드 공식몰·백화점 온라인몰에서 본 정가. 용량이 여러 개면 어느 용량 기준인지 `note`에 함께 적는다
+  - **네이버 최저가** → `offers`에 `{ "store": "naver", "productPrice", "shipping", "freeOver": null, "url", "affiliateUrl": null, "checkedAt": updatedAt }`. 배송비를 못 봤으면 `shipping: null`
+  - `offers`가 있으면 카드는 배송비 포함 최저 총액, 없고 `fixedPrice`만 있으면 "정가 ₩X"를 크게 보여 준다
+- 평점(`rating`)은 넣지 않았다(확인한 공개값이 없음). `keyIngredients`·`ing`는 브랜드가 널리 알린 대표 성분을 적었고, 확신이 없는 제품(헤라·더후·오휘 등)은 "한방 발효 성분"처럼 일반적으로 적었다 — **전성분표로 한 번 더 확인할 것**
+- HERA 블랙 쿠션은 올리브영 품목(`cos_hera-black-cushion`)이 이미 있어 백화점 쪽은 `cos_hera-black-cushion-dept`로 따로 둔다.
+- 화장품 탭이 따로 있는 채널은 `OWN_TAB_CHANNELS`(05-pure.js)에 있다. 새 채널을 추가하면 여기와 `GUIDE_TABS`·`guideTabOrder`·`UI_BEAUTY.channel`·탭 문구(`UI_V14` 등)를 함께 고친다.
+
 ### 제휴 링크
 
 - `affiliateUrl`은 **제휴 프로그램이 확정된 판매처만** 채운다. 그 전에는 `null` → 일반 "가격 확인 페이지" 링크로만 보인다.
@@ -144,6 +156,7 @@
 | 선크림(조선미녀·라운드랩) | `cosmetic` | 자외선 차단 제품은 화장품법상 **기능성화장품**(제2조 제2호, 식약처 심사·보고)이며 의약외품이 아님. 이슈 표의 `quasi-drug` 대신 `cosmetic`으로 둠 — 이슈 #2 코멘트로 확인 요청 |
 | 에스트라 아토베리어365·피지오겔 DMT | `cosmetic` | 약국 유통이지만 품목은 화장품(보습 크림) |
 | 다이소 VT 리들샷·손앤박 컬러밤·마데카21 | `cosmetic` | 다이소 전용 화장품 라인 |
+| 백화점 20종(설화수·헤라·더후·숨37·오휘·프리메라·디올·입생로랑·에스티 로더·랑콤·맥·샤넬·겔랑·바비 브라운·키엘) | `cosmetic` | 스킨케어·베이스·립·헤어 미스트 모두 일반/기능성 화장품. 의약품·의약외품 없음 |
 
 의약외품(`quasi-drug`)이 확실한 제품(예: 식약처 의약외품 허가 품목)을 넣을 때는 품목허가 번호나 의약품안전나라 조회 결과를 PR 본문에 적는다.
 애매하면 넣지 말고 이슈 코멘트로 먼저 묻는다.
