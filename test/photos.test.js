@@ -41,7 +41,7 @@ test("data: image is optional; when present it is an allowed Olive Young URL on 
 });
 
 test("screen: thumbnail in list rows and modal, broken photos fall back to the icon", () => {
-  assert.match(script, /\$\{productThumbHtml\(item, 56\)\}/);
+  assert.match(script, /\$\{productThumbHtml\(item, 72\)\}/, "v20: 목록 카드 정사각 썸네일 72px");
   assert.match(script, /referrerpolicy="no-referrer"/);
   assert.match(script, /document\.addEventListener\("error", e => \{/);
   assert.match(script, /box\.textContent = box\.dataset\.icon/);

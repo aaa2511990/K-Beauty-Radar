@@ -170,15 +170,19 @@ function renderPicks() {
   const d = t();
   const lang = state.lang || "en";
   const chips = document.getElementById("beauty-picks");
-  // 다이소 탭은 올리브영 선물/남자 픽을 섞지 않는다(채널이 다름)
-  // 백화점 탭도 마찬가지(v14)
-  document.getElementById("fdrop-pick").classList.toggle("hidden", OWN_TAB_CHANNELS.includes(state.guideTab));
+  // v20: 픽은 필터가 아니라 채널 탭(🎁 남자·선물). 시트 안 예전 픽 드롭다운은 늘 숨긴다(컨테이너는 호환용으로 유지)
+  document.getElementById("fdrop-pick").classList.add("hidden");
   const defs = [["all", d.pickAll], ["men", d.pickMen], ["g20", d.pickGift20], ["g30", d.pickGift30]];
   chips.innerHTML = defs.map(([k, label]) => `<button class="chip ${state.pick === k ? "active" : ""}" type="button" data-pick="${k}" aria-pressed="${state.pick === k}">${esc(label)}</button>`).join("");
   chips.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => setPick(b.dataset.pick));
-  const active = state.pick !== "all" && !OWN_TAB_CHANNELS.includes(state.guideTab);
-  // 픽을 고르면 일반 필터는 숨긴다(드롭다운 껍데기도 함께 숨겨 빈 버튼이 남지 않게)
-  ["fdrop-skin", "fdrop-effect", "fdrop-price", "beauty-cats", "beauty-ages"].forEach(id => {
+  const active = state.guideTab === "picks";
+  // 픽 탭 안의 1줄 칩: 남자 | 선물 ₩1~3만 | 선물 ₩3만+
+  const tabs = document.getElementById("pick-tabs");
+  tabs.classList.toggle("hidden", !active);
+  tabs.innerHTML = active ? defs.slice(1).map(([k, label]) => `<button class="chip ${state.pick === k ? "active" : ""}" type="button" role="tab" data-pick="${k}" aria-selected="${state.pick === k}">${esc(label)}</button>`).join("") : "";
+  tabs.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => setPick(b.dataset.pick));
+  // 픽 탭에서는 일반 목록·내 피부 타입 질문을 숨긴다
+  ["myskin-box", "beauty-status"].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.toggle("hidden", active);
   });
@@ -193,6 +197,7 @@ function renderPicks() {
   if (!active) { view.innerHTML = ""; return; }
   if (PICKS.status === "loading") { view.innerHTML = `<div class="status-box">${esc(d.weeklyLoading)}</div>`; return; }
   if (PICKS.status !== "ok") { view.innerHTML = `<div class="status-box">${esc(d.pickEmpty)}</div>`; return; }
+  if (state.pick === "all") state.pick = "men";
   const isMen = state.pick === "men";
   const list = isMen ? PICKS.data.men : PICKS.data.gifts.filter(g => g.band === state.pick);
   const rows = list.map(p => {

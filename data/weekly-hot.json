@@ -201,12 +201,13 @@
     },
     {
      "store": "naver",
-     "productPrice": 10700,
-     "shipping": 3000,
+     "productPrice": 17500,
+     "shipping": 0,
      "freeOver": null,
-     "url": "https://search.shopping.naver.com/search/all?query=%ED%86%A0%EB%A6%AC%EB%93%A0%20%EB%8B%A4%EC%9D%B4%EB%B8%8C%EC%9D%B8%20%EC%A0%80%EB%B6%84%EC%9E%90%20%ED%9E%88%EC%95%8C%EB%A3%A8%EB%A1%A0%EC%82%B0%20%EC%84%B8%EB%9F%BC",
+     "url": "https://brand.naver.com/torriden/products/13498651179",
      "affiliateUrl": null,
-     "checkedAt": "2026-12-12"
+     "checkedAt": "2026-12-12",
+     "seller": "brand"
     },
     {
      "store": "coupang",

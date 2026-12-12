@@ -31,7 +31,8 @@ test("savedEntries: 약국 품목과 화장품을 저장 순서대로 찾고, �
 });
 
 test("화장품 행·모달에 ☆ 버튼이 있고, 찜 목록은 화장품까지 보여 준다", () => {
-  assert.match(fnBody("beautyRowHtml"), /saveBtnHtml\(item\.id, "mini-btn"\)/);
+  // v20: 목록 카드는 핵심 3줄만 — ☆는 카드를 눌러 여는 상세 팝업에 있다
+  assert.doesNotMatch(fnBody("beautyRowHtml"), /saveBtnHtml\(/);
   assert.match(fnBody("renderBeautyActions"), /saveBtnHtml\(item\.id, "btn btn-ghost save-wide"\)/);
   assert.match(fnBody("renderBeautyActions"), /\[data-save\]/);
   assert.match(fnBody("bindRowActions"), /toggleSave\(b\.dataset\.save\)/, "최저가 탭 행도 찜이 된다");
@@ -133,7 +134,7 @@ test("지도 지역 칩을 바꾸면 초록색(active) 표시도 따라 옮긴�
 // ---------- 추가 수정 ----------
 test("태그 줄: 대소문자·공백만 다른 같은 낱말은 한 번만", () => {
   assert.equal(JSON.stringify(ctx.uniqueLabels(["soothing", "Soothing", "진정", "진 정", "", "Matte"])), JSON.stringify(["soothing", "진정", "Matte"]));
-  const row = fnBody("beautyRowHtml");
+  const row = fnBody("beautyTagsHtml");   // v20: 태그 줄은 목록 카드에서 상세 팝업으로 옮겼다
   assert.match(row, /uniqueLabels\(/);
   assert.match(row, /!effKeys\.has\(/, "효과에 이미 있는 낱말은 태그에서 뺀다");
   assert.match(row, /l\.split\(\/\[·・,\\\/&\]\/\)/, "‘수분·보습’ 효과가 있으면 #수분 태그도 뺀다");

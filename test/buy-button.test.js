@@ -93,8 +93,9 @@ test("buyButtonHtml: 최저가 판매처로 새 탭 이동하는 btn-primary 버
   assert.match(html, /target="_blank"/);
   assert.match(html, /rel="noopener noreferrer"/);
   assert.ok(html.includes(`href="${esc(pick.url)}"`), "최저가 판매처 링크가 아니다");
-  assert.match(html, /🛒 네이버에서 구매하기 ↗/);
-  assert.match(html, /data-store="naver"/);
+  // 판매처는 데이터(최저가)에 따라 바뀐다 — 고른 판매처 이름·store가 그대로 들어가는지 본다
+  assert.ok(html.includes(`🛒 ${DICT.ko.store[pick.store]}에서 구매하기 ↗`), html);
+  assert.ok(html.includes(`data-store="${pick.store}"`));
 });
 
 test("buyButtonHtml(ghost): 보조 버튼은 btn-ghost, 판매처 이름이 없으면 채널 이름", () => {

@@ -293,9 +293,9 @@ test("every item carries 1–3 target age bands and an effects array (v9 rule ho
   }
 });
 
-test("guide tab ships five segments [pharm|oliveyoung|daiso|department|shade] and no duplicated Daiso category chip", () => {
-  for (const key of ["pharm", "oliveyoung", "daiso", "department", "shade"]) assert.match(html, new RegExp(`data-gtab="${key}"`));
-  assert.match(script, /const GUIDE_TABS = \["pharm", "oliveyoung", "daiso", "department", "shade"\]/);
+test("guide tab ships six segments [pharm|oliveyoung|daiso|department|shade|picks] and no duplicated Daiso category chip", () => {
+  for (const key of ["pharm", "oliveyoung", "daiso", "department", "shade", "picks"]) assert.match(html, new RegExp(`data-gtab="${key}"`));
+  assert.match(script, /const GUIDE_TABS = \["pharm", "oliveyoung", "daiso", "department", "shade", "picks"\]/);
   assert.match(script, /const cats = \["all", \.\.\.BEAUTY_CATS\];/);
   assert.doesNotMatch(script, /const cats = \["all", \.\.\.BEAUTY_CATS, "daiso"\]/);
   const uiV8 = vm.runInNewContext(script.slice(script.indexOf("const UI_V8 = "), script.indexOf("for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V8")) + ";UI_V8");
