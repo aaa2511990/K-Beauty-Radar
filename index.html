@@ -158,6 +158,94 @@
       font-size: 13.5px;
       color: rgba(255,255,255,0.88);
     }
+    /* 한국어 모드: '약사님께 보여주세요' 큰 배너 대신 1줄 안내만 남긴다 */
+    .hero.slim {
+      background: none;
+      color: var(--ink);
+      box-shadow: none;
+      border-radius: 0;
+      padding: 0 2px;
+      margin: 0 0 10px;
+    }
+    .hero.slim::after { display: none; }
+    .hero.slim .hero-badge, .hero.slim h1 { display: none; }
+    .hero.slim p { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); line-height: 1.45; }
+
+    /* 필터 줄 다이어트: 카테고리·연령대는 1줄 가로 스크롤, 나머지는 컴팩트 드롭다운 바 */
+    .chips.scroll-x { flex-wrap: nowrap; margin-bottom: 8px; padding-bottom: 2px; }
+    .chips.scroll-x .chip { min-height: 34px; padding: 6px 12px; font-size: 12.5px; }
+    .fbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      padding: 0 0 2px;
+      margin: 2px 0 10px;
+      scrollbar-width: none;
+    }
+    .fbar::-webkit-scrollbar { display: none; }
+    .fbar .chips { margin: 0; padding: 0; overflow: visible; flex: 0 0 auto; }
+    .fdrop { position: relative; flex: 0 0 auto; }
+    .fdrop > summary {
+      list-style: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .fdrop > summary::-webkit-details-marker { display: none; }
+    .fdrop > summary::after { content: "▾"; font-size: 10px; opacity: 0.75; }
+    .fdrop[open] > summary { border-color: var(--brand); color: var(--brand-strong); }
+    .fdrop.on > summary { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .fdrop.on > summary::after { color: #fff; }
+    .fdrop[open] > .fchips {
+      position: absolute;
+      z-index: 30;
+      top: calc(100% + 6px);
+      left: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 210px;
+      max-width: min(86vw, 340px);
+      padding: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.16);
+    }
+    .fdrop .fchips .chip { min-height: 32px; padding: 5px 11px; font-size: 12.5px; }
+    /* 카드 안 판매처별 총액 한 줄 (모달 없이 바로 비교) */
+    .b-offers {
+      flex-basis: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 7px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+    .b-offers .bo { white-space: nowrap; }
+    .b-offers .bo.best { color: var(--brand-strong); font-weight: 800; }
+    .b-offers .bo.best b { font-weight: 800; margin-left: 3px; }
+    .b-offers .bo-dot { color: var(--line); }
+    /* 한국어 모달: 소통 카드 대신 바로 읽히는 요약 */
+    .ko-head { display: grid; gap: 8px; margin: 8px 0 4px; }
+    .ko-head .ko-desc { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+    .ko-head .ko-tip { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-muted); background: var(--surface-2); border-radius: 12px; padding: 10px 12px; }
+    .ko-head .ko-price { font-size: 20px; font-weight: 900; letter-spacing: -0.02em; color: var(--ink); }
+    .ko-head .ko-price small { font-size: 11.5px; font-weight: 700; color: var(--ink-muted); margin-right: 6px; }
 
     /* Search & Filter */
     .search-wrap {
@@ -1240,7 +1328,7 @@
 
     <!-- Tab 1: Pharmacy Cards & Popular K-Pharmacy Items -->
     <main id="tab-home">
-      <section class="hero">
+      <section class="hero" id="hero">
         <div class="hero-badge" id="ui-hero-badge">K-PHARMACY MVP</div>
         <h1 id="ui-hero-title">Show this screen to any Korean pharmacist</h1>
         <p id="ui-hero-desc">Tap a trending K-pharmacy item or symptom to open a large Korean communication card.</p>
@@ -1284,14 +1372,23 @@
 
       <!-- 화장품·올영 핫템: 데이터는 전부 data/weekly-hot.json에서 온다 (index.html에 하드코딩 금지) -->
       <div id="guide-beauty" class="hidden">
-        <div class="chips tight" id="beauty-picks" role="group"></div>
+        <!--
+          필터 줄 다이어트(2026-12-12): 예전에는 픽·효과·피부·카테고리·정렬·가격·최저가 6~7줄이
+          첫 화면을 다 먹어 제품이 스크롤 아래로 밀렸다. 이제는
+            ① 연령대 1줄 스크롤  ② 카테고리 1줄 스크롤  ③ 컴팩트 컨트롤 바(드롭다운)
+          세 줄만 두고 바로 제품 목록이 이어진다. 컨테이너 id는 기존 테스트·스크립트와 호환 유지.
+        -->
+        <div class="chips tight scroll-x" id="beauty-ages" role="group" aria-label="age band"></div>
+        <div class="chips tight scroll-x" id="beauty-cats" role="group" aria-label="category"></div>
+        <div class="fbar" id="beauty-filters">
+          <details class="fdrop" id="fdrop-pick"><summary id="fsum-pick"></summary><div class="chips fchips" id="beauty-picks" role="group"></div></details>
+          <details class="fdrop" id="fdrop-sort"><summary id="fsum-sort"></summary><div class="chips fchips" id="beauty-sort" aria-label="sort"></div></details>
+          <details class="fdrop" id="fdrop-skin"><summary id="fsum-skin"></summary><div class="chips fchips" id="beauty-skins" aria-label="skin type"></div></details>
+          <details class="fdrop" id="fdrop-effect"><summary id="fsum-effect"></summary><div class="chips fchips" id="beauty-effects" aria-label="effect"></div></details>
+          <details class="fdrop" id="fdrop-price"><summary id="fsum-price"></summary><div class="chips fchips" id="beauty-prices" aria-label="price"></div></details>
+          <div class="chips tight" id="beauty-compare" aria-label="price comparison"></div>
+        </div>
         <div class="tax-line hidden" id="tax-line"><span class="tax-badge" id="tax-badge"></span><span id="tax-text"></span></div>
-        <div class="chips tight" id="beauty-effects" aria-label="effect"></div>
-        <div class="chips tight" id="beauty-skins" aria-label="skin type"></div>
-        <div class="chips tight" id="beauty-cats" aria-label="category"></div>
-        <div class="chips tight" id="beauty-sort" aria-label="sort"></div>
-        <div class="chips" id="beauty-prices" aria-label="price"></div>
-        <div class="chips" id="beauty-compare" aria-label="price comparison"></div>
         <div id="beauty-status" aria-live="polite"></div>
         <h2 class="b-head" id="beauty-head"></h2>
         <ol class="top10-list" id="beauty-list"></ol>
@@ -1434,7 +1531,9 @@
         <button class="btn btn-ghost" id="btn-close-card" type="button" style="padding:6px 12px;">✕</button>
       </div>
 
-      <div class="kr-card-box">
+      <div class="ko-head hidden" id="modal-ko-head"></div>
+
+      <div class="kr-card-box" id="modal-card-box">
         <div class="kr-card-label" id="modal-kr-label">약사님께 보여주세요 · SHOW TO PHARMACIST</div>
         <p class="kr-card-speech" id="modal-kr-speech"></p>
         <div class="kr-card-product" id="modal-kr-product"></div>
@@ -1634,10 +1733,10 @@
         ]
       },
       ko: {
-        subtitle: "외국인 관광객용 다국어 약국 가이드",
-        heroBadge: "K-PHARMACY MVP",
-        heroTitle: "약사님께 이 화면을 바로 보여주세요",
-        heroDesc: "인기 K-약국템이나 증상을 누르면 큰 한국어 소통 카드가 열립니다.",
+        subtitle: "약국 · 올영 · 다이소 최저가 & 솔직 리뷰",
+        heroBadge: "K-BEAUTY RADAR",
+        heroTitle: "약국·올영·다이소 인기템을 한눈에",
+        heroDesc: "인기 약국템·올영·다이소 제품의 가격과 성분을 한눈에 확인하세요.",
         searchPh: "여드름, 흉터, PDRN, 기미, 감기 검색...",
         navHome: "홈", navScan: "성분", navPrice: "최저가", navNearby: "지도", navSaved: "찜",
         showBtn: "약사에게 보여주기",
@@ -2290,6 +2389,18 @@
     };
     for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V8[code] || UI_V8.en);
 
+    // v9 문자열: 연령대 필터 · 컴팩트 필터 바 · 카드 판매처 한 줄 (7개 국어)
+    const UI_V9 = {
+      "en": { "ageLabel": "Age", "ageAll": "All ages", "ages": {"10s": "Teens", "20s": "20s", "30s": "30s", "40s": "40s+"}, "fPick": "Picks", "fSort": "Sort", "fSkin": "Skin type", "fEffect": "Concern", "fPrice": "Price", "bestShort": "best" },
+      "ja": { "ageLabel": "年代", "ageAll": "すべての年代", "ages": {"10s": "10代", "20s": "20代", "30s": "30代", "40s": "40代+"}, "fPick": "特集", "fSort": "並び替え", "fSkin": "肌質", "fEffect": "悩み", "fPrice": "価格", "bestShort": "最安" },
+      "zh-CN": { "ageLabel": "年龄段", "ageAll": "全部年龄", "ages": {"10s": "10代", "20s": "20代", "30s": "30代", "40s": "40岁以上"}, "fPick": "精选", "fSort": "排序", "fSkin": "肤质", "fEffect": "诉求", "fPrice": "价格", "bestShort": "最低" },
+      "zh-TW": { "ageLabel": "年齡層", "ageAll": "全部年齡", "ages": {"10s": "10代", "20s": "20代", "30s": "30代", "40s": "40歲以上"}, "fPick": "精選", "fSort": "排序", "fSkin": "膚質", "fEffect": "訴求", "fPrice": "價格", "bestShort": "最低" },
+      "vi": { "ageLabel": "Độ tuổi", "ageAll": "Mọi độ tuổi", "ages": {"10s": "10-19", "20s": "20-29", "30s": "30-39", "40s": "40+"}, "fPick": "Chọn lọc", "fSort": "Sắp xếp", "fSkin": "Loại da", "fEffect": "Vấn đề", "fPrice": "Giá", "bestShort": "rẻ nhất" },
+      "th": { "ageLabel": "ช่วงอายุ", "ageAll": "ทุกช่วงอายุ", "ages": {"10s": "10-19", "20s": "20-29", "30s": "30-39", "40s": "40+"}, "fPick": "คัดสรร", "fSort": "เรียง", "fSkin": "สภาพผิว", "fEffect": "ปัญหา", "fPrice": "ราคา", "bestShort": "ถูกสุด" },
+      "ko": { "ageLabel": "연령대", "ageAll": "전체", "ages": {"10s": "10대", "20s": "20대", "30s": "30대", "40s": "40대+"}, "fPick": "추천", "fSort": "정렬", "fSkin": "피부타입", "fEffect": "효과", "fPrice": "가격", "bestShort": "최저" }
+    };
+    for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V9[code] || UI_V9.en);
+
     let state = {
       lang: localStorage.getItem("kbr_lang") || "",
       cat: "all",
@@ -2297,11 +2408,10 @@
       saved: JSON.parse(localStorage.getItem("kbr_saved") || "[]"),
       activeItem: null,
       toggles: new Set(),
-      guideTab: (() => {
-        const v = localStorage.getItem("kbr_guide_tab");
-        if (v === "beauty") return "oliveyoung";           // v8 이전 저장값 호환
-        return ["pharm", "oliveyoung", "daiso", "shade"].includes(v) ? v : "pharm";
-      })(),
+      guideTab: defaultGuideTab(localStorage.getItem("kbr_lang") || "", localStorage.getItem("kbr_guide_tab")),
+      // 사용자가 탭을 직접 고른 적이 있나 — 없으면 언어에 따라 기본 탭을 다시 정한다(한국어=올영)
+      guideTabUser: !!localStorage.getItem("kbr_guide_tab"),
+      age: ["10s", "20s", "30s", "40s"].includes(localStorage.getItem("kbr_age")) ? localStorage.getItem("kbr_age") : "all",
       bcat: "all",
       pband: "all",
       moreOpen: false,
@@ -2414,6 +2524,10 @@
       document.getElementById("btn-type-ing").textContent = d.typeBtn;
       document.querySelectorAll("[data-disclaimer] .dtext").forEach(el => { el.textContent = d.disclaimerFixed; });
       document.documentElement.lang = state.lang || "en";
+      // 한국어는 큰 배너 대신 1줄 안내(.hero.slim), 기본 탭도 한국인 기준으로(올영)
+      const heroEl = document.getElementById("hero");
+      if (heroEl) heroEl.classList.toggle("slim", isKo(state.lang || "en"));
+      if (!state.guideTabUser) state.guideTab = defaultGuideTab(state.lang || "", null);
       renderQuota();
       renderGuideTab();
       renderWeeklyBadge();
@@ -2461,7 +2575,7 @@
       el.querySelectorAll("[data-show]").forEach(b => b.onclick = () => openCardModal(b.dataset.show));
     }
 
-    // ---- 가이드 탭: [약국] / [올영] / [다이소] / [셰이드] ----
+    // ---- 가이드 탭: [약국] / [올영] / [다이소] / [셰이드] (한국어는 올영·다이소가 앞) ----
     const GUIDE_TABS = ["pharm", "oliveyoung", "daiso", "shade"];
     function renderGuideTab() {
       const d = t();
@@ -2469,7 +2583,13 @@
       document.getElementById("gseg-oliveyoung").textContent = d.tabOliveyoung;
       document.getElementById("gseg-daiso").textContent = d.tabDaiso;
       document.getElementById("gseg-shade").textContent = d.tabShade;
-      document.querySelectorAll("#guide-seg .seg-btn").forEach(b => {
+      // 언어에 맞춰 탭 순서를 바꿔 끼운다(한국어: 올영 | 다이소 | 약국 | 셰이드)
+      const seg = document.getElementById("guide-seg");
+      guideTabOrder(state.lang || "en").forEach(tab => {
+        const btn = seg.querySelector(`.seg-btn[data-gtab="${tab}"]`);
+        if (btn) seg.appendChild(btn);
+      });
+      seg.querySelectorAll(".seg-btn").forEach(b => {
         const on = b.dataset.gtab === state.guideTab;
         b.classList.toggle("active", on);
         b.setAttribute("aria-selected", on);
@@ -2481,6 +2601,7 @@
     }
     function setGuideTab(tab) {
       state.guideTab = GUIDE_TABS.includes(tab) ? tab : "pharm";
+      state.guideTabUser = true;   // 직접 고른 탭은 언어를 바꿔도 유지한다
       state.moreOpen = false;
       if (state.guideTab === "daiso" && state.pick !== "all") state.pick = "all";
       try { localStorage.setItem("kbr_guide_tab", state.guideTab); } catch (_) { /* 무시 */ }
@@ -2488,7 +2609,6 @@
       renderBeauty();
       renderTaxLine();
     }
-
     function renderWeeklyBadge() {
       const el = document.getElementById("weekly-badge");
       const ok = WEEKLY.status === "ok";
@@ -2573,8 +2693,13 @@
         const chip = n >= 2
           ? `<button class="b-cmp-hint" type="button" data-bcmp="${esc(item.id)}" aria-label="${esc(d.cmpOnlyHead)}">${esc(chipText)}</button>`
           : "";
-        return `<span class="b-label">${esc(d.inclShip)}</span><span class="b-total">${esc(won(cmp.min))}</span>${chip}` +
-          `<span class="b-sub">${esc(stores)} · ${esc(d.itemOnly.replace("{p}", won(b.productPrice)))} · ${esc(ship)}</span>`;
+        // v9: 2곳 이상이면 모달 없이 카드 안에서 판매처별 총액을 한 줄로 바로 비교한다
+        const offerLine = n >= 2
+          ? `<span class="b-offers">${cmp.rows.map((r, i) =>
+              `${i ? `<span class="bo-dot">·</span>` : ""}<span class="bo ${r.best ? "best" : ""}">${esc(d.store[r.store])} ${esc(r.total === null ? d.shipUnknown : won(r.total))}${r.best ? ` <b>${esc(d.bestShort)}</b>` : ""}</span>`
+            ).join("")}</span>`
+          : `<span class="b-sub">${esc(stores)} · ${esc(d.itemOnly.replace("{p}", won(b.productPrice)))} · ${esc(ship)}</span>`;
+        return `<span class="b-label">${esc(d.inclShip)}</span><span class="b-total">${esc(won(cmp.min))}</span>${chip}${offerLine}`;
       }
       if (item.fixedPrice) {
         return `<span class="b-label fixed">${esc(d.fixedLabel)}</span><span class="b-total">${esc(won(item.fixedPrice))}</span>` +
@@ -2639,8 +2764,22 @@
       });
     }
 
+    /** 열린 필터 드롭다운을 모두 닫는다(값을 고르면 바로 닫히게) */
+    function closeDrops() {
+      document.querySelectorAll(".fdrop[open]").forEach(el => el.removeAttribute("open"));
+    }
+
     function renderBeautyChips() {
       const d = t();
+      // v9: 연령대 칩(전체 | 10대 | 20대 | 30대 | 40대+) — 1줄 가로 스크롤
+      const ageEl = document.getElementById("beauty-ages");
+      ageEl.innerHTML = ageBands().map(k =>
+        `<button class="chip ${state.age === k ? "active" : ""}" data-age="${k}" type="button" aria-pressed="${state.age === k}">${esc(k === "all" ? d.ageAll : (d.ages[k] || k))}</button>`).join("");
+      ageEl.querySelectorAll("[data-age]").forEach(b => b.onclick = () => {
+        state.age = b.dataset.age; state.moreOpen = false;
+        try { localStorage.setItem("kbr_age", state.age); } catch (_) { /* 무시 */ }
+        renderBeauty();
+      });
       const skinEl = document.getElementById("beauty-skins");
       const skins = ["all", ...SKIN_TYPES];
       skinEl.innerHTML = skins.map(k =>
@@ -2678,11 +2817,31 @@
       cEl.innerHTML = `<button class="chip cmp-only ${state.priceOnly ? "active" : ""}" data-cmponly="1" type="button" aria-pressed="${state.priceOnly}">${esc(d.cmpFilter)} (${n})</button>`;
       const cBtn = cEl.querySelector("[data-cmponly]");
       if (cBtn) cBtn.onclick = () => { state.priceOnly = !state.priceOnly; state.moreOpen = false; renderBeauty(); };
+      renderFilterSummaries();
+    }
+
+    // 컴팩트 필터 바 버튼에 지금 고른 값을 바로 보여 준다(열지 않아도 상태를 알게)
+    function renderFilterSummaries() {
+      const d = t();
+      const set = (id, text, on) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = text;
+        if (el.parentElement) el.parentElement.classList.toggle("on", !!on);
+      };
+      const pickText = { all: d.fPick, men: d.pickMen, g20: d.pickGift20, g30: d.pickGift30 }[state.pick] || d.fPick;
+      const sortText = { popular: d.sortPopular, rating: d.sortRating, price: d.sortPrice }[state.sort] || d.sortLabel;
+      set("fsum-pick", pickText, state.pick !== "all");
+      set("fsum-sort", sortText, state.sort !== "popular");
+      set("fsum-skin", state.skin === "all" ? d.fSkin : (d.skin[state.skin] || state.skin), state.skin !== "all");
+      set("fsum-effect", state.effect === "all" ? d.fEffect : "#" + (d.effects[state.effect] || state.effect), state.effect !== "all");
+      set("fsum-price", state.pband === "all" ? d.fPrice : (d.pbands[state.pband] || state.pband), state.pband !== "all");
     }
 
     function renderBeauty() {
       const d = t();
       const lang = state.lang || "en";
+      closeDrops();   // 값을 고르면 열려 있던 필터 드롭다운은 닫는다
       const status = document.getElementById("beauty-status");
       const head = document.getElementById("beauty-head");
       const listEl = document.getElementById("beauty-list");
@@ -2706,12 +2865,13 @@
       const chTab = state.guideTab === "daiso" ? "daiso" : "oliveyoung";
       // 검색어가 있으면 채널을 넘어 찾는다(올영 탭에서 '리들샷'을 쳐도 다이소 템이 나오게)
       const searching = !!state.query.trim();
-      const filtered = filterBeauty(WEEKLY.data.beauty, { cat: state.bcat, band: state.pband, q: state.query, lang, skin: state.skin, priceOnly: state.priceOnly, effect: state.effect, channel: searching ? "all" : chTab, sort: state.sort });
-      const filtering = state.bcat !== "all" || state.pband !== "all" || searching || state.skin !== "all" || state.priceOnly || state.effect !== "all";
+      const filtered = filterBeauty(WEEKLY.data.beauty, { cat: state.bcat, band: state.pband, q: state.query, lang, skin: state.skin, priceOnly: state.priceOnly, effect: state.effect, channel: searching ? "all" : chTab, sort: state.sort, age: state.age });
+      const filtering = state.bcat !== "all" || state.pband !== "all" || searching || state.skin !== "all" || state.priceOnly || state.effect !== "all" || state.age !== "all";
       head.textContent = searching ? d.searchHead.replace("{q}", state.query.trim())
         : !filtering
         ? (chTab === "daiso" ? d.headDaiso : d.headOliveyoung)
         : state.priceOnly && state.bcat === "all" && state.skin === "all" ? d.cmpOnlyHead
+        : state.age !== "all" && state.bcat === "all" && state.skin === "all" && state.effect === "all" ? d.rankTitle.replace("{cat}", d.ages[state.age] || state.age)
         : state.effect !== "all" ? d.rankTitle.replace("{cat}", "#" + (d.effects[state.effect] || state.effect))
         : state.bcat === "all" && state.skin !== "all" ? d.rankTitle.replace("{cat}", d.skin[state.skin] || state.skin)
         : d.rankTitle.replace("{cat}", d.bcats[state.bcat] || state.bcat);
@@ -2901,12 +3061,16 @@
       const lang = state.lang || "en";
       const chips = document.getElementById("beauty-picks");
       // 다이소 탭은 올리브영 선물/남자 픽을 섞지 않는다(채널이 다름)
-      chips.classList.toggle("hidden", state.guideTab === "daiso");
+      document.getElementById("fdrop-pick").classList.toggle("hidden", state.guideTab === "daiso");
       const defs = [["all", d.pickAll], ["men", d.pickMen], ["g20", d.pickGift20], ["g30", d.pickGift30]];
       chips.innerHTML = defs.map(([k, label]) => `<button class="chip ${state.pick === k ? "active" : ""}" type="button" data-pick="${k}" aria-pressed="${state.pick === k}">${esc(label)}</button>`).join("");
       chips.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => setPick(b.dataset.pick));
       const active = state.pick !== "all" && state.guideTab !== "daiso";
-      ["beauty-skins", "beauty-cats", "beauty-prices"].forEach(id => document.getElementById(id).classList.toggle("hidden", active));
+      // 픽을 고르면 일반 필터는 숨긴다(드롭다운 껍데기도 함께 숨겨 빈 버튼이 남지 않게)
+      ["fdrop-skin", "fdrop-effect", "fdrop-price", "beauty-cats", "beauty-ages"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", active);
+      });
       document.getElementById("beauty-head").classList.toggle("hidden", active);
       document.getElementById("beauty-list").classList.toggle("hidden", active);
       if (active) {
@@ -3316,6 +3480,13 @@
         ? "직원분께 보여주세요 · SHOW TO STAFF" : "약사님께 보여주세요 · SHOW TO PHARMACIST";
       document.getElementById("modal-kr-speech").textContent = item.krSpeech;
       document.getElementById("modal-kr-product").textContent = item.price ? `제품명: ${item.krName} (${item.price})` : `제품명: ${item.krName}`;
+      // 한국어는 소통 카드·조건 칩이 필요 없다: 카드 박스와 조건 줄을 숨기고 요약을 맨 위에 새로 그린다
+      const chrome = modalChrome(lang);
+      document.getElementById("modal-card-box").classList.toggle("hidden", !chrome.staffCard);
+      document.getElementById("ui-opt-label").classList.toggle("hidden", !chrome.toggleChips);
+      document.getElementById("modal-toggles").classList.toggle("hidden", !chrome.toggleChips);
+      document.getElementById("modal-usage-note").classList.toggle("hidden", !chrome.usageNote);
+      renderKoHead(item, beauty, chrome.koHead);
       const noteEl = document.getElementById("modal-usage-note");
       if (beauty) {
         noteEl.innerHTML = `<div>${esc(item.desc[lang] || item.desc.en)}</div><div style="margin-top:6px;">💡 ${esc(item.note[lang] || item.note.en)}</div>`;
@@ -3343,6 +3514,33 @@
       }
       return "";
     }
+    // ---- v9: 한국어 모드 · 연령대 필터 (순수 함수: test/ko-mode.test.js가 이 구간을 잘라 실행) ----
+    // 한국어일 때는 소통 카드 없이, 올영 탭을 먼저, 필터는 압축해서 보여 준다.
+    const AGE_BANDS = ["10s", "20s", "30s", "40s"];
+    const GUIDE_TAB_IDS = ["pharm", "oliveyoung", "daiso", "shade"];
+    function isKo(lang) { return lang === "ko"; }
+    /** 소통 카드(직원·약사님께 보여주세요)는 한국어가 아닐 때만 필요하다 */
+    function showsStaffCard(lang) { return !isKo(lang); }
+    /** 모달에서 무엇을 보여 줄지: 소통 카드는 외국어만, 한국어는 요약(koHead)만 */
+    function modalChrome(lang) {
+      const ko = isKo(lang);
+      return { staffCard: !ko, toggleChips: !ko, usageNote: !ko, koHead: ko };
+    }
+    /** 첫 방문 기본 가이드 탭: 저장값이 있으면 그대로, 없으면 한국어=올영 / 그 외=약국 */
+    function defaultGuideTab(lang, saved) {
+      // 주의: state 초기화 중에 호출된다 — 이 함수 안에서는 위쪽 const(AGE_BANDS 등)를 쓰지 않는다(TDZ).
+      const tabs = ["pharm", "oliveyoung", "daiso", "shade"];
+      const v = saved === "beauty" ? "oliveyoung" : saved;   // v8 이전 저장값 호환
+      if (tabs.indexOf(v) >= 0) return v;
+      return lang === "ko" ? "oliveyoung" : "pharm";
+    }
+    /** 탭 노출 순서: 한국어는 가장 많이 쓰는 올영·다이소를 앞으로 */
+    function guideTabOrder(lang) {
+      return isKo(lang) ? ["oliveyoung", "daiso", "pharm", "shade"] : GUIDE_TAB_IDS.slice();
+    }
+    /** 연령대 칩(전체 + 4구간) — 데이터에 ages가 없으면 전체에만 나온다 */
+    function ageBands() { return ["all"].concat(AGE_BANDS); }
+
     // offer를 넘기면 판매처별 제휴 링크(offers[].affiliateUrl)를 같은 규칙으로 처리한다(이슈 #2 §4-2).
     function affiliateOf(item, offer) {
       if (!item || item.legalType === "drug" || !item.legalType) return null;
@@ -3411,6 +3609,8 @@
           : null,
         effects: (Array.isArray(b.effects) ? b.effects : []).filter(k => EFFECTS.includes(k)).slice(0, 3),
         skinTypes: (Array.isArray(b.skinTypes) ? b.skinTypes : []).filter(k => SKIN_TYPES.includes(k)).slice(0, 3),
+        // v9: 타깃 연령대(1~3개). 없으면 빈 배열 → 연령대 필터에서 빠진다.
+        ages: (Array.isArray(b.ages) ? b.ages : []).filter(k => AGE_BANDS.includes(k)).slice(0, 3),
         keyIngredients: (Array.isArray(b.keyIngredients) ? b.keyIngredients : []).filter(x => typeof x === "string" && x.trim()).slice(0, 3),
         pros: isLangMap(b.pros) ? b.pros : null,
         cons: isLangMap(b.cons) ? b.cons : null,
@@ -3458,14 +3658,15 @@
       return p !== null && !!r && p >= r[0] && p <= r[1];
     }
 
-    /** 카테고리 · 채널 · 가격대 · 검색어 · 피부타입 · 효과 · 최저가 비교로 거르고, 고른 정렬을 적용한다. */
-    function filterBeauty(list, { cat = "all", band = "all", q = "", lang = "en", skin = "all", priceOnly = false, effect = "all", channel = "all", sort = "popular" } = {}) {
+    /** 카테고리 · 채널 · 가격대 · 검색어 · 피부타입 · 효과 · 연령대 · 최저가 비교로 거르고, 고른 정렬을 적용한다. */
+    function filterBeauty(list, { cat = "all", band = "all", q = "", lang = "en", skin = "all", priceOnly = false, effect = "all", channel = "all", sort = "popular", age = "all" } = {}) {
       const query = q.trim().toLowerCase();
       const rows = list.filter(b => {
         if (channel === "daiso" && b.channel !== "daiso") return false;
         // 올영 탭: 올리브영 + 약국에서 팔리는 화장품(더모 코스메틱)을 함께 본다. 약국 전용 탭은 없다.
         if (channel === "oliveyoung" && b.channel === "daiso") return false;
         if (cat === "daiso" ? b.channel !== "daiso" : (cat !== "all" && b.category !== cat)) return false;
+        if (age && age !== "all" && !(Array.isArray(b.ages) && b.ages.includes(age))) return false;
         if (effect !== "all" && !(Array.isArray(b.effects) && b.effects.includes(effect))) return false;
         if (!inBand(b, band)) return false;
         if (!skinMatches(b, skin)) return false;
@@ -3904,22 +4105,49 @@
       };
     }
 
+    // 판매처 공개 평점 한 줄 (카드·모달 공통) — 확인한 값만 보여 준다
+    function ratingLineHtml(item) {
+      if (!item || !item.rating) return "";
+      const d = t();
+      const lang = state.lang || "en";
+      return `<div class="rating-line">
+        <span class="rl-score">${esc(d.ratingLine.replace("{score}", item.rating.score.toFixed(1)))}</span>
+        <span class="rl-rev">${esc(d.ratingReviews.replace("{n}", fmtReviews(item.rating.reviews, lang)))}</span>
+        <span class="rl-src">${esc(ratingSrcText(d, item.rating.src, WEEKLY.data ? WEEKLY.data.updatedAt : ""))}</span>
+      </div>`;
+    }
+
+    // 한국어 모달 맨 위 요약: 제품명 아래에 ★평점/리뷰 · 핵심 설명 · (약국템은) 가격·성분·복약/사용 팁
+    function renderKoHead(item, beauty, ko) {
+      const el = document.getElementById("modal-ko-head");
+      if (!el) return;
+      el.classList.toggle("hidden", !ko);
+      if (!ko) { el.innerHTML = ""; return; }
+      const parts = [];
+      if (beauty) {
+        if (item.rating) parts.push(ratingLineHtml(item));
+        parts.push(`<p class="ko-desc">${esc(item.desc.ko || item.desc.en)}</p>`);
+        if (item.note) parts.push(`<p class="ko-tip">💡 ${esc(item.note.ko || item.note.en)}</p>`);
+      } else {
+        if (item.price) parts.push(`<div class="ko-price"><small>약국 판매가</small>${esc(item.price)}</div>`);
+        parts.push(`<div class="ing-row">${(item.ing || []).map(x => `<span class="ing-pill">${esc(x)}</span>`).join("")}</div>`);
+        parts.push(`<p class="ko-tip">💡 ${esc(item.note.ko || item.note.en)}</p>`);
+      }
+      el.innerHTML = parts.join("");
+    }
+
     function renderBeautyActions(item) {
       const d = t();
       const lang = state.lang || "en";
+      const ko = isKo(lang);
       const box = document.getElementById("modal-actions");
       const cmp = compareOffers(item.offers);
       const parts = [];
       const info = beautyInfoHtml(item);
-      if (info) parts.push(info);
-      // v8: 판매처 공개 평점 (확인한 값만) — 카드와 모달 상단에 같은 숫자를 보여 준다
-      if (item.rating) parts.push(`<div class="rating-line">
-        <span class="rl-score">${esc(d.ratingLine.replace("{score}", item.rating.score.toFixed(1)))}</span>
-        <span class="rl-rev">${esc(d.ratingReviews.replace("{n}", fmtReviews(item.rating.reviews, lang)))}</span>
-        <span class="rl-src">${esc(ratingSrcText(d, item.rating.src, WEEKLY.data ? WEEKLY.data.updatedAt : ""))}</span>
-      </div>`);
+      const rating = item.rating ? ratingLineHtml(item) : "";
+      const price = [];
       if (!item.offers.length) {
-        if (!item.fixedPrice) parts.push(`<div class="price-box"><span class="b-total pending">${esc(item.channel === "daiso" ? d.offerChecking : d.offerNone)}</span></div>`);
+        if (!item.fixedPrice) price.push(`<div class="price-box"><span class="b-total pending">${esc(item.channel === "daiso" ? d.offerChecking : d.offerNone)}</span></div>`);
       } else {
         const open = state.compareOpen === null ? lang === "ko" : state.compareOpen; // 한국어는 기본 펼침
         const dates = [...new Set(cmp.rows.map(r => r.checkedAt))].sort();
@@ -3931,17 +4159,27 @@
               <span class="ph-sub">${esc(d.itemOnly.replace("{p}", won(best.productPrice)))} + ${esc(shipTextOf(d, best))}</span>
             </div>`
           : `<div class="price-box"><span class="b-total pending">${esc(d.offerChecking)}</span></div>`;
-        parts.push(head);
-        parts.push(`<button class="btn btn-ghost" type="button" id="btn-compare" aria-expanded="${open}">${esc(open ? d.compareClose : d.compareOpen)}</button>`);
+        price.push(head);
+        price.push(`<button class="btn btn-ghost" type="button" id="btn-compare" aria-expanded="${open}">${esc(open ? d.compareClose : d.compareOpen)}</button>`);
         if (open) {
-          parts.push(`<ol class="offers">${cmp.rows.map(r => offerRowHtml(item, r)).join("")}</ol>`);
-          if (cmp.min !== null) parts.push(`<div class="b-sub">ⓘ ${esc(d.bestHint)}</div>`);
-          parts.push(`<div class="b-sub">${esc(d.priceNote.replace("{date}", dates[dates.length - 1]))}</div>`);
+          price.push(`<ol class="offers">${cmp.rows.map(r => offerRowHtml(item, r)).join("")}</ol>`);
+          if (cmp.min !== null) price.push(`<div class="b-sub">ⓘ ${esc(d.bestHint)}</div>`);
+          price.push(`<div class="b-sub">${esc(d.priceNote.replace("{date}", dates[dates.length - 1]))}</div>`);
         }
-        if (item.offers.some(o => affiliateOf(item, o))) parts.push(`<div class="aff-label">ⓘ ${esc(d.affLabel)}</div>`);
+        if (item.offers.some(o => affiliateOf(item, o))) price.push(`<div class="aff-label">ⓘ ${esc(d.affLabel)}</div>`);
       }
-      if (item.fixedPrice) parts.push(`<div class="price-box"><span class="b-total">${esc(d.fixedPrice.replace("{won}", won(item.fixedPrice)))}</span></div>`);
-      else if (item.price) parts.push(`<div class="b-sub">${esc(d.offlineRef)}: ${esc(item.price)}</div>`);
+      if (item.fixedPrice) price.push(`<div class="price-box"><span class="b-total">${esc(d.fixedPrice.replace("{won}", won(item.fixedPrice)))}</span></div>`);
+      else if (item.price) price.push(`<div class="b-sub">${esc(d.offlineRef)}: ${esc(item.price)}</div>`);
+      // 순서: 외국어는 (이미 상단에 소통 카드가 있으므로) 좋은 점/주의 → 평점 → 가격,
+      //       한국어는 소통 카드가 없으니 가격 비교 → 좋은 점/주의(평점은 모달 맨 위 요약에 있다).
+      if (ko) {
+        price.forEach(x => parts.push(x));
+        if (info) parts.push(info);
+      } else {
+        if (info) parts.push(info);
+        if (rating) parts.push(rating);
+        price.forEach(x => parts.push(x));
+      }
       if (item.tip) parts.push(`<div class="tip-box"><strong>💡 ${esc(d.tipLabel)}</strong><div>${esc(item.tip[lang] || item.tip.en)}</div></div>`);
       // v7: 품절 대체템 + 택스프리 안내(외국인 언어 · 올리브영 상품)
       const dupe = WEEKLY.data ? dupeOf(item, WEEKLY.data.beauty) : null;
@@ -4942,10 +5180,20 @@
       btn.onclick = () => goTab(btn.dataset.tab);
     });
 
+    // 필터 드롭다운: 하나를 열면 다른 것은 닫고, 바깥을 누르면 모두 닫는다
+    document.querySelectorAll(".fdrop").forEach(drop => {
+      drop.addEventListener("toggle", () => {
+        if (!drop.open) return;
+        document.querySelectorAll(".fdrop[open]").forEach(other => { if (other !== drop) other.removeAttribute("open"); });
+      });
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target || !e.target.closest || !e.target.closest(".fdrop")) closeDrops();
+    });
+
     // Init
     renderQuickIngChips();
-    applyTranslations();
-    loadWeekly();
+    applyTranslations();    loadWeekly();
     loadEvents();
     loadShades();
     loadPicks();

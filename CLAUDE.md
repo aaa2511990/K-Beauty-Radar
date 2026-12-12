@@ -25,6 +25,19 @@
 
 ## 2. 현재 상태 (Current state)
 
+> **한국어 모드 · 연령대 필터 · 필터 줄 다이어트 (2026-12-12, v9)**
+> - **한국어(`ko`)는 손님용 화면이 아니라 한국인용 화면이다.** 판단은 순수 함수 `isKo()` · `showsStaffCard()` · `modalChrome(lang)` · `defaultGuideTab(lang, saved)` · `guideTabOrder(lang)`(모두 `userCountry()`~`renderModalActions` 구간)에 모여 있다
+>   - 상세 모달: `ko`면 소통 카드(`#modal-card-box`)·조건 칩(`#ui-opt-label`+`#modal-toggles`)·설명 박스(`#modal-usage-note`)를 숨기고, `#modal-ko-head`에 **★평점/리뷰 → 핵심 설명 → 💡팁**(약국템은 **가격·성분·사용 팁**)을 바로 그린다. `modal-actions` 순서도 ko는 **가격 비교 → 좋은 점/주의점 → 한줄 리뷰**, 외국어는 기존(좋은 점 → 평점 → 가격) 그대로
+>   - 홈: ko면 부제가 `약국 · 올영 · 다이소 최저가 & 솔직 리뷰`, 큰 초록 배너는 `.hero.slim`(1줄 안내)으로 접힌다. 택스프리는 ko에서 나오지 않는다(`lang !== "ko"`)
+>   - 탭: ko는 기본 탭이 **올영**, 탭 순서도 `올영 | 다이소 | 약국 | 셰이드`(`guideTabOrder`). 사용자가 직접 고른 탭(`localStorage["kbr_guide_tab"]`, `state.guideTabUser`)은 언어를 바꿔도 유지된다
+>   - `defaultGuideTab`은 `state` 초기화 중에 호출된다 — 이 함수 안에서 위쪽 `const`(AGE_BANDS 등)를 쓰면 TDZ로 앱 전체가 죽는다(함부로 리팩터링 금지)
+> - **필터는 3줄**: ① 연령대 1줄 스크롤(`#beauty-ages`) ② 카테고리 1줄 스크롤(`#beauty-cats`) ③ 컴팩트 바(`#beauty-filters`: 추천·정렬·피부타입·효과·가격 드롭다운 + `최저가만`). 각 드롭다운은 `<details class="fdrop">`이고 `#fsum-*`가 지금 고른 값을 보여 준다. 값이 바뀌면 `closeDrops()`로 닫힌다
+>   - 컨테이너 id(`#beauty-picks`·`#beauty-skins`·`#beauty-effects`·`#beauty-sort`·`#beauty-prices`·`#beauty-compare`)는 그대로다(테스트·핸들러 호환)
+>   - 픽(남자·선물)을 고르면 일반 필터는 숨긴다 — 이때는 안쪽 컨테이너가 아니라 **껍데기**(`#fdrop-skin` 등)를 숨긴다
+> - **카드 안 판매처 한 줄**: 2곳 이상이면 `priceSummaryHtml`이 `네이버 ₩13,700 최저 · 쿠팡 ₩14,890 · 올리브영 ₩19,000`처럼 `.b-offers`로 총액을 바로 보여 준다(모달 없이 비교). 1곳이면 기존 `b-sub`(상품가+배송비)
+> - **연령대 필터**: `data/weekly-hot.json`의 각 품목에 `ages: ["10s"|"20s"|"30s"|"40s"]` 1–3개. `filterBeauty(list, { age })`, 라벨은 `UI_V9`(7개 국어, `ages` 중첩)
+> - 테스트: `test/ko-mode.test.js`(소통 카드 노출 여부·기본 탭·탭 순서·필터 줄 수·카드 한 줄·연령대 데이터/필터)
+>
 > **올영·다이소 탭 분리 · 80종 확충 · 평점/한줄 리뷰 (2026-12-12, v8)**
 > - 가이드 탭 세그먼트가 **4개**: `💊 약국` / `🛍️ 올영` / `🏬 다이소` / `🎨 셰이드`(`GUIDE_TABS`, `state.guideTab`, `localStorage["kbr_guide_tab"]`. 예전 값 `beauty`는 `oliveyoung`으로 읽는다)
 >   - `올영` 탭 = `channel === "oliveyoung"` + 약국에서 파는 화장품(`pharmacy`, 더모 코스메틱). `다이소` 탭 = `channel === "daiso"`만. `filterBeauty(list, {channel})`가 이 분리를 한다

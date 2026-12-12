@@ -263,6 +263,10 @@
    "effects": [
     "moisture"
    ],
+   "ages": [
+    "10s",
+    "20s"
+   ],
    "rating": {
     "score": 4.3,
     "reviews": 3507,
@@ -360,6 +364,10 @@
    "effects": [
     "moisture",
     "soothing"
+   ],
+   "ages": [
+    "10s",
+    "20s"
    ],
    "rating": {
     "score": 4.8,
@@ -460,6 +468,10 @@
     "soothing",
     "moisture"
    ],
+   "ages": [
+    "20s",
+    "30s"
+   ],
    "rating": {
     "score": 4.8,
     "reviews": 90368,
@@ -558,6 +570,10 @@
    "effects": [
     "moisture",
     "firming"
+   ],
+   "ages": [
+    "30s",
+    "40s"
    ],
    "rating": {
     "score": 4.8,
@@ -658,6 +674,10 @@
    "effects": [
     "moisture"
    ],
+   "ages": [
+    "20s",
+    "30s"
+   ],
    "rating": {
     "score": 4.8,
     "reviews": 1165,
@@ -755,6 +775,10 @@
    },
    "effects": [
     "moisture"
+   ],
+   "ages": [
+    "20s",
+    "30s"
    ],
    "rating": {
     "score": 4.8,
@@ -854,6 +878,10 @@
     "soothing",
     "moisture"
    ],
+   "ages": [
+    "20s",
+    "30s"
+   ],
    "rating": {
     "score": 4.8,
     "reviews": 15981,
@@ -951,6 +979,10 @@
    },
    "effects": [
     "soothing"
+   ],
+   "ages": [
+    "20s",
+    "30s"
    ],
    "rating": {
     "score": 4.9,
@@ -1050,6 +1082,10 @@
    "effects": [
     "pore"
    ],
+   "ages": [
+    "20s",
+    "30s"
+   ],
    "rating": {
     "score": 4.9,
     "reviews": 32969,
@@ -1148,6 +1184,10 @@
    "effects": [
     "brightening"
    ],
+   "ages": [
+    "30s",
+    "40s"
+   ],
    "rating": {
     "score": 4.7,
     "reviews": 9560,
@@ -1235,6 +1275,10 @@
    },
    "effects": [
     "soothing"
+   ],
+   "ages": [
+    "10s",
+    "20s"
    ],
    "rating": {
     "score": 4.9,
@@ -1324,6 +1368,10 @@
     "ko": "블러 틴트는 입술 주름에 낄 수 있어요."
    },
    "effects": [],
+   "ages": [
+    "10s",
+    "20s"
+   ],
    "rating": {
     "score": 4.7,
     "reviews": 99732,
@@ -1419,6 +1467,10 @@
    },
    "effects": [
     "moisture"
+   ],
+   "ages": [
+    "10s",
+    "20s"
    ],
    "rating": {
     "score": 4.7,
@@ -1516,6 +1568,10 @@
    "effects": [
     "moisture"
    ],
+   "ages": [
+    "10s",
+    "20s"
+   ],
    "rating": {
     "score": 4.7,
     "reviews": 61214,
@@ -1606,6 +1662,10 @@
    "effects": [
     "moisture"
    ],
+   "ages": [
+    "10s",
+    "20s"
+   ],
    "rating": {
     "score": 4.7,
     "reviews": 60467,
@@ -1640,6 +1700,10 @@
     "mini"
    ],
    "effects": [],
+   "ages": [
+    "10s",
+    "20s"
+   ],
    "pros": {
     "ko": "번지지 않고 컬이 오래 유지돼서 아침에 바르면 저녁까지 크게 무너지지 않아요.",
     "en": "Holds a curl and resists smudging from morning to evening.",
@@ -1783,6 +1847,10 @@
    "effects": [
     "pore"
    ],
+   "ages": [
+    "20s",
+    "30s"
+   ],
    "rating": {
     "score": 4.8,
     "reviews": 42613,
@@ -1819,6 +1887,10 @@
    "effects": [
     "moisture",
     "soothing"
+   ],
+   "ages": [
+    "30s",
+    "40s"
    ],
    "pros": {
     "ko": "세라마이드·판테놀에 향료를 넣지 않아 건조·민감 피부가 부담 없이 쓰기 좋아요.",
@@ -1912,6 +1984,10 @@
    "effects": [
     "pore"
    ],
+   "ages": [
+    "10s",
+    "20s"
+   ],
    "pros": {
     "ko": "얇게 펴 발리며 모공과 유분을 정리해 주고, 가격 대비 양이 넉넉해요.",
     "en": "Spreads thin to blur pores and oil, with plenty of product for the price.",
@@ -2003,6 +2079,10 @@
    ],
    "effects": [
     "moisture"
+   ],
+   "ages": [
+    "10s",
+    "20s"
    ],
    "pros": {
     "ko": "끈적임이 적고 입술에 얇게 발려서 마스크팩 위에 덧발라도 부담이 없어요.",
@@ -2151,6 +2231,10 @@
    "effects": [
     "soothing"
    ],
+   "ages": [
+    "20s",
+    "30s"
+   ],
    "rating": {
     "score": 4.8,
     "reviews": 29098,
@@ -2188,6 +2272,10 @@
    "effects": [
     "moisture",
     "soothing"
+   ],
+   "ages": [
+    "20s",
+    "30s"
    ],
    "pros": {
     "ko": "수분은 많은데 겉도는 느낌이 적어서 지성 피부도 아침에 쓰기 편해요.",
@@ -2336,6 +2424,10 @@
    "effects": [
     "pore"
    ],
+   "ages": [
+    "20s",
+    "30s"
+   ],
    "rating": {
     "score": 4.9,
     "reviews": 22975,
@@ -2371,6 +2463,10 @@
    ],
    "effects": [
     "pore"
+   ],
+   "ages": [
+    "30s",
+    "40s"
    ],
    "pros": {
     "ko": "얇게 펴 발리면서도 잡티 커버가 되고, 반나절 지나도 무너짐이 적은 편이에요.",
@@ -2521,6 +2617,10 @@
     "soothing",
     "moisture"
    ],
+   "ages": [
+    "20s",
+    "30s"
+   ],
    "rating": {
     "score": 4.8,
     "reviews": 18461,
@@ -2613,6 +2713,10 @@
    "effects": [
     "pore"
    ],
+   "ages": [
+    "20s",
+    "30s"
+   ],
    "rating": {
     "score": 4.8,
     "reviews": 18119,
@@ -2649,6 +2753,10 @@
    "effects": [
     "pore",
     "brightening"
+   ],
+   "ages": [
+    "10s",
+    "20s"
    ],
    "pros": {
     "ko": "12ml를 3,000원에 써 볼 수 있어 본품을 사기 전에 맞는지 확인하기 좋아요.",
@@ -2732,6 +2840,10 @@
    "effects": [
     "pore",
     "soothing"
+   ],
+   "ages": [
+    "20s",
+    "30s"
    ],
    "pros": {
     "ko": "PHA와 판테놀이 함께 들어 있어 각질을 닦아 내면서도 진정까지 챙기는 구성이에요.",
@@ -2876,6 +2988,10 @@
    "effects": [
     "moisture"
    ],
+   "ages": [
+    "20s",
+    "30s"
+   ],
    "rating": {
     "score": 4.6,
     "reviews": 14271,
@@ -2968,6 +3084,10 @@
    "effects": [
     "moisture"
    ],
+   "ages": [
+    "20s",
+    "30s"
+   ],
    "rating": {
     "score": 4.9,
     "reviews": 12306,
@@ -3004,6 +3124,10 @@
    "effects": [
     "soothing",
     "moisture"
+   ],
+   "ages": [
+    "30s",
+    "40s"
    ],
    "pros": {
     "ko": "병풀추출물과 시어버터가 들어 있어 건조한 날 마무리 크림으로 쓰기 좋아요.",
@@ -3143,6 +3267,10 @@
    "effects": [
     "soothing"
    ],
+   "ages": [
+    "30s",
+    "40s"
+   ],
    "rating": {
     "score": 4.7,
     "reviews": 10027,
@@ -3179,6 +3307,10 @@
    "effects": [
     "moisture",
     "soothing"
+   ],
+   "ages": [
+    "30s",
+    "40s"
    ],
    "pros": {
     "ko": "세라마이드와 판테놀이 들어 있어 장벽이 무너진 날 마무리 크림으로 좋아요.",
@@ -3324,6 +3456,10 @@
     "moisture",
     "firming"
    ],
+   "ages": [
+    "30s",
+    "40s"
+   ],
    "rating": {
     "score": 4.8,
     "reviews": 9238,
@@ -3414,6 +3550,10 @@
     "firming",
     "moisture"
    ],
+   "ages": [
+    "20s",
+    "30s"
+   ],
    "rating": {
     "score": 4.8,
     "reviews": 8452,
@@ -3450,6 +3590,10 @@
    "effects": [
     "brightening",
     "moisture"
+   ],
+   "ages": [
+    "30s",
+    "40s"
    ],
    "pros": {
     "ko": "젤처럼 가벼운 제형이라 아침에도 부담 없고, 톤이 칙칙해 보이는 날 쓰기 좋아요.",
@@ -3543,6 +3687,10 @@
    "effects": [
     "moisture",
     "soothing"
+   ],
+   "ages": [
+    "30s",
+    "40s"
    ],
    "pros": {
     "ko": "나이아신아마이드와 글리세린이 들어 있어 건조한 부위를 오래 촉촉하게 잡아 줘요.",
@@ -3692,6 +3840,10 @@
    "effects": [
     "soothing"
    ],
+   "ages": [
+    "30s",
+    "40s"
+   ],
    "rating": {
     "score": 4.8,
     "reviews": 7313,
@@ -3729,6 +3881,10 @@
    "effects": [
     "soothing",
     "moisture"
+   ],
+   "ages": [
+    "30s",
+    "40s"
    ],
    "pros": {
     "ko": "판테놀과 마데카소사이드가 들어 있어 각질 뜬 부위가 편안해지는 느낌이 있어요.",
@@ -3822,6 +3978,9 @@
    "effects": [
     "firming",
     "moisture"
+   ],
+   "ages": [
+    "40s"
    ],
    "pros": {
     "ko": "레티놀 함량이 높지 않아 입문자가 쓰기 좋고, 리필 기획이라 오래 쓸 수 있어요.",
@@ -3969,6 +4128,10 @@
    "effects": [
     "pore"
    ],
+   "ages": [
+    "30s",
+    "40s"
+   ],
    "rating": {
     "score": 4.7,
     "reviews": 6127,
@@ -4004,6 +4167,10 @@
    ],
    "effects": [
     "pore"
+   ],
+   "ages": [
+    "20s",
+    "30s"
    ],
    "pros": {
     "ko": "보송한 마무리라 지성 피부가 낮 동안 번들거림을 덜 느끼고, 얇게 펴 발리기 좋아요.",
@@ -4097,6 +4264,9 @@
    "effects": [
     "moisture",
     "soothing"
+   ],
+   "ages": [
+    "40s"
    ],
    "pros": {
     "ko": "향이 거의 없고 흡수가 빨라 목욕 후 몸 전체에 바르기 편해요.",
@@ -4251,6 +4421,10 @@
    "effects": [
     "pore"
    ],
+   "ages": [
+    "20s",
+    "30s"
+   ],
    "rating": {
     "score": 4.8,
     "reviews": 5146,
@@ -4287,6 +4461,10 @@
    "effects": [
     "soothing",
     "moisture"
+   ],
+   "ages": [
+    "30s",
+    "40s"
    ],
    "pros": {
     "ko": "가벼운 제형이라 여러 겹 발라도 부담이 없고, 병풀 성분이 진정을 도와요.",
@@ -4430,6 +4608,10 @@
    "effects": [
     "pore"
    ],
+   "ages": [
+    "10s",
+    "20s"
+   ],
    "rating": {
     "score": 4.8,
     "reviews": 3886,
@@ -4518,6 +4700,10 @@
    },
    "effects": [
     "moisture"
+   ],
+   "ages": [
+    "30s",
+    "40s"
    ],
    "rating": {
     "score": 4.8,
@@ -4609,6 +4795,10 @@
    "effects": [
     "moisture"
    ],
+   "ages": [
+    "10s",
+    "20s"
+   ],
    "rating": {
     "score": 4.6,
     "reviews": 3263,
@@ -4644,6 +4834,10 @@
    ],
    "effects": [
     "pore"
+   ],
+   "ages": [
+    "10s",
+    "20s"
    ],
    "pros": {
     "ko": "3,000원인데 커버력이 좋아 잡티·다크서클을 가리기 좋고, 휴대하기 편해요.",
@@ -4725,6 +4919,10 @@
     "viral"
    ],
    "effects": [],
+   "ages": [
+    "20s",
+    "30s"
+   ],
    "pros": {
     "ko": "묽어서 머리카락 사이에 고루 퍼지고, 헹굴 때 미끈거림이 적어요.",
     "en": "Runny enough to spread evenly, and rinses without much slipperiness.",
@@ -4819,6 +5017,10 @@
     "moisture",
     "soothing"
    ],
+   "ages": [
+    "20s",
+    "30s"
+   ],
    "pros": {
     "ko": "점성이 있어도 흡수가 되면 겉은 촉촉하고, 다음 날 화장이 잘 먹는 느낌이 있어요.",
     "en": "Despite the tackiness it absorbs to a soft finish, and makeup sits well the next day.",
@@ -4911,6 +5113,10 @@
    "effects": [
     "brightening",
     "soothing"
+   ],
+   "ages": [
+    "30s",
+    "40s"
    ],
    "pros": {
     "ko": "나이아신아마이드가 들어 있어 톤 케어를 겨냥하면서도 5,000원이라 부담이 없어요.",
@@ -5046,6 +5252,10 @@
    "effects": [
     "moisture"
    ],
+   "ages": [
+    "20s",
+    "30s"
+   ],
    "rating": {
     "score": 4.6,
     "reviews": 1566,
@@ -5082,6 +5292,10 @@
    "effects": [
     "moisture",
     "pore"
+   ],
+   "ages": [
+    "10s",
+    "20s"
    ],
    "pros": {
     "ko": "5,000원인데 커버력이 좋아 잡티 부위를 한 번에 정리하기 좋고, 광이 과하지 않아요.",
@@ -5165,6 +5379,10 @@
    "effects": [
     "moisture",
     "soothing"
+   ],
+   "ages": [
+    "30s",
+    "40s"
    ],
    "pros": {
     "ko": "녹차씨 오일이 들어 있어 수분만 주는 세럼보다 마무리가 덜 푸석하고 부드러워요.",
@@ -5259,6 +5477,10 @@
     "soothing",
     "moisture"
    ],
+   "ages": [
+    "30s",
+    "40s"
+   ],
    "pros": {
     "ko": "병풀 성분이 들어 있어 자극 없이 바르기 좋고, 가격 부담이 거의 없어요.",
     "en": "Centella makes it gentle to wear, and the price is negligible.",
@@ -5339,6 +5561,10 @@
    ],
    "effects": [
     "moisture"
+   ],
+   "ages": [
+    "10s",
+    "20s"
    ],
    "pros": {
     "ko": "물먹광이 나고 플럼핑감이 있어 입술이 도톰해 보이고, 5,000원이라 색 실험하기 좋아요.",
@@ -5422,6 +5648,10 @@
    "effects": [
     "moisture",
     "soothing"
+   ],
+   "ages": [
+    "20s",
+    "30s"
    ],
    "pros": {
     "ko": "세안 직후 한 장으로 닦기만 해도 당김이 덜하고, 메이크업 전 준비 단계로 쓰기 편해요.",
@@ -5513,6 +5743,10 @@
     "viral"
    ],
    "effects": [],
+   "ages": [
+    "10s",
+    "20s"
+   ],
    "pros": {
     "ko": "매트와 펄이 함께 들어 있어 팔레트 하나로 음영과 포인트를 다 할 수 있어요.",
     "en": "Matte and shimmer together, so one palette covers shading and accent.",
@@ -5594,6 +5828,10 @@
    ],
    "effects": [
     "moisture"
+   ],
+   "ages": [
+    "20s",
+    "30s"
    ],
    "pros": {
     "ko": "1,000원이라 부담 없이 사서 손이 건조할 때 아무 때나 바르기 좋아요.",
@@ -5677,6 +5915,10 @@
    "effects": [
     "pore"
    ],
+   "ages": [
+    "10s",
+    "20s"
+   ],
    "pros": {
     "ko": "3,000원에 색을 골라 섞을 수 있어 얼굴 전체 톤에 맞추기 좋아요.",
     "en": "At ₩3,000 you can pick and mix a shade that fits your overall tone.",
@@ -5758,6 +6000,10 @@
    ],
    "effects": [
     "pore"
+   ],
+   "ages": [
+    "10s",
+    "20s"
    ],
    "pros": {
     "ko": "얇게 밀착되면서 잡티를 덮어 주고, 35g라 오래 쓸 수 있어요.",
@@ -5841,6 +6087,10 @@
    "effects": [
     "firming",
     "soothing"
+   ],
+   "ages": [
+    "30s",
+    "40s"
    ],
    "pros": {
     "ko": "병풀추출물이 들어 있어 붉어진 날에도 쓰기 좋고, 55g 대용량이라 오래 써요.",
@@ -5931,6 +6181,10 @@
     "viral"
    ],
    "effects": [],
+   "ages": [
+    "10s",
+    "20s"
+   ],
    "pros": {
     "ko": "스틱이라 손이 안 묻고, 애교살에 얇게 그리면 자연스럽게 반짝여요.",
     "en": "A stick, so no mess on fingers, and a thin line under the eye looks natural.",
@@ -6068,6 +6322,10 @@
    "effects": [
     "pore"
    ],
+   "ages": [
+    "10s",
+    "20s"
+   ],
    "rating": {
     "score": 4.4,
     "reviews": 75,
@@ -6104,6 +6362,10 @@
    "effects": [
     "pore",
     "firming"
+   ],
+   "ages": [
+    "20s",
+    "30s"
    ],
    "pros": {
     "ko": "끈적임 없이 스며들어 다음 단계와 잘 겹쳐지고, 모공 부위에 쓰기 좋아요.",
@@ -6243,6 +6505,10 @@
    },
    "effects": [
     "moisture"
+   ],
+   "ages": [
+    "10s",
+    "20s"
    ]
   },
   {
@@ -6317,7 +6583,11 @@
     "th": "ทาทับเบสทันทีอาจเป็นปื้น ควรเซ็ตก่อน",
     "ko": "베이스 위에 바로 올리면 뭉칠 수 있어 한 번 정돈하고 쓰세요."
    },
-   "effects": []
+   "effects": [],
+   "ages": [
+    "10s",
+    "20s"
+   ]
   },
   {
    "id": "cos_daiso-boncept-retinol-wrinkle-shot",
@@ -6395,6 +6665,9 @@
    },
    "effects": [
     "firming"
+   ],
+   "ages": [
+    "40s"
    ]
   },
   {
@@ -6468,7 +6741,11 @@
     "th": "มีเฉดสีให้เลือกน้อย",
     "ko": "호수 선택지가 적어요."
    },
-   "effects": []
+   "effects": [],
+   "ages": [
+    "10s",
+    "20s"
+   ]
   },
   {
    "id": "cos_daiso-tag-dewy-skin-cushion",
@@ -6544,6 +6821,10 @@
    },
    "effects": [
     "moisture"
+   ],
+   "ages": [
+    "10s",
+    "20s"
    ]
   },
   {
@@ -6622,6 +6903,10 @@
    },
    "effects": [
     "brightening"
+   ],
+   "ages": [
+    "30s",
+    "40s"
    ]
   },
   {
@@ -6699,6 +6984,10 @@
    },
    "effects": [
     "soothing"
+   ],
+   "ages": [
+    "20s",
+    "30s"
    ]
   },
   {
@@ -6775,6 +7064,10 @@
    },
    "effects": [
     "soothing"
+   ],
+   "ages": [
+    "20s",
+    "30s"
    ]
   },
   {
@@ -6851,6 +7144,10 @@
    },
    "effects": [
     "brightening"
+   ],
+   "ages": [
+    "30s",
+    "40s"
    ]
   },
   {
@@ -6925,6 +7222,10 @@
    },
    "effects": [
     "pore"
+   ],
+   "ages": [
+    "10s",
+    "20s"
    ]
   },
   {
@@ -6998,7 +7299,11 @@
     "th": "ต้องเหลา และสีออกอ่อน",
     "ko": "깎아 써야 하고 발색은 옅은 편이에요."
    },
-   "effects": []
+   "effects": [],
+   "ages": [
+    "10s",
+    "20s"
+   ]
   },
   {
    "id": "cos_vt-reedleshot-daiso",
@@ -7083,6 +7388,10 @@
    },
    "effects": [
     "pore"
+   ],
+   "ages": [
+    "20s",
+    "30s"
    ]
   },
   {
@@ -7165,6 +7474,10 @@
    },
    "effects": [
     "moisture"
+   ],
+   "ages": [
+    "20s",
+    "30s"
    ]
   },
   {
@@ -7249,6 +7562,10 @@
    },
    "effects": [
     "soothing"
+   ],
+   "ages": [
+    "30s",
+    "40s"
    ]
   }
  ]
