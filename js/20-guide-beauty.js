@@ -1,13 +1,14 @@
 // KBeauty Radar — 가이드 탭(약국/올영/다이소/셰이드)·최저가 탭·화장품 목록·필터
 // 일반 <script>로 index.html 순서대로 로드된다(전역 공유). 순서를 바꾸지 말 것.
 
-// ---- 가이드 탭: [약국] / [올영] / [다이소] / [셰이드] (한국어는 올영·다이소가 앞) ----
-const GUIDE_TABS = ["pharm", "oliveyoung", "daiso", "shade"];
+// ---- 가이드 탭: [약국] / [올영] / [다이소] / [백화점] / [셰이드] (한국어는 올영·다이소·백화점이 앞) ----
+const GUIDE_TABS = ["pharm", "oliveyoung", "daiso", "department", "shade"];
 function renderGuideTab() {
   const d = t();
   document.getElementById("gseg-pharm").textContent = d.tabPharm;
   document.getElementById("gseg-oliveyoung").textContent = d.tabOliveyoung;
   document.getElementById("gseg-daiso").textContent = d.tabDaiso;
+  document.getElementById("gseg-department").textContent = d.tabDepartment;
   document.getElementById("gseg-shade").textContent = d.tabShade;
   // 언어에 맞춰 탭 순서를 바꿔 끼운다(한국어: 올영 | 다이소 | 약국 | 셰이드)
   const seg = document.getElementById("guide-seg");
@@ -19,8 +20,10 @@ function renderGuideTab() {
     const on = b.dataset.gtab === state.guideTab;
     b.classList.toggle("active", on);
     b.setAttribute("aria-selected", on);
+    // v14: 탭이 5개라 좁은 화면에서는 가로로 넘친다 — 고른 탭이 보이도록 줄을 옮긴다
+    if (on && seg.scrollWidth > seg.clientWidth) seg.scrollLeft = Math.max(0, b.offsetLeft - (seg.clientWidth - b.offsetWidth) / 2);
   });
-  const beautyTab = state.guideTab === "oliveyoung" || state.guideTab === "daiso";
+  const beautyTab = state.guideTab === "oliveyoung" || OWN_TAB_CHANNELS.includes(state.guideTab);
   document.getElementById("guide-pharm").classList.toggle("hidden", state.guideTab !== "pharm");
   document.getElementById("guide-beauty").classList.toggle("hidden", !beautyTab);
   document.getElementById("guide-shade").classList.toggle("hidden", state.guideTab !== "shade");
@@ -29,7 +32,7 @@ function setGuideTab(tab) {
   state.guideTab = GUIDE_TABS.includes(tab) ? tab : "pharm";
   state.guideTabUser = true;   // 직접 고른 탭은 언어를 바꿔도 유지한다
   state.moreOpen = false;
-  if (state.guideTab === "daiso" && state.pick !== "all") state.pick = "all";
+  if (OWN_TAB_CHANNELS.includes(state.guideTab) && state.pick !== "all") state.pick = "all";
   try { localStorage.setItem("kbr_guide_tab", state.guideTab); } catch (_) { /* 무시 */ }
   renderGuideTab();
   renderBeauty();
@@ -146,14 +149,14 @@ function priceSummaryHtml(item) {
     return `<span class="b-label fixed">${esc(d.fixedLabel)}</span><span class="b-total">${esc(won(item.fixedPrice))}</span>` +
       `<span class="b-sub">${esc(d.channel[item.channel])}</span>`;
   }
-  const msg = item.channel === "daiso" || item.offers.length ? d.offerChecking : d.offerNone;
+  const msg = OWN_TAB_CHANNELS.includes(item.channel) || item.offers.length ? d.offerChecking : d.offerNone;
   return `<span class="b-total pending">${esc(msg)}</span>`;
 }
 
 function beautyRowHtml(item, rank, opts) {
   const lang = state.lang || "en";
   const d = t();
-  const chTab = state.guideTab === "daiso" ? "daiso" : "oliveyoung";
+  const chTab = beautyChannelOf(state.guideTab);
   const chan = item.channel !== "oliveyoung" && item.channel !== chTab ? `<span class="chan ${item.channel}">${esc(d.channel[item.channel])}</span>` : "";
   // v12: 효과(#soothing)와 태그(#Soothing)가 같은 낱말이면 한 번만 보여 준다
   const effLabels = uniqueLabels((item.effects || []).map(k => d.effects[k] || k));
@@ -262,7 +265,7 @@ function renderBeautyChips() {
   // ‘최저가 비교’ 칩: 2곳 이상 판매처가 있는 상품만 모아 본다
   const cEl = document.getElementById("beauty-compare");
   const n = comparableCount();
-  cEl.classList.toggle("hidden", n === 0 || state.guideTab === "daiso");
+  cEl.classList.toggle("hidden", n === 0 || OWN_TAB_CHANNELS.includes(state.guideTab));
   cEl.innerHTML = `<button class="chip cmp-only ${state.priceOnly ? "active" : ""}" data-cmponly="1" type="button" aria-pressed="${state.priceOnly}">${esc(d.cmpFilter)} (${n})</button>`;
   const cBtn = cEl.querySelector("[data-cmponly]");
   if (cBtn) cBtn.onclick = () => { state.priceOnly = !state.priceOnly; state.moreOpen = false; renderBeauty(); };
@@ -312,7 +315,7 @@ function renderBeauty() {
     renderPicks();
     return;
   }
-  const chTab = state.guideTab === "daiso" ? "daiso" : "oliveyoung";
+  const chTab = beautyChannelOf(state.guideTab);
   // 검색어가 있으면 채널을 넘어 찾는다(올영 탭에서 '리들샷'을 쳐도 다이소 템이 나오게)
   const searching = !!state.query.trim();
   // v13: 내 피부 타입을 정해 두면 인기순에서 맞는 제품이 앞에 온다
@@ -320,7 +323,7 @@ function renderBeauty() {
   const filtering = state.bcat !== "all" || state.pband !== "all" || searching || state.skin !== "all" || state.priceOnly || state.effect !== "all" || state.age !== "all";
   head.textContent = searching ? d.searchHead.replace("{q}", state.query.trim())
     : !filtering
-    ? (chTab === "daiso" ? d.headDaiso : d.headOliveyoung)
+    ? (chTab === "daiso" ? d.headDaiso : chTab === "department" ? d.headDepartment : d.headOliveyoung)
     : state.priceOnly && state.bcat === "all" && state.skin === "all" ? d.cmpOnlyHead
     : state.age !== "all" && state.bcat === "all" && state.skin === "all" && state.effect === "all" ? d.rankTitle.replace("{cat}", d.ages[state.age] || state.age)
     : state.effect !== "all" ? d.rankTitle.replace("{cat}", "#" + (d.effects[state.effect] || state.effect))

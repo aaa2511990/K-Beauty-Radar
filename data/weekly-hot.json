@@ -158,6 +158,15 @@
    "vi": "Hàng nhà thuốc",
    "th": "ของร้านขายยา",
    "ko": "약국템"
+  },
+  "gift": {
+   "en": "Gift-worthy",
+   "ja": "ギフト向き",
+   "zh-CN": "适合送礼",
+   "zh-TW": "適合送禮",
+   "vi": "Hợp làm quà",
+   "th": "เหมาะเป็นของขวัญ",
+   "ko": "선물용"
   }
  },
  "beauty": [
@@ -10673,6 +10682,1752 @@
     "30s",
     "40s"
    ]
+  },
+  {
+   "id": "cos_sulwhasoo-first-care-serum",
+   "channel": "department",
+   "brand": "Sulwhasoo",
+   "legalType": "cosmetic",
+   "category": "skincare",
+   "krName": "설화수 윤조에센스",
+   "price": null,
+   "fixedPrice": null,
+   "krSpeech": "설화수 윤조에센스 테스트해 볼 수 있을까요?",
+   "ing": [
+    "Peony Root Extract",
+    "Rehmannia Root Extract"
+   ],
+   "tags": [
+    "hydrating",
+    "gift"
+   ],
+   "offers": [],
+   "title": {
+    "en": "Sulwhasoo First Care Activating Serum",
+    "ja": "雪花秀 潤燥エッセンス",
+    "zh-CN": "雪花秀 润燥精华",
+    "zh-TW": "雪花秀 潤燥精華",
+    "vi": "Tinh chất Sulwhasoo First Care Activating Serum",
+    "th": "เซรั่ม Sulwhasoo First Care Activating Serum",
+    "ko": "설화수 윤조에센스"
+   },
+   "desc": {
+    "en": "Sulwhasoo's signature first-step serum with Korean herbal ingredients — a classic department-store gift.",
+    "ja": "韓方成分を配合した雪花秀の代表的な導入美容液。百貨店ギフトの定番。",
+    "zh-CN": "含韩方成分的雪花秀代表性精华，是百货商店送礼的经典之选。",
+    "zh-TW": "含韓方成分的雪花秀代表性精華，是百貨公司送禮的經典之選。",
+    "vi": "Tinh chất bước đầu biểu tượng của Sulwhasoo với thảo dược Hàn Quốc — món quà kinh điển ở TTTM.",
+    "th": "เซรั่มขั้นตอนแรกตัวดังของ Sulwhasoo ผสมสมุนไพรเกาหลี เป็นของขวัญยอดนิยมในห้าง",
+    "ko": "한방 성분을 담은 설화수 대표 첫 단계 에센스. 백화점 선물 스테디셀러."
+   },
+   "note": {
+    "en": "Sizes range from 60 ml to 120 ml and gift sets — compare by ml.",
+    "ja": "60ml〜120mlやギフトセットがあるので、ml単位で比べましょう。",
+    "zh-CN": "有60ml到120ml及礼盒套装，可按毫升比较。",
+    "zh-TW": "有60ml到120ml及禮盒組，可按毫升比較。",
+    "vi": "Có loại 60 ml đến 120 ml và bộ quà — hãy so theo ml.",
+    "th": "มีขนาด 60–120 ml และเซ็ตของขวัญ เทียบราคาต่อ ml",
+    "ko": "60~120ml와 기획 세트가 있어 ml 기준으로 비교해 보세요."
+   },
+   "skinTypes": [
+    "dry",
+    "sensitive"
+   ],
+   "keyIngredients": [
+    "작약·지황 등 한방 성분(자음단)"
+   ],
+   "pros": {
+    "en": "Soft, absorbing texture that preps skin for the next step.",
+    "ja": "なじみの良いテクスチャーで、次のスキンケアの浸透を助ける感触。",
+    "zh-CN": "质地柔和好吸收，为后续保养做好准备。",
+    "zh-TW": "質地柔和好吸收，為後續保養做好準備。",
+    "vi": "Kết cấu mềm, thấm nhanh, chuẩn bị da cho bước sau.",
+    "th": "เนื้อนุ่ม ซึมไว ช่วยเตรียมผิวก่อนขั้นตอนถัดไป",
+    "ko": "부드럽게 스며들어 다음 단계 흡수감을 도와줘요."
+   },
+   "cons": {
+    "en": "Distinct herbal scent — not for those who dislike fragrance.",
+    "ja": "韓方の香りがはっきりしているので、香りが苦手な人は注意。",
+    "zh-CN": "韩方香味明显，不喜欢香味的人需注意。",
+    "zh-TW": "韓方香味明顯，不喜歡香味的人需注意。",
+    "vi": "Mùi thảo dược khá rõ, không hợp người ngại hương.",
+    "th": "กลิ่นสมุนไพรค่อนข้างชัด ไม่เหมาะกับคนไม่ชอบกลิ่น",
+    "ko": "한방 향이 진해 향에 민감하면 호불호가 있어요."
+   },
+   "effects": [
+    "moisture",
+    "firming"
+   ],
+   "ages": [
+    "30s",
+    "40s"
+   ],
+   "tip": {
+    "en": "Ask the counter for a sample pouch before buying the full size.",
+    "ja": "本品を買う前にカウンターでサンプルをもらえるか聞いてみましょう。",
+    "zh-CN": "购买正装前，可以在柜台问问能否领取小样。",
+    "zh-TW": "購買正裝前，可以在櫃位問問能否索取試用品。",
+    "vi": "Hãy hỏi quầy xin mẫu thử trước khi mua cỡ lớn.",
+    "th": "ก่อนซื้อขนาดจริง ลองขอตัวอย่างที่เคาน์เตอร์ดู",
+    "ko": "정품 사기 전에 카운터에서 샘플을 받을 수 있는지 물어보세요."
+   }
+  },
+  {
+   "id": "cos_sulwhasoo-ginseng-cream",
+   "channel": "department",
+   "brand": "Sulwhasoo",
+   "legalType": "cosmetic",
+   "category": "skincare",
+   "krName": "설화수 자음생크림",
+   "price": null,
+   "fixedPrice": null,
+   "krSpeech": "설화수 자음생크림 있나요?",
+   "ing": [
+    "Panax Ginseng Root Extract"
+   ],
+   "tags": [
+    "hydrating",
+    "gift"
+   ],
+   "offers": [],
+   "title": {
+    "en": "Sulwhasoo Concentrated Ginseng Cream",
+    "ja": "雪花秀 滋陰生クリーム",
+    "zh-CN": "雪花秀 滋阴生面霜",
+    "zh-TW": "雪花秀 滋陰生乳霜",
+    "vi": "Kem Sulwhasoo Concentrated Ginseng Cream",
+    "th": "ครีม Sulwhasoo Concentrated Ginseng Cream",
+    "ko": "설화수 자음생크림"
+   },
+   "desc": {
+    "en": "A rich ginseng cream from Sulwhasoo, popular as a firming-care gift for parents.",
+    "ja": "高麗人参を使った雪花秀のリッチクリーム。ハリケアのギフトとして人気。",
+    "zh-CN": "雪花秀人参滋润面霜，作为紧致护理礼物很受欢迎。",
+    "zh-TW": "雪花秀人蔘滋潤乳霜，作為緊緻保養禮物很受歡迎。",
+    "vi": "Kem nhân sâm đậm đặc của Sulwhasoo, được ưa chuộng làm quà chăm sóc độ đàn hồi.",
+    "th": "ครีมโสมเนื้อเข้มข้นของ Sulwhasoo นิยมซื้อเป็นของขวัญดูแลความกระชับ",
+    "ko": "인삼을 담은 설화수 리치 크림. 탄력 케어 선물로 인기예요."
+   },
+   "note": {
+    "en": "There are classic and light versions — check which one before paying.",
+    "ja": "通常タイプとライトタイプがあるので、会計前に確認を。",
+    "zh-CN": "有经典版和清爽版，结账前请确认。",
+    "zh-TW": "有經典版和清爽版，結帳前請確認。",
+    "vi": "Có bản thường và bản nhẹ — kiểm tra trước khi thanh toán.",
+    "th": "มีสูตรปกติและสูตรบางเบา ตรวจสอบก่อนจ่ายเงิน",
+    "ko": "기본·라이트 버전이 있어 결제 전에 확인하세요."
+   },
+   "skinTypes": [
+    "dry"
+   ],
+   "keyIngredients": [
+    "인삼 추출물(진세노믹스)"
+   ],
+   "pros": {
+    "en": "Rich, cushiony texture that feels nourishing at night.",
+    "ja": "こっくりしたテクスチャーで夜のケアにしっとり。",
+    "zh-CN": "质地丰润，晚间使用滋润感强。",
+    "zh-TW": "質地豐潤，晚間使用滋潤感強。",
+    "vi": "Kết cấu dày, nuôi dưỡng tốt cho buổi tối.",
+    "th": "เนื้อครีมเข้มข้น ให้ความรู้สึกบำรุงตอนกลางคืน",
+    "ko": "쫀쫀하고 리치해 밤에 바르면 든든해요."
+   },
+   "cons": {
+    "en": "Can feel heavy on oily skin or in summer.",
+    "ja": "脂性肌や夏場には重く感じることも。",
+    "zh-CN": "油性肌肤或夏天可能觉得厚重。",
+    "zh-TW": "油性肌膚或夏天可能覺得厚重。",
+    "vi": "Có thể hơi nặng với da dầu hoặc mùa hè.",
+    "th": "อาจรู้สึกหนักสำหรับผิวมันหรือหน้าร้อน",
+    "ko": "지성 피부나 여름엔 무겁게 느껴질 수 있어요."
+   },
+   "effects": [
+    "firming",
+    "moisture"
+   ],
+   "ages": [
+    "30s",
+    "40s"
+   ],
+   "tip": {
+    "en": "Department stores offer tax refunds for foreigners — bring your passport.",
+    "ja": "百貨店は外国人の免税（タックスリファンド）に対応。パスポートを持参しましょう。",
+    "zh-CN": "百货商店可为外国游客办理退税，请携带护照。",
+    "zh-TW": "百貨公司可為外國旅客辦理退稅，請攜帶護照。",
+    "vi": "TTTM có hoàn thuế cho khách nước ngoài — mang theo hộ chiếu.",
+    "th": "ห้างสรรพสินค้าคืนภาษีให้ชาวต่างชาติได้ พกพาสปอร์ตไปด้วย",
+    "ko": "외국인은 백화점에서도 택스리펀이 돼요. 여권을 챙기세요."
+   }
+  },
+  {
+   "id": "cos_hera-black-cushion-dept",
+   "channel": "department",
+   "brand": "HERA",
+   "legalType": "cosmetic",
+   "category": "cushion",
+   "krName": "헤라 블랙 쿠션",
+   "price": null,
+   "fixedPrice": null,
+   "krSpeech": "헤라 블랙 쿠션 제 피부톤에 맞는 호수 추천해 주실 수 있나요?",
+   "ing": [
+    "Titanium Dioxide"
+   ],
+   "tags": [
+    "coverage",
+    "matte"
+   ],
+   "offers": [],
+   "title": {
+    "en": "HERA Black Cushion Foundation",
+    "ja": "HERA ブラッククッション",
+    "zh-CN": "HERA 黑金气垫",
+    "zh-TW": "HERA 黑金氣墊",
+    "vi": "Cushion HERA Black Cushion",
+    "th": "คุชชั่น HERA Black Cushion",
+    "ko": "헤라 블랙 쿠션"
+   },
+   "desc": {
+    "en": "HERA's best-known cushion with a semi-matte, high-coverage finish.",
+    "ja": "セミマットで高カバーなHERAの代表クッション。",
+    "zh-CN": "HERA代表气垫，半哑光、高遮瑕。",
+    "zh-TW": "HERA代表氣墊，半霧面、高遮瑕。",
+    "vi": "Cushion nổi tiếng nhất của HERA, che phủ cao, lớp nền bán lì.",
+    "th": "คุชชั่นตัวดังของ HERA ปกปิดสูง ฟินิชกึ่งแมตต์",
+    "ko": "세미 매트 마무리에 커버력이 좋은 헤라 대표 쿠션."
+   },
+   "note": {
+    "en": "Shades run in Korean numbers (17C1, 21N1…) — try a tester on your jaw.",
+    "ja": "色番は17C1、21N1など。フェイスラインでテスターを試して。",
+    "zh-CN": "色号为17C1、21N1等，请在下颌线试色。",
+    "zh-TW": "色號為17C1、21N1等，請在下顎線試色。",
+    "vi": "Mã màu kiểu 17C1, 21N1… — thử tester ở viền hàm.",
+    "th": "เบอร์สีแบบ 17C1, 21N1… ลองเทสเตอร์ที่กรอบหน้า",
+    "ko": "17C1·21N1처럼 호수가 세분돼 있어 턱선에 테스터로 맞춰 보세요."
+   },
+   "skinTypes": [
+    "oily",
+    "trouble"
+   ],
+   "keyIngredients": [
+    "자외선 차단 성분"
+   ],
+   "pros": {
+    "en": "Covers redness well and stays put through the day.",
+    "ja": "赤みをしっかりカバーし、崩れにくい。",
+    "zh-CN": "能很好遮盖泛红，持妆力好。",
+    "zh-TW": "能很好遮蓋泛紅，持妝力好。",
+    "vi": "Che đỏ tốt và giữ lớp nền lâu.",
+    "th": "ปกปิดรอยแดงได้ดี ติดทนระหว่างวัน",
+    "ko": "붉은기를 잘 가리고 지속력이 좋아요."
+   },
+   "cons": {
+    "en": "Can look dry on very dry skin without good prep.",
+    "ja": "乾燥肌は保湿しないと粉っぽく見えることも。",
+    "zh-CN": "干皮如果保湿不足可能会卡粉。",
+    "zh-TW": "乾肌如果保濕不足可能會卡粉。",
+    "vi": "Da rất khô có thể bị mốc nếu không dưỡng kỹ.",
+    "th": "ผิวแห้งมากอาจดูแห้งถ้าบำรุงไม่พอ",
+    "ko": "건성은 보습을 충분히 안 하면 들뜰 수 있어요."
+   },
+   "effects": [],
+   "ages": [
+    "20s",
+    "30s"
+   ],
+   "tip": {
+    "en": "Refill packs are sold at the counter — ask for the refill set.",
+    "ja": "カウンターでリフィル付きセットがあるか聞いてみましょう。",
+    "zh-CN": "柜台有替换装套装，可以问问。",
+    "zh-TW": "櫃位有補充芯組合，可以問問。",
+    "vi": "Quầy có bộ kèm lõi thay — hãy hỏi thử.",
+    "th": "เคาน์เตอร์มีเซ็ตพร้อมรีฟิล ลองถามดู",
+    "ko": "카운터에 리필 포함 세트가 있는지 물어보세요."
+   }
+  },
+  {
+   "id": "cos_hera-sensual-nude-balm",
+   "channel": "department",
+   "brand": "HERA",
+   "legalType": "cosmetic",
+   "category": "lip",
+   "krName": "헤라 센슈얼 누드 밤",
+   "price": null,
+   "fixedPrice": null,
+   "krSpeech": "헤라 센슈얼 누드 밤 발색 볼 수 있을까요?",
+   "ing": [
+    "Shea Butter"
+   ],
+   "tags": [
+    "glow",
+    "hydrating"
+   ],
+   "offers": [],
+   "title": {
+    "en": "HERA Sensual Nude Balm",
+    "ja": "HERA センシュアルヌードバーム",
+    "zh-CN": "HERA 裸感润唇膏",
+    "zh-TW": "HERA 裸感潤唇膏",
+    "vi": "Son dưỡng HERA Sensual Nude Balm",
+    "th": "ลิปบาล์ม HERA Sensual Nude Balm",
+    "ko": "헤라 센슈얼 누드 밤"
+   },
+   "desc": {
+    "en": "A sheer, glossy lip balm-stick with soft MLBB colors.",
+    "ja": "透け感とツヤのある、MLBBカラーのリップバーム。",
+    "zh-CN": "透明感光泽润唇膏，日常裸色系。",
+    "zh-TW": "透明感光澤潤唇膏，日常裸色系。",
+    "vi": "Son dạng balm bóng nhẹ, màu MLBB tự nhiên.",
+    "th": "ลิปบาล์มเนื้อใสวาว โทนสี MLBB",
+    "ko": "맑은 광택과 MLBB 컬러의 립밤 스틱."
+   },
+   "note": {
+    "en": "Colors are sheer — swatch on your lips, not your hand.",
+    "ja": "発色は控えめなので手の甲ではなく唇で試しましょう。",
+    "zh-CN": "显色较淡，建议直接在嘴唇试色。",
+    "zh-TW": "顯色較淡，建議直接在嘴唇試色。",
+    "vi": "Màu khá trong — thử trực tiếp trên môi.",
+    "th": "สีค่อนข้างใส ลองทาที่ปากแทนหลังมือ",
+    "ko": "발색이 은은해서 손등보다 입술에 발라 보는 게 정확해요."
+   },
+   "skinTypes": [
+    "dry",
+    "sensitive"
+   ],
+   "keyIngredients": [
+    "보습 오일·버터 성분"
+   ],
+   "pros": {
+    "en": "Comfortable and moisturizing for everyday wear.",
+    "ja": "保湿感があり、毎日使いやすい。",
+    "zh-CN": "滋润舒适，适合日常。",
+    "zh-TW": "滋潤舒適，適合日常。",
+    "vi": "Dễ chịu, dưỡng ẩm, hợp dùng hằng ngày.",
+    "th": "ชุ่มชื้น สบายปาก ใช้ได้ทุกวัน",
+    "ko": "촉촉하고 편해서 데일리로 쓰기 좋아요."
+   },
+   "cons": {
+    "en": "Fades quickly — needs touch-ups after meals.",
+    "ja": "落ちやすく、食後は塗り直しが必要。",
+    "zh-CN": "持久度一般，饭后需补涂。",
+    "zh-TW": "持久度一般，飯後需補擦。",
+    "vi": "Nhanh phai, cần tô lại sau khi ăn.",
+    "th": "ติดทนไม่นาน ต้องเติมหลังทานอาหาร",
+    "ko": "지속력이 짧아 식사 후엔 덧발라야 해요."
+   },
+   "effects": [
+    "moisture"
+   ],
+   "ages": [
+    "20s",
+    "30s"
+   ],
+   "tip": {
+    "en": "Ask the staff to gift-wrap it — counters usually offer simple wrapping.",
+    "ja": "ギフト包装をお願いできるか聞いてみましょう。",
+    "zh-CN": "可以请柜台帮忙礼品包装。",
+    "zh-TW": "可以請櫃位幫忙禮品包裝。",
+    "vi": "Có thể nhờ quầy gói quà.",
+    "th": "ขอให้พนักงานห่อของขวัญได้",
+    "ko": "선물용이면 포장 가능한지 물어보세요."
+   }
+  },
+  {
+   "id": "cos_whoo-bichup-essence",
+   "channel": "department",
+   "brand": "The History of Whoo",
+   "legalType": "cosmetic",
+   "category": "skincare",
+   "krName": "더후 비첩 자생 에센스",
+   "price": null,
+   "fixedPrice": null,
+   "krSpeech": "더후 비첩 자생 에센스 있나요?",
+   "ing": [
+    "Fermented Herbal Extract"
+   ],
+   "tags": [
+    "hydrating",
+    "gift"
+   ],
+   "offers": [],
+   "title": {
+    "en": "The History of Whoo Bichup First Moisture Essence",
+    "ja": "后（フー）秘貼 自生エッセンス",
+    "zh-CN": "后 秘贴自生精华",
+    "zh-TW": "后 秘貼自生精華",
+    "vi": "Tinh chất Whoo Bichup First Moisture Essence",
+    "th": "เอสเซนส์ Whoo Bichup First Moisture Essence",
+    "ko": "더후 비첩 자생 에센스"
+   },
+   "desc": {
+    "en": "A first-step essence from Whoo's royal-court inspired line, a favorite luxury gift.",
+    "ja": "宮廷処方をイメージした「后」の導入エッセンス。高級ギフトの定番。",
+    "zh-CN": "以宫廷配方为灵感的后之精华，高端送礼热门。",
+    "zh-TW": "以宮廷配方為靈感的后之精華，高端送禮熱門。",
+    "vi": "Tinh chất bước đầu của Whoo lấy cảm hứng cung đình, quà sang trọng được ưa thích.",
+    "th": "เอสเซนส์ขั้นแรกของ Whoo แรงบันดาลใจจากราชสำนัก เป็นของขวัญหรูยอดนิยม",
+    "ko": "궁중 처방에서 영감을 받은 더후 첫 단계 에센스. 고급 선물로 많이 찾아요."
+   },
+   "note": {
+    "en": "Large bottles and gift boxes vary a lot — check the ml on the box.",
+    "ja": "大容量やギフトボックスがあるので、箱のml表示を確認。",
+    "zh-CN": "大容量和礼盒规格差别大，请看包装上的毫升数。",
+    "zh-TW": "大容量和禮盒規格差別大，請看包裝上的毫升數。",
+    "vi": "Có chai lớn và hộp quà — xem ml trên hộp.",
+    "th": "มีขวดใหญ่และกล่องของขวัญ ดู ml บนกล่อง",
+    "ko": "대용량·선물 세트 구성이 다양하니 상자의 ml를 확인하세요."
+   },
+   "skinTypes": [
+    "dry"
+   ],
+   "keyIngredients": [
+    "한방 발효 성분"
+   ],
+   "pros": {
+    "en": "Silky texture and an elegant gift box.",
+    "ja": "なめらかなテクスチャーと高級感あるパッケージ。",
+    "zh-CN": "质地顺滑，包装精美。",
+    "zh-TW": "質地順滑，包裝精美。",
+    "vi": "Kết cấu mượt, hộp quà sang trọng.",
+    "th": "เนื้อเนียนนุ่ม แพ็กเกจหรูหรา",
+    "ko": "제형이 매끄럽고 패키지가 고급스러워요."
+   },
+   "cons": {
+    "en": "Herbal fragrance may be strong for some.",
+    "ja": "韓方の香りが強く感じる人も。",
+    "zh-CN": "韩方香味对部分人来说偏浓。",
+    "zh-TW": "韓方香味對部分人來說偏濃。",
+    "vi": "Mùi thảo dược có thể hơi nồng với một số người.",
+    "th": "บางคนอาจรู้สึกว่ากลิ่นสมุนไพรแรง",
+    "ko": "한방 향이 진하게 느껴질 수 있어요."
+   },
+   "effects": [
+    "moisture",
+    "firming"
+   ],
+   "ages": [
+    "30s",
+    "40s"
+   ],
+   "tip": {
+    "en": "Compare with airport or downtown duty-free prices before you buy.",
+    "ja": "購入前に空港や市内免税店の価格と比べてみましょう。",
+    "zh-CN": "购买前可以和机场或市内免税店价格比较一下。",
+    "zh-TW": "購買前可以和機場或市區免稅店價格比較一下。",
+    "vi": "So sánh với giá ở cửa hàng miễn thuế sân bay hoặc trong thành phố trước khi mua.",
+    "th": "ก่อนซื้อ ลองเทียบราคากับดิวตี้ฟรีที่สนามบินหรือในเมือง",
+    "ko": "사기 전에 공항·시내 면세점 가격과 비교해 보세요."
+   }
+  },
+  {
+   "id": "cos_sum37-secret-essence",
+   "channel": "department",
+   "brand": "su:m37",
+   "legalType": "cosmetic",
+   "category": "skincare",
+   "krName": "숨37 시크릿 에센스",
+   "price": null,
+   "fixedPrice": null,
+   "krSpeech": "숨37 시크릿 에센스 있나요?",
+   "ing": [
+    "Fermented Plant Extract"
+   ],
+   "tags": [
+    "hydrating",
+    "glow"
+   ],
+   "offers": [],
+   "title": {
+    "en": "su:m37 Secret Essence",
+    "ja": "su:m37 シークレットエッセンス",
+    "zh-CN": "su:m37 呼吸秘密精华",
+    "zh-TW": "su:m37 呼吸秘密精華",
+    "vi": "Tinh chất su:m37 Secret Essence",
+    "th": "เอสเซนส์ su:m37 Secret Essence",
+    "ko": "숨37 시크릿 에센스"
+   },
+   "desc": {
+    "en": "su:m37's best-selling fermented essence for a dewy, smooth look.",
+    "ja": "su:m37の人気No.1、発酵成分のツヤ肌エッセンス。",
+    "zh-CN": "su:m37人气发酵精华，打造水润光泽感。",
+    "zh-TW": "su:m37人氣發酵精華，打造水潤光澤感。",
+    "vi": "Tinh chất lên men bán chạy của su:m37, cho da căng bóng mịn.",
+    "th": "เอสเซนส์หมักขายดีของ su:m37 ให้ผิวดูชุ่มฉ่ำเรียบเนียน",
+    "ko": "숨37 대표 발효 에센스. 촉촉한 윤기가 돌아요."
+   },
+   "note": {
+    "en": "Often sold in sets with extra minis — check what's included.",
+    "ja": "ミニ付きセットが多いので、中身を確認しましょう。",
+    "zh-CN": "常有附赠小样的套装，请确认内容。",
+    "zh-TW": "常有附贈小樣的組合，請確認內容。",
+    "vi": "Hay bán theo bộ kèm mini — kiểm tra thành phần bộ.",
+    "th": "มักขายเป็นเซ็ตพร้อมไซซ์มินิ ตรวจดูของในเซ็ต",
+    "ko": "미니 증정 세트가 많으니 구성을 확인하세요."
+   },
+   "skinTypes": [
+    "dry",
+    "sensitive"
+   ],
+   "keyIngredients": [
+    "식물 발효 성분"
+   ],
+   "pros": {
+    "en": "Light, watery texture that suits most skin types.",
+    "ja": "軽いみずみずしいテクスチャーで肌質を選びにくい。",
+    "zh-CN": "质地轻薄水润，适合多数肤质。",
+    "zh-TW": "質地輕薄水潤，適合多數膚質。",
+    "vi": "Kết cấu nhẹ như nước, hợp nhiều loại da.",
+    "th": "เนื้อบางเบาแบบน้ำ เหมาะกับผิวส่วนใหญ่",
+    "ko": "묽고 가벼워 피부 타입을 크게 가리지 않아요."
+   },
+   "cons": {
+    "en": "Moisture is light — dry skin may want a cream after.",
+    "ja": "保湿は軽めなので乾燥肌はクリームを重ねて。",
+    "zh-CN": "保湿偏轻，干皮建议叠加面霜。",
+    "zh-TW": "保濕偏輕，乾肌建議疊加乳霜。",
+    "vi": "Dưỡng ẩm nhẹ, da khô nên thêm kem.",
+    "th": "ความชุ่มชื้นเบา ผิวแห้งควรทาครีมต่อ",
+    "ko": "보습이 가벼워 건성은 크림을 덧바르는 게 좋아요."
+   },
+   "effects": [
+    "moisture",
+    "brightening"
+   ],
+   "ages": [
+    "20s",
+    "30s",
+    "40s"
+   ],
+   "tip": {
+    "en": "Ask the information desk if a foreigner discount coupon is available.",
+    "ja": "インフォメーションで外国人向け割引クーポンがあるか聞いてみましょう。",
+    "zh-CN": "可以去服务台问问有没有外国游客优惠券。",
+    "zh-TW": "可以去服務台問問有沒有外國旅客優惠券。",
+    "vi": "Hỏi quầy thông tin xem có phiếu giảm giá cho khách nước ngoài không.",
+    "th": "ลองถามเคาน์เตอร์ประชาสัมพันธ์ว่ามีคูปองส่วนลดสำหรับชาวต่างชาติไหม",
+    "ko": "안내 데스크에서 외국인 할인 쿠폰이 있는지 물어보세요."
+   }
+  },
+  {
+   "id": "cos_ohui-prime-advancer",
+   "channel": "department",
+   "brand": "O HUI",
+   "legalType": "cosmetic",
+   "category": "skincare",
+   "krName": "오휘 프라임 어드밴서 앰플 세럼",
+   "price": null,
+   "fixedPrice": null,
+   "krSpeech": "오휘 프라임 어드밴서 앰플 세럼 있나요?",
+   "ing": [
+    "Moisturizing complex"
+   ],
+   "tags": [
+    "hydrating",
+    "gift"
+   ],
+   "offers": [],
+   "title": {
+    "en": "O HUI Prime Advancer Ampoule Serum",
+    "ja": "O HUI プライムアドバンサー アンプルセラム",
+    "zh-CN": "欧蕙 PRIME ADVANCER 安瓶精华",
+    "zh-TW": "歐蕙 PRIME ADVANCER 安瓶精華",
+    "vi": "Serum O HUI Prime Advancer Ampoule",
+    "th": "เซรั่ม O HUI Prime Advancer Ampoule",
+    "ko": "오휘 프라임 어드밴서 앰플 세럼"
+   },
+   "desc": {
+    "en": "An ampoule serum from O HUI's Prime Advancer line, aimed at firmness care.",
+    "ja": "O HUIプライムアドバンサーラインのアンプルセラム。ハリケア向け。",
+    "zh-CN": "欧蕙Prime Advancer系列安瓶精华，主打紧致护理。",
+    "zh-TW": "歐蕙Prime Advancer系列安瓶精華，主打緊緻保養。",
+    "vi": "Serum ampoule dòng Prime Advancer của O HUI, hướng đến chăm sóc độ săn chắc.",
+    "th": "เซรั่มแอมพูลจากไลน์ Prime Advancer ของ O HUI เน้นดูแลความกระชับ",
+    "ko": "오휘 프라임 어드밴서 라인의 앰플 세럼. 탄력 케어용으로 찾아요."
+   },
+   "note": {
+    "en": "Line-ups change often — show this card and ask for the current version.",
+    "ja": "リニューアルが多いので、このカードを見せて最新版を聞きましょう。",
+    "zh-CN": "产品常更新，可出示此卡询问最新版本。",
+    "zh-TW": "產品常更新，可出示此卡詢問最新版本。",
+    "vi": "Dòng sản phẩm hay đổi — đưa thẻ này và hỏi phiên bản mới.",
+    "th": "สินค้ามักปรับสูตร โชว์การ์ดนี้แล้วถามรุ่นล่าสุด",
+    "ko": "리뉴얼이 잦으니 최신 버전인지 확인하세요."
+   },
+   "skinTypes": [
+    "dry"
+   ],
+   "keyIngredients": [
+    "보습·탄력 케어 성분"
+   ],
+   "pros": {
+    "en": "Absorbs fast and layers well under cream.",
+    "ja": "なじみが早く、クリームとの重ね使いもしやすい。",
+    "zh-CN": "吸收快，和面霜叠加不搓泥。",
+    "zh-TW": "吸收快，和乳霜疊加不搓泥。",
+    "vi": "Thấm nhanh, dễ dùng chung với kem.",
+    "th": "ซึมไว ใช้คู่กับครีมได้ดี",
+    "ko": "흡수가 빠르고 크림과 겹쳐 쓰기 좋아요."
+   },
+   "cons": {
+    "en": "Fewer stores carry it than Sulwhasoo or Whoo.",
+    "ja": "雪花秀や后より取扱店舗が少なめ。",
+    "zh-CN": "比雪花秀、后的门店少。",
+    "zh-TW": "比雪花秀、后的門市少。",
+    "vi": "Ít cửa hàng bán hơn Sulwhasoo hay Whoo.",
+    "th": "มีร้านที่ขายน้อยกว่า Sulwhasoo หรือ Whoo",
+    "ko": "설화수·더후보다 입점 매장이 적어요."
+   },
+   "effects": [
+    "firming",
+    "moisture"
+   ],
+   "ages": [
+    "30s",
+    "40s"
+   ],
+   "tip": {
+    "en": "Check the floor guide — Korean luxury brands are usually on the 1st floor.",
+    "ja": "フロアガイドを確認。韓国高級ブランドはたいてい1階です。",
+    "zh-CN": "看楼层指南，韩国高端品牌通常在1楼。",
+    "zh-TW": "看樓層指南，韓國高端品牌通常在1樓。",
+    "vi": "Xem sơ đồ tầng — thương hiệu cao cấp Hàn thường ở tầng 1.",
+    "th": "ดูแผนผังชั้น แบรนด์หรูเกาหลีมักอยู่ชั้น 1",
+    "ko": "층별 안내를 보세요. 화장품 매장은 보통 1층이에요."
+   }
+  },
+  {
+   "id": "cos_primera-organience-essence",
+   "channel": "department",
+   "brand": "Primera",
+   "legalType": "cosmetic",
+   "category": "skincare",
+   "krName": "프리메라 오가니언스 에센스",
+   "price": null,
+   "fixedPrice": null,
+   "krSpeech": "프리메라 오가니언스 에센스 있나요?",
+   "ing": [
+    "Sprout Extract"
+   ],
+   "tags": [
+    "mild",
+    "hydrating"
+   ],
+   "offers": [],
+   "title": {
+    "en": "Primera Organience Essence",
+    "ja": "プリメーラ オーガニエンス エッセンス",
+    "zh-CN": "芙莉美娜 有机精华",
+    "zh-TW": "芙莉美娜 有機精華",
+    "vi": "Tinh chất Primera Organience Essence",
+    "th": "เอสเซนส์ Primera Organience Essence",
+    "ko": "프리메라 오가니언스 에센스"
+   },
+   "desc": {
+    "en": "A gentle essence from Primera's sprout-extract Organience line.",
+    "ja": "発芽成分を使ったプリメーラ「オーガニエンス」ラインのやさしいエッセンス。",
+    "zh-CN": "芙莉美娜发芽成分有机系列的温和精华。",
+    "zh-TW": "芙莉美娜發芽成分有機系列的溫和精華。",
+    "vi": "Tinh chất dịu nhẹ từ dòng Organience chiết xuất mầm của Primera.",
+    "th": "เอสเซนส์อ่อนโยนจากไลน์ Organience สารสกัดต้นอ่อนของ Primera",
+    "ko": "새싹 추출물을 담은 프리메라 오가니언스 라인의 순한 에센스."
+   },
+   "note": {
+    "en": "Primera has a few counters only — ask staff which floor if you can't find it.",
+    "ja": "取扱カウンターが少ないので、見つからなければ店員に階を聞きましょう。",
+    "zh-CN": "专柜较少，找不到可问店员在几楼。",
+    "zh-TW": "專櫃較少，找不到可問店員在幾樓。",
+    "vi": "Ít quầy bán — không thấy thì hỏi nhân viên ở tầng nào.",
+    "th": "มีเคาน์เตอร์ไม่มาก หาไม่เจอให้ถามพนักงานว่าชั้นไหน",
+    "ko": "입점 매장이 많지 않아요. 안 보이면 몇 층인지 물어보세요."
+   },
+   "skinTypes": [
+    "sensitive",
+    "dry"
+   ],
+   "keyIngredients": [
+    "발아 씨앗(새싹) 추출물"
+   ],
+   "pros": {
+    "en": "Mild formula that's easy on sensitive skin.",
+    "ja": "低刺激で敏感肌にも使いやすい。",
+    "zh-CN": "配方温和，敏感肌也好用。",
+    "zh-TW": "配方溫和，敏感肌也好用。",
+    "vi": "Công thức dịu, hợp da nhạy cảm.",
+    "th": "สูตรอ่อนโยน ผิวแพ้ง่ายใช้ได้",
+    "ko": "자극이 적어 민감 피부도 쓰기 편해요."
+   },
+   "cons": {
+    "en": "Results feel subtle compared with richer luxury essences.",
+    "ja": "リッチなエッセンスに比べると使用感は控えめ。",
+    "zh-CN": "和浓稠型高端精华相比效果感较淡。",
+    "zh-TW": "和濃稠型高端精華相比效果感較淡。",
+    "vi": "Cảm giác nhẹ hơn so với tinh chất cao cấp đậm đặc.",
+    "th": "เมื่อเทียบกับเอสเซนส์หรูเนื้อเข้มข้น ความรู้สึกจะเบากว่า",
+    "ko": "리치한 에센스에 비하면 사용감이 순하고 가벼워요."
+   },
+   "effects": [
+    "moisture",
+    "soothing"
+   ],
+   "ages": [
+    "20s",
+    "30s"
+   ],
+   "tip": {
+    "en": "Testers are usually open — try it on the back of your hand first.",
+    "ja": "テスターがあるので、まず手の甲で試しましょう。",
+    "zh-CN": "柜台一般有试用装，可先在手背试。",
+    "zh-TW": "櫃位一般有試用品，可先在手背試。",
+    "vi": "Thường có tester — thử ở mu bàn tay trước.",
+    "th": "มักมีเทสเตอร์ ลองที่หลังมือก่อน",
+    "ko": "테스터가 있으니 손등에 먼저 발라 보세요."
+   }
+  },
+  {
+   "id": "cos_dior-addict-lip-glow",
+   "channel": "department",
+   "brand": "Dior",
+   "legalType": "cosmetic",
+   "category": "lip",
+   "krName": "디올 어딕트 립 글로우",
+   "price": null,
+   "fixedPrice": null,
+   "krSpeech": "디올 어딕트 립 글로우 테스트해 볼 수 있을까요?",
+   "ing": [
+    "Cherry Oil"
+   ],
+   "tags": [
+    "glow",
+    "hydrating",
+    "gift"
+   ],
+   "offers": [],
+   "title": {
+    "en": "Dior Addict Lip Glow",
+    "ja": "ディオール アディクト リップ グロウ",
+    "zh-CN": "迪奥 魅惑润唇膏",
+    "zh-TW": "迪奧 癮誘超模漾色潤唇膏",
+    "vi": "Son dưỡng Dior Addict Lip Glow",
+    "th": "ลิปบาล์ม Dior Addict Lip Glow",
+    "ko": "디올 어딕트 립 글로우"
+   },
+   "desc": {
+    "en": "A color-reviving lip balm that reacts to your lips for a personal pink tint.",
+    "ja": "唇の状態に反応して自分だけの血色に色づくリップバーム。",
+    "zh-CN": "会根据唇部变色的润唇膏，呈现专属自然粉色。",
+    "zh-TW": "會依唇部變色的潤唇膏，呈現專屬自然粉色。",
+    "vi": "Son dưỡng đổi màu theo môi, tạo sắc hồng riêng cho bạn.",
+    "th": "ลิปบาล์มเปลี่ยนสีตามริมฝีปาก ได้สีชมพูธรรมชาติเฉพาะตัว",
+    "ko": "입술에 반응해 나만의 혈색으로 물드는 립밤."
+   },
+   "note": {
+    "en": "Shade 001 Pink is the classic — check the shade number on the bottom.",
+    "ja": "定番は001ピンク。底の色番を確認しましょう。",
+    "zh-CN": "经典色是001粉色，购买时看底部色号。",
+    "zh-TW": "經典色是001粉色，購買時看底部色號。",
+    "vi": "Màu kinh điển là 001 Pink — xem mã màu dưới đáy.",
+    "th": "สีคลาสสิกคือ 001 Pink ดูเบอร์สีที่ก้นแท่ง",
+    "ko": "기본은 001 핑크. 바닥의 색상 번호를 확인하세요."
+   },
+   "skinTypes": [
+    "dry",
+    "sensitive"
+   ],
+   "keyIngredients": [
+    "pH 반응 컬러",
+    "보습 오일"
+   ],
+   "pros": {
+    "en": "Moisturizing and gives a natural flush on bare lips.",
+    "ja": "保湿しながら素の唇に自然な血色。",
+    "zh-CN": "滋润的同时给素唇自然好气色。",
+    "zh-TW": "滋潤的同時給素唇自然好氣色。",
+    "vi": "Dưỡng ẩm và cho môi sắc hồng tự nhiên.",
+    "th": "ชุ่มชื้นและให้ปากมีสีระเรื่อเป็นธรรมชาติ",
+    "ko": "촉촉하고 맨입술에 자연스러운 혈색이 돌아요."
+   },
+   "cons": {
+    "en": "Color is sheer and fades fast.",
+    "ja": "発色は薄めで落ちやすい。",
+    "zh-CN": "颜色较淡，容易掉色。",
+    "zh-TW": "顏色較淡，容易掉色。",
+    "vi": "Màu nhạt và mau phai.",
+    "th": "สีอ่อนและหลุดเร็ว",
+    "ko": "발색이 연하고 금방 지워져요."
+   },
+   "effects": [
+    "moisture"
+   ],
+   "ages": [
+    "10s",
+    "20s",
+    "30s"
+   ],
+   "tip": {
+    "en": "Engraving or gift wrapping may be offered at the counter — ask staff.",
+    "ja": "刻印やギフト包装ができる場合も。カウンターで聞いてみましょう。",
+    "zh-CN": "柜台可能提供刻字或礼品包装，可询问店员。",
+    "zh-TW": "櫃位可能提供刻字或禮品包裝，可詢問店員。",
+    "vi": "Quầy có thể khắc tên hoặc gói quà — hãy hỏi nhân viên.",
+    "th": "บางเคาน์เตอร์มีบริการสลักชื่อหรือห่อของขวัญ ลองถามดู",
+    "ko": "각인·선물 포장이 되는지 카운터에 물어보세요."
+   }
+  },
+  {
+   "id": "cos_ysl-encre-de-peau-cushion",
+   "channel": "department",
+   "brand": "Yves Saint Laurent",
+   "legalType": "cosmetic",
+   "category": "cushion",
+   "krName": "입생로랑 엉크르 드 뽀 올 아워즈 쿠션",
+   "price": null,
+   "fixedPrice": null,
+   "krSpeech": "입생로랑 엉크르 드 뽀 쿠션 호수 맞춰 주실 수 있나요?",
+   "ing": [
+    "Titanium Dioxide"
+   ],
+   "tags": [
+    "coverage",
+    "matte",
+    "gift"
+   ],
+   "offers": [],
+   "title": {
+    "en": "YSL Encre de Peau All Hours Cushion",
+    "ja": "イヴ・サンローラン アンクル ド ポー オール アワーズ クッション",
+    "zh-CN": "圣罗兰 恒久持妆气垫",
+    "zh-TW": "聖羅蘭 恆久完美氣墊",
+    "vi": "Cushion YSL Encre de Peau All Hours",
+    "th": "คุชชั่น YSL Encre de Peau All Hours",
+    "ko": "입생로랑 엉크르 드 뽀 올 아워즈 쿠션"
+   },
+   "desc": {
+    "en": "A long-wear, buildable-coverage luxury cushion in YSL's iconic case.",
+    "ja": "崩れにくく重ねてカバーできる、YSLのアイコニックなクッション。",
+    "zh-CN": "持妆久、可叠加遮瑕的圣罗兰经典气垫。",
+    "zh-TW": "持妝久、可疊加遮瑕的聖羅蘭經典氣墊。",
+    "vi": "Cushion cao cấp bền màu, che phủ có thể tăng dần, vỏ hộp biểu tượng của YSL.",
+    "th": "คุชชั่นหรูติดทน ปกปิดเพิ่มได้ ตลับไอคอนิกของ YSL",
+    "ko": "지속력이 좋고 덧바를수록 커버되는 입생로랑 대표 쿠션."
+   },
+   "note": {
+    "en": "Shade names differ from Korean brands (B10, B20…) — test on your jaw.",
+    "ja": "色番は韓国ブランドと違う表記（B10、B20など）。フェイスラインで試して。",
+    "zh-CN": "色号与韩国品牌不同（B10、B20等），请在下颌线试色。",
+    "zh-TW": "色號與韓國品牌不同（B10、B20等），請在下顎線試色。",
+    "vi": "Mã màu khác thương hiệu Hàn (B10, B20…) — thử ở viền hàm.",
+    "th": "เบอร์สีต่างจากแบรนด์เกาหลี (B10, B20…) ลองที่กรอบหน้า",
+    "ko": "호수 표기가 국산과 달라요(B10·B20 등). 턱선에 발라 보세요."
+   },
+   "skinTypes": [
+    "oily"
+   ],
+   "keyIngredients": [
+    "자외선 차단 성분"
+   ],
+   "pros": {
+    "en": "Holds up well in heat and humidity.",
+    "ja": "暑さや湿気でも崩れにくい。",
+    "zh-CN": "炎热潮湿天气也不易脱妆。",
+    "zh-TW": "炎熱潮濕天氣也不易脫妝。",
+    "vi": "Giữ lớp nền tốt khi nóng ẩm.",
+    "th": "ติดทนแม้อากาศร้อนชื้น",
+    "ko": "덥고 습한 날에도 잘 무너지지 않아요."
+   },
+   "cons": {
+    "en": "Matte finish can cling to dry patches.",
+    "ja": "マット仕上げなので乾燥部分に密着しやすい。",
+    "zh-CN": "哑光质地，干燥处容易卡粉。",
+    "zh-TW": "霧面質地，乾燥處容易卡粉。",
+    "vi": "Lớp lì có thể bám vào vùng da khô.",
+    "th": "ฟินิชแมตต์อาจเกาะผิวที่แห้ง",
+    "ko": "매트해서 각질 부위가 부각될 수 있어요."
+   },
+   "effects": [],
+   "ages": [
+    "20s",
+    "30s"
+   ],
+   "tip": {
+    "en": "Import brands are often on the same floor — compare shades at a few counters.",
+    "ja": "輸入ブランドは同じ階に集まっているので、いくつかのカウンターで色を比べましょう。",
+    "zh-CN": "进口品牌多在同一楼层，可以多比较几家色号。",
+    "zh-TW": "進口品牌多在同一樓層，可以多比較幾家色號。",
+    "vi": "Thương hiệu nhập khẩu thường cùng tầng — so màu ở vài quầy.",
+    "th": "แบรนด์นำเข้ามักอยู่ชั้นเดียวกัน ลองเทียบสีหลายเคาน์เตอร์",
+    "ko": "수입 브랜드는 같은 층에 모여 있어 여러 매장 호수를 비교하기 좋아요."
+   }
+  },
+  {
+   "id": "cos_ysl-water-stain",
+   "channel": "department",
+   "brand": "Yves Saint Laurent",
+   "legalType": "cosmetic",
+   "category": "lip",
+   "krName": "입생로랑 베르니 아 레브르 워터 스테인",
+   "price": null,
+   "fixedPrice": null,
+   "krSpeech": "입생로랑 워터 스테인 발색 볼 수 있을까요?",
+   "ing": [
+    "Water-based tint"
+   ],
+   "tags": [
+    "glow",
+    "light"
+   ],
+   "offers": [],
+   "title": {
+    "en": "YSL Vernis à Lèvres Water Stain",
+    "ja": "イヴ・サンローラン ウォーターステイン",
+    "zh-CN": "圣罗兰 水唇釉",
+    "zh-TW": "聖羅蘭 水唇釉",
+    "vi": "Son tint YSL Water Stain",
+    "th": "ลิปทินท์ YSL Water Stain",
+    "ko": "입생로랑 베르니 아 레브르 워터 스테인"
+   },
+   "desc": {
+    "en": "A watery lip stain with a glossy finish and bold color.",
+    "ja": "みずみずしいツヤとしっかり発色のリップステイン。",
+    "zh-CN": "水润光泽、显色饱满的染唇釉。",
+    "zh-TW": "水潤光澤、顯色飽滿的染唇釉。",
+    "vi": "Son tint dạng nước, bóng và lên màu rõ.",
+    "th": "ลิปสเตนเนื้อน้ำ ฉ่ำวาว สีชัด",
+    "ko": "물처럼 가볍게 물들고 광택이 도는 립 스테인."
+   },
+   "note": {
+    "en": "Stains strongly — swatch on the inner wrist, it may not wipe off right away.",
+    "ja": "色移りしにくく残るので、手首の内側で試しましょう。",
+    "zh-CN": "染色力强，建议在手腕内侧试色，不易马上擦掉。",
+    "zh-TW": "染色力強，建議在手腕內側試色，不易馬上擦掉。",
+    "vi": "Bám màu mạnh — thử ở cổ tay trong, khó lau ngay.",
+    "th": "ติดสีแน่น ลองที่ข้อมือด้านใน อาจเช็ดออกยาก",
+    "ko": "착색이 강해 손목 안쪽에 발라 보세요. 바로 안 지워질 수 있어요."
+   },
+   "skinTypes": [
+    "dry",
+    "oily"
+   ],
+   "keyIngredients": [
+    "워터 베이스 틴트 포뮬러"
+   ],
+   "pros": {
+    "en": "Light on the lips with long-lasting color.",
+    "ja": "軽い付け心地で色持ちが良い。",
+    "zh-CN": "轻薄无负担，持色久。",
+    "zh-TW": "輕薄無負擔，持色久。",
+    "vi": "Nhẹ môi và giữ màu lâu.",
+    "th": "เบาปากและสีติดทน",
+    "ko": "가볍게 발리고 색이 오래가요."
+   },
+   "cons": {
+    "en": "Can settle into lip lines on dry lips.",
+    "ja": "唇が乾燥していると縦じわに入りやすい。",
+    "zh-CN": "唇部干燥时容易卡唇纹。",
+    "zh-TW": "唇部乾燥時容易卡唇紋。",
+    "vi": "Môi khô có thể lộ vân môi.",
+    "th": "ปากแห้งอาจติดร่องปาก",
+    "ko": "입술이 건조하면 주름에 낄 수 있어요."
+   },
+   "effects": [],
+   "ages": [
+    "20s",
+    "30s"
+   ],
+   "tip": {
+    "en": "Pair it with a lip balm and ask staff for the most popular shade numbers.",
+    "ja": "リップバームと合わせて使い、人気の色番を店員に聞いてみましょう。",
+    "zh-CN": "可搭配润唇膏使用，并问问店员热门色号。",
+    "zh-TW": "可搭配潤唇膏使用，並問問店員熱門色號。",
+    "vi": "Dùng kèm son dưỡng và hỏi nhân viên màu bán chạy.",
+    "th": "ใช้คู่กับลิปบาล์ม และถามพนักงานเบอร์ยอดนิยม",
+    "ko": "립밤을 먼저 바르고, 인기 색상 번호를 직원에게 물어보세요."
+   }
+  },
+  {
+   "id": "cos_esteelauder-advanced-night-repair",
+   "channel": "department",
+   "brand": "Estée Lauder",
+   "legalType": "cosmetic",
+   "category": "skincare",
+   "krName": "에스티 로더 어드밴스드 나이트 리페어 갈색병",
+   "price": null,
+   "fixedPrice": null,
+   "krSpeech": "에스티 로더 갈색병 세럼 있나요?",
+   "ing": [
+    "Bifida Ferment Lysate",
+    "Hyaluronic Acid"
+   ],
+   "tags": [
+    "hydrating",
+    "gift"
+   ],
+   "offers": [],
+   "title": {
+    "en": "Estée Lauder Advanced Night Repair Serum",
+    "ja": "エスティ ローダー アドバンス ナイト リペア",
+    "zh-CN": "雅诗兰黛 特润修护精华（小棕瓶）",
+    "zh-TW": "雅詩蘭黛 特潤超導修護露（小棕瓶）",
+    "vi": "Serum Estée Lauder Advanced Night Repair",
+    "th": "เซรั่ม Estée Lauder Advanced Night Repair",
+    "ko": "에스티 로더 어드밴스드 나이트 리페어 갈색병"
+   },
+   "desc": {
+    "en": "The famous 'brown bottle' night serum — one of the best-known department-store skincare items.",
+    "ja": "「茶色の瓶」で知られるナイトセラム。百貨店スキンケアの代表格。",
+    "zh-CN": "著名的“小棕瓶”晚间精华，百货商店护肤代表单品。",
+    "zh-TW": "著名的「小棕瓶」晚間精華，百貨公司保養代表單品。",
+    "vi": "Serum ban đêm 'chai nâu' nổi tiếng — món skincare tiêu biểu ở TTTM.",
+    "th": "เซรั่มกลางคืน 'ขวดสีน้ำตาล' ชื่อดัง ไอเท็มสกินแคร์ประจำห้าง",
+    "ko": "‘갈색병’으로 유명한 나이트 세럼. 백화점 스킨케어 대표템."
+   },
+   "note": {
+    "en": "Comes in 30/50/100 ml and sets — compare price per ml.",
+    "ja": "30/50/100mlやセットがあるので、ml単価で比べましょう。",
+    "zh-CN": "有30/50/100毫升及套装，可比较每毫升价格。",
+    "zh-TW": "有30/50/100毫升及組合，可比較每毫升價格。",
+    "vi": "Có 30/50/100 ml và bộ — so giá theo ml.",
+    "th": "มี 30/50/100 ml และเซ็ต เทียบราคาต่อ ml",
+    "ko": "30·50·100ml와 세트가 있어 ml당 가격을 비교해 보세요."
+   },
+   "skinTypes": [
+    "dry",
+    "sensitive"
+   ],
+   "keyIngredients": [
+    "비피다 발효 용해물",
+    "히알루론산"
+   ],
+   "pros": {
+    "en": "Lightweight serum that layers easily morning or night.",
+    "ja": "軽いテクスチャーで朝晩どちらも重ねやすい。",
+    "zh-CN": "质地轻薄，早晚都容易叠加。",
+    "zh-TW": "質地輕薄，早晚都容易疊加。",
+    "vi": "Serum nhẹ, dễ dùng sáng hay tối.",
+    "th": "เนื้อเบา ใช้ได้ทั้งเช้าและเย็น",
+    "ko": "가벼워서 아침저녁 어디에나 겹쳐 쓰기 좋아요."
+   },
+   "cons": {
+    "en": "Simple feel — some expect a richer texture for the price.",
+    "ja": "シンプルな使用感で、価格の割に物足りない人も。",
+    "zh-CN": "使用感简单，有人觉得与价格相比不够滋润。",
+    "zh-TW": "使用感簡單，有人覺得與價格相比不夠滋潤。",
+    "vi": "Cảm giác đơn giản, có người thấy chưa xứng với giá.",
+    "th": "ใช้ง่ายๆ บางคนคาดหวังเนื้อที่เข้มข้นกว่านี้",
+    "ko": "사용감이 무난해 가격 대비 아쉽다는 의견도 있어요."
+   },
+   "effects": [
+    "moisture",
+    "firming"
+   ],
+   "ages": [
+    "20s",
+    "30s",
+    "40s"
+   ],
+   "tip": {
+    "en": "Duty-free shops often sell large sizes and duo sets — compare before you buy.",
+    "ja": "免税店では大容量やデュオセットも多いので、比べてから購入を。",
+    "zh-CN": "免税店常有大容量和双支装，购买前可比较。",
+    "zh-TW": "免稅店常有大容量和雙入組，購買前可比較。",
+    "vi": "Cửa hàng miễn thuế hay có cỡ lớn và bộ đôi — so trước khi mua.",
+    "th": "ดิวตี้ฟรีมักมีขนาดใหญ่และเซ็ตคู่ เทียบก่อนซื้อ",
+    "ko": "면세점엔 대용량·듀오 세트가 많아 비교해 보고 사세요."
+   }
+  },
+  {
+   "id": "cos_esteelauder-double-wear",
+   "channel": "department",
+   "brand": "Estée Lauder",
+   "legalType": "cosmetic",
+   "category": "cushion",
+   "krName": "에스티 로더 더블웨어 스테이 인 플레이스 파운데이션",
+   "price": null,
+   "fixedPrice": null,
+   "krSpeech": "에스티 로더 더블웨어 파운데이션 제 피부에 맞는 색 찾아 주실 수 있나요?",
+   "ing": [
+    "Titanium Dioxide"
+   ],
+   "tags": [
+    "coverage",
+    "matte"
+   ],
+   "offers": [],
+   "title": {
+    "en": "Estée Lauder Double Wear Stay-in-Place Foundation",
+    "ja": "エスティ ローダー ダブル ウェア ステイ イン プレイス メークアップ",
+    "zh-CN": "雅诗兰黛 DW持妆粉底液",
+    "zh-TW": "雅詩蘭黛 粉持久完美持妝粉底",
+    "vi": "Kem nền Estée Lauder Double Wear",
+    "th": "รองพื้น Estée Lauder Double Wear",
+    "ko": "에스티 로더 더블웨어 스테이 인 플레이스 파운데이션"
+   },
+   "desc": {
+    "en": "A long-wear liquid foundation known for full coverage and staying power.",
+    "ja": "高カバーと崩れにくさで知られるリキッドファンデーション。",
+    "zh-CN": "以高遮瑕和持妆著称的粉底液。",
+    "zh-TW": "以高遮瑕和持妝著稱的粉底液。",
+    "vi": "Kem nền lỏng bền màu, nổi tiếng che phủ cao.",
+    "th": "รองพื้นเนื้อลิควิดติดทน ปกปิดสูง",
+    "ko": "커버력과 지속력으로 유명한 리퀴드 파운데이션."
+   },
+   "note": {
+    "en": "Sets quickly — blend fast, and ask for a pump (sold separately).",
+    "ja": "すぐ密着するので素早く伸ばして。ポンプは別売りの場合あり。",
+    "zh-CN": "成膜快，需快速推开；按压泵可能需另购。",
+    "zh-TW": "成膜快，需快速推開；壓頭可能需另購。",
+    "vi": "Khô nhanh — tán nhanh tay; vòi bơm có thể bán riêng.",
+    "th": "เซ็ตตัวเร็ว เกลี่ยไวๆ หัวปั๊มอาจขายแยก",
+    "ko": "빨리 밀착되니 재빨리 펴 바르세요. 펌프는 따로 파는 경우가 있어요."
+   },
+   "skinTypes": [
+    "oily",
+    "trouble"
+   ],
+   "keyIngredients": [
+    "자외선 차단 성분"
+   ],
+   "pros": {
+    "en": "Very long-lasting, good for oily skin and long days.",
+    "ja": "非常に崩れにくく、脂性肌や長時間の外出に。",
+    "zh-CN": "非常持妆，适合油皮和长时间外出。",
+    "zh-TW": "非常持妝，適合油肌和長時間外出。",
+    "vi": "Rất lâu trôi, hợp da dầu và ngày dài.",
+    "th": "ติดทนมาก เหมาะกับผิวมันและวันยาวๆ",
+    "ko": "지속력이 아주 좋아 지성·긴 외출에 좋아요."
+   },
+   "cons": {
+    "en": "Feels heavy and can look dry on dry skin.",
+    "ja": "重めで、乾燥肌は粉っぽく見えることも。",
+    "zh-CN": "偏厚重，干皮可能显干。",
+    "zh-TW": "偏厚重，乾肌可能顯乾。",
+    "vi": "Hơi dày, da khô có thể bị khô mốc.",
+    "th": "ค่อนข้างหนัก ผิวแห้งอาจดูแห้ง",
+    "ko": "무겁게 느껴지고 건성은 건조해 보일 수 있어요."
+   },
+   "effects": [],
+   "ages": [
+    "20s",
+    "30s",
+    "40s"
+   ],
+   "tip": {
+    "en": "Ask for a shade match under daylight near the store entrance.",
+    "ja": "入口付近の自然光で色を確認してもらいましょう。",
+    "zh-CN": "可以在入口附近的自然光下确认色号。",
+    "zh-TW": "可以在入口附近的自然光下確認色號。",
+    "vi": "Nhờ chọn màu dưới ánh sáng tự nhiên gần lối vào.",
+    "th": "ขอเช็กสีใต้แสงธรรมชาติใกล้ทางเข้า",
+    "ko": "매장 조명보다 자연광에서 색을 한 번 더 확인하세요."
+   }
+  },
+  {
+   "id": "cos_lancome-teint-idole",
+   "channel": "department",
+   "brand": "Lancôme",
+   "legalType": "cosmetic",
+   "category": "cushion",
+   "krName": "랑콤 뗑 이돌 울트라 웨어 파운데이션",
+   "price": null,
+   "fixedPrice": null,
+   "krSpeech": "랑콤 뗑 이돌 파운데이션 테스트해 볼 수 있을까요?",
+   "ing": [
+    "Titanium Dioxide"
+   ],
+   "tags": [
+    "coverage",
+    "matte"
+   ],
+   "offers": [],
+   "title": {
+    "en": "Lancôme Teint Idole Ultra Wear Foundation",
+    "ja": "ランコム タンイドル ウルトラ ウェア リキッド",
+    "zh-CN": "兰蔻 持妆粉底液",
+    "zh-TW": "蘭蔻 零粉感超持久粉底",
+    "vi": "Kem nền Lancôme Teint Idole Ultra Wear",
+    "th": "รองพื้น Lancôme Teint Idole Ultra Wear",
+    "ko": "랑콤 뗑 이돌 울트라 웨어 파운데이션"
+   },
+   "desc": {
+    "en": "Lancôme's long-wear foundation with a natural matte finish.",
+    "ja": "自然なマット仕上げのランコムのロングウェアファンデーション。",
+    "zh-CN": "兰蔻持妆粉底液，自然哑光妆效。",
+    "zh-TW": "蘭蔻持妝粉底，自然霧面妝效。",
+    "vi": "Kem nền bền màu của Lancôme, lớp lì tự nhiên.",
+    "th": "รองพื้นติดทนของ Lancôme ฟินิชแมตต์ธรรมชาติ",
+    "ko": "자연스러운 매트 마무리의 랑콤 롱웨어 파운데이션."
+   },
+   "note": {
+    "en": "Many shades — the counter can match you in a minute.",
+    "ja": "色数が多いので、カウンターで合わせてもらうのが早い。",
+    "zh-CN": "色号多，在柜台试色最快。",
+    "zh-TW": "色號多，在櫃位試色最快。",
+    "vi": "Nhiều màu — nhờ quầy chọn giúp sẽ nhanh.",
+    "th": "มีหลายเฉดสี ให้เคาน์เตอร์ช่วยเลือกจะเร็วกว่า",
+    "ko": "호수가 많아 카운터에서 맞춰 보는 게 빨라요."
+   },
+   "skinTypes": [
+    "oily"
+   ],
+   "keyIngredients": [
+    "자외선 차단 성분"
+   ],
+   "pros": {
+    "en": "Smooth, thin layer that lasts all day.",
+    "ja": "薄くなめらかに伸びて、一日中崩れにくい。",
+    "zh-CN": "轻薄顺滑，全天持妆。",
+    "zh-TW": "輕薄順滑，全天持妝。",
+    "vi": "Lớp mỏng mịn, bền cả ngày.",
+    "th": "บางเนียน ติดทนทั้งวัน",
+    "ko": "얇고 매끈하게 발리고 하루 종일 가요."
+   },
+   "cons": {
+    "en": "Can emphasize dry areas without primer.",
+    "ja": "下地なしでは乾燥部分が目立つことも。",
+    "zh-CN": "不打底的话干燥部位会明显。",
+    "zh-TW": "不打底的話乾燥部位會明顯。",
+    "vi": "Không lót có thể lộ vùng khô.",
+    "th": "ถ้าไม่ใช้ไพรเมอร์อาจเห็นส่วนที่แห้ง",
+    "ko": "프라이머 없이 바르면 건조한 부위가 도드라질 수 있어요."
+   },
+   "effects": [],
+   "ages": [
+    "20s",
+    "30s",
+    "40s"
+   ],
+   "tip": {
+    "en": "Ask for a small sample to test at your hotel before committing.",
+    "ja": "購入前にホテルで試せるよう小分けサンプルを頼んでみましょう。",
+    "zh-CN": "可以请柜台给小样，回酒店试用后再决定。",
+    "zh-TW": "可以請櫃位給試用品，回飯店試用後再決定。",
+    "vi": "Xin mẫu nhỏ để thử ở khách sạn trước khi mua.",
+    "th": "ขอตัวอย่างเล็กๆ ไปลองที่โรงแรมก่อนตัดสินใจ",
+    "ko": "샘플을 받아 숙소에서 써 본 뒤 결정해도 돼요."
+   }
+  },
+  {
+   "id": "cos_mac-maximal-matte-lipstick",
+   "channel": "department",
+   "brand": "M·A·C",
+   "legalType": "cosmetic",
+   "category": "lip",
+   "krName": "맥 맥시멀 실키 매트 립스틱",
+   "price": null,
+   "fixedPrice": null,
+   "krSpeech": "맥 맥시멀 매트 립스틱 인기 색상 보여 주실 수 있나요?",
+   "ing": [
+    "Pigments"
+   ],
+   "tags": [
+    "matte",
+    "gift"
+   ],
+   "offers": [],
+   "title": {
+    "en": "M·A·C Macximal Silky Matte Lipstick",
+    "ja": "M·A·C マキシマル シルキー マット リップスティック",
+    "zh-CN": "魅可 MAC 丝绒哑光口红",
+    "zh-TW": "MAC 絲絨霧面唇膏",
+    "vi": "Son M·A·C Macximal Silky Matte",
+    "th": "ลิปสติก M·A·C Macximal Silky Matte",
+    "ko": "맥 맥시멀 실키 매트 립스틱"
+   },
+   "desc": {
+    "en": "M·A·C's classic matte lipstick with rich color in one swipe.",
+    "ja": "ひと塗りでしっかり発色するM·A·Cの定番マットリップ。",
+    "zh-CN": "一抹显色的MAC经典哑光口红。",
+    "zh-TW": "一抹顯色的MAC經典霧面唇膏。",
+    "vi": "Son lì kinh điển của M·A·C, lên màu đậm chỉ với một lần tô.",
+    "th": "ลิปสติกแมตต์คลาสสิกของ M·A·C สีชัดในปาดเดียว",
+    "ko": "한 번만 발라도 선명하게 발색되는 맥 대표 매트 립스틱."
+   },
+   "note": {
+    "en": "Famous shades like 'Chili' and 'Ruby Woo' sell out — ask for alternatives.",
+    "ja": "「チリ」「ルビーウー」など人気色は品切れも。近い色を聞いてみて。",
+    "zh-CN": "Chili、Ruby Woo等热门色常缺货，可问相近色。",
+    "zh-TW": "Chili、Ruby Woo等熱門色常缺貨，可問相近色。",
+    "vi": "Màu hot như Chili, Ruby Woo hay hết — hỏi màu tương tự.",
+    "th": "สีดังอย่าง Chili, Ruby Woo มักหมด ถามสีใกล้เคียงได้",
+    "ko": "칠리·루비우 같은 인기 색은 품절이 잦아요. 비슷한 색을 물어보세요."
+   },
+   "skinTypes": [
+    "oily",
+    "dry"
+   ],
+   "keyIngredients": [
+    "고발색 피그먼트"
+   ],
+   "pros": {
+    "en": "Strong color payoff in a comfortable matte.",
+    "ja": "発色が良く、マットでもつけ心地が軽い。",
+    "zh-CN": "显色度高，哑光也不难受。",
+    "zh-TW": "顯色度高，霧面也不難受。",
+    "vi": "Lên màu tốt, lì mà vẫn dễ chịu.",
+    "th": "สีชัด แมตต์แต่ไม่อึดอัด",
+    "ko": "발색이 좋고 매트한데도 편한 편이에요."
+   },
+   "cons": {
+    "en": "Can feel drying after a few hours.",
+    "ja": "数時間たつと乾燥を感じることも。",
+    "zh-CN": "几小时后可能觉得干。",
+    "zh-TW": "幾小時後可能覺得乾。",
+    "vi": "Sau vài giờ có thể thấy khô môi.",
+    "th": "ผ่านไปหลายชั่วโมงอาจรู้สึกแห้ง",
+    "ko": "몇 시간 지나면 건조하게 느껴질 수 있어요."
+   },
+   "effects": [],
+   "ages": [
+    "20s",
+    "30s"
+   ],
+   "tip": {
+    "en": "Bring empty M·A·C containers — some counters run a recycling program.",
+    "ja": "空き容器を持参すると回収プログラムがある店舗も。",
+    "zh-CN": "部分专柜有空管回收活动，可以带上空壳。",
+    "zh-TW": "部分專櫃有空管回收活動，可以帶上空殼。",
+    "vi": "Một số quầy có chương trình thu vỏ son cũ.",
+    "th": "บางเคาน์เตอร์มีโครงการรีไซเคิลแพ็กเกจเปล่า",
+    "ko": "다 쓴 용기 회수 프로그램이 있는 매장도 있어요."
+   }
+  },
+  {
+   "id": "cos_chanel-les-beiges-water-tint",
+   "channel": "department",
+   "brand": "CHANEL",
+   "legalType": "cosmetic",
+   "category": "cushion",
+   "krName": "샤넬 레 베쥬 워터-프레쉬 틴트",
+   "price": null,
+   "fixedPrice": null,
+   "krSpeech": "샤넬 레 베쥬 워터 프레쉬 틴트 있나요?",
+   "ing": [
+    "Water-based pigment drops"
+   ],
+   "tags": [
+    "light",
+    "glow"
+   ],
+   "offers": [],
+   "title": {
+    "en": "CHANEL Les Beiges Water-Fresh Tint",
+    "ja": "シャネル レ ベージュ オー ドゥ タン",
+    "zh-CN": "香奈儿 米色时尚水润粉底",
+    "zh-TW": "香奈兒 時尚裸妝水感粉底",
+    "vi": "Kem nền CHANEL Les Beiges Water-Fresh Tint",
+    "th": "รองพื้น CHANEL Les Beiges Water-Fresh Tint",
+    "ko": "샤넬 레 베쥬 워터-프레쉬 틴트"
+   },
+   "desc": {
+    "en": "An ultra-light water tint for a sheer, 'no-makeup' glow.",
+    "ja": "素肌っぽいツヤを演出する、ごく軽いウォーターティント。",
+    "zh-CN": "超轻薄水感粉底，打造素颜光泽。",
+    "zh-TW": "超輕薄水感粉底，打造素顏光澤。",
+    "vi": "Lớp nền nước siêu nhẹ cho làn da căng bóng như không trang điểm.",
+    "th": "ทินท์เนื้อน้ำบางเบามาก ให้ผิวโกลว์แบบไม่แต่งหน้า",
+    "ko": "물처럼 가볍게 발려 맨얼굴 같은 윤기를 주는 틴트."
+   },
+   "note": {
+    "en": "Shake well before use — the pigment drops separate.",
+    "ja": "顔料が分離するので、使用前によく振って。",
+    "zh-CN": "色素会分层，使用前请摇匀。",
+    "zh-TW": "色素會分層，使用前請搖勻。",
+    "vi": "Lắc kỹ trước khi dùng vì hạt màu tách lớp.",
+    "th": "เขย่าก่อนใช้ เพราะเม็ดสีแยกชั้น",
+    "ko": "색소가 분리되니 쓰기 전에 잘 흔들어 주세요."
+   },
+   "skinTypes": [
+    "dry",
+    "sensitive"
+   ],
+   "keyIngredients": [
+    "워터 베이스 미세 색소"
+   ],
+   "pros": {
+    "en": "Feels like nothing on the skin; great for hot days.",
+    "ja": "つけていないような軽さで、暑い日に。",
+    "zh-CN": "几乎无感，适合炎热天气。",
+    "zh-TW": "幾乎無感，適合炎熱天氣。",
+    "vi": "Nhẹ như không, hợp ngày nóng.",
+    "th": "บางเบาเหมือนไม่ได้ทา เหมาะกับวันร้อน",
+    "ko": "바른 듯 안 바른 듯 가벼워 더운 날 좋아요."
+   },
+   "cons": {
+    "en": "Sheer coverage — won't hide spots or redness.",
+    "ja": "カバー力は控えめで、シミや赤みは隠れない。",
+    "zh-CN": "遮瑕力弱，遮不住斑点和泛红。",
+    "zh-TW": "遮瑕力弱，遮不住斑點和泛紅。",
+    "vi": "Che phủ mỏng, không che được đốm hay đỏ.",
+    "th": "ปกปิดน้อย ไม่ช่วยปิดจุดหรือรอยแดง",
+    "ko": "커버력이 약해 잡티·붉은기는 안 가려져요."
+   },
+   "effects": [
+    "moisture"
+   ],
+   "ages": [
+    "20s",
+    "30s",
+    "40s"
+   ],
+   "tip": {
+    "en": "Popular shades sell out — ask if another branch has stock.",
+    "ja": "人気色は品切れしやすいので、他店の在庫を聞いてみましょう。",
+    "zh-CN": "热门色容易缺货，可询问其他分店库存。",
+    "zh-TW": "熱門色容易缺貨，可詢問其他分店庫存。",
+    "vi": "Màu hot dễ hết — hỏi chi nhánh khác còn hàng không.",
+    "th": "เฉดยอดนิยมหมดบ่อย ถามได้ว่าสาขาอื่นมีไหม",
+    "ko": "인기 호수는 품절이 잦아요. 다른 지점 재고를 물어보세요."
+   }
+  },
+  {
+   "id": "cos_chanel-coco-mademoiselle-hair-mist",
+   "channel": "department",
+   "brand": "CHANEL",
+   "legalType": "cosmetic",
+   "category": "haircare",
+   "krName": "샤넬 코코 마드모아젤 헤어 미스트",
+   "price": null,
+   "fixedPrice": null,
+   "krSpeech": "샤넬 코코 마드모아젤 헤어 미스트 시향해 볼 수 있을까요?",
+   "ing": [
+    "Fragrance"
+   ],
+   "tags": [
+    "mist",
+    "gift"
+   ],
+   "offers": [],
+   "title": {
+    "en": "CHANEL Coco Mademoiselle Hair Mist",
+    "ja": "シャネル ココ マドモアゼル ヘア ミスト",
+    "zh-CN": "香奈儿 可可小姐发香喷雾",
+    "zh-TW": "香奈兒 摩登COCO秘密時光髮香霧",
+    "vi": "Xịt thơm tóc CHANEL Coco Mademoiselle",
+    "th": "สเปรย์น้ำหอมผม CHANEL Coco Mademoiselle",
+    "ko": "샤넬 코코 마드모아젤 헤어 미스트"
+   },
+   "desc": {
+    "en": "A light hair fragrance in CHANEL's Coco Mademoiselle scent — a popular small luxury gift.",
+    "ja": "ココ マドモアゼルの香りを髪にまとう軽いヘアミスト。手頃な高級ギフトとして人気。",
+    "zh-CN": "可可小姐香调的轻盈发香喷雾，入门奢华礼物热门。",
+    "zh-TW": "摩登COCO香調的輕盈髮香霧，入門奢華禮物熱門。",
+    "vi": "Xịt thơm tóc nhẹ hương Coco Mademoiselle — món quà xa xỉ nhỏ được ưa chuộng.",
+    "th": "สเปรย์หอมผมกลิ่น Coco Mademoiselle เบาๆ ของขวัญหรูขนาดย่อมยอดนิยม",
+    "ko": "코코 마드모아젤 향을 머리카락에 가볍게 입히는 헤어 미스트. 부담 적은 명품 선물로 인기."
+   },
+   "note": {
+    "en": "Spray onto hair from a distance, not directly on the scalp.",
+    "ja": "頭皮ではなく、髪から少し離してスプレーしましょう。",
+    "zh-CN": "请离头发稍远喷在发丝上，不要直接喷头皮。",
+    "zh-TW": "請離頭髮稍遠噴在髮絲上，不要直接噴頭皮。",
+    "vi": "Xịt cách xa lên tóc, không xịt thẳng vào da đầu.",
+    "th": "ฉีดห่างๆ ที่เส้นผม ไม่ฉีดตรงหนังศีรษะ",
+    "ko": "두피가 아닌 머리카락에 조금 떨어져서 뿌리세요."
+   },
+   "skinTypes": [
+    "dry"
+   ],
+   "keyIngredients": [
+    "코코 마드모아젤 향"
+   ],
+   "pros": {
+    "en": "Softer than perfume, easy to wear daily.",
+    "ja": "香水よりやわらかく、毎日使いやすい。",
+    "zh-CN": "比香水柔和，日常好用。",
+    "zh-TW": "比香水柔和，日常好用。",
+    "vi": "Dịu hơn nước hoa, dễ dùng hằng ngày.",
+    "th": "นุ่มนวลกว่าน้ำหอม ใช้ได้ทุกวัน",
+    "ko": "향수보다 은은해서 데일리로 쓰기 좋아요."
+   },
+   "cons": {
+    "en": "Contains alcohol and fragrance — may dry hair or bother sensitive noses.",
+    "ja": "アルコールと香料入りで、髪の乾燥や香りに敏感な人は注意。",
+    "zh-CN": "含酒精和香料，可能使头发干燥或令敏感者不适。",
+    "zh-TW": "含酒精和香料，可能使頭髮乾燥或令敏感者不適。",
+    "vi": "Có cồn và hương liệu, có thể làm khô tóc hoặc khó chịu với người nhạy mùi.",
+    "th": "มีแอลกอฮอล์และน้ำหอม อาจทำให้ผมแห้งหรือรบกวนคนแพ้กลิ่น",
+    "ko": "알코올·향료가 있어 모발이 건조해지거나 향에 민감하면 불편할 수 있어요."
+   },
+   "effects": [],
+   "ages": [
+    "20s",
+    "30s"
+   ],
+   "tip": {
+    "en": "Fragrance counters are often separate from makeup — check the floor guide.",
+    "ja": "フレグランスはメイクとは別カウンターのことが多いので、フロアガイドを確認。",
+    "zh-CN": "香水柜台常与彩妆分开，请看楼层指南。",
+    "zh-TW": "香水櫃位常與彩妝分開，請看樓層指南。",
+    "vi": "Quầy nước hoa thường tách khỏi quầy trang điểm — xem sơ đồ tầng.",
+    "th": "เคาน์เตอร์น้ำหอมมักแยกจากเมคอัพ ดูแผนผังชั้น",
+    "ko": "향수 매장은 메이크업과 따로 있을 때가 많아 층별 안내를 확인하세요."
+   }
+  },
+  {
+   "id": "cos_guerlain-abeille-royale-oil",
+   "channel": "department",
+   "brand": "Guerlain",
+   "legalType": "cosmetic",
+   "category": "skincare",
+   "krName": "겔랑 아베이 로얄 어드밴스드 유스 워터리 오일",
+   "price": null,
+   "fixedPrice": null,
+   "krSpeech": "겔랑 아베이 로얄 워터리 오일 있나요?",
+   "ing": [
+    "Royal Jelly",
+    "Honey"
+   ],
+   "tags": [
+    "glow",
+    "gift"
+   ],
+   "offers": [],
+   "title": {
+    "en": "Guerlain Abeille Royale Advanced Youth Watery Oil",
+    "ja": "ゲラン アベイユ ロイヤル アドバンスト ウォータリー オイル",
+    "zh-CN": "娇兰 帝皇蜂姿修护复原蜜",
+    "zh-TW": "嬌蘭 皇家蜂王乳平衡油",
+    "vi": "Dầu dưỡng Guerlain Abeille Royale Watery Oil",
+    "th": "ออยล์ Guerlain Abeille Royale Watery Oil",
+    "ko": "겔랑 아베이 로얄 어드밴스드 유스 워터리 오일"
+   },
+   "desc": {
+    "en": "A light 'watery oil' serum with honey and royal jelly from Guerlain's bee line.",
+    "ja": "はちみつとローヤルゼリーを配合した、ゲランの軽い「ウォータリーオイル」。",
+    "zh-CN": "含蜂蜜与蜂王浆的娇兰轻盈“水感精华油”。",
+    "zh-TW": "含蜂蜜與蜂王乳的嬌蘭輕盈「水感精華油」。",
+    "vi": "Serum 'dầu nước' nhẹ với mật ong và sữa ong chúa từ dòng ong của Guerlain.",
+    "th": "เซรั่ม 'วอเทอรี่ออยล์' เนื้อเบา ผสมน้ำผึ้งและนมผึ้งจากไลน์ผึ้งของ Guerlain",
+    "ko": "꿀과 로열젤리를 담은 겔랑 벌 라인의 가벼운 ‘워터리 오일’ 세럼."
+   },
+   "note": {
+    "en": "Use 2–3 drops after toner; it absorbs like a serum.",
+    "ja": "化粧水の後に2〜3滴。美容液のようになじみます。",
+    "zh-CN": "化妆水后取2–3滴，像精华一样吸收。",
+    "zh-TW": "化妝水後取2–3滴，像精華一樣吸收。",
+    "vi": "Dùng 2–3 giọt sau toner, thấm như serum.",
+    "th": "ใช้ 2–3 หยดหลังโทนเนอร์ ซึมเหมือนเซรั่ม",
+    "ko": "토너 다음에 2~3방울, 세럼처럼 스며들어요."
+   },
+   "skinTypes": [
+    "dry"
+   ],
+   "keyIngredients": [
+    "로열젤리",
+    "꿀"
+   ],
+   "pros": {
+    "en": "Glowy finish without an oily feel.",
+    "ja": "べたつかずにツヤが出る。",
+    "zh-CN": "有光泽但不油腻。",
+    "zh-TW": "有光澤但不油膩。",
+    "vi": "Bóng khỏe mà không nhờn.",
+    "th": "ผิวโกลว์โดยไม่เหนอะหนะ",
+    "ko": "번들거리지 않으면서 윤기가 돌아요."
+   },
+   "cons": {
+    "en": "High price; honey derivatives may not suit allergy-prone skin.",
+    "ja": "高価格。はちみつ由来成分が合わない人も。",
+    "zh-CN": "价格高；对蜂蜜成分过敏者需注意。",
+    "zh-TW": "價格高；對蜂蜜成分過敏者需注意。",
+    "vi": "Giá cao; người dị ứng thành phần từ mật ong nên cẩn thận.",
+    "th": "ราคาสูง คนแพ้ส่วนผสมจากน้ำผึ้งควรระวัง",
+    "ko": "가격대가 높고, 꿀 유래 성분이 맞지 않는 피부도 있어요."
+   },
+   "effects": [
+    "moisture",
+    "firming"
+   ],
+   "ages": [
+    "30s",
+    "40s"
+   ],
+   "tip": {
+    "en": "Ask for a patch test sample if you have sensitive skin.",
+    "ja": "敏感肌ならパッチテスト用のサンプルを頼んでみましょう。",
+    "zh-CN": "敏感肌可以先要小样做局部测试。",
+    "zh-TW": "敏感肌可以先要試用品做局部測試。",
+    "vi": "Da nhạy cảm nên xin mẫu để thử trước.",
+    "th": "ผิวแพ้ง่ายควรขอตัวอย่างไปทดสอบก่อน",
+    "ko": "민감 피부라면 샘플로 먼저 테스트해 보세요."
+   }
+  },
+  {
+   "id": "cos_bobbibrown-vitamin-face-base",
+   "channel": "department",
+   "brand": "Bobbi Brown",
+   "legalType": "cosmetic",
+   "category": "skincare",
+   "krName": "바비 브라운 비타민 인리치드 페이스 베이스",
+   "price": null,
+   "fixedPrice": null,
+   "krSpeech": "바비 브라운 비타민 인리치드 페이스 베이스 있나요?",
+   "ing": [
+    "Vitamin B, C, E",
+    "Shea Butter"
+   ],
+   "tags": [
+    "hydrating",
+    "daily"
+   ],
+   "offers": [],
+   "title": {
+    "en": "Bobbi Brown Vitamin Enriched Face Base",
+    "ja": "ボビイ ブラウン ビタエンリッチド フェイスベース",
+    "zh-CN": "芭比波朗 维他命营养妆前乳",
+    "zh-TW": "芭比波朗 維他命完美乳霜",
+    "vi": "Kem lót Bobbi Brown Vitamin Enriched Face Base",
+    "th": "เบส Bobbi Brown Vitamin Enriched Face Base",
+    "ko": "바비 브라운 비타민 인리치드 페이스 베이스"
+   },
+   "desc": {
+    "en": "A rich moisturizer-primer that makes foundation glide on smoothly.",
+    "ja": "ファンデーションのノリを良くする、保湿下地クリーム。",
+    "zh-CN": "兼具保湿与妆前功能，让粉底更服帖。",
+    "zh-TW": "兼具保濕與妝前功能，讓粉底更服貼。",
+    "vi": "Kem dưỡng kiêm kem lót giúp lớp nền mịn hơn.",
+    "th": "มอยส์เจอไรเซอร์และไพรเมอร์ ช่วยให้รองพื้นเกลี่ยง่าย",
+    "ko": "보습 크림 겸 메이크업 베이스로 파운데이션이 매끈하게 발려요."
+   },
+   "note": {
+    "en": "Use a small amount — too much can make makeup slide on oily areas.",
+    "ja": "少量で十分。多すぎると皮脂の多い部分でメイクがよれやすい。",
+    "zh-CN": "少量即可，用多了油性部位容易脱妆。",
+    "zh-TW": "少量即可，用多了油性部位容易脫妝。",
+    "vi": "Dùng ít thôi — quá nhiều dễ trôi lớp nền ở vùng dầu.",
+    "th": "ใช้นิดเดียว มากไปเมคอัพอาจเลื่อนตรงส่วนที่มัน",
+    "ko": "조금만 바르세요. 많으면 유분 많은 부위에서 화장이 밀릴 수 있어요."
+   },
+   "skinTypes": [
+    "dry"
+   ],
+   "keyIngredients": [
+    "비타민 B·C·E",
+    "시어버터"
+   ],
+   "pros": {
+    "en": "Smooths dry patches before makeup.",
+    "ja": "メイク前に乾燥部分をなめらかに整える。",
+    "zh-CN": "妆前抚平干燥起皮。",
+    "zh-TW": "妝前撫平乾燥脫皮。",
+    "vi": "Làm mịn vùng da khô trước khi trang điểm.",
+    "th": "ช่วยให้ส่วนที่แห้งเรียบเนียนก่อนแต่งหน้า",
+    "ko": "화장 전 건조한 각질 부위를 매끈하게 정돈해 줘요."
+   },
+   "cons": {
+    "en": "Too rich for oily skin in summer.",
+    "ja": "夏の脂性肌には重い。",
+    "zh-CN": "夏天油皮用会太滋润。",
+    "zh-TW": "夏天油肌用會太滋潤。",
+    "vi": "Quá đậm cho da dầu mùa hè.",
+    "th": "เข้มข้นเกินไปสำหรับผิวมันหน้าร้อน",
+    "ko": "여름철 지성 피부엔 무거워요."
+   },
+   "effects": [
+    "moisture"
+   ],
+   "ages": [
+    "20s",
+    "30s",
+    "40s"
+   ],
+   "tip": {
+    "en": "Mini sizes are handy for travel — ask if the counter has them.",
+    "ja": "旅行用のミニサイズがあるか聞いてみましょう。",
+    "zh-CN": "可以问问有没有旅行用小样装。",
+    "zh-TW": "可以問問有沒有旅行用迷你裝。",
+    "vi": "Hỏi xem có cỡ mini tiện mang đi du lịch không.",
+    "th": "ถามว่ามีไซซ์มินิพกพาไหม",
+    "ko": "여행용 미니 사이즈가 있는지 물어보세요."
+   }
+  },
+  {
+   "id": "cos_kiehls-ultra-facial-cream",
+   "channel": "department",
+   "brand": "Kiehl's",
+   "legalType": "cosmetic",
+   "category": "skincare",
+   "krName": "키엘 울트라 훼이셜 크림",
+   "price": null,
+   "fixedPrice": null,
+   "krSpeech": "키엘 울트라 훼이셜 크림 있나요?",
+   "ing": [
+    "Squalane",
+    "Glacial Glycoprotein"
+   ],
+   "tags": [
+    "hydrating",
+    "daily"
+   ],
+   "offers": [],
+   "title": {
+    "en": "Kiehl's Ultra Facial Cream",
+    "ja": "キールズ クリーム UFC",
+    "zh-CN": "科颜氏 高保湿面霜",
+    "zh-TW": "契爾氏 冰河醣蛋白保濕霜",
+    "vi": "Kem dưỡng Kiehl's Ultra Facial Cream",
+    "th": "ครีม Kiehl's Ultra Facial Cream",
+    "ko": "키엘 울트라 훼이셜 크림"
+   },
+   "desc": {
+    "en": "Kiehl's best-known daily moisturizer with squalane.",
+    "ja": "スクワランを配合したキールズの定番保湿クリーム。",
+    "zh-CN": "含角鲨烷的科颜氏经典日常保湿面霜。",
+    "zh-TW": "含角鯊烷的契爾氏經典日常保濕霜。",
+    "vi": "Kem dưỡng ẩm hằng ngày nổi tiếng nhất của Kiehl's với squalane.",
+    "th": "มอยส์เจอไรเซอร์ประจำวันตัวดังของ Kiehl's ผสมสควาเลน",
+    "ko": "스쿠알란을 담은 키엘 대표 데일리 보습 크림."
+   },
+   "note": {
+    "en": "Comes in 28/50/125 ml and jumbo sizes — compare per ml.",
+    "ja": "28/50/125mlやジャンボサイズがあるので、ml単価で比較を。",
+    "zh-CN": "有28/50/125毫升和超大装，可比较每毫升价格。",
+    "zh-TW": "有28/50/125毫升和超大裝，可比較每毫升價格。",
+    "vi": "Có 28/50/125 ml và cỡ jumbo — so theo ml.",
+    "th": "มี 28/50/125 ml และขนาดจัมโบ้ เทียบราคาต่อ ml",
+    "ko": "28·50·125ml와 점보 사이즈가 있어 ml당 가격을 비교해 보세요."
+   },
+   "skinTypes": [
+    "dry",
+    "sensitive"
+   ],
+   "keyIngredients": [
+    "스쿠알란",
+    "글래시얼 글리코프로틴"
+   ],
+   "pros": {
+    "en": "Light yet moisturizing; works under makeup.",
+    "ja": "軽いのにしっとり。メイク前にも使える。",
+    "zh-CN": "清爽又保湿，妆前也能用。",
+    "zh-TW": "清爽又保濕，妝前也能用。",
+    "vi": "Nhẹ mà vẫn ẩm, dùng được trước trang điểm.",
+    "th": "บางเบาแต่ชุ่มชื้น ใช้ก่อนแต่งหน้าได้",
+    "ko": "가볍지만 촉촉하고 화장 전에도 쓰기 좋아요."
+   },
+   "cons": {
+    "en": "May not be enough for very dry skin in winter.",
+    "ja": "冬の超乾燥肌には物足りないことも。",
+    "zh-CN": "冬天极干肌肤可能不够滋润。",
+    "zh-TW": "冬天極乾肌膚可能不夠滋潤。",
+    "vi": "Mùa đông da rất khô có thể chưa đủ ẩm.",
+    "th": "หน้าหนาวผิวแห้งมากอาจไม่พอ",
+    "ko": "겨울철 아주 건조한 피부엔 부족할 수 있어요."
+   },
+   "effects": [
+    "moisture"
+   ],
+   "ages": [
+    "10s",
+    "20s",
+    "30s"
+   ],
+   "tip": {
+    "en": "Counters often hand out samples of new items — just ask.",
+    "ja": "新製品のサンプルをもらえることが多いので、聞いてみましょう。",
+    "zh-CN": "柜台常赠送新品小样，可以开口问问。",
+    "zh-TW": "櫃位常贈送新品試用品，可以開口問問。",
+    "vi": "Quầy hay tặng mẫu sản phẩm mới — cứ hỏi nhé.",
+    "th": "เคาน์เตอร์มักแจกตัวอย่างสินค้าใหม่ ลองถามดู",
+    "ko": "신제품 샘플을 주는 경우가 많으니 물어보세요."
+   }
   }
  ]
 }

@@ -171,11 +171,12 @@ function renderPicks() {
   const lang = state.lang || "en";
   const chips = document.getElementById("beauty-picks");
   // 다이소 탭은 올리브영 선물/남자 픽을 섞지 않는다(채널이 다름)
-  document.getElementById("fdrop-pick").classList.toggle("hidden", state.guideTab === "daiso");
+  // 백화점 탭도 마찬가지(v14)
+  document.getElementById("fdrop-pick").classList.toggle("hidden", OWN_TAB_CHANNELS.includes(state.guideTab));
   const defs = [["all", d.pickAll], ["men", d.pickMen], ["g20", d.pickGift20], ["g30", d.pickGift30]];
   chips.innerHTML = defs.map(([k, label]) => `<button class="chip ${state.pick === k ? "active" : ""}" type="button" data-pick="${k}" aria-pressed="${state.pick === k}">${esc(label)}</button>`).join("");
   chips.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => setPick(b.dataset.pick));
-  const active = state.pick !== "all" && state.guideTab !== "daiso";
+  const active = state.pick !== "all" && !OWN_TAB_CHANNELS.includes(state.guideTab);
   // 픽을 고르면 일반 필터는 숨긴다(드롭다운 껍데기도 함께 숨겨 빈 버튼이 남지 않게)
   ["fdrop-skin", "fdrop-effect", "fdrop-price", "beauty-cats", "beauty-ages"].forEach(id => {
     const el = document.getElementById(id);

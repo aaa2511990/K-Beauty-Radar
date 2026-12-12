@@ -15,7 +15,7 @@ function userCountry() {
 // ---- v9: 한국어 모드 · 연령대 필터 (순수 함수: test/ko-mode.test.js가 이 구간을 잘라 실행) ----
 // 한국어일 때는 소통 카드 없이, 올영 탭을 먼저, 필터는 압축해서 보여 준다.
 const AGE_BANDS = ["10s", "20s", "30s", "40s"];
-const GUIDE_TAB_IDS = ["pharm", "oliveyoung", "daiso", "shade"];
+const GUIDE_TAB_IDS = ["pharm", "oliveyoung", "daiso", "department", "shade"];
 function isKo(lang) { return lang === "ko"; }
 /** 소통 카드(직원·약사님께 보여주세요)는 한국어가 아닐 때만 필요하다 */
 function showsStaffCard(lang) { return !isKo(lang); }
@@ -27,14 +27,14 @@ function modalChrome(lang) {
 /** 첫 방문 기본 가이드 탭: 저장값이 있으면 그대로, 없으면 한국어=올영 / 그 외=약국 */
 function defaultGuideTab(lang, saved) {
   // 주의: state 초기화 중에 호출된다 — 이 함수 안에서는 위쪽 const(AGE_BANDS 등)를 쓰지 않는다(TDZ).
-  const tabs = ["pharm", "oliveyoung", "daiso", "shade"];
+  const tabs = ["pharm", "oliveyoung", "daiso", "department", "shade"];
   const v = saved === "beauty" ? "oliveyoung" : saved;   // v8 이전 저장값 호환
   if (tabs.indexOf(v) >= 0) return v;
   return lang === "ko" ? "oliveyoung" : "pharm";
 }
 /** 탭 노출 순서: 한국어는 가장 많이 쓰는 올영·다이소를 앞으로 */
 function guideTabOrder(lang) {
-  return isKo(lang) ? ["oliveyoung", "daiso", "pharm", "shade"] : GUIDE_TAB_IDS.slice();
+  return isKo(lang) ? ["oliveyoung", "daiso", "department", "pharm", "shade"] : GUIDE_TAB_IDS.slice();
 }
 /** 연령대 칩(전체 + 4구간) — 데이터에 ages가 없으면 전체에만 나온다 */
 function ageBands() { return ["all"].concat(AGE_BANDS); }
@@ -50,7 +50,11 @@ function affiliateOf(item, offer) {
 
 // ---- 주간 핫템 데이터 (data/weekly-hot.json) 검증·가격 계산: 순수 함수 (test/weekly-hot.test.js에서 그대로 실행) ----
 const BEAUTY_LEGAL = ["cosmetic", "quasi-drug"];               // 화장품 탭에 drug 금지
-const BEAUTY_CHANNELS = ["pharmacy", "oliveyoung", "daiso"];
+const BEAUTY_CHANNELS = ["pharmacy", "oliveyoung", "daiso", "department"];
+// v14: 자기 탭이 따로 있는 채널(다이소·백화점). 올영 탭에는 섞지 않는다(올영 탭 = 올리브영 + 약국 화장품)
+const OWN_TAB_CHANNELS = ["daiso", "department"];
+/** 가이드 탭 → 화장품 목록 채널. 다이소·백화점 탭은 그 채널, 나머지는 올영 */
+function beautyChannelOf(guideTab) { return OWN_TAB_CHANNELS.includes(guideTab) ? guideTab : "oliveyoung"; }
 const BEAUTY_CATS = ["skincare", "suncare", "cushion", "powder", "lip", "cleansing", "mask", "eye", "haircare"];
 // v8: 효과(피부 고민) 칩 — 화해식 필터. 정렬은 인기순(배열 순서) · 평점순 · 최저가순
 const EFFECTS = ["moisture", "soothing", "brightening", "pore", "firming"];
@@ -161,10 +165,12 @@ function inBand(item, band) {
 /** 카테고리 · 채널 · 가격대 · 검색어 · 피부타입 · 효과 · 연령대 · 최저가 비교로 거르고, 고른 정렬을 적용한다. */
 function filterBeauty(list, { cat = "all", band = "all", q = "", lang = "en", skin = "all", priceOnly = false, effect = "all", channel = "all", sort = "popular", age = "all" } = {}) {
   const query = q.trim().toLowerCase();
+  const own = ["daiso", "department"];   // = OWN_TAB_CHANNELS (이 함수는 테스트에서 따로 잘라 실행되므로 안에 둔다)
   const rows = list.filter(b => {
-    if (channel === "daiso" && b.channel !== "daiso") return false;
+    if (own.includes(channel) && b.channel !== channel) return false;
     // 올영 탭: 올리브영 + 약국에서 팔리는 화장품(더모 코스메틱)을 함께 본다. 약국 전용 탭은 없다.
-    if (channel === "oliveyoung" && b.channel === "daiso") return false;
+    // 다이소·백화점 제품은 자기 탭에만 나온다(v14)
+    if (channel === "oliveyoung" && own.includes(b.channel)) return false;
     if (cat === "daiso" ? b.channel !== "daiso" : (cat !== "all" && b.category !== cat)) return false;
     if (age && age !== "all" && !(Array.isArray(b.ages) && b.ages.includes(age))) return false;
     if (effect !== "all" && !(Array.isArray(b.effects) && b.effects.includes(effect))) return false;

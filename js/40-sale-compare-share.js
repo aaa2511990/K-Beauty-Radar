@@ -240,7 +240,7 @@ function openFromHash() {
   if (!m) return;
   const id = decodeURIComponent(m[1]);
   const beauty = findBeauty(id);
-  if (beauty) { goTab("home"); setGuideTab(beauty.channel === "daiso" ? "daiso" : "oliveyoung"); openCardModal(id); }
+  if (beauty) { goTab("home"); setGuideTab(beautyChannelOf(beauty.channel)); openCardModal(id); }
   else if (ITEMS.some(x => x.id === id)) { goTab("home"); setGuideTab("pharm"); openCardModal(id); }
 }
 

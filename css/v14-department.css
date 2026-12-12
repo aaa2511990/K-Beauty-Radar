@@ -1,0 +1,23 @@
+/* v14 백화점 채널 — css/app.css(고대비 배색)는 건드리지 않고 여기에만 덧붙인다. 색은 기존 변수 + 백화점 전용 1색 */
+
+/* 가이드 탭 5개: 넉넉하면 한 줄에 균등 배치, 좁은 화면(360px)에서는 줄바꿈 없이 가로 스크롤 */
+#guide-seg {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+#guide-seg::-webkit-scrollbar { display: none; }
+#guide-seg .seg-btn {
+  flex: 1 0 auto;
+  white-space: nowrap;
+  padding: 10px 12px;
+  scroll-snap-align: center;
+}
+
+/* 백화점 배지: 딥 바이올렛(흰 글자 대비 8.9:1) */
+.type-badge.department { background: #5b21b6; }
+.chan.department { background: #ede9fe; color: #4c1d95; }
+@media (prefers-color-scheme: dark) {
+  .chan.department { background: #2e1065; color: #ddd6fe; }
+}

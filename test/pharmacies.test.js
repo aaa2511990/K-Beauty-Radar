@@ -22,13 +22,14 @@ test("parseQuery validates coordinates, radius and place type", () => {
   assert.equal(parseQuery({ lat: "37", lng: "127", type: "스타벅스" }), null, "unknown type is rejected");
 });
 
-test("normalizeType accepts only the three supported store types", () => {
+test("normalizeType accepts only the four supported store types", () => {
   assert.equal(normalizeType(""), "pharmacy");
   assert.equal(normalizeType(undefined), "pharmacy");
   assert.equal(normalizeType("DAISO"), "daiso");
   assert.equal(normalizeType("oliveyoung"), "oliveyoung");
   assert.equal(normalizeType("cvs"), null);
-  assert.deepEqual([...PLACE_TYPES], ["pharmacy", "oliveyoung", "daiso"]);
+  assert.equal(normalizeType("Department"), "department");
+  assert.deepEqual([...PLACE_TYPES], ["pharmacy", "oliveyoung", "daiso", "department"]);
 });
 
 test("findPharmacies calls Kakao PM9 with the REST key and paginates", async () => {
@@ -74,6 +75,40 @@ test("findPlaces: oliveyoung/daiso use keyword search and drop stores without th
   assert.match(decodeURIComponent(urls[0]), /query=다이소/);
   assert.equal(daiso.length, 2);
   assert.ok(daiso.every(p => p.type === "daiso"));
+});
+
+test("findPlaces: department uses keyword search and keeps only main department stores", async () => {
+  const urls = [];
+  const fetchImpl = async (url) => {
+    urls.push(url);
+    return { ok: true, json: async () => ({
+      documents: [
+        { ...doc(1), place_name: "신세계백화점 본점", category_name: "가정,생활 > 백화점 > 신세계백화점" },
+        { ...doc(2), place_name: "롯데백화점 본점 주차장", category_name: "교통,수송 > 주차장" },
+        { ...doc(3), place_name: "샤넬 롯데백화점본점", category_name: "가정,생활 > 백화점 > 롯데백화점" },
+        { ...doc(4), place_name: "롯데마트 서울역점", category_name: "가정,생활 > 대형마트 > 롯데마트" },
+        { ...doc(5), place_name: "더현대 서울", category_name: "가정,생활 > 백화점 > 현대백화점" },
+        { ...doc(6), place_name: "갤러리아백화점 명품관", category_name: "가정,생활 > 백화점 > 갤러리아백화점" },
+        { ...doc(7), place_name: "현대프리미엄아울렛 김포점", category_name: "가정,생활 > 아울렛 > 현대아울렛" },
+        { ...doc(8), place_name: "롯데백화점 본점 정문", category_name: "가정,생활 > 백화점 > 롯데백화점" }
+      ],
+      meta: { is_end: true }
+    }) };
+  };
+  const list = await findPlaces({ lat: 37.56, lng: 126.98, radius: 3000, type: "department", key: "test-key", fetchImpl });
+  assert.match(decodeURIComponent(urls[0]), /\/search\/keyword\.json\?query=백화점/);
+  assert.match(urls[0], /radius=3000/);
+  assert.deepEqual(list.map(p => p.name), ["신세계백화점 본점", "더현대 서울", "갤러리아백화점 명품관"]);
+  assert.ok(list.every(p => p.type === "department"));
+});
+
+test("handler (mock): type=department returns department stores within the radius", async () => {
+  const res = mockRes();
+  await makeHandler({ key: "", mock: true })({ method: "GET", query: { lat: "37.5636", lng: "126.9850", radius: "500", type: "department" } }, res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.type, "department");
+  assert.equal(res.body.places.length, 2, "500m 반경 필터");
+  assert.ok(res.body.places.every(p => p.type === "department"));
 });
 
 test("findPlaces rejects an unknown type without calling Kakao", async () => {
