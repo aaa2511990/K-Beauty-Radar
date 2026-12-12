@@ -57,7 +57,7 @@
     <!-- Tab 1: Pharmacy Cards & Popular K-Pharmacy Items -->
     <main id="tab-home">
       <section class="hero" id="hero">
-        <div class="hero-badge" id="ui-hero-badge">K-PHARMACY MVP</div>
+        <div class="hero-badge hidden" id="ui-hero-badge"></div><!-- v12: 개발용 ‘MVP’ 배지는 사용자에게 안 보인다 -->
         <h1 id="ui-hero-title">Show this screen to any Korean pharmacist</h1>
         <p id="ui-hero-desc">Tap a trending K-pharmacy item or symptom to open a large Korean communication card.</p>
       </section>
@@ -92,7 +92,7 @@
         <section class="top10" aria-labelledby="ui-top10-title">
           <h2 class="top10-h" id="ui-top10-title">K-Pharmacy &amp; Olive Young Top 10</h2>
           <p class="top10-sub" id="ui-top10-sub">Most-requested at Korean pharmacies</p>
-          <ol class="top10-list" id="top10-list"></ol>
+          <!-- v12: 같은 10개를 목록·카드로 두 번 보여 주던 것을 카드 하나로 합쳤다(카드에 #순위 표시) -->
         </section>
         <div class="chips" id="category-chips"></div>
         <div class="grid" id="item-grid"></div>
@@ -116,7 +116,8 @@
           <details class="fdrop" id="fdrop-price"><summary id="fsum-price"></summary><div class="chips fchips" id="beauty-prices" aria-label="price"></div></details>
           <div class="chips tight" id="beauty-compare" aria-label="price comparison"></div>
         </div>
-        <div class="tax-line hidden" id="tax-line"><span class="tax-badge" id="tax-badge"></span><span id="tax-text"></span></div>
+        <!-- v12: 택스프리 안내는 한 줄 요약만, 누르면 자세한 조건이 펼쳐진다 -->
+        <details class="tax-line hidden" id="tax-line"><summary><span class="tax-badge" id="tax-badge"></span><span id="tax-text"></span><span class="tax-more-ic" aria-hidden="true">›</span></summary><p class="tax-more" id="tax-more"></p></details>
         <div id="beauty-status" aria-live="polite"></div>
         <h2 class="b-head" id="beauty-head"></h2>
         <ol class="top10-list" id="beauty-list"></ol>

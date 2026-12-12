@@ -5,7 +5,7 @@ let state = {
   lang: localStorage.getItem("kbr_lang") || "",
   cat: "all",
   query: "",
-  saved: JSON.parse(localStorage.getItem("kbr_saved") || "[]"),
+  saved: readStoredArray("kbr_saved"),   // v12: 값이 깨져 있어도 앱 전체가 멈추지 않게
   activeItem: null,
   toggles: new Set(),
   guideTab: defaultGuideTab(localStorage.getItem("kbr_lang") || "", localStorage.getItem("kbr_guide_tab")),
@@ -58,9 +58,10 @@ async function loadWeekly() {
   renderWeeklyBadge();
   renderPriceIntel();
   renderPriceTab();
-  renderTop10();
   renderItems();
   renderBeauty();
+  updateSavedCount();   // v12: 찜 목록에 화장품도 담기므로 데이터가 오면 다시 센다
+  renderSaved();
   openFromHash();
 }
 
@@ -103,6 +104,7 @@ function applyTranslations() {
   document.getElementById("nav-price").textContent = d.navPrice;
   document.getElementById("nav-nearby").textContent = d.navNearby;
   document.getElementById("nav-saved").innerHTML = `${d.navSaved} (<span id="saved-count">${state.saved.length}</span>)`;
+  updateSavedCount();
   document.getElementById("ui-scan-title").textContent = d.scanTitle;
   document.getElementById("ui-scan-desc").textContent = d.scanDesc;
   document.getElementById("ui-upload-hint").textContent = d.uploadHint;
@@ -139,7 +141,6 @@ function applyTranslations() {
   renderShade();
   renderPicks();
   renderTaxLine();
-  renderTop10();
   renderMapFilters();
   renderMapTypes();
   renderMapHeader();
@@ -152,7 +153,7 @@ function applyTranslations() {
   renderSaved();
 }
 
-// ---- TOP 10 (ITEMS 순서 = 많이 찾는 순서) ----
+// ---- 약국 핫템 순서 (ITEMS 순서 = 많이 찾는 순서) — v12: 따로 있던 TOP 10 목록은 지우고 카드의 #순위로 보여 준다 ----
 // 약국 핫템 순서: 주간 파일의 pharm.order → 없거나 틀리면 ITEMS 순서
 function orderedItems() {
   const order = WEEKLY.data && WEEKLY.data.order;
@@ -160,17 +161,3 @@ function orderedItems() {
 }
 function rankOf(id) { return orderedItems().findIndex(x => x.id === id) + 1; }
 
-function renderTop10() {
-  const lang = state.lang || "en";
-  const el = document.getElementById("top10-list");
-  el.innerHTML = orderedItems().slice(0, 10).map((item, i) => `
-    <li><button class="top10-row" type="button" data-show="${item.id}">
-      <span class="rank ${i < 3 ? "top3" : ""}" aria-hidden="true">${i + 1}</span>
-      <span class="top10-text">
-        <span class="top10-title">${esc(item.title[lang] || item.title.en)}</span>
-        <span class="top10-kr" lang="ko">${esc(item.krName)}</span>
-      </span>
-      <span class="top10-price">${esc(item.price)}</span>
-    </button></li>`).join("");
-  el.querySelectorAll("[data-show]").forEach(b => b.onclick = () => openCardModal(b.dataset.show));
-}

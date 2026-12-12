@@ -285,7 +285,7 @@ function renderItems() {
         <div class="ing-row">${item.ing.map(x => `<span class="ing-pill">${x}</span>`).join("")}</div>
         <div class="card-actions">
           <button class="btn btn-primary" data-show="${item.id}" type="button">💬 ${d.showBtn}</button>
-          <button class="btn btn-ghost" data-save="${item.id}" type="button">${isSaved ? "★" : "☆"}</button>
+          <button class="btn btn-ghost ${isSaved ? "on" : ""}" data-save="${item.id}" type="button" aria-pressed="${isSaved}" aria-label="${esc(d.saveBtn)}">${isSaved ? "★" : "☆"}</button>
         </div>
       </article>
     `;
@@ -305,33 +305,60 @@ function toggleSave(id) {
   } else {
     state.saved.push(id);
   }
-  localStorage.setItem("kbr_saved", JSON.stringify(state.saved));
-  document.getElementById("saved-count").textContent = state.saved.length;
-  renderItems();
+  try { localStorage.setItem("kbr_saved", JSON.stringify(state.saved)); } catch (_) { /* 저장 못 해도 화면은 계속 */ }
+  // v12: 화면 어디에 있든(약국 카드·화장품 행·최저가 탭·모달) 같은 상품의 ☆를 그 자리에서 바꾼다
+  const on = state.saved.includes(id);
+  document.querySelectorAll(`[data-save="${CSS.escape(id)}"]`).forEach(b => {
+    b.textContent = saveBtnText(on, b.classList.contains("save-wide"));
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", String(on));
+  });
+  updateSavedCount();
   renderSaved();
+}
+
+/** 찜 목록에서 실제로 찾을 수 있는 항목들(약국 품목 + 화장품) */
+function savedList() { return savedEntries(state.saved, ITEMS, WEEKLY.data ? WEEKLY.data.beauty : []); }
+function updateSavedCount() {
+  const el = document.getElementById("saved-count");
+  if (el) el.textContent = WEEKLY.status === "ok" ? savedList().length : state.saved.length;
+}
+/** ☆ 버튼 글자: 작은 버튼은 별만, 모달의 넓은 버튼(save-wide)은 별 + ‘찜’ */
+function saveBtnText(on, wide) { return (on ? "★" : "☆") + (wide ? " " + t().saveBtn : ""); }
+/** 화장품 행·모달 공용 ☆ 버튼 */
+function saveBtnHtml(id, cls) {
+  const on = state.saved.includes(id);
+  const d = t();
+  return `<button class="${cls} ${on ? "on" : ""}" type="button" data-save="${esc(id)}" aria-pressed="${on}" aria-label="${esc(d.saveBtn)}" title="${esc(d.saveBtn)}">${esc(saveBtnText(on, /\bsave-wide\b/.test(cls)))}</button>`;
 }
 
 function renderSaved() {
   const lang = state.lang || "en";
   const d = t();
   const box = document.getElementById("saved-list");
-  const savedItems = ITEMS.filter(x => state.saved.includes(x.id));
+  const savedItems = savedList();   // v12: 화장품(올영·다이소)도 함께 담긴다
   if (!savedItems.length) {
     box.innerHTML = `<div class="empty-state">${d.emptySaved}</div>`;
     return;
   }
+  const priceOfSaved = item => {
+    if (item.kind !== "beauty") return item.price || "";
+    const sp = showsStorePrice(lang, item) ? storePriceOf(item) : null;
+    const p = sp !== null ? sp : priceOf(item);
+    return p === null ? "" : won(p);
+  };
   box.innerHTML = `<div class="grid">${savedItems.map(item => `
     <article class="card">
       <div class="card-top">
         <div>
-          <h3 class="card-title">${item.title[lang] || item.title.en}</h3>
-          <div class="card-kr">${item.krName}</div>
+          <h3 class="card-title">${esc(item.title[lang] || item.title.en)}</h3>
+          <div class="card-kr">${esc(item.krName)}</div>
         </div>
-        <div class="price-badge">${item.price}</div>
+        ${priceOfSaved(item) ? `<div class="price-badge">${esc(priceOfSaved(item))}</div>` : ""}
       </div>
       <div class="card-actions">
-        <button class="btn btn-primary" data-show="${item.id}" type="button">💬 ${d.showBtn}</button>
-        <button class="btn btn-ghost" data-remove="${item.id}" type="button">🗑</button>
+        <button class="btn btn-primary" data-show="${esc(item.id)}" type="button">💬 ${esc(d.showBtn)}</button>
+        <button class="btn btn-ghost" data-remove="${esc(item.id)}" type="button" aria-label="${esc(d.saveBtn)}">🗑</button>
       </div>
     </article>
   `).join("")}</div>`;

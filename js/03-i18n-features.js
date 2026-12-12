@@ -486,3 +486,15 @@ const UI_V9 = {
   "ko": { "ageLabel": "연령대", "ageAll": "전체", "ages": {"10s": "10대", "20s": "20대", "30s": "30대", "40s": "40대+"}, "fPick": "추천", "fSort": "정렬", "fSkin": "피부타입", "fEffect": "효과", "fPrice": "가격", "bestShort": "최저" }
 };
 for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V9[code] || UI_V9.en);
+
+// v12 문자열: 화장품 찜 · 외국어 화면 올리브영 매장가 (7개 국어)
+const UI_V12 = {
+  "en": { "savedTitle": "My Shopping List", "savedDesc": "Save pharmacy items and cosmetics, then show them all at the counter.", "saveBtn": "Save", "storePriceLabel": "Olive Young price", "storePriceNote": "Olive Young's listed price. Stores can differ during sales.", "onlineLow": "Online lowest {won} incl. shipping", "saveUpTo": "Save {won} vs. the priciest store", "priceTabDesc": "Items sold at 2+ stores, biggest savings first (totals include shipping)." },
+  "ja": { "savedTitle": "お買い物リスト", "savedDesc": "薬局アイテムやコスメを保存して、レジでまとめて見せられます。", "saveBtn": "保存", "storePriceLabel": "オリーブヤング価格", "storePriceNote": "オリーブヤングの販売価格です。セール中は店舗と異なる場合があります。", "onlineLow": "ネット最安 {won}（送料込み）", "saveUpTo": "一番高い店より{won}お得", "priceTabDesc": "2店以上で買える商品を、店選びで節約できる金額が大きい順に並べました（送料込み）。" },
+  "zh-CN": { "savedTitle": "我的购物清单", "savedDesc": "保存想买的药品和美妆，到店一次性展示。", "saveBtn": "收藏", "storePriceLabel": "Olive Young 价格", "storePriceNote": "Olive Young 标价，促销期间门店价格可能不同。", "onlineLow": "网购最低 {won}（含运费）", "saveUpTo": "比最贵的店省 {won}", "priceTabDesc": "可在2家以上购买的商品，按选对商家能省下的金额从高到低排列（含运费）。" },
+  "zh-TW": { "savedTitle": "我的購物清單", "savedDesc": "儲存想買的藥品和美妝，到店一次展示。", "saveBtn": "收藏", "storePriceLabel": "Olive Young 價格", "storePriceNote": "Olive Young 標價，促銷期間門市價格可能不同。", "onlineLow": "網購最低 {won}（含運費）", "saveUpTo": "比最貴的店省 {won}", "priceTabDesc": "可在2家以上購買的商品，依選對商家能省下的金額由高到低排列（含運費）。" },
+  "vi": { "savedTitle": "Danh sách mua sắm", "savedDesc": "Lưu thuốc và mỹ phẩm muốn mua, rồi đưa nhân viên xem một lần.", "saveBtn": "Lưu", "storePriceLabel": "Giá Olive Young", "storePriceNote": "Giá niêm yết của Olive Young; cửa hàng có thể khác khi khuyến mãi.", "onlineLow": "Online rẻ nhất {won} (gồm phí ship)", "saveUpTo": "Tiết kiệm {won} so với nơi đắt nhất", "priceTabDesc": "Sản phẩm bán từ 2 cửa hàng trở lên, xếp theo số tiền tiết kiệm nhiều nhất (đã gồm phí ship)." },
+  "th": { "savedTitle": "รายการซื้อของ", "savedDesc": "บันทึกยาและเครื่องสำอางที่อยากซื้อ แล้วยื่นให้พนักงานดูทีเดียว", "saveBtn": "บันทึก", "storePriceLabel": "ราคา Olive Young", "storePriceNote": "ราคาตั้งของ Olive Young ช่วงลดราคาที่ร้านอาจต่างกัน", "onlineLow": "ออนไลน์ถูกสุด {won} (รวมค่าส่ง)", "saveUpTo": "ถูกกว่าร้านที่แพงสุด {won}", "priceTabDesc": "สินค้าที่ขายตั้งแต่ 2 ร้านขึ้นไป เรียงตามเงินที่ประหยัดได้มากที่สุด (รวมค่าส่ง)" },
+  "ko": { "savedTitle": "쇼핑 리스트", "savedDesc": "약국·올영·다이소에서 살 제품을 저장해 두고 한 번에 보여 주세요.", "saveBtn": "찜", "storePriceLabel": "올리브영 판매가", "storePriceNote": "올리브영 판매가예요. 세일 기간엔 매장과 다를 수 있어요.", "onlineLow": "온라인 최저 {won} (배송비 포함)", "saveUpTo": "가장 비싼 곳보다 {won} 절약", "priceTabDesc": "2곳 이상에서 파는 상품을, 판매처를 잘 고르면 아끼는 돈이 큰 순서로 모았어요 (배송비 포함)." }
+};
+for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V12[code] || UI_V12.en);

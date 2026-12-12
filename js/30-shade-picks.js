@@ -156,7 +156,8 @@ function renderTaxLine() {
   line.classList.toggle("hidden", !show);
   if (!show) return;
   document.getElementById("tax-badge").textContent = d.taxBadge;
-  document.getElementById("tax-text").textContent = d.taxNote;
+  document.getElementById("tax-text").textContent = d.taxModal;   // 한 줄 요약
+  document.getElementById("tax-more").textContent = d.taxNote;    // 펼치면 자세한 조건
 }
 
 // 한국어에서는 제목과 krName이 같으므로 중복 표기하지 않는다
