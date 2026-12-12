@@ -1,4 +1,4 @@
-import { findPlaces, geocode, parseQuery, parseSearchTerm, normalizeType, PharmacyError, RADII } from "../lib/pharmacies.js";
+import { findPlaces, geocode, parseQuery, parseSearchTerm, normalizeType, PharmacyError, RADII, DEPARTMENT_RADII } from "../lib/pharmacies.js";
 import { sendJson, methodGuard } from "../lib/http.js";
 
 // 로컬 개발용 목 데이터(명동역 주변 가상 매장). --mock 이고 키가 없을 때만 쓴다.
@@ -33,7 +33,7 @@ export function makeHandler({ key = process.env.KAKAO_REST_KEY, fetchImpl, mock 
       const term = parseSearchTerm(params.q);
       const radius = Number(params.radius || 1000);
       const type = normalizeType(params.type);
-      if (!term || !RADII.includes(radius) || !type) return sendJson(res, 400, { ok: false, error: "bad_request" });
+      if (!term || !type || !(type === "department" ? DEPARTMENT_RADII : RADII).includes(radius)) return sendJson(res, 400, { ok: false, error: "bad_request" });
       if (!key && mock) {
         const places = mockPlaces(type, radius);
         return sendJson(res, 200, { ok: true, type, center: { ...MOCK_CENTER, name: term }, places, pharmacies: places });

@@ -387,6 +387,13 @@ function openCardModal(id, opts) {
   const lang = state.lang || "en";
   const beauty = item.kind === "beauty";
   document.getElementById("modal-item-title").textContent = item.title[lang] || item.title.en;
+  // v19: 제품 사진(화장품만, 사진이 있을 때). 출처는 판매처 상품 페이지
+  const photo = document.getElementById("modal-photo");
+  if (photo) {
+    photo.classList.toggle("hidden", !(beauty && item.image));
+    photo.innerHTML = beauty && item.image
+      ? `${productThumbHtml(item, 120, "big")}<span class="photo-src">${esc(t().photoSrc)}</span>` : "";
+  }
   document.getElementById("modal-kr-label").textContent = beauty && item.channel !== "pharmacy"
     ? "직원분께 보여주세요 · SHOW TO STAFF" : "약사님께 보여주세요 · SHOW TO PHARMACIST";
   document.getElementById("modal-kr-speech").textContent = item.krSpeech;

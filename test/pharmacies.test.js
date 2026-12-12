@@ -343,3 +343,23 @@ test("geocode prefers the candidate whose address matches the area words (제주
   assert.equal(c.lat, 33.489);
   assert.equal(c.lng, 126.493);
 });
+
+// ---- v16: 영문 매장명 · 백화점 5km ----
+test("department: every store has an English name (nameEn) and it reaches the API response", async () => {
+  for (const s of DEPARTMENT_STORES) {
+    assert.ok(/^[A-Za-z0-9 .,&()'\-]{6,80}$/.test(s.nameEn), `${s.name}: nameEn "${s.nameEn}"`);
+  }
+  const list = await findPlaces({ lat: 37.5636, lng: 126.9827, radius: 1000, type: "department" });
+  const lotte = list.find(p => p.name === "롯데백화점 본점");
+  assert.equal(lotte.nameEn, "Lotte Department Store Main Branch (Myeongdong)");
+});
+
+test("department: 5km radius is allowed only for department stores", async () => {
+  assert.equal(parseQuery({ lat: "37.5", lng: "127", radius: "5000", type: "department" }).radius, 5000);
+  assert.equal(parseQuery({ lat: "37.5", lng: "127", radius: "5000", type: "pharmacy" }), null);
+  assert.equal(parseQuery({ lat: "37.5", lng: "127", radius: "5000", type: "oliveyoung" }), null);
+  assert.equal(parseQuery({ lat: "37.5", lng: "127", radius: "10000", type: "department" }), null);
+  const gangnam = await findPlaces({ lat: 37.4979, lng: 127.0276, radius: 5000, type: "department" });
+  assert.ok(gangnam.some(p => p.name === "현대백화점 무역센터점"), gangnam.map(p => p.name).join(","));
+  assert.ok(gangnam.every(p => p.distance <= 5000));
+});

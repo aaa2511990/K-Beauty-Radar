@@ -349,8 +349,8 @@ test("one-line reviews are stored per item and capped, and stars must be 1-5", (
     setItem: (k, v) => { store[k] = String(v); },
   };
   const fn = script.slice(script.indexOf("const REVIEW_TEXT_MAX"), script.indexOf("function reviewSectionHtml"));
-  const c2 = { localStorage, Date, Number, String, Array, Object, JSON };
-  vm.runInNewContext(fn + ";Object.assign(globalThis,{addReview,itemReviews,myReviewStats});", c2);
+  const c2 = { localStorage, Date, Number, String, Array, Object, JSON, navigator: { languages: ["en"] }, state: { lang: "en" } };
+  vm.runInNewContext(pureBlock + "\n" + fn + ";Object.assign(globalThis,{addReview,itemReviews,myReviewStats});", c2);
   assert.equal(c2.addReview("cos_x", 0, "ok"), false);
   assert.equal(c2.addReview("cos_x", 6, "ok"), false);
   assert.equal(c2.addReview("cos_x", 4, " "), false);

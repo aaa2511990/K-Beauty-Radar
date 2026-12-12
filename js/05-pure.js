@@ -99,8 +99,19 @@ function sanitizeOffer(o) {
   return {
     store: o.store, productPrice: o.productPrice, shipping: o.shipping,
     freeOver: o.shipping === 0 ? null : (o.freeOver ?? null),
-    url: o.url, affiliateUrl: o.affiliateUrl || null, checkedAt: o.checkedAt
+    url: o.url, affiliateUrl: o.affiliateUrl || null, checkedAt: o.checkedAt,
+    ...(OFFER_SELLERS.includes(o.seller) ? { seller: o.seller } : {})
   };
+}
+
+// ---- v18: 정품 판매처 표시(짝퉁·병행수입 걱정) ----
+// seller(선택): "brand" = 네이버 브랜드스토어·공식몰 / "rocket" = 쿠팡 로켓배송(쿠팡 직매입) / "open" = 오픈마켓 일반 판매자
+// 올리브영은 국내 정식 유통 매장이라 항상 정품 매장으로 본다. 네이버·쿠팡은 판매자를 확인한 경우에만 정품 표시.
+const OFFER_SELLERS = ["brand", "rocket", "open"];
+function offerTrust(o) {
+  if (!o || typeof o !== "object") return "check";
+  if (o.store === "oliveyoung" || o.store === "daiso") return "official";
+  return o.seller === "brand" || o.seller === "rocket" ? "official" : "check";
 }
 
 function sanitizeBeauty(b, tagDict) {
@@ -135,7 +146,9 @@ function sanitizeBeauty(b, tagDict) {
     title: b.title, desc: b.desc, note: b.note,
     tip: isLangMap(b.tip) ? b.tip : null,
     // v13: 상자 바코드(EAN-13/8, UPC). 체크숫자가 맞는 것만, 최대 5개. 없으면 [] → 스캔해도 ‘아직 연결 안 됨’
-    barcodes: (Array.isArray(b.barcodes) ? b.barcodes : []).map(barcodeKey).filter(c => c && gtinCheckOk(c)).slice(0, 5)
+    barcodes: (Array.isArray(b.barcodes) ? b.barcodes : []).map(barcodeKey).filter(c => c && gtinCheckOk(c)).slice(0, 5),
+    // v19: 제품 사진(판매처 상품 페이지의 대표 이미지 주소). 허용한 이미지 서버만, 아니면 null → 카테고리 아이콘
+    image: sanitizeImageUrl(b.image)
   };
 }
 
@@ -656,3 +669,78 @@ function savedOliveyoungTotal(entries) {
     .reduce((sum, x) => { const p = storePriceOf(x) || priceOf(x); return sum + (p || 0); }, 0);
 }
 
+
+// ---- v18: 모두가 보는 한줄 리뷰(Supabase reviews / review_feed / review_stats) ----
+const REVIEW_LANGS = ["en", "ja", "zh-CN", "zh-TW", "vi", "th", "ko"];
+const REVIEW_ID_RE = /^[a-z0-9_-]{2,60}$/;       // 제품 id 형식(ITEMS·weekly-hot.json). schema의 reviews_product_id_check와 같다
+const REVIEW_UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const REVIEW_LINK_RE = /(https?:\/\/|www\.|\.(com|net|kr|co|io|me|ly)\b)/i;   // 광고·도배 방지: 링크는 받지 않는다
+/** 쓰기 전 검사: 별점 1–5, 2–120자, 링크 금지. ok면 다듬은 본문을 돌려준다 */
+function reviewInputCheck(stars, text) {
+  const s = Number(stars);
+  const body = String(text == null ? "" : text).replace(/\s+/g, " ").trim().slice(0, 120);
+  if (!Number.isInteger(s) || s < 1 || s > 5) return { ok: false, why: "stars" };
+  if (body.length < 2) return { ok: false, why: "short" };
+  if (REVIEW_LINK_RE.test(body)) return { ok: false, why: "link" };
+  return { ok: true, stars: s, body };
+}
+/** 서버(review_feed) 행을 화면에 넣기 전에 화이트리스트로 거른다 */
+function sanitizeReviewRows(rows) {
+  return (Array.isArray(rows) ? rows : []).filter(r => r
+    && typeof r.id === "string" && REVIEW_UUID_RE.test(r.id)
+    && typeof r.product_id === "string" && REVIEW_ID_RE.test(r.product_id)
+    && Number.isInteger(r.stars) && r.stars >= 1 && r.stars <= 5
+    && typeof r.body === "string" && r.body.trim().length >= 2 && r.body.length <= 120
+    && typeof r.created_at === "string" && !Number.isNaN(Date.parse(r.created_at))
+  ).map(r => ({
+    id: r.id, product_id: r.product_id, stars: r.stars, body: r.body.trim(),
+    lang: REVIEW_LANGS.includes(r.lang) ? r.lang : "", created_at: r.created_at
+  }));
+}
+/** review_stats 행 → { 제품id: { count, avg } } */
+function reviewStatsMap(rows) {
+  const out = {};
+  for (const r of Array.isArray(rows) ? rows : []) {
+    if (!r || typeof r.product_id !== "string" || !REVIEW_ID_RE.test(r.product_id)) continue;
+    const count = Number(r.review_count), avg = Number(r.avg_stars);
+    if (!Number.isInteger(count) || count < 1 || !(avg >= 1 && avg <= 5)) continue;
+    out[r.product_id] = { count, avg: Math.round(avg * 10) / 10 };
+  }
+  return out;
+}
+/** 공유 리뷰 + 이 기기에만 있는 리뷰(서버 미설정·전송 실패)를 최신순으로 합친다. 같은 id는 한 번만 */
+function mergeReviewLists(shared, local, myIds) {
+  const mine = new Set(Array.isArray(myIds) ? myIds : []);
+  const seen = new Set();
+  const rows = [];
+  for (const r of Array.isArray(shared) ? shared : []) {
+    if (seen.has(r.id)) continue;
+    seen.add(r.id);
+    rows.push({ ...r, mine: mine.has(r.id), shared: true });
+  }
+  for (const r of Array.isArray(local) ? local : []) {
+    if (r && r.id && seen.has(r.id)) continue;
+    rows.push({ id: r.id || "", stars: r.s, body: r.t, lang: r.lang || "", created_at: r.at, mine: true, shared: false });
+  }
+  return rows.sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+}
+
+// ---- v19: 제품 사진 — 판매처 대표 이미지 주소(허용 서버만) + 없거나 깨지면 카테고리 아이콘 ----
+const IMAGE_HOSTS = ["image.oliveyoung.co.kr"];
+function sanitizeImageUrl(u) {
+  if (typeof u !== "string" || u.length > 300 || /["'<>\s\\]/.test(u)) return null;
+  const m = u.match(/^https:\/\/([a-z0-9.-]+)\//i);
+  return m && IMAGE_HOSTS.includes(m[1].toLowerCase()) ? u : null;
+}
+/** 올리브영 이미지 서버는 RS=가로x0 로 줄인 사진을 준다(데이터 절약). 다른 서버 주소는 그대로 */
+function imageAt(u, width) {
+  if (!u) return null;
+  if (!/^https:\/\/image\.oliveyoung\.co\.kr\//.test(u)) return u;
+  const base = u.replace(/([?&])RS=[^&]*&?/, "$1").replace(/[?&]$/, "");
+  return base + (base.includes("?") ? "&" : "?") + "RS=" + Math.max(40, Math.min(1200, Math.round(width))) + "x0";
+}
+const CAT_ICONS = { skincare: "🧴", suncare: "☀️", cushion: "🪞", powder: "🌸", lip: "💄", cleansing: "🫧", mask: "🧖", eye: "👁️", haircare: "💇" };
+function categoryIcon(item) {
+  if (item && item.kind !== "beauty") return "💊";
+  return CAT_ICONS[item && item.category] || "✨";
+}

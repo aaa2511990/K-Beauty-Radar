@@ -28,7 +28,7 @@
 > **한 줄 요약 (2026-12-12)**: 공개 URL https://k-beauty-radar-pied.vercel.app 에서 동작 중. 정적 화면(`index.html` + `css/` + `js/`) + Vercel 서버리스 함수(`/api/*`) + Supabase(재고 제보) 구조다. 빌드 도구 없음.
 >
 > - **하단 5탭**: 홈(`home`, 가이드: 약국·올영·다이소·백화점·셰이드) · 성분(`scan`) · 최저가(`price`) · 지도(`nearby`) · 찜(`saved`)
-> - **데이터**: 약국템 `ITEMS` 10종(`js/02-items.js`), 화장품 **133종**(올리브영 78 · 다이소 28 · 백화점 20 · 약국 7, 클렌징 13)은 `data/weekly-hot.json`, 행사·셰이드·픽은 `data/*.json`
+> - **데이터**: 약국템 `ITEMS` 10종(`js/02-items.js`), 화장품 **133종**(올리브영 78 · 다이소 28 · 백화점 20 · 약국 7, 클렌징 13)은 `data/weekly-hot.json`, 지도 백화점 60곳(영문명 포함)은 `data/department-stores.json`, 행사·셰이드·픽은 `data/*.json`
 > - **외부 연결**: 카카오 로컬(지도·매장 검색, 반경 500m~3km) ✅ · Supabase 재고 제보 ✅(`migration_v2_price.sql`까지 적용됨, 사용자 확인 2026-12-12) · **Anthropic API 키는 아직 없음 → 사진 성분 스캔은 꺼진 상태**(직접 입력 분석은 서버 사전으로 동작)
 > - **스캔을 켤 때 할 일**: 사용자 결정(2026-12-12) — `lib/scan.js`의 `MODEL`을 지금의 Opus 대신 **더 저렴한 모델**로 바꾸고 나서 키를 넣는다. 아직 바꾸지 않았다(키를 넣는 PR에서 같이 바꿀 것)
 > - 가격 데이터 상태(2026-12-12): `offers` 있는 품목 81종 · 다이소 정가 28종, 확인 날짜는 모두 2026-12-12. 제휴 링크(`affiliateUrl`)는 아직 0개
@@ -98,6 +98,26 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 
 ### 변경 기록 (최신순)
 
+> **🖼️ 제품 사진 (2026-12-12, v19)**
+> - `data/weekly-hot.json` 품목에 선택 필드 `image` — **올리브영 상품 페이지의 대표 이미지(og:image) 주소**. `sanitizeImageUrl()`이 `https://image.oliveyoung.co.kr/`만 남긴다(`IMAGE_HOSTS`). `imageAt(u, w)`가 `RS=가로x0`으로 작은 사진을 받는다(목록 112px, 모달 240px(2배 해상도))
+> - 목록 행 왼쪽 56px 썸네일, 상세 팝업 제목 아래 120px 사진 + "사진: 판매처 상품 페이지". 사진이 없거나(다이소·백화점·약국템 포함) 깨지면 카테고리 아이콘(`categoryIcon`, `CAT_ICONS`) — 깨짐은 `90-events-init.js`의 capture `error` 리스너가 바꾼다
+> - **2026-12-12 현재 사진이 들어간 건 5종**(토리든 세럼·아누아 토너·조선미녀 선크림·달바 미스트·메디힐 패드). 나머지 80종은 올리브영 상품 페이지를 하나씩 열어 `og:image`를 복사해 넣는다 — 여러 페이지를 빠르게 연속으로 열면 올리브영이 접속 확인(429)으로 막으니 자동 수집은 하지 않는다
+> - 사진 저작권은 판매처·브랜드에 있다(사용자 결정 2026-12-12: 직접 촬영이 어려워 판매처 사진 링크 사용). 테스트: `test/photos.test.js`
+
+> **💬 모두가 보는 리뷰 · ✅ 정품 판매처 표시 (2026-12-12, v18)**
+> - **리뷰 공유**: 한줄 리뷰가 이제 기기 저장이 아니라 Supabase `reviews`(익명 INSERT만) → 조회는 `review_feed`(device_id 없음, 서로 다른 기기 3곳 이상 신고하면 숨김)·`review_stats`(제품별 수·평균). **`supabase/migration_v3_reviews.sql`을 SQL Editor에서 한 번 실행해야 켜진다.** 실행 전이나 서버 실패 시에는 예전처럼 이 기기에만 저장(`kbr_reviews`)하고 "이 기기에만"이라고 표시
+>   - 쓰기 규칙: 별점 1–5, 2–120자, 링크 금지(앱 `reviewInputCheck` + DB 제약 `reviews_no_link`). 레이트 리밋: 같은 기기·제품 24시간 1건, 기기당 10분 5건 → 429 → `reviewLimited`
+>   - 내 리뷰는 앱이 만든 UUID를 `kbr_my_reviews`에 기억해 "나"로 표시, 남의 리뷰엔 ⚑ 신고(`review_flags`). 카드의 ★·리뷰 수는 `loadReviewStats()`(앱 시작 시 한 번)
+>   - 순수 함수: `reviewInputCheck`·`sanitizeReviewRows`·`reviewStatsMap`·`mergeReviewLists`(05-pure.js). 문구 `UI_V18`
+> - **정품 표시**: 판매처 행마다 `offerTrust(offer)` — 올리브영은 항상 "✅ 정품 매장", 네이버·쿠팡은 데이터에 `seller: "brand"`(브랜드 공식스토어)·`"rocket"`(쿠팡 로켓배송=직매입)이 있을 때만 ✅, 아니면 "⚠️ 판매자 확인" + 가품·병행수입 안내(`trustTip`). **2026-12 현재 `seller`가 채워진 행은 0개**라 네이버·쿠팡은 모두 ⚠️ — 판매자 페이지를 직접 보고 채운다(`data/README.md`). 문구 `UI_V18_TRUST`
+> - 테스트: `test/reviews-shared.test.js`. 185개 전부 통과
+
+> **🗺️ 지도 영문 매장명 · 백화점 5km (2026-12-12, v16)**
+> - **영문 매장명**: `data/department-stores.json` 60곳에 `nameEn`(백화점이 쓰는 영문 표기, 예: `Lotte Department Store Main Branch (Myeongdong)`)을 넣었다. API 응답에도 `nameEn`이 붙고, 외국어 화면은 `placeTitle()`(`js/80-map.js`)로 영문명을 크게, 한국어 상호는 아래 작게(`.pharm-name-ko`) 보여 준다 — 택시·직원에게 보여줄 수 있게. 주소는 한국어 그대로(택시 기사용). 약국·올영·다이소는 카카오 응답이라 영문명이 없어 한국어 상호만
+> - **백화점 5km 칩**: 강남역에서 현대 무역센터점이 약 3.2km라 3km로는 빠졌다. `mapRadiiFor(type)` — 백화점만 `[500, 1000, 2000, 3000, 5000]`, 나머지는 3km까지. 서버도 `DEPARTMENT_RADII`로 백화점만 5000을 받는다(고정목록이라 카카오 호출 없음). 지도 줌은 5km에서 레벨 8
+> - **360px 헤더**: "한국어"가 "한국/어"로 줄바꿈되던 것을 `.lang-pill { white-space: nowrap; flex-shrink: 0 }`로, 한국어 부제가 "최저/가"로 끊기던 것을 `.brand-sub { word-break: keep-all }`로 막았다
+> - 테스트: `nameEn` 60곳 형식, 5km는 백화점만, 강남역 5km에 무역센터점, 화면 코드(`placeTitle`·5km 칩·nowrap). 162개 전부 통과
+
 > **🗺️ 지도 백화점 고정목록 (2026-12-12, v15)** — 프론트 배색·탭은 v14 그대로
 > - **왜 바꿨나**: 카카오에 백화점 카테고리 코드가 없고 키워드 검색은 가까운 45곳 안을 입점 브랜드 매장·주차장이 차지해, "백화점" 검색(3페이지)+브랜드별 검색을 합쳐도 명동역·강남·잠실에서 0~2곳만 나왔다(2026-12-12 확인).
 > - **고정목록**: `data/department-stores.json` 60곳(서울 20·경기 14·인천 1·부산 7·대구 6·대전 4·광주 3·울산 2·충남 2·충북 1). 카카오 로컬 키워드 검색 응답의 `place_name`·`road_address_name`·`x/y`·`place_url`만 넣었고 추정 좌표는 없다. 입점 브랜드·주차장·별관·아울렛·면세점은 뺐다. 신세계 본점은 카카오 상호가 "신세계백화점 본점 더 리저브"라 `name`은 "신세계백화점 본점", 원래 상호는 `kakaoName`에 남겼다.
@@ -109,7 +129,7 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 > - **가이드 탭 5개**: [약국 | 올영 | 다이소 | ✨ 백화점 | 셰이드] (한국어: 올영 | 다이소 | 백화점 | 약국 | 셰이드). 좁은 화면에서는 줄바꿈 없이 가로 스크롤, 고른 탭이 보이게 스크롤을 옮긴다(`css/v14-department.css`, `renderGuideTab`)
 > - **채널 분리**: `OWN_TAB_CHANNELS = ["daiso", "department"]`(05-pure.js) — 이 채널 제품은 자기 탭에만 나오고 올영 탭에 섞이지 않는다. `beautyChannelOf(guideTab)`로 탭 → 채널. 픽(남자·선물)·최저가 비교 칩은 다이소처럼 숨긴다. 상세 팝업 택스리펀 안내는 백화점에도 나온다
 > - **백화점 20종**(`channel: "department"`, 배열 맨 끝): 설화수 윤조에센스·자음생크림, 헤라 블랙 쿠션(`-dept`, 올영 품목과 별도 id)·센슈얼 누드 밤, 더후 비첩 자생 에센스, 숨37 시크릿 에센스, 오휘 프라임 어드밴서, 프리메라 오가니언스, 디올 어딕트 립 글로우, 입생로랑 엉크르 드 뽀 쿠션·워터 스테인, 에스티 로더 갈색병·더블웨어, 랑콤 뗑 이돌, 맥 맥시멀 매트, 샤넬 레 베쥬 워터 틴트·코코 마드모아젤 헤어 미스트, 겔랑 아베이 로얄 오일, 바비 브라운 비타민 베이스, 키엘 울트라 훼이셜 크림. 7개 국어 설명·팁·장단점·ages·effects·skinTypes·keyIngredients 채움, 태그 `gift`(선물용) 추가
-> - **가격은 비어 있다**(`offers: []`, `fixedPrice: null`) — 쇼핑몰 접속이 막혀 추정값을 넣지 않았다. 화면은 "가격 확인 중". 채우는 법은 `data/README.md` "백화점 채널"(정가 → `fixedPrice`, 네이버 최저가 → `offers`). 평점도 없음
+> - **가격**: 처음엔 비어 있었고 PR #7에서 채웠다 — 20종 중 19종에 네이버 최저가(`offers`) 또는 정가(`fixedPrice`). **`cos_ysl-water-stain` 1종만 미확인**(국내 판매처를 못 찾음, 단종·개명 가능성 — 화면은 "가격 확인 중"). 기준 용량·채우는 법은 `data/README.md` "백화점 채널". 평점은 없음
 > - **지도**: 매장 종류 `department` 추가(`lib/pharmacies.js` `PLACE_TYPES`, `js/80-map.js`). v15에서 카카오 키워드 검색 대신 고정목록 `data/department-stores.json` + 하버사인 거리 필터로 바뀌었다(위 v15 기록). 마커·배지 색 `#5b21b6`(✨)
 > - 문구: `UI_V14`(탭 이름·목록 제목), `UI_BEAUTY.channel.department`, `UI_MAP_TYPES.types.department` — 7개 국어
 > - 테스트: 품목 수 130–140, 백화점 18–22, 가격 없는 품목은 백화점만 허용. 153개 전부 통과

@@ -31,6 +31,14 @@ function shipTextOf(d, r) {
   return r.shipping === null ? d.shipUnknown
     : r.shipping === 0 ? d.shipFree : d.shipFee.replace("{won}", won(r.shipping));
 }
+/** v18: 정품 매장(✅) / 판매자 확인 필요(⚠️) — 색만이 아니라 아이콘 + 글자로 */
+function trustBadgeHtml(o) {
+  const d = t();
+  return offerTrust(o) === "official"
+    ? `<span class="trust-badge ok">✅ ${esc(o.seller === "rocket" ? d.trustRocket : o.seller === "brand" ? d.trustBrand : d.trustOfficial)}</span>`
+    : `<span class="trust-badge check">⚠️ ${esc(d.trustCheck)}</span>`;
+}
+
 function offerRowHtml(item, r) {
   const d = t();
   const ship = shipTextOf(d, r);
@@ -44,16 +52,19 @@ function offerRowHtml(item, r) {
     ? `<a href="${esc(aff)}" target="_blank" rel="sponsored noopener noreferrer" data-aff="${esc(item.id)}">${esc(d.store[r.store])} ↗</a>`
     : `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(d.sourceLink)} ↗</a>`;
   return `<li class="offer ${r.best ? "best" : ""}">
-    <div class="offer-top"><strong>${esc(d.store[r.store])}</strong>${badge}</div>
+    <div class="offer-top"><strong>${esc(d.store[r.store])}</strong>${badge}${trustBadgeHtml(r)}</div>
     <small>${esc(d.itemOnly.replace("{p}", won(r.productPrice)))} · ${esc(ship)}${esc(freeOver)}</small>
     ${inc}
     <small>${esc(d.checkedOn.replace("{date}", r.checkedAt))} · ${link}</small>
   </li>`;
 }
 
-// ---- v8: 한줄 리뷰(별점 1~5 + 한 줄) — 로그인 없이 이 기기에 저장 ----
+// ---- v8 → v18: 한줄 리뷰(별점 1~5 + 한 줄) ----
+// v18부터 Supabase가 설정돼 있으면 모두가 보는 리뷰다(reviews 테이블에 익명 INSERT, 조회는 review_feed 뷰).
+// 서버가 없거나 전송에 실패하면 예전처럼 이 기기(localStorage kbr_reviews)에만 남는다.
 const REVIEW_TEXT_MAX = 120;
 const REVIEW_PER_ITEM = 40;
+const REVIEWS = { stats: {}, byItem: {}, loading: {}, enabled: null, flagged: new Set(readStoredArray("kbr_rv_flagged")) };
 function loadReviews() {
   try {
     const a = JSON.parse(localStorage.getItem("kbr_reviews") || "{}");
@@ -69,54 +80,170 @@ function itemReviews(id) {
   return arr.filter(r => r && Number.isInteger(r.s) && r.s >= 1 && r.s <= 5
     && typeof r.t === "string" && r.t.trim() && typeof r.at === "string").slice(0, REVIEW_PER_ITEM);
 }
-function myReviewStats(id) {
-  const r = itemReviews(id);
-  if (!r.length) return { count: 0, avg: 0 };
-  return { count: r.length, avg: r.reduce((s, x) => s + x.s, 0) / r.length };
-}
+/** 이 기기에만 저장(서버 없이 쓰던 v8 방식). 테스트와 오프라인 폴백용 */
 function addReview(id, stars, text) {
-  const s = Number(stars);
-  const t = String(text || "").trim().slice(0, REVIEW_TEXT_MAX);
-  if (!Number.isInteger(s) || s < 1 || s > 5 || t.length < 2) return false;
+  const chk = reviewInputCheck(stars, text);
+  if (!chk.ok) return false;
+  rememberLocalReview(id, chk.stars, chk.body);
+  return true;
+}
+function myReviewIds() { return readStoredArray("kbr_my_reviews"); }
+/** 이 기기에만 있는 리뷰(서버에 올라간 건 id로 걸러 낸다) */
+function localOnlyReviews(id) {
+  const shared = new Set((REVIEWS.byItem[id] || []).map(r => r.id));
+  return itemReviews(id).filter(r => !(r.id && shared.has(r.id)));
+}
+/** 카드·모달 머리에 쓰는 합계: 모두의 리뷰(review_stats) + 아직 이 기기에만 있는 내 리뷰 */
+function myReviewStats(id) {
+  const s = REVIEWS.stats[id];
+  const local = itemReviews(id).filter(r => !s || !r.id);   // 서버 합계에 이미 들어간 내 리뷰(id 있음)는 빼고 센다
+  const localSum = local.reduce((a, x) => a + x.s, 0);
+  const count = (s ? s.count : 0) + local.length;
+  if (!count) return { count: 0, avg: 0 };
+  return { count, avg: ((s ? s.avg * s.count : 0) + localSum) / count };
+}
+function rememberLocalReview(id, stars, body, rid) {
   const all = loadReviews();
   const arr = Array.isArray(all[id]) ? all[id] : [];
-  arr.unshift({ s, t, at: new Date().toISOString() });
+  arr.unshift({ s: stars, t: body, at: new Date().toISOString(), lang: state.lang || "en", ...(rid ? { id: rid } : {}) });
   all[id] = arr.slice(0, REVIEW_PER_ITEM);
   saveReviews(all);
-  return true;
+}
+function newUuid() {
+  return crypto.randomUUID ? crypto.randomUUID()
+    : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16));
+}
+/** 모든 제품의 리뷰 수·평균을 한 번에(카드의 ★ 줄). 실패해도 화면은 그대로 */
+async function loadReviewStats() {
+  const cfg = await getConfig();
+  if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) { REVIEWS.enabled = false; return; }
+  try {
+    const res = await supa(cfg, "review_stats?select=product_id,review_count,avg_stars&limit=1000");
+    if (!res.ok) throw new Error(String(res.status));
+    REVIEWS.stats = reviewStatsMap(await res.json());
+    REVIEWS.enabled = true;
+    if (typeof renderBeauty === "function" && WEEKLY.data) renderBeauty();
+  } catch (_) { REVIEWS.enabled = false; }
+}
+async function loadItemReviews(id) {
+  const cfg = await getConfig();
+  if (!cfg.supabaseUrl || !cfg.supabaseAnonKey || !REVIEW_ID_RE.test(id)) { REVIEWS.enabled = false; return; }
+  if (REVIEWS.loading[id]) return;
+  REVIEWS.loading[id] = true;
+  try {
+    const res = await supa(cfg, `review_feed?select=id,product_id,stars,body,lang,created_at&product_id=eq.${encodeURIComponent(id)}&order=created_at.desc&limit=${REVIEW_PER_ITEM}`);
+    if (!res.ok) throw new Error(String(res.status));
+    REVIEWS.byItem[id] = sanitizeReviewRows(await res.json());
+    REVIEWS.enabled = true;
+  } catch (_) {
+    REVIEWS.enabled = false;
+  } finally {
+    REVIEWS.loading[id] = false;
+  }
+  refreshReviewBox(id);
+}
+/** 모달이 아직 그 제품이면 리뷰 칸만 다시 그린다(스크롤·다른 칸은 그대로) */
+function refreshReviewBox(id, note) {
+  const box = document.getElementById("review-box");
+  if (!box || box.dataset.item !== id) return;
+  const item = findAnyItem(id);
+  if (!item) return;
+  const typed = (box.querySelector("#rv-text") || {}).value || "";
+  box.outerHTML = reviewSectionHtml(item);
+  const nb = document.getElementById("review-box");
+  if (nb && typed && !note) nb.querySelector("#rv-text").value = typed;
+  if (note && nb) nb.querySelector("#rv-note").textContent = note;
+  bindReviewBox(item);
+}
+function findAnyItem(id) {
+  const b = WEEKLY.data && WEEKLY.data.beauty.find(x => x.id === id);
+  return b || ITEMS.find(x => x.id === id) || null;
+}
+async function postReview(item, stars, text) {
+  const d = t();
+  const chk = reviewInputCheck(stars, text);
+  if (!chk.ok) return { ok: false, msg: chk.why === "link" ? d.reviewNoLink : d.reviewTooShort };
+  const cfg = await getConfig();
+  if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
+    rememberLocalReview(item.id, chk.stars, chk.body);
+    return { ok: true, msg: d.reviewThanks };
+  }
+  const rid = newUuid();
+  try {
+    const res = await supa(cfg, "reviews", {
+      method: "POST",
+      headers: { Prefer: "return=minimal" },
+      body: JSON.stringify({ id: rid, product_id: item.id, stars: chk.stars, body: chk.body, lang: state.lang || "en", device_id: deviceId() })
+    });
+    if (res.status === 429) return { ok: false, msg: d.reviewLimited };
+    if (!res.ok) throw new Error(String(res.status));
+    localStorage.setItem("kbr_my_reviews", JSON.stringify([...myReviewIds(), rid].slice(-200)));
+    rememberLocalReview(item.id, chk.stars, chk.body, rid);
+    const cur = REVIEWS.stats[item.id];
+    REVIEWS.stats[item.id] = cur
+      ? { count: cur.count + 1, avg: (cur.avg * cur.count + chk.stars) / (cur.count + 1) }
+      : { count: 1, avg: chk.stars };
+    REVIEWS.byItem[item.id] = [{ id: rid, product_id: item.id, stars: chk.stars, body: chk.body, lang: state.lang || "en", created_at: new Date().toISOString() }, ...(REVIEWS.byItem[item.id] || [])];
+    return { ok: true, msg: d.reviewShared };
+  } catch (_) {
+    rememberLocalReview(item.id, chk.stars, chk.body);
+    return { ok: true, msg: d.reviewSavedLocal };
+  }
+}
+async function flagReview(id, productId) {
+  const cfg = await getConfig();
+  try {
+    const res = await supa(cfg, "review_flags", {
+      method: "POST",
+      headers: { Prefer: "return=minimal" },
+      body: JSON.stringify({ review_id: id, device_id: deviceId() })
+    });
+    if (!res.ok && res.status !== 409) throw new Error(String(res.status));   // 409 = 이미 신고함
+    REVIEWS.flagged.add(id);
+    localStorage.setItem("kbr_rv_flagged", JSON.stringify([...REVIEWS.flagged].slice(-200)));
+    refreshReviewBox(productId, t().flagOk);
+  } catch (_) {
+    refreshReviewBox(productId, t().reviewFail);
+  }
+}
+function reviewAgo(iso) {
+  return typeof relTime === "function" ? relTime(iso) : String(iso).slice(0, 10);
 }
 
 function reviewSectionHtml(item) {
   const d = t();
-  const list = itemReviews(item.id);
+  const shared = REVIEWS.byItem[item.id];
+  const list = mergeReviewLists(shared || [], localOnlyReviews(item.id), myReviewIds()).slice(0, REVIEW_PER_ITEM);
   const stars = state.rvStars || 5;
   const starBtns = [1, 2, 3, 4, 5].map(n =>
     `<button class="rv-star ${n <= stars ? "on" : ""}" type="button" data-star="${n}" aria-label="${esc(d.reviewStar.replace("{n}", String(n)))}" aria-pressed="${n <= stars}">★</button>`).join("");
+  const langName = code => { const l = LANGS.find(x => x.code === code); return l ? l.flag : ""; };
   const rows = list.length
     ? `<ul class="rv-list">${list.map(r => `<li>
-        <span class="rv-list-star">${"★".repeat(r.s)}<span class="rv-off">${"★".repeat(5 - r.s)}</span></span>
-        <span class="rv-list-text">${esc(r.t)}</span>
-        <span class="rv-list-who">${esc(d.reviewMine)}</span>
+        <span class="rv-list-star">${"★".repeat(r.stars)}<span class="rv-off">${"★".repeat(5 - r.stars)}</span></span>
+        <span class="rv-list-text">${esc(r.body)}</span>
+        <span class="rv-list-who">${r.mine ? esc(d.reviewMine) + " · " : ""}${r.lang ? esc(langName(r.lang)) + " " : ""}${esc(reviewAgo(r.created_at))}${r.shared ? "" : " · " + esc(d.reviewDeviceOnly)}</span>
+        ${r.shared && !r.mine ? `<button class="link-btn rv-flag" type="button" data-rvflag="${esc(r.id)}" ${REVIEWS.flagged.has(r.id) ? "disabled" : ""}>⚑ ${esc(REVIEWS.flagged.has(r.id) ? d.flagOk : d.reviewFlag)}</button>` : ""}
       </li>`).join("")}</ul>`
-    : `<div class="rv-empty">${esc(d.reviewEmpty)}</div>`;
+    : `<div class="rv-empty">${esc(shared === undefined && REVIEWS.enabled !== false ? d.reviewLoading : d.reviewEmpty)}</div>`;
   const sum = myReviewStats(item.id);
   const head = sum.count ? `<span class="rv-avg">★ ${sum.avg.toFixed(1)}</span> <span class="rv-count">${esc(d.reviewCount.replace("{n}", String(sum.count)))}</span>` : "";
-  return `<div class="review-box" id="review-box">
+  return `<div class="review-box" id="review-box" data-item="${esc(item.id)}">
     <div class="rv-head"><strong>${esc(d.reviewTitle)}</strong>${head}</div>
+    ${rows}
     <div class="rv-input">
       <div class="rv-stars" id="rv-stars" data-stars="${stars}">${starBtns}</div>
       <textarea id="rv-text" maxlength="${REVIEW_TEXT_MAX}" rows="2" placeholder="${esc(d.reviewPh)}"></textarea>
       <button class="btn btn-ghost" type="button" id="rv-submit">${esc(d.reviewSubmit)}</button>
     </div>
-    <div class="rv-note" id="rv-note">${esc(d.reviewLocal)}</div>
-    ${rows}
+    <div class="rv-note" id="rv-note">${esc(REVIEWS.enabled === false ? d.reviewLocal : d.reviewPublic)}</div>
   </div>`;
 }
 
 function bindReviewBox(item) {
   const box = document.getElementById("review-box");
   if (!box) return;
-  const d = t();
+  if (REVIEWS.byItem[item.id] === undefined && REVIEWS.enabled !== false && !REVIEWS.loading[item.id]) loadItemReviews(item.id);
   box.querySelectorAll("[data-star]").forEach(b => b.onclick = () => {
     state.rvStars = Number(b.dataset.star);
     box.querySelectorAll("[data-star]").forEach(x => {
@@ -125,17 +252,17 @@ function bindReviewBox(item) {
       x.setAttribute("aria-pressed", String(on));
     });
   });
+  box.querySelectorAll("[data-rvflag]").forEach(b => b.onclick = () => { b.disabled = true; flagReview(b.dataset.rvflag, item.id); });
   const btn = box.querySelector("#rv-submit");
-  btn.onclick = () => {
+  btn.onclick = async () => {
+    if (btn.disabled) return;
     const ta = box.querySelector("#rv-text");
-    const ok = addReview(item.id, state.rvStars || 5, ta.value);
-    if (!ok) { box.querySelector("#rv-note").textContent = d.reviewTooShort; return; }
+    btn.disabled = true;
+    const r = await postReview(item, state.rvStars || 5, ta.value);
+    btn.disabled = false;
+    if (!r.ok) { box.querySelector("#rv-note").textContent = r.msg; return; }
     track("review", item.id);
-    const scroll = document.querySelector("#card-modal .modal-body");
-    renderBeautyActions(item);
-    const nb = document.getElementById("rv-note");
-    if (nb) nb.textContent = d.reviewThanks;
-    if (scroll) scroll.scrollTop = scroll.scrollHeight;
+    refreshReviewBox(item.id, r.msg);
     renderBeauty();
   };
 }
@@ -213,7 +340,10 @@ function renderBeautyActions(item) {
     else {
       const buy = buyButtonHtml(item, { buyAt: d.buyAt, store: d.store, channel: d.channel });
       if (buy) price.push(buy);
+
     }
+    // v18: 판매자를 확인하지 못한 오픈마켓 행이 있으면 정품 안내를 구매 버튼 바로 아래에 한 번
+    if (cmp.rows.some(r => offerTrust(r) === "check")) price.push(`<div class="trust-note">⚠️ ${esc(d.trustTip)}</div>`);
     price.push(`<button class="btn btn-ghost" type="button" id="btn-compare" aria-expanded="${open}">${esc(open ? d.compareClose : d.compareOpen)}</button>`);
     if (open) {
       price.push(`<ol class="offers">${cmp.rows.map(r => offerRowHtml(item, r)).join("")}</ol>`);
