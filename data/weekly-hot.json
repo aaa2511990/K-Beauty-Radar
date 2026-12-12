@@ -262,7 +262,12 @@
    },
    "effects": [
     "moisture"
-   ]
+   ],
+   "rating": {
+    "score": 4.3,
+    "reviews": 3507,
+    "src": "glowpick"
+   }
   },
   {
    "id": "cos_anua-heartleaf-77-toner",

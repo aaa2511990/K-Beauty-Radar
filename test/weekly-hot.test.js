@@ -240,7 +240,7 @@ test("ratings and effect tags are optional but validated when present", () => {
   for (const b of rated) {
     assert.ok(b.rating.score > 0 && b.rating.score <= 5, `${b.id}.rating.score`);
     assert.ok(Number.isInteger(b.rating.reviews) && b.rating.reviews >= 0, `${b.id}.rating.reviews`);
-    assert.ok(["oliveyoung", "daiso"].includes(b.rating.src), `${b.id}.rating.src`);
+    assert.ok(["oliveyoung", "daiso", "glowpick"].includes(b.rating.src), `${b.id}.rating.src`);
   }
   for (const b of list) {
     assert.ok(Array.isArray(b.effects), `${b.id}.effects`);
