@@ -103,7 +103,7 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 > - 약국 탭: 같은 10개를 목록과 카드로 두 번 보여 주던 `#top10-list`·`renderTop10()`을 지우고 카드의 #순위만 남겼다
 > - 지도 지역 칩: 명동→홍대처럼 바꿔도 초록색 표시가 명동에 남던 버그 수정(`moveTo()`가 칩을 다시 그린다)
 > - 최저가 탭: 총액이 싼 순서 → 판매처를 잘 고르면 아끼는 돈(`savingOf()`)이 큰 순서. 행에 "가장 비싼 곳보다 ₩X 절약" 표시
-> - 태그 줄: #soothing #Soothing처럼 효과·태그가 같은 낱말이면 한 번만(`uniqueLabels()`)
+> - 태그 줄: #soothing #Soothing, #수분·보습 #수분처럼 효과·태그가 겹치면 한 번만(`uniqueLabels()`)
 > - 기기에 저장된 찜·신고 목록이 깨져 있으면 앱 전체가 첫 화면에서 멈추던 위험 제거(`readStoredArray()`)
 > - 문구는 `UI_V12`(7개 국어), 테스트는 `test/ui-v12.test.js`
 

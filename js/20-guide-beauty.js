@@ -157,7 +157,8 @@ function beautyRowHtml(item, rank, opts) {
   const chan = item.channel !== "oliveyoung" && item.channel !== chTab ? `<span class="chan ${item.channel}">${esc(d.channel[item.channel])}</span>` : "";
   // v12: 효과(#soothing)와 태그(#Soothing)가 같은 낱말이면 한 번만 보여 준다
   const effLabels = uniqueLabels((item.effects || []).map(k => d.effects[k] || k));
-  const effKeys = new Set(effLabels.map(l => l.replace(/\s+/g, "").toLowerCase()));
+  // ‘수분·보습’처럼 효과 이름이 여러 낱말이면 낱말마다 따로 본다(#수분·보습 #수분 → #수분·보습)
+  const effKeys = new Set(effLabels.flatMap(l => [l, ...l.split(/[·・,\/&]/)]).map(l => l.replace(/\s+/g, "").toLowerCase()).filter(Boolean));
   const tagLabels = uniqueLabels(item.tags.map(tagText)).filter(l => !effKeys.has(l.replace(/\s+/g, "").toLowerCase()));
   const effs = effLabels.map(l => `<span class="b-eff">#${esc(l)}</span>`).join("");
   const tags = tagLabels.map(l => `<span class="b-tag">#${esc(l)}</span>`).join("");

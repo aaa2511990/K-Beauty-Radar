@@ -136,6 +136,7 @@ test("태그 줄: 대소문자·공백만 다른 같은 낱말은 한 번만", (
   const row = fnBody("beautyRowHtml");
   assert.match(row, /uniqueLabels\(/);
   assert.match(row, /!effKeys\.has\(/, "효과에 이미 있는 낱말은 태그에서 뺀다");
+  assert.match(row, /l\.split\(\/\[·・,\\\/&\]\/\)/, "‘수분·보습’ 효과가 있으면 #수분 태그도 뺀다");
 });
 
 test("최저가 탭은 판매처를 잘 고르면 아끼는 돈이 큰 순서", () => {
