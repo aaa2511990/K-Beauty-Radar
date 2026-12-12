@@ -130,7 +130,12 @@ test("화장품 탭 필터는 연령대 1줄 + 카테고리 1줄 + 컴팩트 바
   assert.match(panel, /id="beauty-ages"[^>]*class="chips tight scroll-x"|class="chips tight scroll-x"[^>]*id="beauty-ages"/);
   assert.match(html, /\.chips\.scroll-x \{ flex-wrap: nowrap;/);
   assert.match(panel, /class="fbar" id="beauty-filters"/);
-  assert.match(html, /\.fbar \{[\s\S]{0,220}flex-wrap: nowrap;/, "컴팩트 바는 한 줄");
+  // 가로 스크롤을 걸면 드롭다운 패널이 잘린다 → 바는 줄바꿈, 패널은 바 왼쪽에 붙인다
+  const fbarCss = html.slice(html.indexOf(".fbar {"), html.indexOf(".fbar .chips"));
+  assert.match(fbarCss, /flex-wrap: wrap;/);
+  assert.ok(!/overflow-x:\s*auto/.test(fbarCss), ".fbar에 가로 스크롤 금지(패널 잘림)");
+  assert.match(fbarCss, /position: relative;/);
+  assert.match(html, /\.fdrop\[open\] > \.fchips \{[\s\S]{0,120}position: absolute;/);
   for (const id of ["fdrop-pick", "fdrop-sort", "fdrop-skin", "fdrop-effect", "fdrop-price"]) {
     assert.match(panel, new RegExp(`class="fdrop" id="${id}"`), id);
   }

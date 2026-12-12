@@ -178,15 +178,14 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      overflow-x: auto;
-      flex-wrap: nowrap;
+      /* 가로 스크롤(overflow)을 걸면 드롭다운 패널이 잘린다 — 대신 좌우로 넘치면 다음 줄로 접는다 */
+      flex-wrap: wrap;
+      position: relative;          /* 패널은 바 왼쪽 끝에 붙여 화면 밖으로 나가지 않게 */
       padding: 0 0 2px;
       margin: 2px 0 10px;
-      scrollbar-width: none;
     }
-    .fbar::-webkit-scrollbar { display: none; }
     .fbar .chips { margin: 0; padding: 0; overflow: visible; flex: 0 0 auto; }
-    .fdrop { position: relative; flex: 0 0 auto; }
+    .fdrop { flex: 0 0 auto; }
     .fdrop > summary {
       list-style: none;
       cursor: pointer;
@@ -216,7 +215,7 @@
       flex-wrap: wrap;
       gap: 6px;
       min-width: 210px;
-      max-width: min(86vw, 340px);
+      max-width: min(92%, 340px);
       padding: 10px;
       background: var(--surface);
       border: 1px solid var(--line);
