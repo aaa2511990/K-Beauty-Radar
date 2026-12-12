@@ -18,7 +18,7 @@ const start = script.indexOf("function userCountry()");
 const end = script.indexOf("function renderModalActions");
 const ctx = { navigator: { languages: ["en-US"] } };
 vm.runInNewContext(script.slice(start, end) +
-  "\n;Object.assign(globalThis, { affiliateOf, sanitizeWeekly, compareOffers, filterBeauty, priceOf, parsePrice, won, BEAUTY_CATS, BEAUTY_CHANNELS, OFFER_STORES });", ctx);
+  "\n;Object.assign(globalThis, { affiliateOf, sanitizeWeekly, compareOffers, filterBeauty, priceOf, parsePrice, won, BEAUTY_CATS, BEAUTY_CHANNELS, OFFER_STORES, EFFECTS, BEAUTY_SORTS, ratingScore, reviewCount });", ctx);
 
 const data = JSON.parse(raw);
 const ISSUE_TOP10 = [
@@ -204,21 +204,94 @@ test("map tab ships [pharmacy|oliveyoung|daiso] chips and asks the API for the s
   assert.match(script, /data-ptype/);
 });
 
-// ---- 45~50종 품목 확장 · 다이소 대란템 · 카테고리 균형 ----
-test("beauty holds 45+ items with the Daiso item count and category balance the plan asks for", () => {
+// ---- 75~85종 품목 확장 · 올영/다이소 탭 분리 · 평점 ----
+test("beauty holds 75+ items with the Olive Young, Daiso and pharmacy counts the plan asks for", () => {
   const list = data.beauty;
-  assert.ok(list.length >= 45 && list.length <= 60, `beauty length ${list.length}`);
+  assert.ok(list.length >= 75 && list.length <= 85, `beauty length ${list.length}`);
   const byCat = k => list.filter(b => b.category === k).length;
   const byChan = k => list.filter(b => b.channel === k).length;
-  assert.ok(byChan("daiso") >= 10, `daiso items ${byChan("daiso")}`);
-  assert.ok(byChan("pharmacy") >= 4, `pharmacy items ${byChan("pharmacy")}`);
+  assert.ok(byChan("oliveyoung") >= 45 && byChan("oliveyoung") <= 50, `oliveyoung items ${byChan("oliveyoung")}`);
+  assert.ok(byChan("daiso") >= 25 && byChan("daiso") <= 30, `daiso items ${byChan("daiso")}`);
+  assert.ok(byChan("pharmacy") >= 6 && byChan("pharmacy") <= 8, `pharmacy items ${byChan("pharmacy")}`);
   assert.ok(byCat("powder") >= 4, `powder ${byCat("powder")}`);
   assert.ok(byCat("cushion") >= 5, `cushion ${byCat("cushion")}`);
   assert.ok(byCat("lip") >= 6, `lip ${byCat("lip")}`);
   assert.ok(byCat("suncare") >= 4, `suncare ${byCat("suncare")}`);
   assert.ok(byCat("cleansing") >= 4, `cleansing ${byCat("cleansing")}`);
   assert.ok(byCat("mask") >= 4, `mask ${byCat("mask")}`);
+  assert.ok(byCat("eye") >= 2, `eye ${byCat("eye")}`);
 });
+
+test("guide tab ships four segments [pharm|oliveyoung|daiso|shade] and no duplicated Daiso category chip", () => {
+  for (const key of ["pharm", "oliveyoung", "daiso", "shade"]) assert.match(html, new RegExp(`data-gtab="${key}"`));
+  assert.match(script, /const GUIDE_TABS = \["pharm", "oliveyoung", "daiso", "shade"\]/);
+  assert.match(script, /const cats = \["all", \.\.\.BEAUTY_CATS\];/);
+  assert.doesNotMatch(script, /const cats = \["all", \.\.\.BEAUTY_CATS, "daiso"\]/);
+  const uiV8 = vm.runInNewContext(script.slice(script.indexOf("const UI_V8 = "), script.indexOf("for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V8")) + ";UI_V8");
+  for (const l of LANG_CODES) {
+    assert.ok(uiV8[l] && uiV8[l].tabOliveyoung && uiV8[l].tabDaiso, `UI_V8.${l} tab labels`);
+  }
+});
+
+test("ratings and effect tags are optional but validated when present", () => {
+  const list = data.beauty;
+  const rated = list.filter(b => b.rating);
+  assert.ok(rated.length >= 60, `rated items ${rated.length}`);
+  for (const b of rated) {
+    assert.ok(b.rating.score > 0 && b.rating.score <= 5, `${b.id}.rating.score`);
+    assert.ok(Number.isInteger(b.rating.reviews) && b.rating.reviews >= 0, `${b.id}.rating.reviews`);
+    assert.ok(["oliveyoung", "daiso"].includes(b.rating.src), `${b.id}.rating.src`);
+  }
+  for (const b of list) {
+    assert.ok(Array.isArray(b.effects), `${b.id}.effects`);
+    for (const k of b.effects) assert.ok(ctx.EFFECTS.includes(k), `${b.id}: unknown effect ${k}`);
+  }
+  const withEffects = list.filter(b => b.effects.length);
+  for (const k of ctx.EFFECTS) assert.ok(withEffects.filter(b => b.effects.includes(k)).length >= 5, `effect ${k} too rare`);
+  // 평점·효과가 빠진 항목은 sanitize가 null/[]로 두고 화면에서 숨긴다
+  const s = ctx.sanitizeWeekly({ ...data, beauty: [{ ...data.beauty[0], rating: { score: 9, reviews: 1 }, effects: ["nope"] }] }, ITEM_IDS);
+  assert.equal(s.beauty[0].rating, null);
+  assert.deepEqual([...s.beauty[0].effects], []);
+});
+
+test("filterBeauty: channel tab, effect and sort (popular/rating/price)", () => {
+  const list = ctx.sanitizeWeekly(data, ITEM_IDS).beauty;
+  const oy = ctx.filterBeauty(list, { channel: "oliveyoung" });
+  assert.ok(oy.length >= 45 && oy.every(b => b.channel !== "daiso"), "oliveyoung tab keeps pharmacy cosmetics only");
+  const daiso = ctx.filterBeauty(list, { channel: "daiso" });
+  assert.ok(daiso.length >= 25 && daiso.every(b => b.channel === "daiso"));
+  const pore = ctx.filterBeauty(list, { effect: "pore" });
+  assert.ok(pore.length >= 5 && pore.every(b => b.effects.includes("pore")));
+  const byRating = ctx.filterBeauty(list, { sort: "rating" });
+  assert.equal(byRating.length, list.length, "sort keeps every item");
+  for (let i = 1; i < byRating.length; i++) assert.ok(ctx.ratingScore(byRating[i - 1]) >= ctx.ratingScore(byRating[i]), "rating desc");
+  const byPrice = ctx.filterBeauty(list, { sort: "price", channel: "daiso" });
+  assert.ok(byPrice.every(b => b.fixedPrice), "daiso tab is fully priced");
+  for (let i = 1; i < byPrice.length; i++) assert.ok(byPrice[i - 1].fixedPrice <= byPrice[i].fixedPrice, "price asc");
+  assert.deepEqual(ctx.filterBeauty(list, { channel: "daiso", sort: "popular" }).map(b => b.id), daiso.map(b => b.id));
+});
+
+test("one-line reviews are stored per item and capped, and stars must be 1-5", () => {
+  const store = {};
+  const localStorage = {
+    getItem: k => (k in store ? store[k] : null),
+    setItem: (k, v) => { store[k] = String(v); },
+  };
+  const fn = script.slice(script.indexOf("const REVIEW_TEXT_MAX"), script.indexOf("function reviewSectionHtml"));
+  const c2 = { localStorage, Date, Number, String, Array, Object, JSON };
+  vm.runInNewContext(fn + ";Object.assign(globalThis,{addReview,itemReviews,myReviewStats});", c2);
+  assert.equal(c2.addReview("cos_x", 0, "ok"), false);
+  assert.equal(c2.addReview("cos_x", 6, "ok"), false);
+  assert.equal(c2.addReview("cos_x", 4, " "), false);
+  assert.equal(c2.addReview("cos_x", 4, "촉촉해요"), true);
+  assert.equal(c2.itemReviews("cos_x").length, 1);
+  assert.equal(c2.myReviewStats("cos_x").avg, 4);
+  for (let i = 0; i < 60; i++) c2.addReview("cos_x", 5, "좋아요 " + i);
+  assert.equal(c2.itemReviews("cos_x").length, 40, "capped at 40 per item");
+  const snap = JSON.parse(store.kbr_reviews);
+  assert.ok(snap.cos_x[0].at && snap.cos_x[0].t.startsWith("좋아요 59"), "newest first");
+});
+
 
 test("every Daiso item is priced as a fixed national price and no Daiso item carries an online offer", () => {
   for (const b of data.beauty.filter(x => x.channel === "daiso")) {

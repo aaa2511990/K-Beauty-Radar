@@ -53,6 +53,8 @@
     "ing": ["…"],                          // 대표 성분 1–3개(영문)
     "keyIngredients": ["히알루론산"],         // 핵심 성분 1–3개(한국어). 성분 상세 보기 prefill에 쓰인다
     "skinTypes": ["dry", "sensitive"],      // dry|oily|sensitive|trouble 1–3개. 피부타입 필터 칩
+    "effects": ["moisture", "soothing"],    // v8: moisture|soothing|brightening|pore|firming 0–3개. 효과 칩·해시태그
+    "rating": { "score": 4.8, "reviews": 42075, "src": "oliveyoung" }, // v8: 판매처 공개 리뷰값. 확인 못 했으면 키 생략
     "pros": {7개 국어},                      // 한 줄 장점 (화해 리뷰토픽 스타일)
     "cons": {7개 국어},                      // 한 줄 아쉬운 점/주의점
     "tags": ["hydrating", "light"],        // tagDict 키 2–3개
@@ -74,6 +76,16 @@
 - 금액은 ₩ 쉼표 표기만. 환율 환산·"최저가 보장" 표현 없음.
 
 - `offers`는 판매처별로 `oliveyoung` / `naver` / `coupang`을 함께 담을 수 있다. 배송비 규칙은 판매처마다 다르므로(아래 2번) 한 판매처 기준을 다른 판매처에 적용하지 않는다.
+
+### 평점·효과 태그 규칙 (v8)
+
+- `rating`은 **판매처에 공개된 리뷰 평균·건수**만 넣는다. `src`는 `oliveyoung`(올리브영 리뷰 공개값) 또는 `daiso`(다이소몰 리뷰 공개값).
+  확인하지 못한 품목은 키를 넣지 않는다(앱이 카드에서 숨기고 `평점순` 정렬에서 맨 뒤로 보낸다). 추정·반올림한 평점·리뷰 수를 만들지 않는다.
+- `effects`는 효능 주장이 아니라 **필터 분류**다. `moisture`(수분·보습) `soothing`(진정·트러블) `brightening`(미백·잡티) `pore`(모공·피지) `firming`(탄력·주름) 중에서 고르고,
+  성분·카테고리로 설명되는 것만 넣는다. 메이크업 제품처럼 해당이 없으면 빈 배열 `[]`로 둔다.
+- 정렬은 `인기순`(배열 순서) · `평점순`(`score` 내림, 동점은 `reviews` 내림) · `최저가순`(`priceOf` 오름, 가격 미확인은 뒤).
+- 사용자가 남기는 **한줄 리뷰(별점 1–5 + 120자)**는 `localStorage["kbr_reviews"]`에만 저장된다(기기별, 서버 전송 없음).
+  화면에는 그 기기의 리뷰만 보이고, 판매처 평점과 합산하지 않는다. 여러 사람에게 공유하려면 Supabase `reviews` 테이블·정책을 먼저 만들어야 한다.
 
 ### 제휴 링크
 

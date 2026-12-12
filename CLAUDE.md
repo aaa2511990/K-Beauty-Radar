@@ -25,6 +25,19 @@
 
 ## 2. 현재 상태 (Current state)
 
+> **올영·다이소 탭 분리 · 80종 확충 · 평점/한줄 리뷰 (2026-12-12, v8)**
+> - 가이드 탭 세그먼트가 **4개**: `💊 약국` / `🛍️ 올영` / `🏬 다이소` / `🎨 셰이드`(`GUIDE_TABS`, `state.guideTab`, `localStorage["kbr_guide_tab"]`. 예전 값 `beauty`는 `oliveyoung`으로 읽는다)
+>   - `올영` 탭 = `channel === "oliveyoung"` + 약국에서 파는 화장품(`pharmacy`, 더모 코스메틱). `다이소` 탭 = `channel === "daiso"`만. `filterBeauty(list, {channel})`가 이 분리를 한다
+>   - 카테고리 칩에서 중복 `다이소` 칩을 뺐다(채널은 탭이 담당). 다이소 탭에서는 선물/남자 픽 칩·즉시 면세 안내를 숨긴다
+> - **80종**(올리브영 45 · 다이소 28 · 약국 7). 카테고리 9종(`skincare` `suncare` `cushion` `powder` `lip` `cleansing` `mask` + v8 `eye` `haircare`)
+>   - 국내 정착템(일리윤·헤라·에뛰드·구달·코스알엑스·스킨푸드·메디큐브·라네즈·이니스프리·아이오페·모레모·바이오더마·세타필)과 다이소 실사용템(마데카21·VT 리들샷100·프릴루드 딘토·드롭비·리얼베리어·큐어레스트·홀리카홀리카·트윙클팝)을 함께 넣었다
+> - **평점**: `rating: { score, reviews, src }` — 올리브영·다이소에 공개된 리뷰 값만. 카드·모달에 `★ 4.8 · 리뷰 4.2만`처럼 표시하고, 없는 품목은 숨긴다(추정 금지)
+> - **효과 칩**: `effects`(moisture/soothing/brightening/pore/firming) — 화해식 고민 필터. 카드에는 `#수분·보습` 해시태그로도 보인다
+> - **정렬 칩**: 인기순(배열 순서) · 평점순 · 최저가순(`state.sort`, `localStorage["kbr_sort"]`)
+> - **한줄 리뷰**: 모달 하단 별점 1–5 + 120자. `localStorage["kbr_reviews"]`(품목당 40개, 최신 우선)에만 저장 — 기기별이며 서버 전송 없음. 판매처 평점과 합산하지 않는다
+> - **인기 검색어 칩**(`SEARCH_SUGGESTS`: 마녀공장·일리윤·아토베리어·리들샷·헤라…) + 검색창 placeholder를 브랜드 검색으로 바꿈. 검색은 `krName`·`brand`·`effects`까지 훑는다
+> - 새 문자열은 `UI_V8`(7개 국어). 테스트: `test/weekly-hot.test.js`(80종 수·채널 수·평점/효과 검증·정렬·리뷰 저장)
+>
 > **네이버·쿠팡 최저가 반영 (2026-12-12, v7.1)**
 > - `offers[]`가 이제 판매처별로 여러 행을 갖는다: `oliveyoung` / `naver` / `coupang`. `compareOffers()`가 총액(상품가+배송비)으로 정렬하고 최저 행에 표시한다
 > - 네이버는 로그인 유저 기준 `search.shopping.naver.com` 가격비교(최저 판매처, 쿠폰 제외), 쿠팡은 로그인 상태의 상품 페이지에서 직접 확인한 값만 넣는다(둘 다 `data/README.md` 2번 참고)

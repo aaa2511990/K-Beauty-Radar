@@ -861,6 +861,34 @@
     .b-kr { display: block; font-size: 12px; font-weight: 500; color: var(--ink-muted); margin-top: 2px; overflow-wrap: anywhere; line-height: 1.4; }
     .b-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
     .b-tag { font-size: 11.5px; font-weight: 500; color: var(--ink-muted); }
+    /* v8: 평점 줄·효과 뱃지·내 리뷰 */
+    .b-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin-top: 4px; }
+    .b-rating { font-size: 12.5px; font-weight: 800; color: var(--ink); }
+    .b-rating .b-rev { font-size: 11.5px; font-weight: 500; color: var(--ink-muted); margin-left: 4px; }
+    .b-myrev { font-size: 11.5px; font-weight: 700; color: var(--brand); }
+    .b-eff { font-size: 11.5px; font-weight: 700; color: var(--brand); background: var(--brand-soft, var(--accent-soft)); border-radius: 6px; padding: 0 5px; }
+    .chips .chip.sort { min-height: 34px; font-weight: 700; }
+    .rating-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 2px 0 8px; }
+    .rating-line .rl-score { font-size: 17px; font-weight: 900; color: var(--ink); }
+    .rating-line .rl-rev { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); }
+    .rating-line .rl-src { font-size: 11px; color: var(--ink-muted); width: 100%; }
+    .review-box { border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin: 10px 0; background: var(--surface); }
+    .rv-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+    .rv-avg { font-size: 15px; font-weight: 900; color: var(--ink); }
+    .rv-count { font-size: 12px; color: var(--ink-muted); }
+    .rv-stars { display: flex; gap: 2px; margin-bottom: 6px; }
+    .rv-star { font-size: 26px; line-height: 1; background: none; border: none; padding: 0 3px; cursor: pointer; color: var(--line); }
+    .rv-star.on { color: #f5a623; }
+    .review-box textarea { width: 100%; font-family: inherit; font-size: 14px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); resize: vertical; }
+    .review-box .btn { margin-top: 6px; width: 100%; }
+    .rv-note { font-size: 11.5px; color: var(--ink-muted); margin: 6px 0; }
+    .rv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    .rv-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; border-top: 1px dashed var(--line); padding-top: 6px; }
+    .rv-list-star { font-size: 12px; color: #f5a623; letter-spacing: -1px; }
+    .rv-list-star .rv-off { color: var(--line); }
+    .rv-list-text { flex: 1 1 140px; font-size: 13px; color: var(--ink); }
+    .rv-list-who { font-size: 11px; font-weight: 700; color: var(--brand); }
+    .rv-empty { font-size: 12.5px; color: var(--ink-muted); }
     .chan { display: inline-block; font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 6px; background: var(--surface-2); color: var(--ink); margin-right: 4px; vertical-align: 1px; }
     .chan.daiso { background: var(--accent-soft); color: var(--accent); }
     /* 가격 줄: 배송비 포함 총액이 한눈에 보이도록 행 아래 전체 폭을 쓴다 */
@@ -1233,7 +1261,8 @@
 
       <div class="seg" role="tablist" id="guide-seg">
         <button class="seg-btn active" data-gtab="pharm" type="button" role="tab" id="gseg-pharm">💊</button>
-        <button class="seg-btn" data-gtab="beauty" type="button" role="tab" id="gseg-beauty">💄</button>
+        <button class="seg-btn" data-gtab="oliveyoung" type="button" role="tab" id="gseg-oliveyoung">🛍️</button>
+        <button class="seg-btn" data-gtab="daiso" type="button" role="tab" id="gseg-daiso">🏬</button>
         <button class="seg-btn" data-gtab="shade" type="button" role="tab" id="gseg-shade">🎨</button>
       </div>
 
@@ -1241,6 +1270,7 @@
         <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input class="search-input" id="search-box" type="search" placeholder="Search acne, scar, PDRN, melasma, cold..." />
       </div>
+      <div class="chips tight" id="search-suggests" role="group" aria-label="popular searches"></div>
 
       <div id="guide-pharm">
         <section class="top10" aria-labelledby="ui-top10-title">
@@ -1256,8 +1286,10 @@
       <div id="guide-beauty" class="hidden">
         <div class="chips tight" id="beauty-picks" role="group"></div>
         <div class="tax-line hidden" id="tax-line"><span class="tax-badge" id="tax-badge"></span><span id="tax-text"></span></div>
+        <div class="chips tight" id="beauty-effects" aria-label="effect"></div>
         <div class="chips tight" id="beauty-skins" aria-label="skin type"></div>
         <div class="chips tight" id="beauty-cats" aria-label="category"></div>
+        <div class="chips tight" id="beauty-sort" aria-label="sort"></div>
         <div class="chips" id="beauty-prices" aria-label="price"></div>
         <div class="chips" id="beauty-compare" aria-label="price comparison"></div>
         <div id="beauty-status" aria-live="polite"></div>
@@ -2200,13 +2232,13 @@
 
     // 3차(이슈 #2) 문자열: 주간 핫템 · 화장품 탭 · 가격 비교 · 가격 제보 · 공유 (7개 국어)
     const UI_BEAUTY = {
-      "en": {"tabPharm": "💊 Pharmacy picks", "tabBeauty": "💄 Beauty · Olive Young", "updatedOn": "Updated {date}", "top10Week": "This week's Top 10", "rankTitle": "{cat} ranking", "moreBtn": "See more picks (+{n})", "showLess": "Show less", "bestTotal": "Lowest total", "bestHint": "Lowest total among the stores we checked — not a lowest-price guarantee.", "sameTotal": "Same total", "totalFmt": "Item {p} + shipping {s} = {t}", "itemOnly": "Item {p}", "shipFree": "Free shipping", "shipFee": "Shipping {won}", "freeOverTxt": "Free over {won}", "shipUnknown": "Shipping fee being checked", "offerChecking": "Price being checked", "offerNone": "Price info coming soon", "compareOpen": "Compare prices", "compareClose": "Hide", "priceNote": "Prices as checked on {date}; the amount at checkout may differ.", "checkedOn": "Checked {date}", "fixedPrice": "Fixed price {won} (same at every store)", "offlineRef": "In-store reference price", "tipLabel": "Store tip", "sourceLink": "Page where the price was checked", "weeklyFail": "Couldn't load this week's list.", "weeklyLoading": "Loading this week's list…", "retry": "Try again", "noMatch": "No items match your search.", "priceNoMatch": "No items with a confirmed price in this range yet.", "share": "Share", "shareFmt": "{name} — lowest total incl. shipping {won}", "shareFixed": "{name} — fixed price {won}", "shareNoPrice": "{name} — KBeauty Radar", "copied": "Link copied.", "copyFail": "Couldn't copy the link.", "pricePh": "Price paid (optional, e.g. 25000)", "priceLabel": "Price you paid at the pharmacy (₩)", "priceInvalid": "Enter an amount above ₩0 and up to ₩1,000,000.", "priceTipKo": "Sharing the price you actually paid helps other travelers.", "store": {"oliveyoung": "Olive Young", "coupang": "Coupang", "naver": "Naver Shopping"}, "channel": {"pharmacy": "Pharmacy", "oliveyoung": "Olive Young", "daiso": "Daiso"}, "bcats": {"all": "All", "skincare": "Skincare", "suncare": "Sun care", "cushion": "Cushion & compact", "powder": "Powder", "lip": "Lip & tint", "cleansing": "Cleansing", "mask": "Masks & patches", "daiso": "Daiso"}, "pbands": {"all": "Any price", "b5k": "Up to ₩5,000", "b10k": "₩5,000–9,999", "b10s": "₩10,000–19,999", "b20s": "₩20,000–29,999", "b30": "₩30,000+"}},
-      "ja": {"tabPharm": "💊 薬局の人気アイテム", "tabBeauty": "💄 コスメ・オリヤン", "updatedOn": "{date} 更新", "top10Week": "今週のTOP10", "rankTitle": "{cat} 人気ランキング", "moreBtn": "代表アイテムをもっと見る（+{n}）", "showLess": "閉じる", "bestTotal": "最安合計", "bestHint": "確認できた販売店の中での最安合計で、最安値を保証するものではありません。", "sameTotal": "同額", "totalFmt": "商品 {p} + 送料 {s} = {t}", "itemOnly": "商品 {p}", "shipFree": "送料無料", "shipFee": "送料 {won}", "freeOverTxt": "{won}以上で送料無料", "shipUnknown": "送料確認中", "offerChecking": "価格確認中", "offerNone": "価格情報準備中", "compareOpen": "価格を比較", "compareClose": "閉じる", "priceNote": "価格は{date}時点の確認値で、決済画面の金額と異なる場合があります。", "checkedOn": "{date} 確認", "fixedPrice": "定価 {won}（全国同一価格）", "offlineRef": "店頭参考価格", "tipLabel": "店舗のヒント", "sourceLink": "価格を確認したページ", "weeklyFail": "今週のリストを読み込めませんでした。", "weeklyLoading": "今週のリストを読み込み中…", "retry": "再試行", "noMatch": "該当するアイテムがありません。", "priceNoMatch": "この価格帯で価格が確認できたアイテムはまだありません。", "share": "共有", "shareFmt": "{name} 送料込み最安合計 {won}", "shareFixed": "{name} 定価 {won}", "shareNoPrice": "{name} — KBeauty Radar", "copied": "リンクをコピーしました。", "copyFail": "リンクをコピーできませんでした。", "pricePh": "購入価格（任意、例：25000）", "priceLabel": "薬局で買った価格（ウォン）", "priceInvalid": "0ウォンより大きく100万ウォン以下で入力してください。", "priceTipKo": "実際に買った価格を報告すると、他の旅行者の役に立ちます。", "store": {"oliveyoung": "オリーブヤング", "coupang": "クーパン", "naver": "NAVERショッピング"}, "channel": {"pharmacy": "薬局", "oliveyoung": "オリーブヤング", "daiso": "ダイソー"}, "bcats": {"all": "すべて", "skincare": "スキンケア", "suncare": "日焼け止め", "cushion": "クッション・パクト", "powder": "パウダー", "lip": "リップ・ティント", "cleansing": "クレンジング", "mask": "マスク・パッチ", "daiso": "ダイソー"}, "pbands": {"all": "すべての価格", "b5k": "₩5,000以下", "b10k": "₩5,000〜9,999", "b10s": "₩1万台", "b20s": "₩2万台", "b30": "₩3万以上"}},
-      "zh-CN": {"tabPharm": "💊 药店热门", "tabBeauty": "💄 美妆·Olive Young", "updatedOn": "{date} 更新", "top10Week": "本周 TOP 10", "rankTitle": "{cat} 人气排行", "moreBtn": "查看更多代表单品（+{n}）", "showLess": "收起", "bestTotal": "最低总价", "bestHint": "这是已核实商家中的最低总价，并不保证是最低价。", "sameTotal": "总价相同", "totalFmt": "商品 {p} + 运费 {s} = {t}", "itemOnly": "商品 {p}", "shipFree": "包邮", "shipFee": "运费 {won}", "freeOverTxt": "满{won}包邮", "shipUnknown": "运费确认中", "offerChecking": "价格确认中", "offerNone": "价格信息准备中", "compareOpen": "比较价格", "compareClose": "收起", "priceNote": "价格为{date}核实时的金额，可能与结算页面不同。", "checkedOn": "{date} 核实", "fixedPrice": "定价 {won}（全国统一价）", "offlineRef": "门店参考价", "tipLabel": "购买小贴士", "sourceLink": "核实价格的页面", "weeklyFail": "无法加载本周榜单。", "weeklyLoading": "正在加载本周榜单…", "retry": "重试", "noMatch": "没有符合条件的商品。", "priceNoMatch": "此价格区间暂无已核实价格的商品。", "share": "分享", "shareFmt": "{name} 含运费最低总价 {won}", "shareFixed": "{name} 定价 {won}", "shareNoPrice": "{name} — KBeauty Radar", "copied": "链接已复制。", "copyFail": "无法复制链接。", "pricePh": "购买价格（选填，例如：25000）", "priceLabel": "在药店购买的价格（韩元）", "priceInvalid": "请输入大于0且不超过100万韩元的金额。", "priceTipKo": "分享实际购买价格，可以帮助其他游客。", "store": {"oliveyoung": "Olive Young", "coupang": "Coupang", "naver": "Naver购物"}, "channel": {"pharmacy": "药店", "oliveyoung": "Olive Young", "daiso": "大创"}, "bcats": {"all": "全部", "skincare": "护肤", "suncare": "防晒", "cushion": "气垫·粉饼", "powder": "散粉", "lip": "唇釉·唇彩", "cleansing": "洁面·卸妆", "mask": "面膜·贴片", "daiso": "大创"}, "pbands": {"all": "全部价格", "b5k": "₩5,000以下", "b10k": "₩5,000–9,999", "b10s": "₩1万多", "b20s": "₩2万多", "b30": "₩3万以上"}},
-      "zh-TW": {"tabPharm": "💊 藥局熱門", "tabBeauty": "💄 美妝·Olive Young", "updatedOn": "{date} 更新", "top10Week": "本週 TOP 10", "rankTitle": "{cat} 人氣排行", "moreBtn": "查看更多代表單品（+{n}）", "showLess": "收合", "bestTotal": "最低總價", "bestHint": "這是已確認商家中的最低總價，並不保證是最低價。", "sameTotal": "總價相同", "totalFmt": "商品 {p} + 運費 {s} = {t}", "itemOnly": "商品 {p}", "shipFree": "免運", "shipFee": "運費 {won}", "freeOverTxt": "滿{won}免運", "shipUnknown": "運費確認中", "offerChecking": "價格確認中", "offerNone": "價格資訊準備中", "compareOpen": "比較價格", "compareClose": "收合", "priceNote": "價格為{date}確認時的金額，可能與結帳頁面不同。", "checkedOn": "{date} 確認", "fixedPrice": "定價 {won}（全國統一價）", "offlineRef": "門市參考價", "tipLabel": "購買小提醒", "sourceLink": "確認價格的頁面", "weeklyFail": "無法載入本週清單。", "weeklyLoading": "正在載入本週清單…", "retry": "重試", "noMatch": "沒有符合條件的商品。", "priceNoMatch": "此價格區間尚無已確認價格的商品。", "share": "分享", "shareFmt": "{name} 含運最低總價 {won}", "shareFixed": "{name} 定價 {won}", "shareNoPrice": "{name} — KBeauty Radar", "copied": "連結已複製。", "copyFail": "無法複製連結。", "pricePh": "購買價格（選填，例如：25000）", "priceLabel": "在藥局購買的價格（韓元）", "priceInvalid": "請輸入大於0且不超過100萬韓元的金額。", "priceTipKo": "分享實際購買價格，可以幫助其他旅客。", "store": {"oliveyoung": "Olive Young", "coupang": "Coupang", "naver": "Naver購物"}, "channel": {"pharmacy": "藥局", "oliveyoung": "Olive Young", "daiso": "大創"}, "bcats": {"all": "全部", "skincare": "保養", "suncare": "防曬", "cushion": "氣墊·粉餅", "powder": "蜜粉", "lip": "唇釉·唇彩", "cleansing": "洗臉·卸妝", "mask": "面膜·貼片", "daiso": "大創"}, "pbands": {"all": "全部價格", "b5k": "₩5,000以下", "b10k": "₩5,000–9,999", "b10s": "₩1萬多", "b20s": "₩2萬多", "b30": "₩3萬以上"}},
-      "vi": {"tabPharm": "💊 Hàng hot nhà thuốc", "tabBeauty": "💄 Mỹ phẩm · Olive Young", "updatedOn": "Cập nhật {date}", "top10Week": "Top 10 tuần này", "rankTitle": "Xếp hạng {cat}", "moreBtn": "Xem thêm sản phẩm tiêu biểu (+{n})", "showLess": "Thu gọn", "bestTotal": "Tổng thấp nhất", "bestHint": "Tổng thấp nhất trong các cửa hàng đã kiểm tra — không đảm bảo là giá rẻ nhất.", "sameTotal": "Cùng tổng", "totalFmt": "Sản phẩm {p} + phí ship {s} = {t}", "itemOnly": "Sản phẩm {p}", "shipFree": "Miễn phí ship", "shipFee": "Phí ship {won}", "freeOverTxt": "Miễn phí ship từ {won}", "shipUnknown": "Đang kiểm tra phí ship", "offerChecking": "Đang kiểm tra giá", "offerNone": "Thông tin giá đang được chuẩn bị", "compareOpen": "So sánh giá", "compareClose": "Thu gọn", "priceNote": "Giá được kiểm tra ngày {date}; số tiền khi thanh toán có thể khác.", "checkedOn": "Kiểm tra {date}", "fixedPrice": "Giá cố định {won} (như nhau ở mọi cửa hàng)", "offlineRef": "Giá tham khảo tại cửa hàng", "tipLabel": "Mẹo mua hàng", "sourceLink": "Trang đã kiểm tra giá", "weeklyFail": "Không tải được danh sách tuần này.", "weeklyLoading": "Đang tải danh sách tuần này…", "retry": "Thử lại", "noMatch": "Không có sản phẩm phù hợp.", "priceNoMatch": "Chưa có sản phẩm nào đã xác nhận giá trong khoảng này.", "share": "Chia sẻ", "shareFmt": "{name} — tổng thấp nhất gồm phí ship {won}", "shareFixed": "{name} — giá cố định {won}", "shareNoPrice": "{name} — KBeauty Radar", "copied": "Đã sao chép liên kết.", "copyFail": "Không sao chép được liên kết.", "pricePh": "Giá đã mua (tuỳ chọn, vd: 25000)", "priceLabel": "Giá bạn đã mua ở nhà thuốc (₩)", "priceInvalid": "Hãy nhập số tiền lớn hơn ₩0 và tối đa ₩1.000.000.", "priceTipKo": "Chia sẻ giá bạn thực sự đã trả sẽ giúp ích cho du khách khác.", "store": {"oliveyoung": "Olive Young", "coupang": "Coupang", "naver": "Naver Shopping"}, "channel": {"pharmacy": "Nhà thuốc", "oliveyoung": "Olive Young", "daiso": "Daiso"}, "bcats": {"all": "Tất cả", "skincare": "Dưỡng da", "suncare": "Chống nắng", "cushion": "Cushion & phấn nén", "powder": "Phấn phủ", "lip": "Son & tint", "cleansing": "Làm sạch", "mask": "Mặt nạ & miếng dán", "daiso": "Daiso"}, "pbands": {"all": "Mọi mức giá", "b5k": "Đến ₩5.000", "b10k": "₩5.000–9.999", "b10s": "₩10.000–19.999", "b20s": "₩20.000–29.999", "b30": "Từ ₩30.000"}},
-      "th": {"tabPharm": "💊 ของฮิตร้านขายยา", "tabBeauty": "💄 บิวตี้ · Olive Young", "updatedOn": "อัปเดต {date}", "top10Week": "TOP 10 ประจำสัปดาห์", "rankTitle": "อันดับ {cat}", "moreBtn": "ดูไอเทมเด่นเพิ่มเติม (+{n})", "showLess": "แสดงน้อยลง", "bestTotal": "ยอดรวมต่ำสุด", "bestHint": "ยอดรวมต่ำสุดในร้านที่ตรวจสอบแล้ว ไม่ได้รับประกันว่าเป็นราคาต่ำที่สุด", "sameTotal": "ยอดรวมเท่ากัน", "totalFmt": "สินค้า {p} + ค่าส่ง {s} = {t}", "itemOnly": "สินค้า {p}", "shipFree": "ส่งฟรี", "shipFee": "ค่าส่ง {won}", "freeOverTxt": "ส่งฟรีเมื่อซื้อครบ {won}", "shipUnknown": "กำลังตรวจสอบค่าส่ง", "offerChecking": "กำลังตรวจสอบราคา", "offerNone": "กำลังเตรียมข้อมูลราคา", "compareOpen": "เปรียบเทียบราคา", "compareClose": "ซ่อน", "priceNote": "ราคาตรวจสอบ ณ วันที่ {date} ยอดเงินตอนชำระอาจแตกต่าง", "checkedOn": "ตรวจสอบ {date}", "fixedPrice": "ราคาตายตัว {won} (เท่ากันทุกสาขา)", "offlineRef": "ราคาอ้างอิงหน้าร้าน", "tipLabel": "เคล็ดลับซื้อของ", "sourceLink": "หน้าที่ใช้ตรวจสอบราคา", "weeklyFail": "โหลดรายการประจำสัปดาห์ไม่ได้", "weeklyLoading": "กำลังโหลดรายการประจำสัปดาห์…", "retry": "ลองอีกครั้ง", "noMatch": "ไม่พบสินค้าที่ตรงกัน", "priceNoMatch": "ยังไม่มีสินค้าที่ยืนยันราคาในช่วงนี้", "share": "แชร์", "shareFmt": "{name} ยอดรวมต่ำสุดรวมค่าส่ง {won}", "shareFixed": "{name} ราคาตายตัว {won}", "shareNoPrice": "{name} — KBeauty Radar", "copied": "คัดลอกลิงก์แล้ว", "copyFail": "คัดลอกลิงก์ไม่ได้", "pricePh": "ราคาที่ซื้อ (ไม่บังคับ เช่น 25000)", "priceLabel": "ราคาที่ซื้อจากร้านขายยา (วอน)", "priceInvalid": "กรุณาใส่จำนวนมากกว่า ₩0 และไม่เกิน ₩1,000,000", "priceTipKo": "การแชร์ราคาที่จ่ายจริงจะช่วยนักท่องเที่ยวคนอื่น", "store": {"oliveyoung": "Olive Young", "coupang": "Coupang", "naver": "Naver Shopping"}, "channel": {"pharmacy": "ร้านขายยา", "oliveyoung": "Olive Young", "daiso": "Daiso"}, "bcats": {"all": "ทั้งหมด", "skincare": "สกินแคร์", "suncare": "กันแดด", "cushion": "คุชชั่น·แป้งพัฟ", "powder": "แป้งฝุ่น", "lip": "ลิป·ทินท์", "cleansing": "คลีนซิ่ง", "mask": "มาสก์·แผ่นแปะ", "daiso": "Daiso"}, "pbands": {"all": "ทุกราคา", "b5k": "ไม่เกิน ₩5,000", "b10k": "₩5,000–9,999", "b10s": "₩10,000–19,999", "b20s": "₩20,000–29,999", "b30": "₩30,000 ขึ้นไป"}},
-      "ko": {"tabPharm": "💊 약국 핫템", "tabBeauty": "💄 화장품·올영 핫템", "updatedOn": "{date} 기준 업데이트", "top10Week": "이번 주 TOP 10", "rankTitle": "{cat} 인기순위", "moreBtn": "대표템 더보기 (+{n})", "showLess": "접기", "bestTotal": "최저 총액", "bestHint": "확인된 판매처 중 최저 총액이며, 최저가를 보장하지 않습니다.", "sameTotal": "동일 총액", "totalFmt": "상품 {p} + 배송 {s} = {t}", "itemOnly": "상품 {p}", "shipFree": "무료배송", "shipFee": "배송비 {won}", "freeOverTxt": "{won} 이상 무료", "shipUnknown": "배송비 확인 중", "offerChecking": "가격 확인 중", "offerNone": "가격 정보 준비 중", "compareOpen": "가격 비교 보기", "compareClose": "접기", "priceNote": "가격은 {date} 확인 기준이며 결제 화면과 다를 수 있습니다.", "checkedOn": "{date} 확인", "fixedPrice": "정가 {won} (전국 동일)", "offlineRef": "오프라인 참고가", "tipLabel": "매장 팁", "sourceLink": "가격 확인 페이지", "weeklyFail": "주간 데이터를 불러오지 못했어요", "weeklyLoading": "이번 주 목록을 불러오는 중…", "retry": "다시 시도", "noMatch": "조건에 맞는 제품이 없어요.", "priceNoMatch": "이 가격대에서 가격이 확인된 제품이 아직 없어요.", "share": "공유", "shareFmt": "{name} 배송비 포함 최저가 {won}", "shareFixed": "{name} 정가 {won}", "shareNoPrice": "{name} — KBeauty Radar", "copied": "링크를 복사했어요.", "copyFail": "링크를 복사하지 못했어요.", "pricePh": "구매 가격 (선택, 예: 25,000원)", "priceLabel": "약국에서 산 가격", "priceInvalid": "0원보다 크고 100만 원 이하로 입력해 주세요.", "priceTipKo": "약국에서 실제로 산 가격을 제보하면 다른 사람에게 도움이 됩니다.", "store": {"oliveyoung": "올리브영", "coupang": "쿠팡", "naver": "네이버"}, "channel": {"pharmacy": "약국", "oliveyoung": "올리브영", "daiso": "다이소"}, "bcats": {"all": "전체", "skincare": "스킨케어", "suncare": "선케어", "cushion": "쿠션·팩트", "powder": "파우더", "lip": "립·틴트", "cleansing": "클렌징", "mask": "마스크·패치", "daiso": "다이소"}, "pbands": {"all": "전체 가격", "b5k": "5천원 이하", "b10k": "5천~1만원", "b10s": "1만원대", "b20s": "2만원대", "b30": "3만원 이상"}}
+      "en": {"tabPharm": "💊 Pharmacy picks", "tabBeauty": "💄 Beauty · Olive Young", "updatedOn": "Updated {date}", "top10Week": "This week's Top 10", "rankTitle": "{cat} ranking", "moreBtn": "See more picks (+{n})", "showLess": "Show less", "bestTotal": "Lowest total", "bestHint": "Lowest total among the stores we checked — not a lowest-price guarantee.", "sameTotal": "Same total", "totalFmt": "Item {p} + shipping {s} = {t}", "itemOnly": "Item {p}", "shipFree": "Free shipping", "shipFee": "Shipping {won}", "freeOverTxt": "Free over {won}", "shipUnknown": "Shipping fee being checked", "offerChecking": "Price being checked", "offerNone": "Price info coming soon", "compareOpen": "Compare prices", "compareClose": "Hide", "priceNote": "Prices as checked on {date}; the amount at checkout may differ.", "checkedOn": "Checked {date}", "fixedPrice": "Fixed price {won} (same at every store)", "offlineRef": "In-store reference price", "tipLabel": "Store tip", "sourceLink": "Page where the price was checked", "weeklyFail": "Couldn't load this week's list.", "weeklyLoading": "Loading this week's list…", "retry": "Try again", "noMatch": "No items match your search.", "priceNoMatch": "No items with a confirmed price in this range yet.", "share": "Share", "shareFmt": "{name} — lowest total incl. shipping {won}", "shareFixed": "{name} — fixed price {won}", "shareNoPrice": "{name} — KBeauty Radar", "copied": "Link copied.", "copyFail": "Couldn't copy the link.", "pricePh": "Price paid (optional, e.g. 25000)", "priceLabel": "Price you paid at the pharmacy (₩)", "priceInvalid": "Enter an amount above ₩0 and up to ₩1,000,000.", "priceTipKo": "Sharing the price you actually paid helps other travelers.", "store": {"oliveyoung": "Olive Young", "coupang": "Coupang", "naver": "Naver Shopping"}, "channel": {"pharmacy": "Pharmacy", "oliveyoung": "Olive Young", "daiso": "Daiso"}, "bcats": {"all": "All", "skincare": "Skincare", "suncare": "Sun care", "cushion": "Cushion & compact", "powder": "Powder", "lip": "Lip & tint", "cleansing": "Cleansing", "mask": "Masks & patches", "daiso": "Daiso", "eye": "Eye makeup", "haircare": "Hair care"}, "pbands": {"all": "Any price", "b5k": "Up to ₩5,000", "b10k": "₩5,000–9,999", "b10s": "₩10,000–19,999", "b20s": "₩20,000–29,999", "b30": "₩30,000+"}},
+      "ja": {"tabPharm": "💊 薬局の人気アイテム", "tabBeauty": "💄 コスメ・オリヤン", "updatedOn": "{date} 更新", "top10Week": "今週のTOP10", "rankTitle": "{cat} 人気ランキング", "moreBtn": "代表アイテムをもっと見る（+{n}）", "showLess": "閉じる", "bestTotal": "最安合計", "bestHint": "確認できた販売店の中での最安合計で、最安値を保証するものではありません。", "sameTotal": "同額", "totalFmt": "商品 {p} + 送料 {s} = {t}", "itemOnly": "商品 {p}", "shipFree": "送料無料", "shipFee": "送料 {won}", "freeOverTxt": "{won}以上で送料無料", "shipUnknown": "送料確認中", "offerChecking": "価格確認中", "offerNone": "価格情報準備中", "compareOpen": "価格を比較", "compareClose": "閉じる", "priceNote": "価格は{date}時点の確認値で、決済画面の金額と異なる場合があります。", "checkedOn": "{date} 確認", "fixedPrice": "定価 {won}（全国同一価格）", "offlineRef": "店頭参考価格", "tipLabel": "店舗のヒント", "sourceLink": "価格を確認したページ", "weeklyFail": "今週のリストを読み込めませんでした。", "weeklyLoading": "今週のリストを読み込み中…", "retry": "再試行", "noMatch": "該当するアイテムがありません。", "priceNoMatch": "この価格帯で価格が確認できたアイテムはまだありません。", "share": "共有", "shareFmt": "{name} 送料込み最安合計 {won}", "shareFixed": "{name} 定価 {won}", "shareNoPrice": "{name} — KBeauty Radar", "copied": "リンクをコピーしました。", "copyFail": "リンクをコピーできませんでした。", "pricePh": "購入価格（任意、例：25000）", "priceLabel": "薬局で買った価格（ウォン）", "priceInvalid": "0ウォンより大きく100万ウォン以下で入力してください。", "priceTipKo": "実際に買った価格を報告すると、他の旅行者の役に立ちます。", "store": {"oliveyoung": "オリーブヤング", "coupang": "クーパン", "naver": "NAVERショッピング"}, "channel": {"pharmacy": "薬局", "oliveyoung": "オリーブヤング", "daiso": "ダイソー"}, "bcats": {"all": "すべて", "skincare": "スキンケア", "suncare": "日焼け止め", "cushion": "クッション・パクト", "powder": "パウダー", "lip": "リップ・ティント", "cleansing": "クレンジング", "mask": "マスク・パッチ", "daiso": "ダイソー", "eye": "アイメイク", "haircare": "ヘアケア"}, "pbands": {"all": "すべての価格", "b5k": "₩5,000以下", "b10k": "₩5,000〜9,999", "b10s": "₩1万台", "b20s": "₩2万台", "b30": "₩3万以上"}},
+      "zh-CN": {"tabPharm": "💊 药店热门", "tabBeauty": "💄 美妆·Olive Young", "updatedOn": "{date} 更新", "top10Week": "本周 TOP 10", "rankTitle": "{cat} 人气排行", "moreBtn": "查看更多代表单品（+{n}）", "showLess": "收起", "bestTotal": "最低总价", "bestHint": "这是已核实商家中的最低总价，并不保证是最低价。", "sameTotal": "总价相同", "totalFmt": "商品 {p} + 运费 {s} = {t}", "itemOnly": "商品 {p}", "shipFree": "包邮", "shipFee": "运费 {won}", "freeOverTxt": "满{won}包邮", "shipUnknown": "运费确认中", "offerChecking": "价格确认中", "offerNone": "价格信息准备中", "compareOpen": "比较价格", "compareClose": "收起", "priceNote": "价格为{date}核实时的金额，可能与结算页面不同。", "checkedOn": "{date} 核实", "fixedPrice": "定价 {won}（全国统一价）", "offlineRef": "门店参考价", "tipLabel": "购买小贴士", "sourceLink": "核实价格的页面", "weeklyFail": "无法加载本周榜单。", "weeklyLoading": "正在加载本周榜单…", "retry": "重试", "noMatch": "没有符合条件的商品。", "priceNoMatch": "此价格区间暂无已核实价格的商品。", "share": "分享", "shareFmt": "{name} 含运费最低总价 {won}", "shareFixed": "{name} 定价 {won}", "shareNoPrice": "{name} — KBeauty Radar", "copied": "链接已复制。", "copyFail": "无法复制链接。", "pricePh": "购买价格（选填，例如：25000）", "priceLabel": "在药店购买的价格（韩元）", "priceInvalid": "请输入大于0且不超过100万韩元的金额。", "priceTipKo": "分享实际购买价格，可以帮助其他游客。", "store": {"oliveyoung": "Olive Young", "coupang": "Coupang", "naver": "Naver购物"}, "channel": {"pharmacy": "药店", "oliveyoung": "Olive Young", "daiso": "大创"}, "bcats": {"all": "全部", "skincare": "护肤", "suncare": "防晒", "cushion": "气垫·粉饼", "powder": "散粉", "lip": "唇釉·唇彩", "cleansing": "洁面·卸妆", "mask": "面膜·贴片", "daiso": "大创", "eye": "眼妆", "haircare": "头发护理"}, "pbands": {"all": "全部价格", "b5k": "₩5,000以下", "b10k": "₩5,000–9,999", "b10s": "₩1万多", "b20s": "₩2万多", "b30": "₩3万以上"}},
+      "zh-TW": {"tabPharm": "💊 藥局熱門", "tabBeauty": "💄 美妝·Olive Young", "updatedOn": "{date} 更新", "top10Week": "本週 TOP 10", "rankTitle": "{cat} 人氣排行", "moreBtn": "查看更多代表單品（+{n}）", "showLess": "收合", "bestTotal": "最低總價", "bestHint": "這是已確認商家中的最低總價，並不保證是最低價。", "sameTotal": "總價相同", "totalFmt": "商品 {p} + 運費 {s} = {t}", "itemOnly": "商品 {p}", "shipFree": "免運", "shipFee": "運費 {won}", "freeOverTxt": "滿{won}免運", "shipUnknown": "運費確認中", "offerChecking": "價格確認中", "offerNone": "價格資訊準備中", "compareOpen": "比較價格", "compareClose": "收合", "priceNote": "價格為{date}確認時的金額，可能與結帳頁面不同。", "checkedOn": "{date} 確認", "fixedPrice": "定價 {won}（全國統一價）", "offlineRef": "門市參考價", "tipLabel": "購買小提醒", "sourceLink": "確認價格的頁面", "weeklyFail": "無法載入本週清單。", "weeklyLoading": "正在載入本週清單…", "retry": "重試", "noMatch": "沒有符合條件的商品。", "priceNoMatch": "此價格區間尚無已確認價格的商品。", "share": "分享", "shareFmt": "{name} 含運最低總價 {won}", "shareFixed": "{name} 定價 {won}", "shareNoPrice": "{name} — KBeauty Radar", "copied": "連結已複製。", "copyFail": "無法複製連結。", "pricePh": "購買價格（選填，例如：25000）", "priceLabel": "在藥局購買的價格（韓元）", "priceInvalid": "請輸入大於0且不超過100萬韓元的金額。", "priceTipKo": "分享實際購買價格，可以幫助其他旅客。", "store": {"oliveyoung": "Olive Young", "coupang": "Coupang", "naver": "Naver購物"}, "channel": {"pharmacy": "藥局", "oliveyoung": "Olive Young", "daiso": "大創"}, "bcats": {"all": "全部", "skincare": "保養", "suncare": "防曬", "cushion": "氣墊·粉餅", "powder": "蜜粉", "lip": "唇釉·唇彩", "cleansing": "洗臉·卸妝", "mask": "面膜·貼片", "daiso": "大創", "eye": "眼妝", "haircare": "頭髮護理"}, "pbands": {"all": "全部價格", "b5k": "₩5,000以下", "b10k": "₩5,000–9,999", "b10s": "₩1萬多", "b20s": "₩2萬多", "b30": "₩3萬以上"}},
+      "vi": {"tabPharm": "💊 Hàng hot nhà thuốc", "tabBeauty": "💄 Mỹ phẩm · Olive Young", "updatedOn": "Cập nhật {date}", "top10Week": "Top 10 tuần này", "rankTitle": "Xếp hạng {cat}", "moreBtn": "Xem thêm sản phẩm tiêu biểu (+{n})", "showLess": "Thu gọn", "bestTotal": "Tổng thấp nhất", "bestHint": "Tổng thấp nhất trong các cửa hàng đã kiểm tra — không đảm bảo là giá rẻ nhất.", "sameTotal": "Cùng tổng", "totalFmt": "Sản phẩm {p} + phí ship {s} = {t}", "itemOnly": "Sản phẩm {p}", "shipFree": "Miễn phí ship", "shipFee": "Phí ship {won}", "freeOverTxt": "Miễn phí ship từ {won}", "shipUnknown": "Đang kiểm tra phí ship", "offerChecking": "Đang kiểm tra giá", "offerNone": "Thông tin giá đang được chuẩn bị", "compareOpen": "So sánh giá", "compareClose": "Thu gọn", "priceNote": "Giá được kiểm tra ngày {date}; số tiền khi thanh toán có thể khác.", "checkedOn": "Kiểm tra {date}", "fixedPrice": "Giá cố định {won} (như nhau ở mọi cửa hàng)", "offlineRef": "Giá tham khảo tại cửa hàng", "tipLabel": "Mẹo mua hàng", "sourceLink": "Trang đã kiểm tra giá", "weeklyFail": "Không tải được danh sách tuần này.", "weeklyLoading": "Đang tải danh sách tuần này…", "retry": "Thử lại", "noMatch": "Không có sản phẩm phù hợp.", "priceNoMatch": "Chưa có sản phẩm nào đã xác nhận giá trong khoảng này.", "share": "Chia sẻ", "shareFmt": "{name} — tổng thấp nhất gồm phí ship {won}", "shareFixed": "{name} — giá cố định {won}", "shareNoPrice": "{name} — KBeauty Radar", "copied": "Đã sao chép liên kết.", "copyFail": "Không sao chép được liên kết.", "pricePh": "Giá đã mua (tuỳ chọn, vd: 25000)", "priceLabel": "Giá bạn đã mua ở nhà thuốc (₩)", "priceInvalid": "Hãy nhập số tiền lớn hơn ₩0 và tối đa ₩1.000.000.", "priceTipKo": "Chia sẻ giá bạn thực sự đã trả sẽ giúp ích cho du khách khác.", "store": {"oliveyoung": "Olive Young", "coupang": "Coupang", "naver": "Naver Shopping"}, "channel": {"pharmacy": "Nhà thuốc", "oliveyoung": "Olive Young", "daiso": "Daiso"}, "bcats": {"all": "Tất cả", "skincare": "Dưỡng da", "suncare": "Chống nắng", "cushion": "Cushion & phấn nén", "powder": "Phấn phủ", "lip": "Son & tint", "cleansing": "Làm sạch", "mask": "Mặt nạ & miếng dán", "daiso": "Daiso", "eye": "Trang điểm mắt", "haircare": "Chăm sóc tóc"}, "pbands": {"all": "Mọi mức giá", "b5k": "Đến ₩5.000", "b10k": "₩5.000–9.999", "b10s": "₩10.000–19.999", "b20s": "₩20.000–29.999", "b30": "Từ ₩30.000"}},
+      "th": {"tabPharm": "💊 ของฮิตร้านขายยา", "tabBeauty": "💄 บิวตี้ · Olive Young", "updatedOn": "อัปเดต {date}", "top10Week": "TOP 10 ประจำสัปดาห์", "rankTitle": "อันดับ {cat}", "moreBtn": "ดูไอเทมเด่นเพิ่มเติม (+{n})", "showLess": "แสดงน้อยลง", "bestTotal": "ยอดรวมต่ำสุด", "bestHint": "ยอดรวมต่ำสุดในร้านที่ตรวจสอบแล้ว ไม่ได้รับประกันว่าเป็นราคาต่ำที่สุด", "sameTotal": "ยอดรวมเท่ากัน", "totalFmt": "สินค้า {p} + ค่าส่ง {s} = {t}", "itemOnly": "สินค้า {p}", "shipFree": "ส่งฟรี", "shipFee": "ค่าส่ง {won}", "freeOverTxt": "ส่งฟรีเมื่อซื้อครบ {won}", "shipUnknown": "กำลังตรวจสอบค่าส่ง", "offerChecking": "กำลังตรวจสอบราคา", "offerNone": "กำลังเตรียมข้อมูลราคา", "compareOpen": "เปรียบเทียบราคา", "compareClose": "ซ่อน", "priceNote": "ราคาตรวจสอบ ณ วันที่ {date} ยอดเงินตอนชำระอาจแตกต่าง", "checkedOn": "ตรวจสอบ {date}", "fixedPrice": "ราคาตายตัว {won} (เท่ากันทุกสาขา)", "offlineRef": "ราคาอ้างอิงหน้าร้าน", "tipLabel": "เคล็ดลับซื้อของ", "sourceLink": "หน้าที่ใช้ตรวจสอบราคา", "weeklyFail": "โหลดรายการประจำสัปดาห์ไม่ได้", "weeklyLoading": "กำลังโหลดรายการประจำสัปดาห์…", "retry": "ลองอีกครั้ง", "noMatch": "ไม่พบสินค้าที่ตรงกัน", "priceNoMatch": "ยังไม่มีสินค้าที่ยืนยันราคาในช่วงนี้", "share": "แชร์", "shareFmt": "{name} ยอดรวมต่ำสุดรวมค่าส่ง {won}", "shareFixed": "{name} ราคาตายตัว {won}", "shareNoPrice": "{name} — KBeauty Radar", "copied": "คัดลอกลิงก์แล้ว", "copyFail": "คัดลอกลิงก์ไม่ได้", "pricePh": "ราคาที่ซื้อ (ไม่บังคับ เช่น 25000)", "priceLabel": "ราคาที่ซื้อจากร้านขายยา (วอน)", "priceInvalid": "กรุณาใส่จำนวนมากกว่า ₩0 และไม่เกิน ₩1,000,000", "priceTipKo": "การแชร์ราคาที่จ่ายจริงจะช่วยนักท่องเที่ยวคนอื่น", "store": {"oliveyoung": "Olive Young", "coupang": "Coupang", "naver": "Naver Shopping"}, "channel": {"pharmacy": "ร้านขายยา", "oliveyoung": "Olive Young", "daiso": "Daiso"}, "bcats": {"all": "ทั้งหมด", "skincare": "สกินแคร์", "suncare": "กันแดด", "cushion": "คุชชั่น·แป้งพัฟ", "powder": "แป้งฝุ่น", "lip": "ลิป·ทินท์", "cleansing": "คลีนซิ่ง", "mask": "มาสก์·แผ่นแปะ", "daiso": "Daiso", "eye": "เมคอัพตา", "haircare": "ดูแลผม"}, "pbands": {"all": "ทุกราคา", "b5k": "ไม่เกิน ₩5,000", "b10k": "₩5,000–9,999", "b10s": "₩10,000–19,999", "b20s": "₩20,000–29,999", "b30": "₩30,000 ขึ้นไป"}},
+      "ko": {"tabPharm": "💊 약국 핫템", "tabBeauty": "💄 화장품·올영 핫템", "updatedOn": "{date} 기준 업데이트", "top10Week": "이번 주 TOP 10", "rankTitle": "{cat} 인기순위", "moreBtn": "대표템 더보기 (+{n})", "showLess": "접기", "bestTotal": "최저 총액", "bestHint": "확인된 판매처 중 최저 총액이며, 최저가를 보장하지 않습니다.", "sameTotal": "동일 총액", "totalFmt": "상품 {p} + 배송 {s} = {t}", "itemOnly": "상품 {p}", "shipFree": "무료배송", "shipFee": "배송비 {won}", "freeOverTxt": "{won} 이상 무료", "shipUnknown": "배송비 확인 중", "offerChecking": "가격 확인 중", "offerNone": "가격 정보 준비 중", "compareOpen": "가격 비교 보기", "compareClose": "접기", "priceNote": "가격은 {date} 확인 기준이며 결제 화면과 다를 수 있습니다.", "checkedOn": "{date} 확인", "fixedPrice": "정가 {won} (전국 동일)", "offlineRef": "오프라인 참고가", "tipLabel": "매장 팁", "sourceLink": "가격 확인 페이지", "weeklyFail": "주간 데이터를 불러오지 못했어요", "weeklyLoading": "이번 주 목록을 불러오는 중…", "retry": "다시 시도", "noMatch": "조건에 맞는 제품이 없어요.", "priceNoMatch": "이 가격대에서 가격이 확인된 제품이 아직 없어요.", "share": "공유", "shareFmt": "{name} 배송비 포함 최저가 {won}", "shareFixed": "{name} 정가 {won}", "shareNoPrice": "{name} — KBeauty Radar", "copied": "링크를 복사했어요.", "copyFail": "링크를 복사하지 못했어요.", "pricePh": "구매 가격 (선택, 예: 25,000원)", "priceLabel": "약국에서 산 가격", "priceInvalid": "0원보다 크고 100만 원 이하로 입력해 주세요.", "priceTipKo": "약국에서 실제로 산 가격을 제보하면 다른 사람에게 도움이 됩니다.", "store": {"oliveyoung": "올리브영", "coupang": "쿠팡", "naver": "네이버"}, "channel": {"pharmacy": "약국", "oliveyoung": "올리브영", "daiso": "다이소"}, "bcats": {"all": "전체", "skincare": "스킨케어", "suncare": "선케어", "cushion": "쿠션·팩트", "powder": "파우더", "lip": "립·틴트", "cleansing": "클렌징", "mask": "마스크·패치", "daiso": "다이소", "eye": "아이 메이크업", "haircare": "헤어케어"}, "pbands": {"all": "전체 가격", "b5k": "5천원 이하", "b10k": "5천~1만원", "b10s": "1만원대", "b20s": "2만원대", "b30": "3만원 이상"}}
     };
     for (const code of Object.keys(UI)) Object.assign(UI[code], UI_BEAUTY[code] || UI_BEAUTY.en);
 
@@ -2246,6 +2278,18 @@
     };
     for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V7[code] || UI_V7.en);
 
+    // v8 문자열: 올영·다이소 탭 분리, 평점/리뷰, 효과 칩, 정렬 (7개 국어)
+    const UI_V8 = {
+      "en": {"tabPharm": "💊 Pharmacy", "tabOliveyoung": "🛍️ Olive Young", "tabDaiso": "🏬 Daiso", "headOliveyoung": "Olive Young bestsellers", "headDaiso": "Daiso value picks", "headEffectFmt": "{cat} ranking", "searchPh": "Search a brand or product — Manyo, Illiyoon, Reedle Shot, HERA…", "sortLabel": "Sort", "sortPopular": "Popular", "sortRating": "Rating", "sortPrice": "Lowest total", "effectAll": "All concerns", "effects": {"moisture": "moisture", "soothing": "soothing", "brightening": "dark spots", "pore": "pores & oil", "firming": "firmness"}, "ratingLine": "★ {score}", "ratingReviews": "{n} reviews", "ratingSrc": "Olive Young / Daiso review data, checked {date}", "reviewTitle": "Rate it in one line", "reviewPh": "One line about what worked for you", "reviewSubmit": "Post", "reviewThanks": "Saved on this device.", "reviewEmpty": "No one-line reviews yet — be the first.", "reviewMine": "You", "reviewCount": "{n} one-line reviews", "reviewLocal": "One-line reviews are saved on this device only.", "reviewTooShort": "Write at least 2 characters.", "reviewStar": "{n} of 5 stars"},
+      "ja": {"tabPharm": "💊 薬局", "tabOliveyoung": "🛍️ オリヤン", "tabDaiso": "🏬 ダイソー", "headOliveyoung": "オリヤン人気アイテム", "headDaiso": "ダイソーお得アイテム", "headEffectFmt": "{cat} 人気ランキング", "searchPh": "ブランド・商品で検索（マニョファクトリー、イリユン、リドルショット、HERA…）", "sortLabel": "並び替え", "sortPopular": "人気順", "sortRating": "評価順", "sortPrice": "最安合計順", "effectAll": "すべての悩み", "effects": {"moisture": "うるおい", "soothing": "鎮静", "brightening": "シミ", "pore": "毛穴・皮脂", "firming": "弾力"}, "ratingLine": "★ {score}", "ratingReviews": "レビュー{n}件", "ratingSrc": "オリヤン・ダイソーのレビュー値（{date}確認）", "reviewTitle": "一言レビューを書く", "reviewPh": "よかった点を一言で", "reviewSubmit": "投稿", "reviewThanks": "この端末に保存しました。", "reviewEmpty": "まだレビューがありません。最初の一人に。", "reviewMine": "あなた", "reviewCount": "一言レビュー{n}件", "reviewLocal": "一言レビューはこの端末にのみ保存されます。", "reviewTooShort": "2文字以上で入力してください。", "reviewStar": "5つ星中{n}"},
+      "zh-CN": {"tabPharm": "💊 药店", "tabOliveyoung": "🛍️ Olive Young", "tabDaiso": "🏬 大创", "headOliveyoung": "Olive Young 热卖", "headDaiso": "大创高性价比单品", "headEffectFmt": "{cat} 人气排行", "searchPh": "搜索品牌或产品（魔女工厂、一理润、Reedle Shot、HERA…）", "sortLabel": "排序", "sortPopular": "人气优先", "sortRating": "评分优先", "sortPrice": "最低总价", "effectAll": "全部诉求", "effects": {"moisture": "保湿", "soothing": "舒缓", "brightening": "淡斑", "pore": "毛孔控油", "firming": "紧致"}, "ratingLine": "★ {score}", "ratingReviews": "{n}条评论", "ratingSrc": "Olive Young·大创评论数据（{date}核实）", "reviewTitle": "写一句话评价", "reviewPh": "用一句话说说效果", "reviewSubmit": "发布", "reviewThanks": "已保存在本设备。", "reviewEmpty": "还没有评价，来当第一个。", "reviewMine": "我", "reviewCount": "{n}条一句话评价", "reviewLocal": "一句话评价只保存在本设备。", "reviewTooShort": "请至少输入2个字。", "reviewStar": "5星中的{n}星"},
+      "zh-TW": {"tabPharm": "💊 藥局", "tabOliveyoung": "🛍️ Olive Young", "tabDaiso": "🏬 大創", "headOliveyoung": "Olive Young 熱賣", "headDaiso": "大創高性價比單品", "headEffectFmt": "{cat} 人氣排行", "searchPh": "搜尋品牌或產品（魔女工廠、一理潤、Reedle Shot、HERA…）", "sortLabel": "排序", "sortPopular": "人氣優先", "sortRating": "評分優先", "sortPrice": "最低總價", "effectAll": "全部訴求", "effects": {"moisture": "保濕", "soothing": "舒緩", "brightening": "淡斑", "pore": "毛孔控油", "firming": "緊緻"}, "ratingLine": "★ {score}", "ratingReviews": "{n}則評論", "ratingSrc": "Olive Young·大創評論資料（{date}確認）", "reviewTitle": "寫一句話評價", "reviewPh": "用一句話說說效果", "reviewSubmit": "發布", "reviewThanks": "已儲存在本裝置。", "reviewEmpty": "還沒有評價，來當第一個。", "reviewMine": "我", "reviewCount": "{n}則一句話評價", "reviewLocal": "一句話評價只儲存在本裝置。", "reviewTooShort": "請至少輸入2個字。", "reviewStar": "5星中的{n}星"},
+      "vi": {"tabPharm": "💊 Nhà thuốc", "tabOliveyoung": "🛍️ Olive Young", "tabDaiso": "🏬 Daiso", "headOliveyoung": "Bán chạy tại Olive Young", "headDaiso": "Đồ giá tốt ở Daiso", "headEffectFmt": "Xếp hạng {cat}", "searchPh": "Tìm thương hiệu hay sản phẩm — Manyo, Illiyoon, Reedle Shot, HERA…", "sortLabel": "Sắp xếp", "sortPopular": "Phổ biến", "sortRating": "Đánh giá", "sortPrice": "Tổng thấp nhất", "effectAll": "Mọi vấn đề da", "effects": {"moisture": "dưỡng ẩm", "soothing": "làm dịu", "brightening": "thâm nám", "pore": "lỗ chân lông", "firming": "đàn hồi"}, "ratingLine": "★ {score}", "ratingReviews": "{n} đánh giá", "ratingSrc": "Dữ liệu đánh giá Olive Young·Daiso, kiểm tra {date}", "reviewTitle": "Đánh giá một dòng", "reviewPh": "Một dòng về điều bạn thấy hiệu quả", "reviewSubmit": "Gửi", "reviewThanks": "Đã lưu trên thiết bị này.", "reviewEmpty": "Chưa có đánh giá nào — bạn là người đầu tiên.", "reviewMine": "Bạn", "reviewCount": "{n} đánh giá một dòng", "reviewLocal": "Đánh giá một dòng chỉ lưu trên thiết bị này.", "reviewTooShort": "Hãy viết ít nhất 2 ký tự.", "reviewStar": "{n} trên 5 sao"},
+      "th": {"tabPharm": "💊 ร้านขายยา", "tabOliveyoung": "🛍️ Olive Young", "tabDaiso": "🏬 Daiso", "headOliveyoung": "สินค้าขายดี Olive Young", "headDaiso": "ของคุ้มค่าไดโซ", "headEffectFmt": "อันดับ {cat}", "searchPh": "ค้นหาแบรนด์หรือสินค้า — Manyo, Illiyoon, Reedle Shot, HERA…", "sortLabel": "เรียง", "sortPopular": "ยอดนิยม", "sortRating": "คะแนน", "sortPrice": "ยอดรวมต่ำสุด", "effectAll": "ทุกปัญหา", "effects": {"moisture": "ความชุ่มชื้น", "soothing": "ปลอบประโลม", "brightening": "จุดด่างดำ", "pore": "รูขุมขน", "firming": "ความกระชับ"}, "ratingLine": "★ {score}", "ratingReviews": "{n} รีวิว", "ratingSrc": "ข้อมูลรีวิว Olive Young·Daiso ตรวจสอบ {date}", "reviewTitle": "ให้คะแนนเป็นประโยคเดียว", "reviewPh": "เขียนหนึ่งประโยคถึงสิ่งที่ได้ผลกับคุณ", "reviewSubmit": "โพสต์", "reviewThanks": "บันทึกในเครื่องนี้แล้ว", "reviewEmpty": "ยังไม่มีรีวิว มาเป็นคนแรกกัน", "reviewMine": "คุณ", "reviewCount": "{n} รีวิวสั้น", "reviewLocal": "รีวิวสั้นบันทึกไว้ในเครื่องนี้เท่านั้น", "reviewTooShort": "ใส่อย่างน้อย 2 ตัวอักษร", "reviewStar": "{n} จาก 5 ดาว"},
+      "ko": {"tabPharm": "💊 약국", "tabOliveyoung": "🛍️ 올영", "tabDaiso": "🏬 다이소", "headOliveyoung": "올리브영 인기템", "headDaiso": "다이소 가성비템", "headEffectFmt": "{cat} 인기순위", "searchPh": "브랜드·제품으로 검색 (마녀공장, 일리윤, 리들샷, 헤라…)", "sortLabel": "정렬", "sortPopular": "인기순", "sortRating": "평점순", "sortPrice": "최저가순", "effectAll": "전체 고민", "effects": {"moisture": "수분·보습", "soothing": "진정·트러블", "brightening": "미백·잡티", "pore": "모공·피지", "firming": "탄력·주름"}, "ratingLine": "★ {score}", "ratingReviews": "리뷰 {n}", "ratingSrc": "올리브영·다이소 리뷰 기준 ({date} 확인)", "reviewTitle": "별점 · 한줄 리뷰", "reviewPh": "써 본 느낌을 한 줄로", "reviewSubmit": "등록", "reviewThanks": "이 기기에 저장했어요.", "reviewEmpty": "아직 한줄 리뷰가 없어요. 첫 번째로 남겨 주세요.", "reviewMine": "나", "reviewCount": "한줄 리뷰 {n}개", "reviewLocal": "한줄 리뷰는 이 기기에만 저장돼요.", "reviewTooShort": "2자 이상 적어 주세요.", "reviewStar": "5점 중 {n}점"}
+    };
+    for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V8[code] || UI_V8.en);
+
     let state = {
       lang: localStorage.getItem("kbr_lang") || "",
       cat: "all",
@@ -2253,13 +2297,20 @@
       saved: JSON.parse(localStorage.getItem("kbr_saved") || "[]"),
       activeItem: null,
       toggles: new Set(),
-      guideTab: localStorage.getItem("kbr_guide_tab") === "beauty" ? "beauty" : "pharm",
+      guideTab: (() => {
+        const v = localStorage.getItem("kbr_guide_tab");
+        if (v === "beauty") return "oliveyoung";           // v8 이전 저장값 호환
+        return ["pharm", "oliveyoung", "daiso", "shade"].includes(v) ? v : "pharm";
+      })(),
       bcat: "all",
       pband: "all",
       moreOpen: false,
       compareOpen: null,
       priceOnly: false,
       skin: "all",
+      effect: "all",
+      rvStars: 5,
+      sort: ["popular", "rating", "price"].includes(localStorage.getItem("kbr_sort")) ? localStorage.getItem("kbr_sort") : "popular",
       cmp: (() => {
         try {
           const a = JSON.parse(localStorage.getItem("kbr_cmp") || "[]");
@@ -2336,6 +2387,7 @@
       document.getElementById("ui-hero-title").textContent = d.heroTitle;
       document.getElementById("ui-hero-desc").textContent = d.heroDesc;
       document.getElementById("search-box").placeholder = d.searchPh;
+      renderSearchSuggests();
       document.getElementById("nav-home").textContent = d.navHome;
       document.getElementById("nav-scan").textContent = d.navScan;
       document.getElementById("nav-price").textContent = d.navPrice;
@@ -2409,25 +2461,32 @@
       el.querySelectorAll("[data-show]").forEach(b => b.onclick = () => openCardModal(b.dataset.show));
     }
 
-    // ---- 가이드 탭: [약국 핫템] / [화장품·올영 핫템] ----
+    // ---- 가이드 탭: [약국] / [올영] / [다이소] / [셰이드] ----
+    const GUIDE_TABS = ["pharm", "oliveyoung", "daiso", "shade"];
     function renderGuideTab() {
       const d = t();
       document.getElementById("gseg-pharm").textContent = d.tabPharm;
-      document.getElementById("gseg-beauty").textContent = d.tabBeauty;
+      document.getElementById("gseg-oliveyoung").textContent = d.tabOliveyoung;
+      document.getElementById("gseg-daiso").textContent = d.tabDaiso;
       document.getElementById("gseg-shade").textContent = d.tabShade;
       document.querySelectorAll("#guide-seg .seg-btn").forEach(b => {
         const on = b.dataset.gtab === state.guideTab;
         b.classList.toggle("active", on);
         b.setAttribute("aria-selected", on);
       });
+      const beautyTab = state.guideTab === "oliveyoung" || state.guideTab === "daiso";
       document.getElementById("guide-pharm").classList.toggle("hidden", state.guideTab !== "pharm");
-      document.getElementById("guide-beauty").classList.toggle("hidden", state.guideTab !== "beauty");
+      document.getElementById("guide-beauty").classList.toggle("hidden", !beautyTab);
       document.getElementById("guide-shade").classList.toggle("hidden", state.guideTab !== "shade");
     }
     function setGuideTab(tab) {
-      state.guideTab = tab === "beauty" || tab === "shade" ? tab : "pharm";
-      localStorage.setItem("kbr_guide_tab", state.guideTab);
+      state.guideTab = GUIDE_TABS.includes(tab) ? tab : "pharm";
+      state.moreOpen = false;
+      if (state.guideTab === "daiso" && state.pick !== "all") state.pick = "all";
+      try { localStorage.setItem("kbr_guide_tab", state.guideTab); } catch (_) { /* 무시 */ }
       renderGuideTab();
+      renderBeauty();
+      renderTaxLine();
     }
 
     function renderWeeklyBadge() {
@@ -2528,15 +2587,23 @@
     function beautyRowHtml(item, rank) {
       const lang = state.lang || "en";
       const d = t();
-      const chan = item.channel !== "oliveyoung" ? `<span class="chan ${item.channel}">${esc(d.channel[item.channel])}</span>` : "";
+      const chTab = state.guideTab === "daiso" ? "daiso" : "oliveyoung";
+      const chan = item.channel !== "oliveyoung" && item.channel !== chTab ? `<span class="chan ${item.channel}">${esc(d.channel[item.channel])}</span>` : "";
       const tags = item.tags.map(k => `<span class="b-tag">#${esc(tagText(k))}</span>`).join("");
+      const effs = (item.effects || []).map(k => `<span class="b-eff">#${esc(d.effects[k] || k)}</span>`).join("");
+      const rate = item.rating
+        ? `<span class="b-rating" title="${esc(d.ratingSrc.replace("{date}", WEEKLY.data ? WEEKLY.data.updatedAt : ""))}">${esc(d.ratingLine.replace("{score}", item.rating.score.toFixed(1)))}<span class="b-rev">${esc(d.ratingReviews.replace("{n}", fmtReviews(item.rating.reviews, lang)))}</span></span>`
+        : "";
+      const mine = myReviewStats(item.id);
+      const myRev = mine.count ? `<span class="b-myrev">★ ${mine.avg.toFixed(1)} · ${esc(d.reviewCount.replace("{n}", String(mine.count)))}</span>` : "";
       const inCmp = state.cmp.includes(item.id);
       return `<li><div class="b-row">
         <span class="rank ${rank <= 3 ? "top3" : ""}" aria-hidden="true">${rank}</span>
         <button class="b-main" type="button" data-bshow="${esc(item.id)}">
           <span class="b-title">${chan}${esc(item.title[lang] || item.title.en)}</span>
           ${(item.title[lang] || item.title.en) === item.krName ? "" : `<span class="b-kr" lang="ko">${esc(item.krName)}</span>`}
-          ${tags ? `<span class="b-tags">${tags}</span>` : ""}
+          ${(rate || myRev) ? `<span class="b-meta">${rate}${myRev}</span>` : ""}
+          ${(tags || effs) ? `<span class="b-tags">${effs}${tags}</span>` : ""}
         </button>
         <span class="b-price">${priceSummaryHtml(item)}</span>
         <span class="b-acts">
@@ -2546,6 +2613,26 @@
       </div></li>`;
     }
 
+    // v8: 인기 검색어 칩 — 한국인 사용자가 자기 쓰던 브랜드·제품을 바로 찾게 한다.
+    // 값은 데이터(krName·brand)에 실제로 있는 낱말만 쓴다(누르면 결과가 바로 나온다).
+    const SEARCH_SUGGESTS = ["마녀공장", "일리윤", "아토베리어", "리들샷", "헤라", "토리든", "조선미녀", "세라마이드", "다이소"];
+    function renderSearchSuggests() {
+      const el = document.getElementById("search-suggests");
+      if (!el) return;
+      const cur = state.query.trim();
+      el.innerHTML = SEARCH_SUGGESTS.map(k =>
+        `<button class="chip sugg ${cur === k ? "active" : ""}" type="button" data-sugg="${esc(k)}" aria-pressed="${cur === k}">${esc(k)}</button>`).join("");
+      el.querySelectorAll("[data-sugg]").forEach(b => b.onclick = () => {
+        state.query = state.query.trim() === b.dataset.sugg ? "" : b.dataset.sugg;
+        const inp = document.getElementById("search-box");
+        if (inp) inp.value = state.query;
+        state.moreOpen = false;
+        renderItems();
+        renderBeauty();
+        renderSearchSuggests();
+      });
+    }
+
     function renderBeautyChips() {
       const d = t();
       const skinEl = document.getElementById("beauty-skins");
@@ -2553,11 +2640,27 @@
       skinEl.innerHTML = skins.map(k =>
         `<button class="chip ${state.skin === k ? "active" : ""}" data-skin="${k}" type="button" aria-pressed="${state.skin === k}">${esc(k === "all" ? d.skinAll : (d.skin[k] || k))}</button>`).join("");
       skinEl.querySelectorAll("[data-skin]").forEach(b => b.onclick = () => { state.skin = b.dataset.skin; state.moreOpen = false; renderBeauty(); });
-      const cats = ["all", ...BEAUTY_CATS, "daiso"];
+      const cats = ["all", ...BEAUTY_CATS];
       const catEl = document.getElementById("beauty-cats");
       catEl.innerHTML = cats.map(k =>
-        `<button class="chip ${state.bcat === k ? "active" : ""}" data-bcat="${k}" type="button" aria-pressed="${state.bcat === k}">${esc(d.bcats[k])}</button>`).join("");
+        `<button class="chip ${state.bcat === k ? "active" : ""}" data-bcat="${k}" type="button" aria-pressed="${state.bcat === k}">${esc(d.bcats[k] || k)}</button>`).join("");
       catEl.querySelectorAll("[data-bcat]").forEach(b => b.onclick = () => { state.bcat = b.dataset.bcat; state.moreOpen = false; renderBeauty(); });
+      // v8: 효과(고민) 칩 — 화해식. 하나만 고를 수 있다.
+      const effEl = document.getElementById("beauty-effects");
+      const effs = ["all", ...EFFECTS];
+      effEl.innerHTML = effs.map(k =>
+        `<button class="chip ${state.effect === k ? "active" : ""}" data-effect="${k}" type="button" aria-pressed="${state.effect === k}">${esc(k === "all" ? d.effectAll : "#" + (d.effects[k] || k))}</button>`).join("");
+      effEl.querySelectorAll("[data-effect]").forEach(b => b.onclick = () => { state.effect = b.dataset.effect; state.moreOpen = false; renderBeauty(); });
+      // v8: 정렬 칩
+      const sortEl = document.getElementById("beauty-sort");
+      const sortLabels = { popular: d.sortPopular, rating: d.sortRating, price: d.sortPrice };
+      sortEl.innerHTML = BEAUTY_SORTS.map(k =>
+        `<button class="chip sort ${state.sort === k ? "active" : ""}" data-sort="${k}" type="button" aria-pressed="${state.sort === k}">${esc(sortLabels[k])}</button>`).join("");
+      sortEl.querySelectorAll("[data-sort]").forEach(b => b.onclick = () => {
+        state.sort = b.dataset.sort; state.moreOpen = false;
+        try { localStorage.setItem("kbr_sort", state.sort); } catch (_) { /* 무시 */ }
+        renderBeauty();
+      });
       const pEl = document.getElementById("beauty-prices");
       pEl.innerHTML = Object.keys(PRICE_BANDS).map(k =>
         `<button class="chip ${state.pband === k ? "active" : ""}" data-pband="${k}" type="button" aria-pressed="${state.pband === k}">${esc(d.pbands[k])}</button>`).join("");
@@ -2594,12 +2697,15 @@
         renderPicks();
         return;
       }
-      const filtered = filterBeauty(WEEKLY.data.beauty, { cat: state.bcat, band: state.pband, q: state.query, lang, skin: state.skin, priceOnly: state.priceOnly });
-      const filtering = state.bcat !== "all" || state.pband !== "all" || state.query.trim() || state.skin !== "all" || state.priceOnly;
-      head.textContent = !filtering ? d.top10Week
+      const chTab = state.guideTab === "daiso" ? "daiso" : "oliveyoung";
+      const filtered = filterBeauty(WEEKLY.data.beauty, { cat: state.bcat, band: state.pband, q: state.query, lang, skin: state.skin, priceOnly: state.priceOnly, effect: state.effect, channel: chTab, sort: state.sort });
+      const filtering = state.bcat !== "all" || state.pband !== "all" || state.query.trim() || state.skin !== "all" || state.priceOnly || state.effect !== "all";
+      head.textContent = !filtering
+        ? (chTab === "daiso" ? d.headDaiso : d.headOliveyoung)
         : state.priceOnly && state.bcat === "all" && state.skin === "all" ? d.cmpOnlyHead
+        : state.effect !== "all" ? d.rankTitle.replace("{cat}", "#" + (d.effects[state.effect] || state.effect))
         : state.bcat === "all" && state.skin !== "all" ? d.rankTitle.replace("{cat}", d.skin[state.skin] || state.skin)
-        : d.rankTitle.replace("{cat}", d.bcats[state.bcat]);
+        : d.rankTitle.replace("{cat}", d.bcats[state.bcat] || state.bcat);
       status.innerHTML = filtered.length ? ""
         : `<div class="status-box">${esc(state.pband !== "all" ? d.priceNoMatch : d.noMatch)}</div>`;
       listEl.innerHTML = filtered.slice(0, TOP_N).map((b, i) => beautyRowHtml(b, i + 1)).join("");
@@ -2764,10 +2870,11 @@
       if (state.pick !== "all") track("pick", state.pick);
     }
 
-    function renderTaxLine() {      const d = t();
+    function renderTaxLine() {
+      const d = t();
       const lang = state.lang || "en";
       const line = document.getElementById("tax-line");
-      const show = lang !== "ko";
+      const show = lang !== "ko" && state.guideTab !== "daiso";
       line.classList.toggle("hidden", !show);
       if (!show) return;
       document.getElementById("tax-badge").textContent = d.taxBadge;
@@ -2784,10 +2891,12 @@
       const d = t();
       const lang = state.lang || "en";
       const chips = document.getElementById("beauty-picks");
+      // 다이소 탭은 올리브영 선물/남자 픽을 섞지 않는다(채널이 다름)
+      chips.classList.toggle("hidden", state.guideTab === "daiso");
       const defs = [["all", d.pickAll], ["men", d.pickMen], ["g20", d.pickGift20], ["g30", d.pickGift30]];
       chips.innerHTML = defs.map(([k, label]) => `<button class="chip ${state.pick === k ? "active" : ""}" type="button" data-pick="${k}" aria-pressed="${state.pick === k}">${esc(label)}</button>`).join("");
       chips.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => setPick(b.dataset.pick));
-      const active = state.pick !== "all";
+      const active = state.pick !== "all" && state.guideTab !== "daiso";
       ["beauty-skins", "beauty-cats", "beauty-prices"].forEach(id => document.getElementById(id).classList.toggle("hidden", active));
       document.getElementById("beauty-head").classList.toggle("hidden", active);
       document.getElementById("beauty-list").classList.toggle("hidden", active);
@@ -3083,7 +3192,8 @@
       const m = /^#item=([a-z0-9_-]+)$/i.exec(location.hash || "");
       if (!m) return;
       const id = decodeURIComponent(m[1]);
-      if (findBeauty(id)) { goTab("home"); setGuideTab("beauty"); openCardModal(id); }
+      const beauty = findBeauty(id);
+      if (beauty) { goTab("home"); setGuideTab(beauty.channel === "daiso" ? "daiso" : "oliveyoung"); openCardModal(id); }
       else if (ITEMS.some(x => x.id === id)) { goTab("home"); setGuideTab("pharm"); openCardModal(id); }
     }
 
@@ -3187,6 +3297,7 @@
       const item = ITEMS.find(x => x.id === id) || findBeauty(id);
       if (!item) return;
       state.activeItem = item;
+      state.rvStars = 5;
       // 카드의 '3곳 비교 ›'에서 열면 판매처 비교표를 바로 펼쳐 보여준다
       state.compareOpen = opts && opts.compare ? true : null;
       const lang = state.lang || "en";
@@ -3235,7 +3346,10 @@
     // ---- 주간 핫템 데이터 (data/weekly-hot.json) 검증·가격 계산: 순수 함수 (test/weekly-hot.test.js에서 그대로 실행) ----
     const BEAUTY_LEGAL = ["cosmetic", "quasi-drug"];               // 화장품 탭에 drug 금지
     const BEAUTY_CHANNELS = ["pharmacy", "oliveyoung", "daiso"];
-    const BEAUTY_CATS = ["skincare", "suncare", "cushion", "powder", "lip", "cleansing", "mask"]; // + 필터 전용 "daiso"(channel 기준)
+    const BEAUTY_CATS = ["skincare", "suncare", "cushion", "powder", "lip", "cleansing", "mask", "eye", "haircare"];
+    // v8: 효과(피부 고민) 칩 — 화해식 필터. 정렬은 인기순(배열 순서) · 평점순 · 최저가순
+    const EFFECTS = ["moisture", "soothing", "brightening", "pore", "firming"];
+    const BEAUTY_SORTS = ["popular", "rating", "price"];
     const OFFER_STORES = ["oliveyoung", "coupang", "naver"];
     const PRICE_BANDS = { all: [0, Infinity], b5k: [0, 5000], b10k: [5001, 9999], b10s: [10000, 19999], b20s: [20000, 29999], b30: [30000, Infinity] };
     const WEEKLY_LANGS = ["en", "ja", "zh-CN", "zh-TW", "vi", "th", "ko"];
@@ -3281,6 +3395,12 @@
         category: b.category, krName: b.krName, krSpeech: b.krSpeech,
         price: typeof b.price === "string" && b.price ? b.price : null,
         fixedPrice: isInt(b.fixedPrice, 1) ? b.fixedPrice : null,
+        // v8: 평점·리뷰 수(판매처 공개값만) · 효과 태그. 둘 다 없으면 null/[]로 두고 화면에서 숨긴다.
+        rating: (b.rating && typeof b.rating === "object" && Number.isFinite(b.rating.score)
+          && b.rating.score > 0 && b.rating.score <= 5)
+          ? { score: Math.round(b.rating.score * 10) / 10, reviews: isInt(b.rating.reviews, 0) ? b.rating.reviews : 0, src: b.rating.src === "daiso" ? "daiso" : "oliveyoung" }
+          : null,
+        effects: (Array.isArray(b.effects) ? b.effects : []).filter(k => EFFECTS.includes(k)).slice(0, 3),
         skinTypes: (Array.isArray(b.skinTypes) ? b.skinTypes : []).filter(k => SKIN_TYPES.includes(k)).slice(0, 3),
         keyIngredients: (Array.isArray(b.keyIngredients) ? b.keyIngredients : []).filter(x => typeof x === "string" && x.trim()).slice(0, 3),
         pros: isLangMap(b.pros) ? b.pros : null,
@@ -3329,17 +3449,42 @@
       return p !== null && !!r && p >= r[0] && p <= r[1];
     }
 
-    /** 카테고리("all" | BEAUTY_CATS | "daiso"=채널) · 가격대 · 검색어 · 피부타입 · 최저가 비교만으로 거른다. 순서(=인기순위)는 유지. */
-    function filterBeauty(list, { cat = "all", band = "all", q = "", lang = "en", skin = "all", priceOnly = false } = {}) {
+    /** 카테고리 · 채널 · 가격대 · 검색어 · 피부타입 · 효과 · 최저가 비교로 거르고, 고른 정렬을 적용한다. */
+    function filterBeauty(list, { cat = "all", band = "all", q = "", lang = "en", skin = "all", priceOnly = false, effect = "all", channel = "all", sort = "popular" } = {}) {
       const query = q.trim().toLowerCase();
-      return list.filter(b => {
+      const rows = list.filter(b => {
+        if (channel === "daiso" && b.channel !== "daiso") return false;
+        // 올영 탭: 올리브영 + 약국에서 팔리는 화장품(더모 코스메틱)을 함께 본다. 약국 전용 탭은 없다.
+        if (channel === "oliveyoung" && b.channel === "daiso") return false;
         if (cat === "daiso" ? b.channel !== "daiso" : (cat !== "all" && b.category !== cat)) return false;
+        if (effect !== "all" && !(Array.isArray(b.effects) && b.effects.includes(effect))) return false;
         if (!inBand(b, band)) return false;
         if (!skinMatches(b, skin)) return false;
         if (priceOnly && compareOffers(b.offers).rows.length < 2) return false;
         if (!query) return true;
-        return [b.title[lang], b.title.en, b.desc[lang], b.krName, b.brand].join(" ").toLowerCase().includes(query);
+        return [b.title[lang], b.title.en, b.desc[lang], b.krName, b.brand, ...(b.effects || [])].join(" ").toLowerCase().includes(query);
       });
+      if (sort === "rating") {
+        return rows.slice().sort((a, b) => ratingScore(b) - ratingScore(a) || reviewCount(b) - reviewCount(a));
+      }
+      if (sort === "price") {
+        const p = x => { const v = priceOf(x); return v === null ? Infinity : v; };
+        return rows.slice().sort((a, b) => p(a) - p(b));
+      }
+      return rows; // popular = 배열 순서(노출 순위)
+    }
+
+    function ratingScore(item) { return item && item.rating ? item.rating.score : 0; }
+    function reviewCount(item) { return item && item.rating ? item.rating.reviews : 0; }
+
+    /** 리뷰 수를 언어별 축약 표기로 (en: 42K · ko: 4.2만). 실패하면 쉼표 표기. */
+    function fmtReviews(n, lang) {
+      if (!Number.isInteger(n) || n < 0) return "0";
+      try {
+        return new Intl.NumberFormat(lang || "en", { notation: "compact", maximumFractionDigits: 1 }).format(n);
+      } catch (_) {
+        return Number(n).toLocaleString("en-US");
+      }
     }
 
     // ---- v6(화해 벤치마킹): 할인행사 날짜 필터 · 피부타입 · 비교함 — 순수 함수 (test/v6.test.js)
@@ -3656,6 +3801,95 @@
       </li>`;
     }
 
+    // ---- v8: 한줄 리뷰(별점 1~5 + 한 줄) — 로그인 없이 이 기기에 저장 ----
+    const REVIEW_TEXT_MAX = 120;
+    const REVIEW_PER_ITEM = 40;
+    function loadReviews() {
+      try {
+        const a = JSON.parse(localStorage.getItem("kbr_reviews") || "{}");
+        return a && typeof a === "object" && !Array.isArray(a) ? a : {};
+      } catch (_) { return {}; }
+    }
+    function saveReviews(all) {
+      try { localStorage.setItem("kbr_reviews", JSON.stringify(all)); } catch (_) { /* 저장 실패는 무시 */ }
+    }
+    function itemReviews(id) {
+      const all = loadReviews();
+      const arr = Array.isArray(all[id]) ? all[id] : [];
+      return arr.filter(r => r && Number.isInteger(r.s) && r.s >= 1 && r.s <= 5
+        && typeof r.t === "string" && r.t.trim() && typeof r.at === "string").slice(0, REVIEW_PER_ITEM);
+    }
+    function myReviewStats(id) {
+      const r = itemReviews(id);
+      if (!r.length) return { count: 0, avg: 0 };
+      return { count: r.length, avg: r.reduce((s, x) => s + x.s, 0) / r.length };
+    }
+    function addReview(id, stars, text) {
+      const s = Number(stars);
+      const t = String(text || "").trim().slice(0, REVIEW_TEXT_MAX);
+      if (!Number.isInteger(s) || s < 1 || s > 5 || t.length < 2) return false;
+      const all = loadReviews();
+      const arr = Array.isArray(all[id]) ? all[id] : [];
+      arr.unshift({ s, t, at: new Date().toISOString() });
+      all[id] = arr.slice(0, REVIEW_PER_ITEM);
+      saveReviews(all);
+      return true;
+    }
+
+    function reviewSectionHtml(item) {
+      const d = t();
+      const list = itemReviews(item.id);
+      const stars = state.rvStars || 5;
+      const starBtns = [1, 2, 3, 4, 5].map(n =>
+        `<button class="rv-star ${n <= stars ? "on" : ""}" type="button" data-star="${n}" aria-label="${esc(d.reviewStar.replace("{n}", String(n)))}" aria-pressed="${n <= stars}">★</button>`).join("");
+      const rows = list.length
+        ? `<ul class="rv-list">${list.map(r => `<li>
+            <span class="rv-list-star">${"★".repeat(r.s)}<span class="rv-off">${"★".repeat(5 - r.s)}</span></span>
+            <span class="rv-list-text">${esc(r.t)}</span>
+            <span class="rv-list-who">${esc(d.reviewMine)}</span>
+          </li>`).join("")}</ul>`
+        : `<div class="rv-empty">${esc(d.reviewEmpty)}</div>`;
+      const sum = myReviewStats(item.id);
+      const head = sum.count ? `<span class="rv-avg">★ ${sum.avg.toFixed(1)}</span> <span class="rv-count">${esc(d.reviewCount.replace("{n}", String(sum.count)))}</span>` : "";
+      return `<div class="review-box" id="review-box">
+        <div class="rv-head"><strong>${esc(d.reviewTitle)}</strong>${head}</div>
+        <div class="rv-input">
+          <div class="rv-stars" id="rv-stars" data-stars="${stars}">${starBtns}</div>
+          <textarea id="rv-text" maxlength="${REVIEW_TEXT_MAX}" rows="2" placeholder="${esc(d.reviewPh)}"></textarea>
+          <button class="btn btn-ghost" type="button" id="rv-submit">${esc(d.reviewSubmit)}</button>
+        </div>
+        <div class="rv-note" id="rv-note">${esc(d.reviewLocal)}</div>
+        ${rows}
+      </div>`;
+    }
+
+    function bindReviewBox(item) {
+      const box = document.getElementById("review-box");
+      if (!box) return;
+      const d = t();
+      box.querySelectorAll("[data-star]").forEach(b => b.onclick = () => {
+        state.rvStars = Number(b.dataset.star);
+        box.querySelectorAll("[data-star]").forEach(x => {
+          const on = Number(x.dataset.star) <= state.rvStars;
+          x.classList.toggle("on", on);
+          x.setAttribute("aria-pressed", String(on));
+        });
+      });
+      const btn = box.querySelector("#rv-submit");
+      btn.onclick = () => {
+        const ta = box.querySelector("#rv-text");
+        const ok = addReview(item.id, state.rvStars || 5, ta.value);
+        if (!ok) { box.querySelector("#rv-note").textContent = d.reviewTooShort; return; }
+        track("review", item.id);
+        const scroll = document.querySelector("#card-modal .modal-body");
+        renderBeautyActions(item);
+        const nb = document.getElementById("rv-note");
+        if (nb) nb.textContent = d.reviewThanks;
+        if (scroll) scroll.scrollTop = scroll.scrollHeight;
+        renderBeauty();
+      };
+    }
+
     function renderBeautyActions(item) {
       const d = t();
       const lang = state.lang || "en";
@@ -3664,6 +3898,12 @@
       const parts = [];
       const info = beautyInfoHtml(item);
       if (info) parts.push(info);
+      // v8: 판매처 공개 평점 (확인한 값만) — 카드와 모달 상단에 같은 숫자를 보여 준다
+      if (item.rating) parts.push(`<div class="rating-line">
+        <span class="rl-score">${esc(d.ratingLine.replace("{score}", item.rating.score.toFixed(1)))}</span>
+        <span class="rl-rev">${esc(d.ratingReviews.replace("{n}", fmtReviews(item.rating.reviews, lang)))}</span>
+        <span class="rl-src">${esc(d.ratingSrc.replace("{date}", WEEKLY.data ? WEEKLY.data.updatedAt : ""))}</span>
+      </div>`);
       if (!item.offers.length) {
         if (!item.fixedPrice) parts.push(`<div class="price-box"><span class="b-total pending">${esc(item.channel === "daiso" ? d.offerChecking : d.offerNone)}</span></div>`);
       } else {
@@ -3696,6 +3936,7 @@
         <button class="btn btn-ghost" type="button" data-dupe="${esc(dupe.id)}">🔁 ${esc(dupe.title[lang] || dupe.title.en)}</button>
       </div>`);
       if (item.channel === "oliveyoung" && lang !== "ko") parts.push(`<div class="tax-line"><span class="tax-badge">${esc(d.taxBadge)}</span><span>${esc(d.taxModal)}</span></div>`);
+      parts.push(reviewSectionHtml(item));
       parts.push(`<button class="btn btn-ghost" type="button" data-ing-detail="${esc(item.id)}">🧪 ${esc(d.ingDetail)}</button>`);
       parts.push(`<button class="btn btn-ghost" type="button" data-share="${esc(item.id)}">↗ ${esc(d.share)}</button>`);
       box.innerHTML = parts.join("");
@@ -3708,6 +3949,7 @@
       box.querySelectorAll("[data-aff]").forEach(a => a.onclick = () => track("aff", a.dataset.aff));
       box.querySelectorAll("[data-dupe]").forEach(b => b.onclick = () => openCardModal(b.dataset.dupe));
       box.querySelector("[data-share]").onclick = () => shareItem(item.id);
+      bindReviewBox(item);
       const idb = box.querySelector("[data-ing-detail]");
       if (idb) idb.onclick = () => openIngredientDetail(item);
     }
