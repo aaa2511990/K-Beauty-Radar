@@ -98,6 +98,11 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 
 ### 변경 기록 (최신순)
 
+> **↩️ 휴대폰 뒤로가기 (2026-12-12, v22)**
+> - 예전엔 상품 팝업을 연 채 뒤로가기를 누르면 앱(페이지)이 바로 꺼졌다. 이제 팝업·시트(상세·필터·바코드·쇼핑 리스트·비교·행사·언어)가 열릴 때마다 `history.pushState`로 한 칸을 쌓고, 뒤로가기(`popstate`)는 **맨 위 팝업 하나만** 닫는다(`BACK_OVERLAYS` 순서, `90-events-init.js`). ✕·바깥 누르기로 닫으면 쌓은 칸을 조용히 되돌린다(`skipPop`)
+> - 팝업이 없으면: 다른 하단 탭 → 홈으로, 홈에서 첫 번째 → 토스트 "한 번 더 누르면 종료돼요"(`UI_V22.backExit`), 2초(`BACK_EXIT_MS`) 안에 한 번 더 → 종료. 판단은 순수 함수 `backAction()`(05-pure.js). 첫 실행 언어 선택 창은 뒤로가기로 닫지 않는다
+> - 종료 방식은 사용자가 말한 두 가지(두 번 누르기 / 종료 확인창) 중 안드로이드 앱에서 익숙한 두 번 누르기로 했다. 테스트 `test/back-button.test.js`
+
 > **🔤 무료 OCR 폴백 · 브랜드 플레이스홀더 (2026-12-12, v21)**
 > - **무료 OCR**: `ANTHROPIC_API_KEY`가 없으면 `/api/config`가 `scanAi: false`(키 값이 아니라 있다/없다만)를 주고, `/api/scan`은 Anthropic을 부르지 않고 `503 no_key`. 성분 탭은 `scanMode`(`70-scan.js`)가 `free`가 되어 사진을 올리면 **Tesseract.js 7.0.0**(Apache-2.0)을 그때 jsDelivr에서 불러와 기기 안에서 `kor+eng`로 읽는다(사진은 서버로 안 보냄, 글자 데이터 약 4.5MB는 첫 회만). 키가 있으면 예전 Claude Vision 그대로, AI가 `no_key`·503·`upstream`으로 실패해도 무료 OCR로 다시 읽는다
 > - 읽은 글자 → ① `matchProductsFromText(text, beauty, ITEMS)`(05-pure.js)로 133종 + 약국템 후보(최대 3, 누르면 상세 팝업) ② `/api/analyze`(서버 성분 사전, AI 호출 없음)로 경고·주요 성분 ③ 읽은 원문은 직접 입력 칸에도 넣어 고쳐서 다시 분석할 수 있게. 무료 OCR은 하루 3회 제한을 차감하지 않는다(`ocrFreeMode` 안내)

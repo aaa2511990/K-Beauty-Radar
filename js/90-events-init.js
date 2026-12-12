@@ -137,6 +137,73 @@ document.addEventListener("error", e => {
   box.append(ini, ic);
 }, true);
 
+// ---- v22: 휴대폰 뒤로가기 — 팝업·시트를 한 단계씩 닫고, 홈에서는 두 번 연속 눌러야 종료 ----
+// 팝업이 열릴 때마다 history에 한 칸을 쌓고(pushState), 뒤로가기(popstate)가 오면 맨 위 팝업만 닫는다.
+// 버튼(✕·바깥 누르기)으로 닫으면 쌓아 둔 칸을 조용히 되돌린다(skipPop). 맨 아래에는 늘 '가드' 한 칸을 둔다.
+const BACK_OVERLAYS = [
+  ["bc-modal", () => closeBarcode()],
+  ["filter-sheet", () => closeFilterSheet()],
+  ["list-modal", null],
+  ["cmp-modal", null],
+  ["sale-modal", null],
+  ["card-modal", null],
+  ["lang-modal", null]
+];
+const backNav = { pushed: 0, skipPop: 0, closingByBack: false, lastBackAt: 0 };
+function topOverlay() {
+  for (const [id, close] of BACK_OVERLAYS) {
+    const el = document.getElementById(id);
+    if (!el || !el.classList.contains("open")) continue;
+    if (id === "lang-modal" && !state.lang) continue;   // 첫 실행 언어 선택은 닫을 수 없다
+    return { el, close: close || (() => el.classList.remove("open")) };
+  }
+  return null;
+}
+function activeTab() {
+  const b = document.querySelector(".nav-btn.active");
+  return b ? b.dataset.tab : "home";
+}
+(function initBackNav() {
+  if (!window.history || !history.pushState) return;
+  try {
+    history.replaceState({ kbr: "base" }, "");
+    history.pushState({ kbr: "guard" }, "");
+  } catch (_) { return; }
+  const observer = new MutationObserver(records => {
+    for (const r of records) {
+      const el = r.target;
+      const was = String(r.oldValue || "").split(/\s+/).includes("open");
+      const now = el.classList.contains("open");
+      if (!was && now) { history.pushState({ kbr: "overlay" }, ""); backNav.pushed++; }
+      else if (was && !now && backNav.pushed > 0) {
+        backNav.pushed--;
+        if (!backNav.closingByBack) { backNav.skipPop++; history.back(); }
+      }
+    }
+  });
+  for (const [id] of BACK_OVERLAYS) {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el, { attributes: true, attributeFilter: ["class"], attributeOldValue: true });
+  }
+  window.addEventListener("popstate", () => {
+    if (backNav.skipPop > 0) { backNav.skipPop--; return; }
+    const top = topOverlay();
+    const act = backAction({ overlayOpen: !!top, tab: activeTab(), lastBackAt: backNav.lastBackAt, now: Date.now() });
+    if (act === "close") {
+      backNav.closingByBack = true;
+      top.close();
+      // MutationObserver는 비동기라 다음 틱에 플래그를 내린다
+      setTimeout(() => { backNav.closingByBack = false; }, 0);
+      return;
+    }
+    if (act === "home") { goTab("home"); history.pushState({ kbr: "guard" }, ""); return; }
+    if (act === "exit") { history.back(); return; }   // 맨 아래(base)에서 한 번 더 → 앱/페이지를 떠난다
+    backNav.lastBackAt = Date.now();
+    toast(t().backExit);
+    history.pushState({ kbr: "guard" }, "");
+  });
+})();
+
 // Init
 renderQuickIngChips();
 applyTranslations();    loadWeekly();

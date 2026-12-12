@@ -808,3 +808,13 @@ function pastelIndex(key) {
   for (const c of String(key || "")) h = (h * 31 + c.codePointAt(0)) >>> 0;
   return h % PASTEL_COUNT;
 }
+
+// ---- v22: 휴대폰 뒤로가기 — 한 번에 한 단계만, 앱 종료는 두 번 연속 ----
+const BACK_EXIT_MS = 2000;
+/** 뒤로가기를 눌렀을 때 할 일:
+ *  "close" = 열린 팝업·시트 닫기 / "home" = 다른 탭이면 홈으로 / "warn" = 홈에서 처음 → "한 번 더 누르면 종료" / "exit" = 2초 안에 또 누름 → 종료 */
+function backAction({ overlayOpen = false, tab = "home", lastBackAt = 0, now = 0, windowMs = BACK_EXIT_MS } = {}) {
+  if (overlayOpen) return "close";
+  if (tab && tab !== "home") return "home";
+  return lastBackAt && now - lastBackAt <= windowMs ? "exit" : "warn";
+}
