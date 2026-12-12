@@ -186,6 +186,7 @@ function moveTo(center, name, kind) {
   mapState.center = { lat: center.lat, lng: center.lng };
   if (name !== undefined) mapState.centerName = name;
   mapState.centerKind = kind || "";
+  renderMapHot();   // v12: 지역 칩 초록색(active)을 지금 지역으로 옮긴다(예전엔 다시 그리지 않아 명동에 남았다)
   if (mapState.map) mapState.map.setCenter(new window.kakao.maps.LatLng(center.lat, center.lng));
   loadPharmacies();
 }
@@ -619,6 +620,7 @@ function locate() {
   const d = t();
   setMapStatus(d.locating, false);
   mapState.hotId = null;
+  renderMapHot();   // v12: 내 위치로 가면 지역 칩 선택을 지운다
   const fallback = () => {
     mapState.center = { ...MYEONGDONG };
     mapState.centerName = d.myLocation;

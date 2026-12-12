@@ -121,3 +121,10 @@ test("v12 문구는 7개 국어 모두 있다", () => {
     assert.match(obj[lang].onlineLow, /\{won\}/, `${lang}.onlineLow에 {won}`);
   }
 });
+
+// ---------- 지도 지역 칩 ----------
+test("지도 지역 칩을 바꾸면 초록색(active) 표시도 따라 옮긴다", () => {
+  assert.match(fnBody("moveTo"), /renderMapHot\(\);/, "칩·내 위치·첫 진입 모두 moveTo를 거친다");
+  assert.match(fnBody("locate"), /mapState\.hotId = null;\s*renderMapHot\(\);/);
+  assert.match(fnBody("renderMapHot"), /mapState\.hotId === p\.id \? "active" : ""/);
+});
