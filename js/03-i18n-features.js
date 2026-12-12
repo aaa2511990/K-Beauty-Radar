@@ -346,6 +346,8 @@ const UI_V2 = {
     top10Title: "K-Pharmacy & Olive Young Top 10", top10Sub: "Most-requested at Korean pharmacies — not a live sales ranking.",
     disclaimerFixed: "For information only — always consult a pharmacist before taking or using any product.",
     affLabel: "Affiliate link — we may earn a commission.", affBtn: "🛒 Re-buy online after your trip",
+    coupangBtn: "🛒 View on Coupang · Check price ↗",
+    coupangDisc: "This page is part of Coupang Partners activity, and we may receive a small commission from purchases made through these links.",
     drugOnly: "This is a medicine in Korea, so it's sold only in person at pharmacies (no online purchase links).",
     quotaLeft: "Free scans left today: {n}/3",
     quotaOut: "You've used today's 3 free scans. You can scan again tomorrow, or type the ingredients now.",
@@ -356,6 +358,8 @@ const UI_V2 = {
     top10Title: "韓国薬局・オリーブヤング人気TOP10", top10Sub: "韓国の薬局でよく求められる順（リアルタイムの販売ランキングではありません）",
     disclaimerFixed: "情報提供のみを目的としています。服用・使用前に必ず薬剤師にご相談ください。",
     affLabel: "アフィリエイトリンク（広告）— 購入時に手数料が発生する場合があります。", affBtn: "🛒 帰国後にオンラインで再購入",
+    coupangBtn: "🛒 Coupangで見る・価格を確認 ↗",
+    coupangDisc: "このページはCoupangパートナーズ活動の一環であり、リンク経由の購入により一定額の手数料を受け取ります。",
     drugOnly: "韓国では医薬品のため、薬局の店頭でのみ販売されています（オンライン購入リンクはありません）。",
     quotaLeft: "本日の無料スキャン残り：{n}/3",
     quotaOut: "本日の無料成分スキャン3回をすべて使いました。明日またスキャンでき、今は成分を直接入力して確認できます。",
@@ -366,6 +370,8 @@ const UI_V2 = {
     top10Title: "韩国药店·Olive Young 热门 TOP 10", top10Sub: "按在韩国药店被询问的频率排列（非实时销量排名）",
     disclaimerFixed: "仅供参考，服用或使用前请务必咨询药师。",
     affLabel: "联盟（广告）链接，购买后我们可能获得佣金。", affBtn: "🛒 回国后网上回购",
+    coupangBtn: "🛒 在Coupang查看·确认价格 ↗",
+    coupangDisc: "本页面属于Coupang Partners推广活动的一部分，通过链接购买时我们可能获得一定比例的佣金。",
     drugOnly: "在韩国属于药品，只能在药店现场购买（不提供网购链接）。",
     quotaLeft: "今日剩余免费扫描：{n}/3",
     quotaOut: "今天的3次免费成分扫描已用完。明天可以再次扫描，现在也可以直接输入成分查看。",
@@ -376,6 +382,8 @@ const UI_V2 = {
     top10Title: "韓國藥局·Olive Young 熱門 TOP 10", top10Sub: "依在韓國藥局被詢問的頻率排列（非即時銷售排名）",
     disclaimerFixed: "僅供參考，服用或使用前請務必諮詢藥師。",
     affLabel: "聯盟（廣告）連結，購買後我們可能獲得佣金。", affBtn: "🛒 回國後線上回購",
+    coupangBtn: "🛒 在Coupang查看·確認價格 ↗",
+    coupangDisc: "本頁面屬於Coupang Partners推廣活動的一部分，透過連結購買時我們可能獲得一定比例的佣金。",
     drugOnly: "在韓國屬於藥品，只能在藥局現場購買（不提供網購連結）。",
     quotaLeft: "今日剩餘免費掃描：{n}/3",
     quotaOut: "今天的3次免費成分掃描已用完。明天可以再次掃描，現在也可以直接輸入成分查看。",
@@ -386,6 +394,8 @@ const UI_V2 = {
     top10Title: "Top 10 hàng hot ở nhà thuốc & Olive Young Hàn Quốc", top10Sub: "Xếp theo mức độ được hỏi mua nhiều ở nhà thuốc Hàn — không phải bảng xếp hạng doanh số.",
     disclaimerFixed: "Chỉ nhằm mục đích tham khảo — hãy hỏi dược sĩ trước khi dùng bất kỳ sản phẩm nào.",
     affLabel: "Liên kết tiếp thị (quảng cáo) — chúng tôi có thể nhận hoa hồng.", affBtn: "🛒 Mua lại online sau chuyến đi",
+    coupangBtn: "🛒 Xem trên Coupang · Kiểm tra giá ↗",
+    coupangDisc: "Trang này là một phần của hoạt động Coupang Partners, và chúng tôi có thể nhận được một khoản hoa hồng từ các giao dịch mua qua liên kết.",
     drugOnly: "Ở Hàn Quốc đây là thuốc nên chỉ bán trực tiếp tại nhà thuốc (không có liên kết mua online).",
     quotaLeft: "Lượt quét miễn phí còn lại hôm nay: {n}/3",
     quotaOut: "Bạn đã dùng hết 3 lượt quét miễn phí hôm nay. Bạn có thể quét lại vào ngày mai, hoặc nhập thành phần ngay bây giờ.",
@@ -396,6 +406,8 @@ const UI_V2 = {
     top10Title: "TOP 10 สินค้าฮิตร้านขายยาและ Olive Young เกาหลี", top10Sub: "เรียงตามที่มีคนถามหาบ่อยในร้านขายยาเกาหลี ไม่ใช่อันดับยอดขายจริง",
     disclaimerFixed: "เพื่อให้ข้อมูลเท่านั้น กรุณาปรึกษาเภสัชกรก่อนใช้หรือรับประทานทุกครั้ง",
     affLabel: "ลิงก์พันธมิตร (โฆษณา) — เราอาจได้รับค่าคอมมิชชัน", affBtn: "🛒 ซื้อซ้ำออนไลน์หลังกลับบ้าน",
+    coupangBtn: "🛒 ดูบน Coupang · เช็กราคา ↗",
+    coupangDisc: "หน้านี้เป็นส่วนหนึ่งของกิจกรรม Coupang Partners และเราอาจได้รับค่าคอมมิชชันจากการซื้อผ่านลิงก์",
     drugOnly: "ในเกาหลีสินค้านี้เป็นยา จึงขายเฉพาะที่ร้านขายยาเท่านั้น (ไม่มีลิงก์ซื้อออนไลน์)",
     quotaLeft: "สแกนฟรีวันนี้เหลือ: {n}/3",
     quotaOut: "คุณใช้สแกนส่วนผสมฟรี 3 ครั้งของวันนี้ครบแล้ว สแกนได้อีกครั้งพรุ่งนี้ หรือพิมพ์ส่วนผสมเพื่อตรวจสอบตอนนี้ได้เลย",
@@ -406,6 +418,8 @@ const UI_V2 = {
     top10Title: "한국 약국·올영 핫템 TOP 10", top10Sub: "한국 약국에서 많이 찾는 순서예요 (실시간 판매 순위 아님)",
     disclaimerFixed: "정보 제공 목적이며, 복용·사용 전 반드시 약사와 상담하세요.",
     affLabel: "제휴(광고) 링크 — 구매 시 수수료를 받을 수 있습니다.", affBtn: "🛒 귀국 후 온라인 재구매",
+    coupangBtn: "🛒 쿠팡에서 보기 · 최저가 확인 ↗",
+    coupangDisc: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
     drugOnly: "의약품이라 약국 현장에서만 구매할 수 있어요 (온라인 구매 링크 없음).",
     quotaLeft: "오늘 남은 무료 스캔: {n}/3",
     quotaOut: "오늘 무료 성분 스캔 3회를 모두 사용했어요. 내일 다시 스캔할 수 있고, 지금은 성분을 직접 입력해 확인할 수 있어요.",
@@ -671,3 +685,15 @@ const UI_V14 = {
 for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V14[code] || UI_V14.en);
 // 직원에게 보여주는 문장은 항상 한국어(언어와 상관없이 같은 문장)
 const STAFF_PHRASES_KO = { "tester": "테스터 있어요?", "taxfree": "즉시 택스리펀 되나요? 여권 있어요.", "shade": "이거 다른 색(호수)도 있어요?", "card": "카드 결제 돼요?", "bag": "봉투 하나 주세요.", "receipt": "영수증 주세요." };
+
+// v17: 모달 구매 버튼 — '가격 비교 보기'를 펼치지 않아도 최저가(또는 첫 유효) 판매처로 바로 이동 (7개 국어)
+const UI_V17 = {
+  "en": { "buyAt": "🛒 Buy at {store} ↗" },
+  "ja": { "buyAt": "🛒 {store}で買う ↗" },
+  "zh-CN": { "buyAt": "🛒 在{store}购买 ↗" },
+  "zh-TW": { "buyAt": "🛒 在{store}購買 ↗" },
+  "vi": { "buyAt": "🛒 Mua tại {store} ↗" },
+  "th": { "buyAt": "🛒 ซื้อที่ {store} ↗" },
+  "ko": { "buyAt": "🛒 {store}에서 구매하기 ↗" }
+};
+for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V17[code] || UI_V17.en);

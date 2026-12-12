@@ -154,6 +154,67 @@ test("affiliateOf(item, offer): drug never links; null affiliateUrl never looks 
   for (const b of data.beauty) for (const x of b.offers) assert.equal(x.affiliateUrl, null, `${b.id}: affiliate not confirmed yet`);
 });
 
+// v16: 사용자가 보낸 쿠팡 파트너스 링크 5종 — 상품을 확인한 것만 상품 단위 affiliateUrl로 연결한다.
+const COUPANG_PARTNERS = {
+  "cos_torriden-divein-serum": "https://link.coupang.com/a/jpVdfY1i44",
+  "cos_anua-heartleaf-77-toner": "https://link.coupang.com/a/jpVfyW5Lsy",
+  "cos_dalba-first-spray-serum": "https://link.coupang.com/a/jpVht3LLQy",
+  "cos_tirtir-maskfit-red-cushion": "https://link.coupang.com/a/jpViMy4ADs",
+  "cos_sulwhasoo-first-care-serum": "https://link.coupang.com/a/jpVku5yFzM"
+};
+
+test("coupang partners: the five confirmed items only, item-level, https link.coupang.com", () => {
+  for (const b of data.beauty) {
+    const want = COUPANG_PARTNERS[b.id] || null;
+    assert.equal(b.affiliateUrl === undefined ? null : b.affiliateUrl, want, `${b.id}.affiliateUrl`);
+    if (want) assert.match(want, /^https:\/\/link\.coupang\.com\/a\/[A-Za-z0-9]+$/);
+  }
+  for (const id of Object.keys(COUPANG_PARTNERS)) assert.ok(data.beauty.some(b => b.id === id), id);
+});
+
+test("sanitizeBeauty keeps the confirmed affiliate link and drops unsafe values", () => {
+  const w = ctx.sanitizeWeekly(data, ITEM_IDS);
+  for (const b of w.beauty) assert.equal(b.affiliateUrl, COUPANG_PARTNERS[b.id] || null, b.id);
+  const base = data.beauty[0];
+  const one = v => ctx.sanitizeWeekly({ ...data, beauty: [{ ...base, affiliateUrl: v }] }, ITEM_IDS).beauty[0];
+  assert.equal(one("https://link.coupang.com/a/abc").affiliateUrl, "https://link.coupang.com/a/abc");
+  assert.equal(one("javascript:alert(1)").affiliateUrl, null);
+  assert.equal(one("http://link.coupang.com/a/abc").affiliateUrl, null);
+  assert.equal(one(undefined).affiliateUrl, null);
+  assert.deepEqual({ ...one({ default: "https://a.example/", JP: "https://jp.example/" }).affiliateUrl }, { default: "https://a.example/", JP: "https://jp.example/" });
+});
+
+test("affiliateOf: cosmetic item keeps its link; drug never does", () => {
+  const torriden = ctx.sanitizeWeekly(data, ITEM_IDS).beauty.find(b => b.id === "cos_torriden-divein-serum");
+  assert.equal(ctx.affiliateOf(torriden), COUPANG_PARTNERS["cos_torriden-divein-serum"]);
+  assert.equal(ctx.affiliateOf({ ...torriden, legalType: "drug" }), null);
+});
+
+test("beauty modal shows the Coupang Partners button and the statutory disclosure in 7 languages", () => {
+  const s = script.indexOf("function renderBeautyActions");
+  const block = script.slice(s, script.indexOf("// ---- 최소 지표", s));
+  assert.match(block, /const aff = affiliateOf\(item\)/);
+  assert.match(block, /data-aff="\$\{esc\(item\.id\)\}"/);
+  assert.match(block, /target="_blank" rel="sponsored noopener noreferrer"/);
+  assert.match(block, /esc\(d\.coupangBtn\)/);
+  assert.match(block, /esc\(d\.coupangDisc\)/);
+  const a = script.indexOf("const UI_V2 = ");
+  const b = script.indexOf("for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V2", a);
+  const UI_V2 = vm.runInNewContext(script.slice(a, b) + ";UI_V2");
+  for (const l of LANG_CODES) {
+    assert.ok(UI_V2[l].coupangBtn && UI_V2[l].coupangBtn.trim(), `${l}.coupangBtn`);
+    assert.ok(UI_V2[l].coupangDisc && UI_V2[l].coupangDisc.trim(), `${l}.coupangDisc`);
+  }
+  assert.equal(UI_V2.ko.coupangDisc, "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.");
+  assert.match(UI_V2.ko.coupangBtn, /쿠팡에서 보기/);
+});
+
+test("footer carries the partners disclosure" , () => {
+  assert.match(html, /id="aff-disclosure"/);
+  assert.match(script, /getElementById\("aff-disclosure"\)/);
+  assert.match(script, /d\.coupangDisc/);
+});
+
 test("parsePrice: empty → omitted, integer 1–1,000,000 only", () => {
   assert.deepEqual({ ...ctx.parsePrice("") }, { ok: true, value: null });
   assert.deepEqual({ ...ctx.parsePrice("25,000") }, { ok: true, value: 25000 });

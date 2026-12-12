@@ -48,6 +48,17 @@ function affiliateOf(item, offer) {
   return typeof url === "string" && /^https:\/\//.test(url) ? url : null;
 }
 
+// v16: 상품 단위 제휴 링크(쿠팡 파트너스 등) 값 검증 — https 문자열 하나 또는 국가별 객체만 통과
+function sanitizeAffiliate(a) {
+  if (typeof a === "string") return /^https:\/\//.test(a) ? a : null;
+  if (a && typeof a === "object" && !Array.isArray(a)) {
+    const out = {};
+    for (const k of Object.keys(a)) if (typeof a[k] === "string" && /^https:\/\//.test(a[k])) out[k] = a[k];
+    return Object.keys(out).length ? out : null;
+  }
+  return null;
+}
+
 // ---- 주간 핫템 데이터 (data/weekly-hot.json) 검증·가격 계산: 순수 함수 (test/weekly-hot.test.js에서 그대로 실행) ----
 const BEAUTY_LEGAL = ["cosmetic", "quasi-drug"];               // 화장품 탭에 drug 금지
 const BEAUTY_CHANNELS = ["pharmacy", "oliveyoung", "daiso", "department"];
@@ -119,6 +130,8 @@ function sanitizeBeauty(b, tagDict) {
     ing: b.ing.filter(x => typeof x === "string").slice(0, 3),
     tags: (Array.isArray(b.tags) ? b.tags : []).filter(k => tagDict && isLangMap(tagDict[k])).slice(0, 3),
     offers: (Array.isArray(b.offers) ? b.offers : []).map(sanitizeOffer).filter(Boolean),
+    // v16: 쿠팡 파트너스 등 상품 단위 제휴 링크. 실제 판매가를 확인하지 못한 상품은 링크만 두고 가격은 넣지 않는다.
+    affiliateUrl: sanitizeAffiliate(b.affiliateUrl),
     title: b.title, desc: b.desc, note: b.note,
     tip: isLangMap(b.tip) ? b.tip : null,
     // v13: 상자 바코드(EAN-13/8, UPC). 체크숫자가 맞는 것만, 최대 5개. 없으면 [] → 스캔해도 ‘아직 연결 안 됨’
@@ -147,6 +160,44 @@ function compareOffers(offers) {
   const min = known.length ? known[0].total : null;
   known.forEach(r => { r.best = r.total === min; });
   return { rows: known.concat(unknown), min, tie: known.filter(r => r.best).length > 1 };
+}
+
+// ---- v17: 모달 '판매처 구매' 버튼 — '가격 비교 보기'를 펼치지 않아도 최저가 판매처로 바로 간다 ----
+/**
+ * 구매 버튼이 갈 판매처: url이 https인 판매처 중 배송비 포함 최저 총액(같은 총액이면 데이터 순서).
+ * 확인된 총액이 하나도 없으면 첫 번째 유효 판매처.
+ * skipStores에 든 판매처는 뺀다 — 모달에 이미 그 판매처 버튼(쿠팡 파트너스)이 있을 때 같은 링크를 두 번 두지 않으려고.
+ */
+function buyOfferOf(item, skipStores) {
+  const skip = Array.isArray(skipStores) ? skipStores : [];
+  const offers = (item && Array.isArray(item.offers) ? item.offers : [])
+    .filter(o => o && typeof o.url === "string" && /^https:\/\//.test(o.url) && !skip.includes(o.store));
+  if (!offers.length) return null;
+  let best = null, bestTotal = null;
+  for (const o of offers) {
+    if (!isInt(o.productPrice, 1)) continue;
+    if (!isInt(o.shipping, 0)) continue;          // 배송비 확인 중(null)인 곳은 최저가 계산에서 뺀다
+    const total = o.productPrice + o.shipping;
+    if (bestTotal === null || total < bestTotal) { best = o; bestTotal = total; }
+  }
+  return best || offers[0];
+}
+
+/**
+ * 구매 버튼 HTML(순수 문자열). labels는 t() 사전의 일부({ buyAt, store, channel }).
+ * opts.ghost = 보조 버튼(btn-ghost) · opts.skipStores = 구매 대상에서 뺄 판매처
+ * 판매처 이름: store → channel(다이소·백화점 등) → 키 그대로.
+ */
+function buyButtonHtml(item, labels, opts) {
+  const o = buyOfferOf(item, opts && opts.skipStores);
+  if (!o) return "";
+  const d = labels || {};
+  const name = (d.store && d.store[o.store]) || (d.channel && d.channel[o.store]) || o.store;
+  const text = String(d.buyAt || "🛒 Buy at {store} ↗").replace("{store}", name);
+  const href = affiliateOf(item, o) || o.url;
+  const rel = affiliateOf(item, o) ? "sponsored noopener noreferrer" : "noopener noreferrer";
+  const cls = opts && opts.ghost ? "btn btn-ghost" : "btn btn-primary";
+  return `<a class="${cls}" href="${esc(href)}" target="_blank" rel="${rel}" data-buy="${esc(String((item && item.id) || ""))}" data-store="${esc(o.store)}">${esc(text)}</a>`;
 }
 
 /** 가격 필터·공유에 쓰는 대표 가격: 확인된 최저 총액 → 없으면 다이소 등 정가 → 없으면 null */
