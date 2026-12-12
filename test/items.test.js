@@ -121,3 +121,11 @@ test("department map: 3 km default radius, per-type radius kept after a manual c
   assert.match(script, /mapState\.radius = mapState\.radiusPref\[type\] \|\| DEFAULT_RADIUS\[type\]/);
   assert.match(script, /mapState\.radiusPref\[mapState\.type\] = mapState\.radius/);
 });
+
+test("v16 map UI: 5 km chip only for department, English store name on non-Korean screens", () => {
+  assert.match(script, /type === "department" \? \[500, 1000, 2000, 3000, 5000\] : \[500, 1000, 2000, 3000\]/);
+  assert.match(script, /function placeTitle\(p\)/);
+  assert.match(script, /state\.lang !== "ko" && p && typeof p\.nameEn === "string"/);
+  assert.match(script, /class="pharm-name-ko" lang="ko"/, "Korean name stays under the English one");
+  assert.match(html, /\.lang-pill \{[^}]*white-space: nowrap/, "language button does not wrap at 360px");
+});

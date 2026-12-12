@@ -144,6 +144,11 @@ function renderMapHeader() {
   note.style.display = pharmacy ? "none" : "block";
 }
 
+/** 외국어 화면에서는 영문 매장명(백화점 고정목록의 nameEn)을 크게, 한국어 상호는 아래 작게 — 택시·직원에게 보여줄 수 있게 */
+function placeTitle(p) {
+  return state.lang !== "ko" && p && typeof p.nameEn === "string" && p.nameEn.trim() ? p.nameEn : (p && p.name) || "";
+}
+
 function radiusLabel(r) { return r < 1000 ? `${r} m` : `${r / 1000} km`; }
 
 // 주요 핫플 빠른 이동 칩(명동·홍대·성수·강남·부산 서면·제주)
@@ -266,6 +271,7 @@ function setPlaceType(type) {
   if (!PLACE_TYPES.includes(type) || mapState.type === type) return;
   mapState.type = type;
   mapState.radius = mapState.radiusPref[type] || DEFAULT_RADIUS[type] || mapState.radius;
+  if (!mapRadiiFor(type).includes(mapState.radius)) mapState.radius = DEFAULT_RADIUS[type] || 1000;
   mapState.selected = null;
   mapState.openForm = null;
   mapState.soldOutOnly = false;
@@ -283,11 +289,16 @@ function setPlaceType(type) {
   if (mapState.center) loadPharmacies();
 }
 
+/** 반경 칩. 백화점은 매장이 드물어 5km까지(강남역 → 현대 무역센터점 약 3.2km) */
+function mapRadiiFor(type) {
+  return type === "department" ? [500, 1000, 2000, 3000, 5000] : [500, 1000, 2000, 3000];
+}
+
 function renderMapFilters() {
   const d = t();
   const el = document.getElementById("map-filters");
   if (!el) return;
-  el.innerHTML = [500, 1000, 2000, 3000].map(r =>
+  el.innerHTML = mapRadiiFor(mapState.type).map(r =>
     `<button class="chip ${mapState.radius === r ? "active" : ""}" data-radius="${r}" type="button" aria-pressed="${mapState.radius === r}">${r < 1000 ? `${r} m` : `${r / 1000} km`}</button>`
   ).join("") + (mapState.type === "pharmacy"
     ? `<button class="chip ${mapState.soldOutOnly ? "active" : ""}" data-soldout="1" type="button" aria-pressed="${mapState.soldOutOnly}">${esc(d.soldOutOnly)}</button>`
@@ -354,7 +365,7 @@ function renderPharmacies() {
     const dir = `https://map.kakao.com/link/to/${encodeURIComponent(p.name)},${p.lat},${p.lng}`;
     return `<article class="pharm ${mapState.selected === p.id ? "selected" : ""}" data-pid="${esc(p.id)}">
       <div class="pharm-top">
-        <span class="pharm-name">${badge}<strong>${esc(p.name)}</strong></span>
+        <span class="pharm-name">${badge}<strong>${esc(placeTitle(p))}</strong>${placeTitle(p) !== p.name ? `<span class="pharm-name-ko" lang="ko">${esc(p.name)}</span>` : ""}</span>
         <span class="pharm-dist">${esc(fmtDist(p.distance))}</span>
       </div>
       <div class="pharm-addr">${esc(p.address)}</div>
@@ -582,7 +593,7 @@ async function showMap() {
 
 // 반경에 맞춰 지도 확대 단계를 고른다(500m→4, 1km→5, 2km→6, 3km→7)
 function radiusLevel() {
-  return mapState.radius <= 500 ? 4 : mapState.radius <= 1000 ? 5 : mapState.radius <= 2000 ? 6 : 7;
+  return mapState.radius <= 500 ? 4 : mapState.radius <= 1000 ? 5 : mapState.radius <= 2000 ? 6 : mapState.radius <= 3000 ? 7 : 8;
 }
 
 function renderMarkers() {

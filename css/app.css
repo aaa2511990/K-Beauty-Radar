@@ -87,6 +87,7 @@ html, body {
 .brand-sub {
   font-size: 12px;
   color: var(--ink-muted);
+  word-break: keep-all;   /* v16: "최저/가"처럼 낱말 중간에서 끊기지 않게 */
 }
 .lang-pill {
   border: 1px solid var(--line);
@@ -101,6 +102,8 @@ html, body {
   align-items: center;
   gap: 6px;
   box-shadow: var(--shadow);
+  flex-shrink: 0;
+  white-space: nowrap;   /* v16: 360px에서 "한국어"가 "한국/어"로 줄바꿈되던 문제 */
 }
 
 /* Hero Banner */
