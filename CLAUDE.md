@@ -98,6 +98,14 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 
 ### 변경 기록 (최신순)
 
+> **💬 모두가 보는 리뷰 · ✅ 정품 판매처 표시 (2026-12-12, v18)**
+> - **리뷰 공유**: 한줄 리뷰가 이제 기기 저장이 아니라 Supabase `reviews`(익명 INSERT만) → 조회는 `review_feed`(device_id 없음, 서로 다른 기기 3곳 이상 신고하면 숨김)·`review_stats`(제품별 수·평균). **`supabase/migration_v3_reviews.sql`을 SQL Editor에서 한 번 실행해야 켜진다.** 실행 전이나 서버 실패 시에는 예전처럼 이 기기에만 저장(`kbr_reviews`)하고 "이 기기에만"이라고 표시
+>   - 쓰기 규칙: 별점 1–5, 2–120자, 링크 금지(앱 `reviewInputCheck` + DB 제약 `reviews_no_link`). 레이트 리밋: 같은 기기·제품 24시간 1건, 기기당 10분 5건 → 429 → `reviewLimited`
+>   - 내 리뷰는 앱이 만든 UUID를 `kbr_my_reviews`에 기억해 "나"로 표시, 남의 리뷰엔 ⚑ 신고(`review_flags`). 카드의 ★·리뷰 수는 `loadReviewStats()`(앱 시작 시 한 번)
+>   - 순수 함수: `reviewInputCheck`·`sanitizeReviewRows`·`reviewStatsMap`·`mergeReviewLists`(05-pure.js). 문구 `UI_V18`
+> - **정품 표시**: 판매처 행마다 `offerTrust(offer)` — 올리브영은 항상 "✅ 정품 매장", 네이버·쿠팡은 데이터에 `seller: "brand"`(브랜드 공식스토어)·`"rocket"`(쿠팡 로켓배송=직매입)이 있을 때만 ✅, 아니면 "⚠️ 판매자 확인" + 가품·병행수입 안내(`trustTip`). **2026-12 현재 `seller`가 채워진 행은 0개**라 네이버·쿠팡은 모두 ⚠️ — 판매자 페이지를 직접 보고 채운다(`data/README.md`). 문구 `UI_V18_TRUST`
+> - 테스트: `test/reviews-shared.test.js`. 185개 전부 통과
+
 > **🗺️ 지도 영문 매장명 · 백화점 5km (2026-12-12, v16)**
 > - **영문 매장명**: `data/department-stores.json` 60곳에 `nameEn`(백화점이 쓰는 영문 표기, 예: `Lotte Department Store Main Branch (Myeongdong)`)을 넣었다. API 응답에도 `nameEn`이 붙고, 외국어 화면은 `placeTitle()`(`js/80-map.js`)로 영문명을 크게, 한국어 상호는 아래 작게(`.pharm-name-ko`) 보여 준다 — 택시·직원에게 보여줄 수 있게. 주소는 한국어 그대로(택시 기사용). 약국·올영·다이소는 카카오 응답이라 영문명이 없어 한국어 상호만
 > - **백화점 5km 칩**: 강남역에서 현대 무역센터점이 약 3.2km라 3km로는 빠졌다. `mapRadiiFor(type)` — 백화점만 `[500, 1000, 2000, 3000, 5000]`, 나머지는 3km까지. 서버도 `DEPARTMENT_RADII`로 백화점만 5000을 받는다(고정목록이라 카카오 호출 없음). 지도 줌은 5km에서 레벨 8

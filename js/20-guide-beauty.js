@@ -111,7 +111,7 @@ function offerLineHtml(cmp) {
   const d = t();
   if (!cmp || !Array.isArray(cmp.rows) || cmp.rows.length < 2) return "";
   return `<span class="b-offers">${cmp.rows.map((r, i) =>
-    `${i ? `<span class="bo-dot">·</span>` : ""}<span class="bo ${r.best ? "best" : ""}">${esc(d.store[r.store])} ${esc(r.total === null ? d.shipUnknown : won(r.total))}${r.best ? ` <b>${esc(d.bestShort)}</b>` : ""}</span>`
+    `${i ? `<span class="bo-dot">·</span>` : ""}<span class="bo ${r.best ? "best" : ""}">${offerTrust(r) === "official" ? `<span class="bo-ok" title="${esc(d.trustOfficial)}" aria-label="${esc(d.trustOfficial)}">✅</span>` : ""}${esc(d.store[r.store])} ${esc(r.total === null ? d.shipUnknown : won(r.total))}${r.best ? ` <b>${esc(d.bestShort)}</b>` : ""}</span>`
   ).join("")}</span>`;
 }
 

@@ -697,3 +697,27 @@ const UI_V17 = {
   "ko": { "buyAt": "🛒 {store}에서 구매하기 ↗" }
 };
 for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V17[code] || UI_V17.en);
+
+// v18: 모두가 보는 한줄 리뷰 (7개 국어)
+const UI_V18 = {
+  "en": { "reviewFlag": "Report", "reviewTitle": "Traveller reviews", "reviewPublic": "Anonymous. Everyone using the app sees your review. No links.", "reviewShared": "Posted — everyone can see it now.", "reviewSavedLocal": "Couldn't reach the server, so it's saved on this device only.", "reviewLimited": "Too many reviews at once. Try again later.", "reviewNoLink": "Links can't be posted in reviews.", "reviewFail": "Something went wrong. Please try again.", "reviewLoading": "Loading reviews…", "reviewDeviceOnly": "this device only" },
+  "ja": { "reviewFlag": "通報", "reviewTitle": "旅行者レビュー", "reviewPublic": "匿名です。投稿したレビューはアプリの全員に表示されます。リンクは不可。", "reviewShared": "投稿しました。全員に表示されます。", "reviewSavedLocal": "サーバーにつながらないため、この端末にだけ保存しました。", "reviewLimited": "短時間に投稿が多すぎます。少し待ってから試してください。", "reviewNoLink": "レビューにリンクは入れられません。", "reviewFail": "うまくいきませんでした。もう一度お試しください。", "reviewLoading": "レビューを読み込み中…", "reviewDeviceOnly": "この端末のみ" },
+  "zh-CN": { "reviewFlag": "举报", "reviewTitle": "游客评价", "reviewPublic": "匿名发布，所有用户都能看到你的评价。不能包含链接。", "reviewShared": "已发布，所有人都能看到。", "reviewSavedLocal": "无法连接服务器，只保存在本设备。", "reviewLimited": "发布太频繁，请稍后再试。", "reviewNoLink": "评价里不能放链接。", "reviewFail": "出错了，请再试一次。", "reviewLoading": "正在加载评价…", "reviewDeviceOnly": "仅本设备" },
+  "zh-TW": { "reviewFlag": "檢舉", "reviewTitle": "旅客評價", "reviewPublic": "匿名發布，所有使用者都看得到你的評價。不能包含連結。", "reviewShared": "已發布，所有人都看得到。", "reviewSavedLocal": "無法連線伺服器，只儲存在本裝置。", "reviewLimited": "發布太頻繁，請稍後再試。", "reviewNoLink": "評價裡不能放連結。", "reviewFail": "發生錯誤，請再試一次。", "reviewLoading": "正在載入評價…", "reviewDeviceOnly": "僅本裝置" },
+  "vi": { "reviewFlag": "Báo cáo", "reviewTitle": "Đánh giá của du khách", "reviewPublic": "Ẩn danh. Mọi người dùng ứng dụng đều thấy đánh giá của bạn. Không chèn liên kết.", "reviewShared": "Đã đăng — mọi người đều thấy.", "reviewSavedLocal": "Không kết nối được máy chủ nên chỉ lưu trên thiết bị này.", "reviewLimited": "Bạn đăng quá nhanh. Hãy thử lại sau.", "reviewNoLink": "Không thể đăng liên kết trong đánh giá.", "reviewFail": "Có lỗi xảy ra. Hãy thử lại.", "reviewLoading": "Đang tải đánh giá…", "reviewDeviceOnly": "chỉ thiết bị này" },
+  "th": { "reviewFlag": "รายงาน", "reviewTitle": "รีวิวจากนักท่องเที่ยว", "reviewPublic": "ไม่ระบุตัวตน ทุกคนที่ใช้แอปจะเห็นรีวิวของคุณ ห้ามใส่ลิงก์", "reviewShared": "โพสต์แล้ว ทุกคนเห็นได้", "reviewSavedLocal": "เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ จึงบันทึกไว้ในเครื่องนี้เท่านั้น", "reviewLimited": "โพสต์ถี่เกินไป ลองใหม่ภายหลัง", "reviewNoLink": "ใส่ลิงก์ในรีวิวไม่ได้", "reviewFail": "เกิดข้อผิดพลาด ลองอีกครั้ง", "reviewLoading": "กำลังโหลดรีวิว…", "reviewDeviceOnly": "เฉพาะเครื่องนี้" },
+  "ko": { "reviewFlag": "신고", "reviewTitle": "별점 · 한줄 리뷰", "reviewPublic": "익명으로 올라가고, 앱을 쓰는 모든 사람에게 보여요. 링크는 넣을 수 없어요.", "reviewShared": "등록했어요. 이제 모두에게 보여요.", "reviewSavedLocal": "서버에 연결되지 않아 이 기기에만 저장했어요.", "reviewLimited": "너무 자주 올렸어요. 잠시 뒤 다시 해 주세요.", "reviewNoLink": "리뷰에는 링크를 넣을 수 없어요.", "reviewFail": "잘 안 됐어요. 다시 해 주세요.", "reviewLoading": "리뷰 불러오는 중…", "reviewDeviceOnly": "이 기기에만" }
+};
+for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V18[code] || UI_V18.en);
+
+// v18: 정품 판매처 표시 (7개 국어)
+const UI_V18_TRUST = {
+  "en": { "trustOfficial": "Authorized store", "trustBrand": "Official brand store", "trustRocket": "Coupang direct (Rocket)", "trustCheck": "Check the seller", "trustTip": "Online marketplaces can have fakes or grey imports. Buy from the brand's official store or Coupang Rocket (bought directly by Coupang), or in person at Olive Young or a department store." },
+  "ja": { "trustOfficial": "正規販売店", "trustBrand": "ブランド公式ストア", "trustRocket": "クーパン直販（ロケット）", "trustCheck": "販売者を確認", "trustTip": "通販モールには偽物や並行輸入品が混ざることがあります。ブランド公式ストアやクーパンのロケット配送（クーパン直接仕入れ）、またはオリーブヤング・百貨店の店頭で買うと安心です。" },
+  "zh-CN": { "trustOfficial": "正规门店", "trustBrand": "品牌官方店", "trustRocket": "Coupang自营（火箭配送）", "trustCheck": "请确认卖家", "trustTip": "网购平台可能有假货或水货。建议在品牌官方店、Coupang火箭配送（Coupang自营采购），或Olive Young、百货店实体店购买。" },
+  "zh-TW": { "trustOfficial": "正規門市", "trustBrand": "品牌官方店", "trustRocket": "Coupang自營（火箭配送）", "trustCheck": "請確認賣家", "trustTip": "網購平台可能有假貨或水貨。建議在品牌官方店、Coupang火箭配送（Coupang自營進貨），或Olive Young、百貨公司實體店購買。" },
+  "vi": { "trustOfficial": "Cửa hàng chính hãng", "trustBrand": "Cửa hàng chính thức của thương hiệu", "trustRocket": "Coupang bán trực tiếp (Rocket)", "trustCheck": "Kiểm tra người bán", "trustTip": "Sàn mua sắm online có thể có hàng giả hoặc hàng xách tay. Hãy mua ở cửa hàng chính thức của thương hiệu, Coupang Rocket (Coupang nhập trực tiếp), hoặc tại Olive Young, trung tâm thương mại." },
+  "th": { "trustOfficial": "ร้านค้าที่ได้รับอนุญาต", "trustBrand": "ร้านทางการของแบรนด์", "trustRocket": "Coupang ขายเอง (Rocket)", "trustCheck": "ตรวจสอบผู้ขาย", "trustTip": "ตลาดออนไลน์อาจมีของปลอมหรือของหิ้ว ควรซื้อจากร้านทางการของแบรนด์ Coupang Rocket (Coupang รับซื้อเอง) หรือที่ Olive Young และห้างสรรพสินค้า" },
+  "ko": { "trustOfficial": "정품 매장", "trustBrand": "브랜드 공식스토어", "trustRocket": "쿠팡 직매입(로켓배송)", "trustCheck": "판매자 확인", "trustTip": "오픈마켓에는 가품·병행수입품이 섞일 수 있어요. 브랜드 공식스토어나 쿠팡 로켓배송(쿠팡 직매입), 또는 올리브영·백화점 매장에서 사면 안심이에요." }
+};
+for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V18_TRUST[code] || UI_V18_TRUST.en);

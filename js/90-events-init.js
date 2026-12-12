@@ -95,6 +95,7 @@ document.addEventListener("click", (e) => {
 // Init
 renderQuickIngChips();
 applyTranslations();    loadWeekly();
+loadReviewStats();   // v18: 카드의 ★ 리뷰 수 · 평균(모두의 리뷰)
 loadEvents();
 loadShades();
 loadPicks();

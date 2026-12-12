@@ -119,3 +119,5 @@ drop trigger if exists reports_rate_limit on public.reports;
 create trigger reports_rate_limit
   before insert on public.reports
   for each row execute function public.reports_rate_limit();
+
+-- v18 한줄 리뷰 테이블은 migration_v3_reviews.sql에 있다(새 DB도 그 파일을 이어서 실행).
