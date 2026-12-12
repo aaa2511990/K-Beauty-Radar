@@ -96,9 +96,13 @@ test("findPlaces: department uses keyword search and keeps only main department 
     }) };
   };
   const list = await findPlaces({ lat: 37.56, lng: 126.98, radius: 3000, type: "department", key: "test-key", fetchImpl });
-  assert.match(decodeURIComponent(urls[0]), /\/search\/keyword\.json\?query=백화점/);
+  const asked = urls.map(u => decodeURIComponent(new URL(u).searchParams.get("query")));
+  assert.ok(asked.includes("신세계백화점") && asked.includes("롯데백화점") && asked.includes("현대백화점"), asked.join(","));
+  assert.ok(!asked.includes("백화점"), "한 단어 '백화점' 검색으로는 입점 브랜드가 먼저 차서 본 매장이 가려진다");
+  assert.match(urls[0], /\/search\/keyword\.json\?query=/);
   assert.match(urls[0], /radius=3000/);
   assert.deepEqual(list.map(p => p.name), ["신세계백화점 본점", "더현대 서울", "갤러리아백화점 명품관"]);
+  assert.equal(new Set(list.map(p => p.id)).size, list.length, "브랜드별 응답이 겹쳐도 한 번만");
   assert.ok(list.every(p => p.type === "department"));
 });
 
