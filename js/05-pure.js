@@ -146,7 +146,9 @@ function sanitizeBeauty(b, tagDict) {
     title: b.title, desc: b.desc, note: b.note,
     tip: isLangMap(b.tip) ? b.tip : null,
     // v13: 상자 바코드(EAN-13/8, UPC). 체크숫자가 맞는 것만, 최대 5개. 없으면 [] → 스캔해도 ‘아직 연결 안 됨’
-    barcodes: (Array.isArray(b.barcodes) ? b.barcodes : []).map(barcodeKey).filter(c => c && gtinCheckOk(c)).slice(0, 5)
+    barcodes: (Array.isArray(b.barcodes) ? b.barcodes : []).map(barcodeKey).filter(c => c && gtinCheckOk(c)).slice(0, 5),
+    // v19: 제품 사진(판매처 상품 페이지의 대표 이미지 주소). 허용한 이미지 서버만, 아니면 null → 카테고리 아이콘
+    image: sanitizeImageUrl(b.image)
   };
 }
 
@@ -721,4 +723,24 @@ function mergeReviewLists(shared, local, myIds) {
     rows.push({ id: r.id || "", stars: r.s, body: r.t, lang: r.lang || "", created_at: r.at, mine: true, shared: false });
   }
   return rows.sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+}
+
+// ---- v19: 제품 사진 — 판매처 대표 이미지 주소(허용 서버만) + 없거나 깨지면 카테고리 아이콘 ----
+const IMAGE_HOSTS = ["image.oliveyoung.co.kr"];
+function sanitizeImageUrl(u) {
+  if (typeof u !== "string" || u.length > 300 || /["'<>\s\\]/.test(u)) return null;
+  const m = u.match(/^https:\/\/([a-z0-9.-]+)\//i);
+  return m && IMAGE_HOSTS.includes(m[1].toLowerCase()) ? u : null;
+}
+/** 올리브영 이미지 서버는 RS=가로x0 로 줄인 사진을 준다(데이터 절약). 다른 서버 주소는 그대로 */
+function imageAt(u, width) {
+  if (!u) return null;
+  if (!/^https:\/\/image\.oliveyoung\.co\.kr\//.test(u)) return u;
+  const base = u.replace(/([?&])RS=[^&]*&?/, "$1").replace(/[?&]$/, "");
+  return base + (base.includes("?") ? "&" : "?") + "RS=" + Math.max(40, Math.min(1200, Math.round(width))) + "x0";
+}
+const CAT_ICONS = { skincare: "🧴", suncare: "☀️", cushion: "🪞", powder: "🌸", lip: "💄", cleansing: "🫧", mask: "🧖", eye: "👁️", haircare: "💇" };
+function categoryIcon(item) {
+  if (item && item.kind !== "beauty") return "💊";
+  return CAT_ICONS[item && item.category] || "✨";
 }

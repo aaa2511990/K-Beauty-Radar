@@ -98,6 +98,12 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 
 ### 변경 기록 (최신순)
 
+> **🖼️ 제품 사진 (2026-12-12, v19)**
+> - `data/weekly-hot.json` 품목에 선택 필드 `image` — **올리브영 상품 페이지의 대표 이미지(og:image) 주소**. `sanitizeImageUrl()`이 `https://image.oliveyoung.co.kr/`만 남긴다(`IMAGE_HOSTS`). `imageAt(u, w)`가 `RS=가로x0`으로 작은 사진을 받는다(목록 112px, 모달 240px(2배 해상도))
+> - 목록 행 왼쪽 56px 썸네일, 상세 팝업 제목 아래 120px 사진 + "사진: 판매처 상품 페이지". 사진이 없거나(다이소·백화점·약국템 포함) 깨지면 카테고리 아이콘(`categoryIcon`, `CAT_ICONS`) — 깨짐은 `90-events-init.js`의 capture `error` 리스너가 바꾼다
+> - **2026-12-12 현재 사진이 들어간 건 5종**(토리든 세럼·아누아 토너·조선미녀 선크림·달바 미스트·메디힐 패드). 나머지 80종은 올리브영 상품 페이지를 하나씩 열어 `og:image`를 복사해 넣는다 — 여러 페이지를 빠르게 연속으로 열면 올리브영이 접속 확인(429)으로 막으니 자동 수집은 하지 않는다
+> - 사진 저작권은 판매처·브랜드에 있다(사용자 결정 2026-12-12: 직접 촬영이 어려워 판매처 사진 링크 사용). 테스트: `test/photos.test.js`
+
 > **💬 모두가 보는 리뷰 · ✅ 정품 판매처 표시 (2026-12-12, v18)**
 > - **리뷰 공유**: 한줄 리뷰가 이제 기기 저장이 아니라 Supabase `reviews`(익명 INSERT만) → 조회는 `review_feed`(device_id 없음, 서로 다른 기기 3곳 이상 신고하면 숨김)·`review_stats`(제품별 수·평균). **`supabase/migration_v3_reviews.sql`을 SQL Editor에서 한 번 실행해야 켜진다.** 실행 전이나 서버 실패 시에는 예전처럼 이 기기에만 저장(`kbr_reviews`)하고 "이 기기에만"이라고 표시
 >   - 쓰기 규칙: 별점 1–5, 2–120자, 링크 금지(앱 `reviewInputCheck` + DB 제약 `reviews_no_link`). 레이트 리밋: 같은 기기·제품 24시간 1건, 기기당 10분 5건 → 429 → `reviewLimited`

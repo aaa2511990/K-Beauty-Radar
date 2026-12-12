@@ -721,3 +721,15 @@ const UI_V18_TRUST = {
   "ko": { "trustOfficial": "정품 매장", "trustBrand": "브랜드 공식스토어", "trustRocket": "쿠팡 직매입(로켓배송)", "trustCheck": "판매자 확인", "trustTip": "오픈마켓에는 가품·병행수입품이 섞일 수 있어요. 브랜드 공식스토어나 쿠팡 로켓배송(쿠팡 직매입), 또는 올리브영·백화점 매장에서 사면 안심이에요." }
 };
 for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V18_TRUST[code] || UI_V18_TRUST.en);
+
+// v19: 제품 사진 출처 (7개 국어)
+const UI_V19 = {
+  "en": { "photoSrc": "Photo: retailer product page" },
+  "ja": { "photoSrc": "写真：販売店の商品ページ" },
+  "zh-CN": { "photoSrc": "图片：零售商商品页" },
+  "zh-TW": { "photoSrc": "圖片：零售商商品頁" },
+  "vi": { "photoSrc": "Ảnh: trang sản phẩm của cửa hàng" },
+  "th": { "photoSrc": "ภาพ: หน้าสินค้าของร้านค้า" },
+  "ko": { "photoSrc": "사진: 판매처 상품 페이지" }
+};
+for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V19[code] || UI_V19.en);

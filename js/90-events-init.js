@@ -92,6 +92,17 @@ document.addEventListener("click", (e) => {
   if (!e.target || !e.target.closest || !e.target.closest(".fdrop")) closeDrops();
 });
 
+// v19: 제품 사진을 못 불러오면(주소 변경·오프라인) 그 자리를 카테고리 아이콘으로 바꾼다. error는 버블링되지 않아 capture로 받는다
+document.addEventListener("error", e => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement)) return;
+  const box = img.closest(".b-thumb");
+  if (!box) return;
+  box.classList.add("icon");
+  box.setAttribute("aria-hidden", "true");
+  box.textContent = box.dataset.icon || "✨";
+}, true);
+
 // Init
 renderQuickIngChips();
 applyTranslations();    loadWeekly();

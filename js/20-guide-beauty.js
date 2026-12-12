@@ -107,6 +107,15 @@ function tagText(key) {
 
 // 행: ‘배송비 포함’ 라벨 + 총액을 가장 크게, 그 아래 상품가+배송비를 따로, 오른쪽에 판매처 비교 입구
 // 카드·모달 공통: 판매처별 총액 한 줄 (모달 없이 바로 비교). 2곳 미만이면 빈 문자열
+/** v19: 제품 사진(없거나 못 불러오면 카테고리 아이콘). 사진 실패는 90-events-init.js의 error 리스너가 아이콘으로 바꾼다 */
+function productThumbHtml(item, px, cls) {
+  const icon = categoryIcon(item);
+  const c = `b-thumb${cls ? " " + cls : ""}`;
+  return item && item.image
+    ? `<span class="${c}" data-icon="${esc(icon)}"><img src="${esc(imageAt(item.image, px * 2))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="${px}" height="${px}"></span>`
+    : `<span class="${c} icon" aria-hidden="true">${esc(icon)}</span>`;
+}
+
 function offerLineHtml(cmp) {
   const d = t();
   if (!cmp || !Array.isArray(cmp.rows) || cmp.rows.length < 2) return "";
@@ -181,10 +190,13 @@ function beautyRowHtml(item, rank, opts) {
   return `<li><div class="b-row">
     <span class="rank ${rank <= 3 ? "top3" : ""}" aria-hidden="true">${rank}</span>
     <button class="b-main" type="button" data-bshow="${esc(item.id)}">
+      ${productThumbHtml(item, 56)}
+      <span class="b-text">
       <span class="b-title">${chan}${esc(shownName)}</span>
       ${krLine}
       ${(rate || myRev) ? `<span class="b-meta">${rate}${myRev}</span>` : ""}
       ${(tags || effs || fit) ? `<span class="b-tags">${fit}${effs}${tags}</span>` : ""}
+      </span>
     </button>
     <span class="b-price">${priceSummaryHtml(item)}${opts && opts.saving && savingOf(item) > 0 ? `<span class="b-save">${esc(d.saveUpTo.replace("{won}", won(savingOf(item))))}</span>` : ""}</span>
     <span class="b-acts">
