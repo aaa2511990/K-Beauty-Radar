@@ -769,3 +769,15 @@ const UI_V22 = {
   "ko": { "backExit": "한 번 더 누르면 종료돼요" }
 };
 for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V22[code] || UI_V22.en);
+
+// v23: 남자·선물 픽 정렬 기준 안내 — 순위처럼 보이므로 근거(올리브영 리뷰 수)를 적는다
+const UI_V23 = {
+  "en": { "pickSortNote": "Sorted by most Olive Young reviews. Items without Olive Young reviews come last.", "pickRevCount": "{n} reviews" },
+  "ja": { "pickSortNote": "オリーブヤングのレビュー数が多い順。オリーブヤングのレビューがない商品は最後に表示。", "pickRevCount": "レビュー{n}件" },
+  "zh-CN": { "pickSortNote": "按 Olive Young 评价数从多到少排序。没有 Olive Young 评价的商品排在最后。", "pickRevCount": "{n} 条评价" },
+  "zh-TW": { "pickSortNote": "依 Olive Young 評論數由多到少排序。沒有 Olive Young 評論的商品排在最後。", "pickRevCount": "{n} 則評論" },
+  "vi": { "pickSortNote": "Sắp xếp theo số đánh giá trên Olive Young. Sản phẩm chưa có đánh giá Olive Young xếp cuối.", "pickRevCount": "{n} đánh giá" },
+  "th": { "pickSortNote": "เรียงตามจำนวนรีวิวใน Olive Young สินค้าที่ไม่มีรีวิว Olive Young อยู่ท้ายสุด", "pickRevCount": "{n} รีวิว" },
+  "ko": { "pickSortNote": "올리브영 리뷰 많은 순이에요. 올리브영 리뷰가 없는 상품은 맨 뒤에 있어요.", "pickRevCount": "리뷰 {n}" }
+};
+for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V23[code] || UI_V23.en);

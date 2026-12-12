@@ -818,3 +818,18 @@ function backAction({ overlayOpen = false, tab = "home", lastBackAt = 0, now = 0
   if (tab && tab !== "home") return "home";
   return lastBackAt && now - lastBackAt <= windowMs ? "exit" : "warn";
 }
+
+// v23: 카드 어디를 눌러도 대표 동작이 실행되는 카드들(90-events-init.js의 위임 클릭)과 그 대표 동작 요소
+const TAP_CARDS = ["#pick-view .pick-row", "#item-grid .card", "#saved-list .card", "#shade-body .line-card", "#shade-body .store-row", "#sale-list .sale-item"];
+const TAP_PRIMARY = "[data-pb], [data-show], a[href]";
+
+// v23: 남자·선물 픽 순서 = 올리브영 공개 리뷰 수가 많은 순(사용자 결정 2026-12-12).
+// 올리브영 리뷰 수가 없는 항목(외부 상품 ext_*, 글로우픽 평점만 있는 상품)은 뒤로, 그 안에서는 파일 순서 그대로
+function pickReviewKey(pick, findFn) {
+  const b = findFn ? findFn(pick.id) : null;
+  return b && b.rating && b.rating.src === "oliveyoung" && Number.isFinite(b.rating.reviews) ? b.rating.reviews : -1;
+}
+function sortPicksByReviews(list, findFn) {
+  return (list || []).map((p, i) => ({ p, i, k: pickReviewKey(p, findFn) }))
+    .sort((a, b) => (b.k - a.k) || (a.i - b.i)).map(x => x.p);
+}

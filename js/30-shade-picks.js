@@ -199,7 +199,7 @@ function renderPicks() {
   if (PICKS.status !== "ok") { view.innerHTML = `<div class="status-box">${esc(d.pickEmpty)}</div>`; return; }
   if (state.pick === "all") state.pick = "men";
   const isMen = state.pick === "men";
-  const list = isMen ? PICKS.data.men : PICKS.data.gifts.filter(g => g.band === state.pick);
+  const list = sortPicksByReviews(isMen ? PICKS.data.men : PICKS.data.gifts.filter(g => g.band === state.pick), findBeauty);
   const rows = list.map(p => {
     const why = esc(p.why[lang] || p.why.en);
     const beauty = findBeauty(p.id);
@@ -218,6 +218,7 @@ function renderPicks() {
           </button>
           ${priceTxt ? `<span class="b-total">${esc(priceTxt)}</span>` : ""}
         </div>
+        ${beauty.rating && beauty.rating.src === "oliveyoung" ? `<div class="pick-meta pick-rev">★ ${esc(beauty.rating.score.toFixed(1))} · ${esc(d.pickRevCount.replace("{n}", fmtReviews(beauty.rating.reviews, lang)))}</div>` : ""}
         <div class="pick-meta">💡 ${esc(d.pickWhy)}</div>
         <div class="pick-why">${why}</div>
       </div>`;
@@ -239,6 +240,7 @@ function renderPicks() {
   }).join("");
   view.innerHTML = `<h2 class="b-head">${esc(isMen ? d.pickMenTitle : d.pickGiftTitle)}</h2>
     <div class="b-sub" style="margin-bottom:6px;">${esc(isMen ? d.pickMenSub : d.pickGiftSub)}</div>
+    <div class="pick-sort-note">↓ ${esc(d.pickSortNote)}</div>
     ${rows || `<div class="status-box">${esc(d.pickEmpty)}</div>`}`;
   view.querySelectorAll("[data-pb]").forEach(b => b.onclick = () => openCardModal(b.dataset.pb));
 }
