@@ -179,7 +179,9 @@ test("compare table total is shipping-inclusive and covers pharmacy / Olive Youn
   const pharm = byId["cos_aestura-atobarrier365-cream"];
   assert.equal(ctx.priceOf(daiso), 5000, "Daiso fixed price");
   assert.equal(ctx.priceOf(olive), 9900 + 2500, "item price + shipping");
-  assert.equal(ctx.priceOf(pharm), 25400, "2만원 이상 무료배송");
+  const pharmTotals = pharm.offers.filter(o => o.shipping !== null).map(o => o.productPrice + o.shipping);
+  assert.equal(ctx.priceOf(pharm), Math.min(...pharmTotals), "확인된 판매처 중 최저 총액");
+  assert.ok(ctx.priceOf(pharm) <= pharm.offers.find(o => o.store === "oliveyoung").productPrice, "올리브영보다 비싸지 않다");
   const rows = ctx.cmpItems([pharm.id, olive.id, daiso.id], beauty);
   assert.equal(rows.length, 3);
   assert.deepEqual(plain(rows.map(b => b.channel)), ["pharmacy", "oliveyoung", "daiso"]);

@@ -187,6 +187,24 @@
           "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000258298",
           "affiliateUrl": null,
           "checkedAt": "2026-12-12"
+        },
+        {
+          "store": "naver",
+          "productPrice": 10700,
+          "shipping": 3000,
+          "freeOver": null,
+          "url": "https://search.shopping.naver.com/search/all?query=%ED%86%A0%EB%A6%AC%EB%93%A0%20%EB%8B%A4%EC%9D%B4%EB%B8%8C%EC%9D%B8%20%EC%A0%80%EB%B6%84%EC%9E%90%20%ED%9E%88%EC%95%8C%EB%A3%A8%EB%A1%A0%EC%82%B0%20%EC%84%B8%EB%9F%BC",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "store": "coupang",
+          "productPrice": 14890,
+          "shipping": 0,
+          "freeOver": null,
+          "url": "https://www.coupang.com/vp/products/6685577070",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
         }
       ],
       "title": {
@@ -268,6 +286,15 @@
           "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000252696",
           "affiliateUrl": null,
           "checkedAt": "2026-12-12"
+        },
+        {
+          "store": "naver",
+          "productPrice": 22260,
+          "shipping": 0,
+          "freeOver": null,
+          "url": "https://search.shopping.naver.com/catalog/60748228393",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
         }
       ],
       "title": {
@@ -346,6 +373,15 @@
           "shipping": 2500,
           "freeOver": 20000,
           "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000171426",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "store": "naver",
+          "productPrice": 18900,
+          "shipping": 0,
+          "freeOver": null,
+          "url": "https://search.shopping.naver.com/search/all?query=%EB%A9%94%EB%94%94%ED%9E%90%20%EB%A7%88%EB%8D%B0%EC%B9%B4%EC%86%8C%EC%82%AC%EC%9D%B4%EB%93%9C%20%ED%9D%94%EC%A0%81%20%ED%8C%A8%EB%93%9C%20100%EB%A7%A4",
           "affiliateUrl": null,
           "checkedAt": "2026-12-12"
         }
@@ -429,6 +465,15 @@
           "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000259554",
           "affiliateUrl": null,
           "checkedAt": "2026-12-12"
+        },
+        {
+          "store": "naver",
+          "productPrice": 17990,
+          "shipping": 0,
+          "freeOver": null,
+          "url": "https://search.shopping.naver.com/search/all?query=%EB%8B%AC%EB%B0%94%20%ED%8D%BC%EC%8A%A4%ED%8A%B8%20%EC%8A%A4%ED%94%84%EB%A0%88%EC%9D%B4%20%EC%84%B8%EB%9F%BC%20%ED%8E%A9%ED%83%80%EC%9D%B4%EB%93%9C%20100ml%201%EA%B0%9C",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
         }
       ],
       "title": {
@@ -496,7 +541,7 @@
       "krSpeech": "조선미녀 맑은쌀 선크림 있나요?",
       "ing": [
         "Rice Extract",
-        "SPF50+ PA++++"
+        "Niacinamide"
       ],
       "tags": [
         "sun",
@@ -509,6 +554,15 @@
           "shipping": 2500,
           "freeOver": 20000,
           "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000188610",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "store": "naver",
+          "productPrice": 8400,
+          "shipping": 5000,
+          "freeOver": null,
+          "url": "https://search.shopping.naver.com/search/all?query=%EC%A1%B0%EC%84%A0%EB%AF%B8%EB%85%80%20%EB%A7%91%EC%9D%80%EC%8C%80%20%EC%84%A0%ED%81%AC%EB%A6%BC%2050ml%201%EA%B0%9C",
           "affiliateUrl": null,
           "checkedAt": "2026-12-12"
         }
@@ -546,25 +600,25 @@
       ],
       "keyIngredients": [
         "쌀추출물",
-        "징크옥사이드"
+        "나이아신아마이드"
       ],
       "pros": {
-        "en": "Creamy mineral sunscreen that spreads softly without pilling.",
-        "ja": "やわらかく伸びるクリーム状のミネラル日焼け止め。",
-        "zh-CN": "柔滑易推的乳霜型矿物防晒，不易搓泥。",
-        "zh-TW": "柔滑易推的乳霜型礦物防曬，不易起屑。",
-        "vi": "Kem chống nắng khoáng dạng kem, tán mềm, không vón.",
-        "th": "กันแดดเนื้อครีมเกลี่ยง่าย ไม่เป็นขุย",
-        "ko": "부드럽게 발리는 크림형 무기자차 선크림이에요."
+        "ko": "부드럽게 발리는 유기자차(화학적 자외선차단) 선크림으로, 백탁이 거의 없이 산뜻하게 마무리돼요.",
+        "en": "Chemical (organic-filter) sunscreen that spreads softly and finishes without a white cast.",
+        "ja": "やわらかく伸びる化学（有機）フィルターの日焼け止め。白浮きせず自然に仕上がります。",
+        "zh-CN": "化学（有机）防晒，柔滑易推，几乎不泛白。",
+        "zh-TW": "化學（有機）防曬，柔滑易推，幾乎不泛白。",
+        "vi": "Kem chống nắng màng lọc hóa học (hữu cơ), tán mềm và gần như không để lại vệt trắng.",
+        "th": "กันแดดฟิลเตอร์เคมี (ออร์แกนิก) เกลี่ยง่าย เนื้อบางเบา แทบไม่ทิ้งคราบขาว"
       },
       "cons": {
-        "en": "Can leave a white cast on deeper skin tones; needs double cleansing.",
-        "ja": "肌色が濃いと白浮きすることがあり、クレンジングは必須。",
-        "zh-CN": "肤色较深可能有白痕，需要二次清洁。",
-        "zh-TW": "膚色較深可能有白痕，需要二次清潔。",
-        "vi": "Có thể để lại vệt trắng trên da sẫm màu, cần tẩy trang kỹ.",
-        "th": "ผิวเข้มอาจมีคราบขาว ต้องทำความสะอาดสองขั้น",
-        "ko": "피부가 어두우면 백탁이 남을 수 있고, 이중 세안이 필요해요."
+        "ko": "워터프루프가 아니라서 수영하거나 땀을 많이 흘린 뒤에는 다시 발라야 해요.",
+        "en": "Not water-resistant — reapply after swimming or heavy sweating.",
+        "ja": "ウォータープルーフではないので、泳いだり汗をかいた後は塗り直しが必要です。",
+        "zh-CN": "不防水，游泳或大量出汗后需要补涂。",
+        "zh-TW": "不防水，游泳或大量流汗後需要補擦。",
+        "vi": "Không chống nước — cần thoa lại sau khi bơi hoặc ra nhiều mồ hôi.",
+        "th": "ไม่กันน้ำ ต้องทาซ้ำหลังว่ายน้ำหรือเหงื่อออกมาก"
       }
     },
     {
@@ -591,6 +645,15 @@
           "shipping": 2500,
           "freeOver": 20000,
           "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000149135",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "store": "naver",
+          "productPrice": 16900,
+          "shipping": 0,
+          "freeOver": null,
+          "url": "https://search.shopping.naver.com/search/all?query=%EB%9D%BC%EC%9A%B4%EB%93%9C%EB%9E%A9%20%EC%9E%90%EC%9E%91%EB%82%98%EB%AC%B4%20%EC%88%98%EB%B6%84%20%EC%84%A0%ED%81%AC%EB%A6%BC%2050ml%201%EA%B0%9C",
           "affiliateUrl": null,
           "checkedAt": "2026-12-12"
         }
@@ -673,6 +736,15 @@
           "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000255430",
           "affiliateUrl": null,
           "checkedAt": "2026-12-12"
+        },
+        {
+          "store": "naver",
+          "productPrice": 12400,
+          "shipping": 3000,
+          "freeOver": null,
+          "url": "https://search.shopping.naver.com/search/all?query=%EC%8A%A4%ED%82%A81004%20%EB%A7%88%EB%8B%A4%EA%B0%80%EC%8A%A4%EC%B9%B4%EB%A5%B4%20%EC%84%BC%ED%85%94%EB%9D%BC%20%EC%95%B0%ED%94%8C%20100ml%201%EA%B0%9C",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
         }
       ],
       "title": {
@@ -751,6 +823,15 @@
           "shipping": 0,
           "freeOver": null,
           "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000255752",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "store": "naver",
+          "productPrice": 19890,
+          "shipping": 0,
+          "freeOver": null,
+          "url": "https://search.shopping.naver.com/search/all?query=%EB%8B%A5%ED%84%B0%EC%A7%80%20%EB%A0%88%EB%93%9C%20%EB%B8%94%EB%A0%88%EB%AF%B8%EC%89%AC%20%ED%81%B4%EB%A6%AC%EC%96%B4%20%EC%88%98%EB%94%A9%20%ED%81%AC%EB%A6%BC%2070ml%201%EA%B0%9C",
           "affiliateUrl": null,
           "checkedAt": "2026-12-12"
         }
@@ -835,6 +916,15 @@
           "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001003985",
           "affiliateUrl": null,
           "checkedAt": "2026-12-12"
+        },
+        {
+          "store": "naver",
+          "productPrice": 12120,
+          "shipping": 4000,
+          "freeOver": null,
+          "url": "https://search.shopping.naver.com/search/all?query=%EB%B9%84%ED%94%8C%EB%A0%88%EC%9D%B8%20%EB%85%B9%EB%91%90%20%EC%95%BD%EC%82%B0%EC%84%B1%20%ED%81%B4%EB%A0%8C%EC%A7%95%ED%8F%BC%20160ml%201%EA%B0%9C",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
         }
       ],
       "title": {
@@ -913,6 +1003,15 @@
           "shipping": 2500,
           "freeOver": 20000,
           "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000184064",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "store": "naver",
+          "productPrice": 12650,
+          "shipping": 3000,
+          "freeOver": null,
+          "url": "https://search.shopping.naver.com/search/all?query=%EB%84%98%EB%B2%84%EC%A6%88%EC%9D%B8%205%EB%B2%88%20%EA%B8%80%EB%A3%A8%ED%83%80%EC%B9%98%EC%98%A8%20%ED%9D%94%EC%A0%81%20%EC%95%B0%ED%94%8C%2030ml%201%EA%B0%9C",
           "affiliateUrl": null,
           "checkedAt": "2026-12-12"
         }
@@ -1217,6 +1316,15 @@
           "shipping": 0,
           "freeOver": null,
           "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004193",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "store": "naver",
+          "productPrice": 25536,
+          "shipping": 0,
+          "freeOver": null,
+          "url": "https://search.shopping.naver.com/search/all?query=%ED%81%B4%EB%A6%AC%EC%98%A4%20%ED%82%AC%EC%BB%A4%EB%B2%84%20%ED%8C%8C%EC%9A%B4%EC%9B%A8%EC%96%B4%20%EC%BF%A0%EC%85%98%20%EB%B3%B8%ED%92%88%201%EA%B0%9C",
           "affiliateUrl": null,
           "checkedAt": "2026-12-12"
         }
@@ -1910,6 +2018,15 @@
           "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000183260",
           "affiliateUrl": null,
           "checkedAt": "2026-12-12"
+        },
+        {
+          "store": "naver",
+          "productPrice": 4070,
+          "shipping": 3000,
+          "freeOver": null,
+          "url": "https://search.shopping.naver.com/search/all?query=%EC%9D%B4%EB%8B%88%EC%8A%A4%ED%94%84%EB%A6%AC%20%EB%85%B8%EC%84%B8%EB%B2%94%20%EB%AF%B8%EB%84%A4%EB%9E%84%20%ED%8C%8C%EC%9A%B0%EB%8D%94%201%EA%B0%9C",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
         }
       ],
       "title": {
@@ -2215,6 +2332,15 @@
           "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005256",
           "affiliateUrl": null,
           "checkedAt": "2026-12-12"
+        },
+        {
+          "store": "naver",
+          "productPrice": 9900,
+          "shipping": 2500,
+          "freeOver": null,
+          "url": "https://search.shopping.naver.com/search/all?query=%EB%A1%AC%EC%95%A4%20%EC%A5%AC%EC%8B%9C%20%EB%9E%98%EC%8A%A4%ED%8C%85%20%ED%8B%B4%ED%8A%B8%201%EA%B0%9C",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
         }
       ],
       "title": {
@@ -2292,6 +2418,15 @@
           "shipping": 2500,
           "freeOver": 20000,
           "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001003175",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "store": "naver",
+          "productPrice": 8670,
+          "shipping": 0,
+          "freeOver": null,
+          "url": "https://search.shopping.naver.com/search/all?query=%ED%8E%98%EB%A6%AC%ED%8E%98%EB%9D%BC%20%EC%9E%89%ED%81%AC%20%EB%AC%B4%EB%93%9C%20%EA%B8%80%EB%A1%9C%EC%9D%B4%20%ED%8B%B4%ED%8A%B8%201%EA%B0%9C",
           "affiliateUrl": null,
           "checkedAt": "2026-12-12"
         }
@@ -3755,6 +3890,15 @@
           "shipping": 0,
           "freeOver": null,
           "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000198320",
+          "affiliateUrl": null,
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "store": "naver",
+          "productPrice": 16850,
+          "shipping": 0,
+          "freeOver": null,
+          "url": "https://search.shopping.naver.com/search/all?query=%EC%97%90%EC%8A%A4%ED%8A%B8%EB%9D%BC%20%EC%95%84%ED%86%A0%EB%B2%A0%EB%A6%AC%EC%96%B4365%20%ED%81%AC%EB%A6%BC%2080ml%201%EA%B0%9C",
           "affiliateUrl": null,
           "checkedAt": "2026-12-12"
         }

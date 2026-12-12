@@ -141,7 +141,7 @@ test("filterBeauty: category, daiso channel, price band and search keep ranking 
   assert.deepEqual(sun.map(b => b.id), list.filter(b => b.category === "suncare").map(b => b.id));
   const daiso = ctx.filterBeauty(list, { cat: "daiso" });
   assert.ok(daiso.length >= 3 && daiso.every(b => b.channel === "daiso"));
-  const priced = [{ ...list[0], offers: [offer("coupang", 4500, 0)] }, { ...list[1], offers: [offer("coupang", 12000, 3000)] }, list[2]];
+  const priced = [{ ...list[0], offers: [offer("coupang", 4500, 0)] }, { ...list[1], offers: [offer("coupang", 12000, 3000)] }, { ...list[2], offers: [offer("coupang", 40000, 0)] }];
   assert.deepEqual(ctx.filterBeauty(priced, { band: "b5k" }).map(b => b.id), [list[0].id]);
   assert.deepEqual(ctx.filterBeauty(priced, { band: "b10s" }).map(b => b.id), [list[1].id]);
   assert.equal(ctx.filterBeauty(list, { q: "zzzz-none" }).length, 0);
@@ -233,6 +233,11 @@ test("every priced offer keeps the Olive Young shipping rule and a checked date"
     const priced = all.length > 0 || Number.isInteger(b.fixedPrice);
     assert.ok(priced, `${b.id} has no price at all`);
     for (const o of all) {
+      // 올리브영만 2,500원·2만원 이상 무료 규칙을 적용한다(다이소는 정가, 네이버·쿠팡은 판매처 정책).
+      if (o.store !== "oliveyoung") {
+        assert.ok(o.shipping === null || (Number.isInteger(o.shipping) && o.shipping >= 0 && o.shipping <= 6000), `${b.id}.${o.store} 배송비 범위`);
+        continue;
+      }
       if (o.productPrice >= 20000) assert.equal(o.shipping, 0, `${b.id}: 2만원 이상은 무료배송`);
       else { assert.equal(o.shipping, 2500, `${b.id}: 일반배송 2,500원`); assert.equal(o.freeOver, 20000, `${b.id}: 2만원 이상 무료`); }
     }
