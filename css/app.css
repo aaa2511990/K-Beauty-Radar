@@ -1311,3 +1311,7 @@ details.tax-line .tax-more { margin: 7px 0 0; color: var(--ink-muted); line-heig
 .dupe-label { font-size: 11.5px; color: var(--ink-muted); font-weight: 700; }
 
 .hidden { display: none !important; }
+
+/* v13: 약국 탭 검색 결과 없음 안내 */
+.grid > .status-box.empty-search { grid-column: 1 / -1; }
+.status-box.empty-search .btn { display: block; margin-top: 10px; width: 100%; }

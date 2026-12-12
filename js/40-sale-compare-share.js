@@ -291,6 +291,12 @@ function renderItems() {
     `;
   }).join("");
 
+  // 검색어가 약국 품목에 없으면 빈 화면 대신 안내 + 올영 탭으로 바로 이동 (인기 검색어 대부분이 화장품 브랜드)
+  if (!list.length) {
+    grid.innerHTML = `<div class="status-box empty-search">${esc(q ? d.pharmNoMatch.replace("{q}", state.query.trim()) : d.noMatch)}${q ? ` <button class="btn btn-ghost" id="pharm-to-oy" type="button">${esc(d.pharmNoMatchBtn)}</button>` : ""}</div>`;
+    const go = document.getElementById("pharm-to-oy");
+    if (go) go.onclick = () => setGuideTab("oliveyoung");
+  }
   grid.querySelectorAll("[data-show]").forEach(btn => {
     btn.onclick = () => openCardModal(btn.dataset.show);
   });
@@ -352,12 +358,12 @@ function renderSaved() {
       <div class="card-top">
         <div>
           <h3 class="card-title">${esc(item.title[lang] || item.title.en)}</h3>
-          <div class="card-kr">${esc(item.krName)}</div>
+          ${(item.title[lang] || item.title.en) !== item.krName ? `<div class="card-kr">${esc(item.krName)}</div>` : ""}
         </div>
         ${priceOfSaved(item) ? `<div class="price-badge">${esc(priceOfSaved(item))}</div>` : ""}
       </div>
       <div class="card-actions">
-        <button class="btn btn-primary" data-show="${esc(item.id)}" type="button">💬 ${esc(d.showBtn)}</button>
+        <button class="btn btn-primary" data-show="${esc(item.id)}" type="button">${item.kind === "beauty" ? esc(d.detailBtn) : `💬 ${esc(d.showBtn)}`}</button>
         <button class="btn btn-ghost" data-remove="${esc(item.id)}" type="button" aria-label="${esc(d.saveBtn)}">🗑</button>
       </div>
     </article>
