@@ -5,40 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>KBeauty Radar</title>
   <style>
+    /* KBeauty Radar 시그니처 팔레트 (2026-12-12): 따뜻한 아이보리 바탕 + 딥 세이지 그린 + 테라코타 코랄
+       본문 대비는 WCAG AA를 넘긴다: ink 14.9:1, muted 5.8:1, brand 6.4:1, accent 5.1:1 */
     :root {
-      --bg: #f6f9f8;
-      --surface: #ffffff;
-      --surface-2: #edf4f2;
-      --ink: #0f1f1c;
-      --ink-muted: #526863;
-      --line: #dbe7e4;
-      --brand: #0d9488;
-      --brand-strong: #0f766e;
-      --brand-soft: #ccfbf1;
-      --accent: #f43f5e;
-      --accent-soft: #ffe4e6;
-      --warn: #d97706;
-      --warn-soft: #fef3c7;
-      --shadow: 0 8px 24px rgba(15, 31, 28, 0.06);
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-2: #F3F0E9;
+      --ink: #1F2421;
+      --ink-muted: #5E6460;
+      --line: #E6E2DC;
+      --brand: #1A6656;
+      --brand-strong: #124C40;
+      --brand-soft: #E4EFE9;
+      --accent: #B04A33;
+      --accent-soft: #FBECE6;
+      --warn: #8A5A12;
+      --warn-soft: #FBF0DC;
+      --shadow: 0 6px 18px rgba(31, 36, 33, 0.06);
       --radius: 18px;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0b1412;
-        --surface: #12201d;
-        --surface-2: #192b27;
-        --ink: #ecf5f3;
-        --ink-muted: #93aba5;
-        --line: #233833;
-        --brand: #2dd4bf;
-        --brand-strong: #14b8a6;
-        --brand-soft: #113a35;
-        --accent: #fb7185;
-        --accent-soft: #3f1720;
-        --warn: #fbbf24;
-        --warn-soft: #3b2a0c;
-        --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        --bg: #12140F;
+        --surface: #1B1F1C;
+        --surface-2: #242923;
+        --ink: #F2F1EC;
+        --ink-muted: #A8ADA6;
+        --line: #333A33;
+        --brand: #8CCBAE;
+        --brand-strong: #A9DCC4;
+        --brand-soft: #1D3A31;
+        --accent: #E0907A;
+        --accent-soft: #3A241D;
+        --warn: #E5B766;
+        --warn-soft: #382C14;
+        --shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
       }
     }
 
@@ -49,7 +51,7 @@
       background: var(--bg);
       color: var(--ink);
       font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.45;
+      line-height: 1.55;
       overflow-x: hidden;
     }
 
@@ -85,7 +87,7 @@
       font-family: "Barlow Condensed", Pretendard, sans-serif;
       font-size: 20px;
       letter-spacing: -0.02em;
-      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+      box-shadow: 0 4px 12px rgba(26, 102, 86, 0.22);
     }
     .brand-title {
       font-weight: 800;
@@ -113,14 +115,14 @@
 
     /* Hero Banner */
     .hero {
-      background: linear-gradient(135deg, var(--brand-strong), #0d9488 55%, #0f766e);
+      background: linear-gradient(135deg, #1A6656, #144F44 58%, #113F37);
       color: #fff;
       border-radius: 22px;
       padding: 20px;
       margin-bottom: 16px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 12px 28px rgba(13, 148, 136, 0.22);
+      box-shadow: 0 12px 26px rgba(26, 102, 86, 0.18);
     }
     .hero::after {
       content: "+";
@@ -257,16 +259,19 @@
       color: var(--accent);
     }
     .card-title {
-      font-size: 16.5px;
+      font-size: 17.5px;
       font-weight: 800;
       margin: 0;
-      letter-spacing: -0.01em;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.3;
     }
     .card-kr {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--ink-muted);
-      font-weight: 600;
-      margin-top: 2px;
+      font-weight: 500;
+      margin-top: 3px;
+      line-height: 1.4;
     }
     .price-badge {
       flex: 0 0 auto;
@@ -280,8 +285,10 @@
     }
     .card-desc {
       margin: 0;
-      font-size: 13.5px;
+      font-size: 13px;
+      font-weight: 500;
       color: var(--ink-muted);
+      line-height: 1.65;
     }
     .ing-row {
       display: flex;
@@ -338,13 +345,17 @@
     }
     .panel h2 {
       margin: 0 0 6px;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
     }
     .panel p {
       margin: 0 0 14px;
-      font-size: 13.5px;
+      font-size: 13px;
+      font-weight: 500;
       color: var(--ink-muted);
+      line-height: 1.65;
     }
     .upload-box {
       border: 2px dashed var(--line);
@@ -560,7 +571,7 @@
       vertical-align: 1px;
       white-space: nowrap;
     }
-    .type-badge.pharmacy { background: #0f766e; }
+    .type-badge.pharmacy { background: #1A6656; }
     .type-badge.oliveyoung { background: #1f4d2b; }
     .type-badge.daiso { background: #d21f28; }
     .pharm-top { align-items: baseline; flex-wrap: wrap; }
@@ -625,12 +636,18 @@
       color: var(--brand);
       background: var(--brand-soft);
     }
+    .nav-btn span {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
 
     /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(8, 18, 16, 0.72);
+      background: rgba(15, 20, 17, 0.66);
       backdrop-filter: blur(4px);
       display: none;
       align-items: flex-end;
@@ -657,8 +674,8 @@
     /* Pharmacist Show Card */
     .kr-card-box {
       background: #ffffff;
-      color: #0f172a;
-      border: 3px solid #0d9488;
+      color: #1F2421;
+      border: 3px solid var(--brand);
       border-radius: 20px;
       padding: 20px;
       margin: 12px 0;
@@ -666,7 +683,7 @@
     .kr-card-label {
       font-size: 12px;
       font-weight: 800;
-      color: #0d9488;
+      color: var(--brand);
       letter-spacing: 0.04em;
       margin-bottom: 8px;
     }
@@ -678,12 +695,12 @@
       word-break: keep-all;
     }
     .kr-card-product {
-      background: #f0fdfa;
+      background: #E4EFE9;
       border-radius: 12px;
       padding: 10px 12px;
       font-size: 17px;
       font-weight: 800;
-      color: #0f766e;
+      color: #124C40;
     }
     .check-row {
       display: flex;
@@ -822,12 +839,14 @@
     }
     .chips.tight { margin-bottom: 8px; }
     .chips .chip { min-height: 40px; }
-    .b-head { margin: 6px 0 8px; font-size: 16px; font-weight: 800; }
+    .b-head { margin: 8px 0 10px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
     .b-row {
       width: 100%;
-      display: flex;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
       align-items: center;
-      gap: 10px;
+      column-gap: 10px;
+      row-gap: 6px;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
@@ -836,16 +855,92 @@
       min-width: 0;
     }
     .b-main { flex: 1; min-width: 0; text-align: left; background: none; border: none; padding: 0; color: inherit; font-family: inherit; cursor: pointer; }
-    .b-title { display: block; font-size: 14.5px; font-weight: 700; overflow-wrap: anywhere; }
-    .b-kr { display: block; font-size: 12px; color: var(--ink-muted); overflow-wrap: anywhere; }
-    .b-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-    .b-tag { font-size: 11.5px; color: var(--ink-muted); }
+    .b-title { display: block; font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.35; overflow-wrap: anywhere; }
+    .b-kr { display: block; font-size: 12px; font-weight: 500; color: var(--ink-muted); margin-top: 2px; overflow-wrap: anywhere; line-height: 1.4; }
+    .b-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+    .b-tag { font-size: 11.5px; font-weight: 500; color: var(--ink-muted); }
     .chan { display: inline-block; font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 6px; background: var(--surface-2); color: var(--ink); margin-right: 4px; vertical-align: 1px; }
     .chan.daiso { background: var(--accent-soft); color: var(--accent); }
-    .b-price { flex: 0 0 auto; max-width: 42%; text-align: right; }
-    .b-total { display: block; font-size: 16px; font-weight: 800; color: var(--ink); white-space: nowrap; }
-    .b-total.pending { font-size: 12.5px; font-weight: 700; color: var(--ink-muted); white-space: normal; }
-    .b-sub { display: block; font-size: 11.5px; color: var(--ink-muted); }
+    /* 가격 줄: 배송비 포함 총액이 한눈에 보이도록 행 아래 전체 폭을 쓴다 */
+    .b-price {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 8px;
+      text-align: left;
+      border-top: 1px dashed var(--line);
+      padding-top: 7px;
+      margin-top: 1px;
+      min-width: 0;
+    }
+    .b-label {
+      flex: 0 0 auto;
+      font-style: normal;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: var(--brand-strong);
+      background: var(--brand-soft);
+      border-radius: 6px;
+      padding: 2px 6px;
+      white-space: nowrap;
+    }
+    .b-label.fixed { color: var(--ink); background: var(--surface-2); }
+    .b-total { display: inline; font-size: 16.5px; font-weight: 800; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+    .b-total.pending { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-muted); white-space: normal; }
+    .b-sub { display: block; font-size: 11.5px; font-weight: 500; color: var(--ink-muted); flex-basis: 100%; line-height: 1.5; }
+    .b-cmp-hint {
+      flex: 0 0 auto;
+      margin-left: auto;
+      border: 1px solid var(--brand);
+      background: var(--surface);
+      color: var(--brand-strong);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .b-cmp-hint:active { background: var(--brand-soft); }
+    /* 첫 화면 ‘최저가 비교’ 안내 바 */
+    .price-intel {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      background: var(--brand-soft);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 11px 13px;
+      margin: 0 0 12px;
+      font-family: inherit;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .price-intel .pi-icon { flex: 0 0 auto; font-size: 20px; line-height: 1; }
+    .price-intel .pi-text { flex: 1; min-width: 0; }
+    .price-intel .pi-title { display: block; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; }
+    .price-intel .pi-sub { display: block; font-size: 11.5px; font-weight: 500; color: var(--ink-muted); line-height: 1.5; margin-top: 1px; }
+    .price-intel .pi-go { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--brand-strong); white-space: nowrap; }
+    /* 상세 모달: 배송비 포함 최저가 헤더 */
+    .price-hero {
+      display: grid;
+      gap: 2px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 11px 13px;
+    }
+    .price-hero .ph-label { font-size: 11px; font-weight: 800; letter-spacing: 0.01em; color: var(--brand-strong); }
+    .price-hero .ph-total { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .price-hero .ph-sub { font-size: 12px; font-weight: 500; color: var(--ink-muted); line-height: 1.5; }
+    .offer-inc { display: flex !important; align-items: baseline; gap: 7px; margin-top: 4px !important; }
+    .offer-inc .oi-label { font-size: 10.5px; font-weight: 800; color: var(--brand-strong); background: var(--brand-soft); border-radius: 6px; padding: 2px 6px; white-space: nowrap; }
+    .offer-inc .oi-total { font-size: 16px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
     .icon-btn {
       flex: 0 0 auto;
       width: 40px;
@@ -1122,6 +1217,17 @@
 
       <!-- 주간 기준일 배지 (data/weekly-hot.json updatedAt) — 두 탭 공통 -->
       <div class="weekly-badge hidden" id="weekly-badge"></div>
+
+      <!-- 💰 최저가 비교 입구: 첫 화면에서 ‘가격 비교가 어디 있는지’ 바로 알 수 있게 -->
+      <button class="price-intel" id="price-intel" type="button">
+        <span class="pi-icon" aria-hidden="true">💰</span>
+        <span class="pi-text">
+          <span class="pi-title" id="ui-pi-title">Compare prices incl. shipping</span>
+          <span class="pi-sub" id="ui-pi-sub"></span>
+        </span>
+        <span class="pi-go" id="ui-pi-go">Open ›</span>
+      </button>
+
       <div class="seg" role="tablist" id="guide-seg">
         <button class="seg-btn active" data-gtab="pharm" type="button" role="tab" id="gseg-pharm">💊</button>
         <button class="seg-btn" data-gtab="beauty" type="button" role="tab" id="gseg-beauty">💄</button>
@@ -1150,6 +1256,7 @@
         <div class="chips tight" id="beauty-skins" aria-label="skin type"></div>
         <div class="chips tight" id="beauty-cats" aria-label="category"></div>
         <div class="chips" id="beauty-prices" aria-label="price"></div>
+        <div class="chips" id="beauty-compare" aria-label="price comparison"></div>
         <div id="beauty-status" aria-live="polite"></div>
         <h2 class="b-head" id="beauty-head"></h2>
         <ol class="top10-list" id="beauty-list"></ol>
@@ -1206,18 +1313,18 @@
       </section>
     </main>
 
-    <!-- Tab 3: Saved List -->
+    <!-- Tab 3: Saved List (찜목록 전용 — 지도·내 주변은 별도 탭) -->
     <main id="tab-saved" class="hidden">
-      <div class="seg" role="tablist">
-        <button class="seg-btn active" data-seg="list" type="button" role="tab" id="seg-list">🛍️ Shopping list</button>
-        <button class="seg-btn" data-seg="map" type="button" role="tab" id="seg-map">📍 Nearby pharmacies</button>
-      </div>
       <section class="panel" id="saved-panel">
         <h2 id="ui-saved-title">My Pharmacy Shopping List</h2>
         <p id="ui-saved-desc">Save items you want to buy so you can show them all at once at the pharmacy counter.</p>
         <div id="saved-list"></div>
       </section>
-      <section class="panel hidden" id="map-panel">
+    </main>
+
+    <!-- Tab 3-2: Nearby stores (지도·내 위치 찾기 전용) -->
+    <main id="tab-nearby" class="hidden">
+      <section class="panel" id="map-panel">
         <h2 id="ui-map-title">Pharmacies near you</h2>
         <form class="map-search" id="map-search-form" role="search" autocomplete="off">
           <input id="map-search-input" type="search" name="q" enterkeyhint="search" maxlength="60"
@@ -1257,6 +1364,10 @@
     <button class="nav-btn" data-tab="scan" type="button">
       <span>🔍</span>
       <span id="nav-scan">Ingredients</span>
+    </button>
+    <button class="nav-btn" data-tab="nearby" type="button">
+      <span>📍</span>
+      <span id="nav-nearby">Nearby</span>
     </button>
     <button class="nav-btn" data-tab="saved" type="button">
       <span>🛍️</span>
@@ -1339,7 +1450,7 @@
         heroTitle: "Show this screen to any Korean pharmacist",
         heroDesc: "Tap a trending K-pharmacy item or symptom to open a large Korean card.",
         searchPh: "Search acne, scar, PDRN, melasma, cold...",
-        navGuide: "Cards", navScan: "Ingredients", navSaved: "Saved",
+        navGuide: "Cards", navScan: "Ingredients", navNearby: "Nearby", navSaved: "Saved",
         showBtn: "Show to Pharmacist",
         scanTitle: "Ingredient Translator & Safety Check",
         scanDesc: "Take a photo of a box or paste Korean ingredients to check key actives and precautions.",
@@ -1362,7 +1473,7 @@
         heroTitle: "韓国の薬剤師にこのまま見せるだけ",
         heroDesc: "人気の韓国薬局コスメや症状を選ぶと、大きな韓国語カードが開きます。",
         searchPh: "ニキビ、傷跡、PDRN、シミ、風邪を検索...",
-        navGuide: "カード", navScan: "成分チェック", navSaved: "保存",
+        navGuide: "カード", navScan: "成分チェック", navNearby: "周辺の店", navSaved: "保存",
         showBtn: "薬剤師に見せる",
         scanTitle: "成分翻訳・安全チェック",
         scanDesc: "パッケージを撮影するか、韓国語成分を入力して有効成分と注意点を確認します。",
@@ -1385,7 +1496,7 @@
         heroTitle: "直接把屏幕给韩国药师看",
         heroDesc: "点击热门韩国药店单品或症状，即可弹出大字韩语沟通卡。",
         searchPh: "搜索痘痘、疤痕、PDRN、淡斑、感冒...",
-        navGuide: "沟通卡", navScan: "成分翻译", navSaved: "清单",
+        navGuide: "沟通卡", navScan: "成分翻译", navNearby: "附近门店", navSaved: "清单",
         showBtn: "给药师看",
         scanTitle: "成分翻译与安全检查",
         scanDesc: "拍摄药盒成分表或输入韩文成分，快速确认核心功效与注意事项。",
@@ -1408,7 +1519,7 @@
         heroTitle: "直接把畫面給韓國藥師看",
         heroDesc: "點選熱門韓國藥局單品或症狀，立即顯示大字韓語溝通卡。",
         searchPh: "搜尋痘痘、疤痕、PDRN、淡斑、感冒...",
-        navGuide: "溝通卡", navScan: "成分翻譯", navSaved: "清單",
+        navGuide: "溝通卡", navScan: "成分翻譯", navNearby: "附近店家", navSaved: "清單",
         showBtn: "給藥師看",
         scanTitle: "成分翻譯與安全檢查",
         scanDesc: "拍攝藥盒成分表或輸入韓文成分，快速確認功效與注意事項。",
@@ -1431,7 +1542,7 @@
         heroTitle: "Đưa màn hình này cho dược sĩ Hàn Quốc",
         heroDesc: "Chạm vào sản phẩm hot hoặc triệu chứng để mở thẻ tiếng Hàn cỡ lớn.",
         searchPh: "Tìm trị mụn, sẹo, PDRN, nám, cảm cúm...",
-        navGuide: "Thẻ nói", navScan: "Thành phần", navSaved: "Đã lưu",
+        navGuide: "Thẻ nói", navScan: "Thành phần", navNearby: "Gần đây", navSaved: "Đã lưu",
         showBtn: "Đưa dược sĩ xem",
         scanTitle: "Dịch & Kiểm tra Thành phần",
         scanDesc: "Chụp ảnh nhãn thuốc hoặc dán tên thành phần tiếng Hàn để kiểm tra.",
@@ -1454,7 +1565,7 @@
         heroTitle: "ยื่นหน้าจอนี้ให้เภสัชกรเกาหลีดูได้เลย",
         heroDesc: "แตะสินค้ายอดฮิตหรืออาการเพื่อเปิดการ์ดภาษาเกาหลีตัวใหญ่",
         searchPh: "ค้นหา สิว, รอยแผลเป็น, PDRN, ฝ้า, หวัด...",
-        navGuide: "การ์ดสื่อสาร", navScan: "เช็กส่วนผสม", navSaved: "ที่บันทึก",
+        navGuide: "การ์ดสื่อสาร", navScan: "เช็กส่วนผสม", navNearby: "ใกล้ฉัน", navSaved: "ที่บันทึก",
         showBtn: "ให้เภสัชกรดู",
         scanTitle: "แปลและเช็กความปลอดภัยส่วนผสม",
         scanDesc: "ถ่ายรูปฉลากหรือวางชื่อส่วนผสมภาษาเกาหลีเพื่อตรวจสอบ",
@@ -1477,7 +1588,7 @@
         heroTitle: "약사님께 이 화면을 바로 보여주세요",
         heroDesc: "인기 K-약국템이나 증상을 누르면 큰 한국어 소통 카드가 열립니다.",
         searchPh: "여드름, 흉터, PDRN, 기미, 감기 검색...",
-        navGuide: "소통카드", navScan: "성분체크", navSaved: "찜목록",
+        navGuide: "소통카드", navScan: "성분체크", navNearby: "내 주변", navSaved: "찜목록",
         showBtn: "약사에게 보여주기",
         scanTitle: "성분 번역 및 주의사항 체크",
         scanDesc: "제품 성분표 사진을 찍거나 성분을 입력해 효능·스테로이드 여부를 확인하세요.",
@@ -2080,6 +2191,18 @@
     };
     for (const code of Object.keys(UI)) Object.assign(UI[code], UI_BEAUTY[code] || UI_BEAUTY.en);
 
+    // 4차(2026-12-12 UI 개편) 문자열: 배송비 포함 총액 표기 · 최저가 비교 입구 (7개 국어)
+    const UI_PRICE = {
+      en: { inclShip: "incl. shipping", lowestInc: "Lowest incl. shipping", cmpChip: "{s} +{n} stores ›", cmpFilter: "💰 Price comparison", cmpOnlyHead: "Price comparison", piTitle: "Compare prices incl. shipping", piSub: "Cheapest store and total — {n} items are sold by 2+ stores we checked.", piGo: "Open ›", fixedLabel: "Fixed price" },
+      ja: { inclShip: "送料込み", lowestInc: "送料込み最安", cmpChip: "{s} 他{n}店 ›", cmpFilter: "💰 価格比較", cmpOnlyHead: "価格比較", piTitle: "送料込みで価格を比較", piSub: "送料込みの最安店と合計 — {n}商品が2店以上で買えます。", piGo: "開く ›", fixedLabel: "定価" },
+      "zh-CN": { inclShip: "含运费", lowestInc: "含运费最低价", cmpChip: "{s} 等{n}家 ›", cmpFilter: "💰 价格比较", cmpOnlyHead: "价格比较", piTitle: "含运费的比价", piSub: "含运费的最低价与合计 — {n}件商品可在2家以上购买。", piGo: "查看 ›", fixedLabel: "定价" },
+      "zh-TW": { inclShip: "含運費", lowestInc: "含運費最低價", cmpChip: "{s} 等{n}家 ›", cmpFilter: "💰 價格比較", cmpOnlyHead: "價格比較", piTitle: "含運費的比價", piSub: "含運費的最低價與合計 — {n}件商品可在2家以上購買。", piGo: "查看 ›", fixedLabel: "定價" },
+      vi: { inclShip: "đã gồm phí ship", lowestInc: "Thấp nhất gồm phí ship", cmpChip: "{s} +{n} cửa hàng ›", cmpFilter: "💰 So sánh giá", cmpOnlyHead: "So sánh giá", piTitle: "So sánh giá đã gồm phí ship", piSub: "Cửa hàng rẻ nhất và tổng tiền — {n} sản phẩm có từ 2 cửa hàng đã kiểm tra.", piGo: "Mở ›", fixedLabel: "Giá cố định" },
+      th: { inclShip: "รวมค่าส่ง", lowestInc: "ต่ำสุดรวมค่าส่ง", cmpChip: "{s} +{n} ร้าน ›", cmpFilter: "💰 เทียบราคา", cmpOnlyHead: "เทียบราคา", piTitle: "เทียบราคารวมค่าส่ง", piSub: "ร้านที่ถูกที่สุดและยอดรวม — {n} สินค้าขายตั้งแต่ 2 ร้านที่ตรวจแล้ว", piGo: "เปิด ›", fixedLabel: "ราคาตายตัว" },
+      ko: { inclShip: "배송비 포함", lowestInc: "배송비 포함 최저가", cmpChip: "{s} 외 {n}곳 ›", cmpFilter: "💰 최저가 비교", cmpOnlyHead: "최저가 비교", piTitle: "배송비 포함 가격 비교", piSub: "배송비까지 더한 최저가와 총액 — {n}개 상품이 2곳 이상에서 팔려요.", piGo: "열기 ›", fixedLabel: "정가" }
+    };
+    for (const code of Object.keys(UI)) Object.assign(UI[code], UI_PRICE[code] || UI_PRICE.en);
+
     // v6(화해 벤치마킹) 문자열: 할인행사 바·모달, 피부타입 칩, 좋은 점/주의할 점, 비교함 (7개 국어)
     const UI_V6 = {
       "en": {"saleFlag": "SALE", "saleTitle": "December 2026 sale notices", "saleSub": "Only events we checked on official pages; finished ones drop off automatically.", "saleActive": "Happening now", "saleUpcoming": "Starting soon", "saleAlways": "Ongoing", "saleEndsToday": "Ends today", "saleEndsTomorrow": "Ends tomorrow!", "saleDaysLeft": "{n} days left", "saleLink": "Official page", "saleNote": "Dates and conditions follow the official pages — check the store page again before you visit.", "saleNone": "No events running right now.", "saleMoreFmt": "+{n}", "skinAll": "All skin", "skin": {"dry": "Dry", "oily": "Oily", "sensitive": "Sensitive", "trouble": "Acne-prone"}, "prosLabel": "Good points", "consLabel": "Watch out", "keyIngLabel": "Key ingredients", "ingDetail": "See ingredient details", "cmpBtn": "Compare", "cmpAdded": "Added to the compare box.", "cmpRemoved": "Removed from the compare box.", "cmpFull": "You can compare up to 3 items.", "cmpBarFmt": "Compare box {n}/3", "cmpOpen": "Compare", "cmpTitle": "Compare at a glance", "cmpChannel": "Channel", "cmpTotal": "Total incl. shipping", "cmpSkin": "Best for", "cmpIng": "Key ingredients", "cmpPros": "Good points", "cmpCons": "Watch out", "cmpEmpty": "Nothing in the compare box yet.", "cmpHint": "Tap the scale on up to 3 items, then compare them here.", "cmpRemove": "Remove", "cmpClear": "Clear all"},
@@ -2116,6 +2239,7 @@
       pband: "all",
       moreOpen: false,
       compareOpen: null,
+      priceOnly: false,
       skin: "all",
       cmp: (() => {
         try {
@@ -2152,6 +2276,7 @@
         WEEKLY.status = "fail"; // 약국 핫템 탭은 ITEMS만으로 계속 동작한다
       }
       renderWeeklyBadge();
+      renderPriceIntel();
       renderTop10();
       renderItems();
       renderBeauty();
@@ -2193,6 +2318,7 @@
       document.getElementById("search-box").placeholder = d.searchPh;
       document.getElementById("nav-guide").textContent = d.navGuide;
       document.getElementById("nav-scan").textContent = d.navScan;
+      document.getElementById("nav-nearby").textContent = d.navNearby;
       document.getElementById("nav-saved").innerHTML = `${d.navSaved} (<span id="saved-count">${state.saved.length}</span>)`;
       document.getElementById("ui-scan-title").textContent = d.scanTitle;
       document.getElementById("ui-scan-desc").textContent = d.scanDesc;
@@ -2201,8 +2327,6 @@
       document.getElementById("ui-saved-title").textContent = d.savedTitle;
       document.getElementById("ui-saved-desc").textContent = d.savedDesc;
       document.getElementById("ui-opt-label").textContent = d.optLabel;
-      document.getElementById("seg-list").textContent = d.segList;
-      document.getElementById("seg-map").textContent = d.segMap;
       document.getElementById("ui-map-title").textContent = d.mapTitle; // 타입별 제목은 renderMapHeader가 덮어쓴다
       document.getElementById("ui-map-desc").textContent = d.mapDesc;
       document.getElementById("btn-locate").textContent = d.locate;
@@ -2218,6 +2342,7 @@
       renderQuota();
       renderGuideTab();
       renderWeeklyBadge();
+      renderPriceIntel();
       renderBeauty();
       renderSaleBar();
       renderCompareBar();
@@ -2288,25 +2413,47 @@
       if (ok) el.textContent = `🗓️ ${t().updatedOn.replace("{date}", WEEKLY.data.updatedAt)}`;
     }
 
+    // 2곳 이상에서 팔리는 상품 수 — 첫 화면 ‘최저가 비교’ 바와 필터 칩이 같은 값을 쓴다
+    function comparableCount() {
+      const list = WEEKLY.status === "ok" ? WEEKLY.data.beauty : [];
+      return list.filter(b => compareOffers(b.offers).rows.length >= 2).length;
+    }
+
+    function renderPriceIntel() {
+      const d = t();
+      const n = comparableCount();
+      const el = document.getElementById("price-intel");
+      if (!el) return;
+      document.getElementById("ui-pi-title").textContent = d.piTitle;
+      document.getElementById("ui-pi-sub").textContent = d.piSub.replace("{n}", String(n));
+      document.getElementById("ui-pi-go").textContent = d.piGo;
+      el.classList.toggle("hidden", n === 0);
+    }
+
     function tagText(key) {
       const m = WEEKLY.data && WEEKLY.data.tagDict[key];
       return m ? (m[state.lang || "en"] || m.en) : "";
     }
 
-    // 행 오른쪽: 배송비 포함 최저 총액을 가장 크게 (이슈 #2 코멘트 "UI 방향")
+    // 행: ‘배송비 포함’ 라벨 + 총액을 가장 크게, 그 아래 상품가+배송비를 따로, 오른쪽에 판매처 비교 입구
     function priceSummaryHtml(item) {
       const d = t();
-      const ko = (state.lang || "en") === "ko";
       const cmp = compareOffers(item.offers);
       if (cmp.min !== null) {
         const best = cmp.rows.filter(r => r.best);
+        const b = best[0];
         const stores = best.map(r => d.store[r.store]).join(" / ");
-        const ship = best[0].shipping === 0 ? d.shipFree : d.shipFee.replace("{won}", won(best[0].shipping));
-        const sub = ko ? `${stores} · ${ship}` : `${d.bestTotal}${cmp.tie ? " · " + d.sameTotal : ""}`;
-        return `<span class="b-total">${esc(won(cmp.min))}</span><span class="b-sub">${esc(sub)}</span>`;
+        const ship = b.shipping === 0 ? d.shipFree : d.shipFee.replace("{won}", won(b.shipping));
+        const n = cmp.rows.length;
+        const chip = n >= 2
+          ? `<button class="b-cmp-hint" type="button" data-bcmp="${esc(item.id)}" aria-label="${esc(d.cmpOnlyHead)}">${esc(d.cmpChip.replace("{s}", d.store[b.store]).replace("{n}", String(n - 1)))}</button>`
+          : "";
+        return `<span class="b-label">${esc(d.inclShip)}</span><span class="b-total">${esc(won(cmp.min))}</span>${chip}` +
+          `<span class="b-sub">${esc(stores)} · ${esc(d.itemOnly.replace("{p}", won(b.productPrice)))} · ${esc(ship)}</span>`;
       }
       if (item.fixedPrice) {
-        return `<span class="b-total">${esc(won(item.fixedPrice))}</span><span class="b-sub">${esc(d.channel[item.channel])}</span>`;
+        return `<span class="b-label fixed">${esc(d.fixedLabel)}</span><span class="b-total">${esc(won(item.fixedPrice))}</span>` +
+          `<span class="b-sub">${esc(d.channel[item.channel])}</span>`;
       }
       const msg = item.channel === "daiso" || item.offers.length ? d.offerChecking : d.offerNone;
       return `<span class="b-total pending">${esc(msg)}</span>`;
@@ -2349,6 +2496,13 @@
       pEl.innerHTML = Object.keys(PRICE_BANDS).map(k =>
         `<button class="chip ${state.pband === k ? "active" : ""}" data-pband="${k}" type="button" aria-pressed="${state.pband === k}">${esc(d.pbands[k])}</button>`).join("");
       pEl.querySelectorAll("[data-pband]").forEach(b => b.onclick = () => { state.pband = b.dataset.pband; state.moreOpen = false; renderBeauty(); });
+      // ‘최저가 비교’ 칩: 2곳 이상 판매처가 있는 상품만 모아 본다
+      const cEl = document.getElementById("beauty-compare");
+      const n = comparableCount();
+      cEl.classList.toggle("hidden", n === 0);
+      cEl.innerHTML = `<button class="chip cmp-only ${state.priceOnly ? "active" : ""}" data-cmponly="1" type="button" aria-pressed="${state.priceOnly}">${esc(d.cmpFilter)} (${n})</button>`;
+      const cBtn = cEl.querySelector("[data-cmponly]");
+      if (cBtn) cBtn.onclick = () => { state.priceOnly = !state.priceOnly; state.moreOpen = false; renderBeauty(); };
     }
 
     function renderBeauty() {
@@ -2374,9 +2528,10 @@
         renderPicks();
         return;
       }
-      const filtered = filterBeauty(WEEKLY.data.beauty, { cat: state.bcat, band: state.pband, q: state.query, lang, skin: state.skin });
-      const filtering = state.bcat !== "all" || state.pband !== "all" || state.query.trim() || state.skin !== "all";
+      const filtered = filterBeauty(WEEKLY.data.beauty, { cat: state.bcat, band: state.pband, q: state.query, lang, skin: state.skin, priceOnly: state.priceOnly });
+      const filtering = state.bcat !== "all" || state.pband !== "all" || state.query.trim() || state.skin !== "all" || state.priceOnly;
       head.textContent = !filtering ? d.top10Week
+        : state.priceOnly && state.bcat === "all" && state.skin === "all" ? d.cmpOnlyHead
         : state.bcat === "all" && state.skin !== "all" ? d.rankTitle.replace("{cat}", d.skin[state.skin] || state.skin)
         : d.rankTitle.replace("{cat}", d.bcats[state.bcat]);
       status.innerHTML = filtered.length ? ""
@@ -2391,6 +2546,7 @@
       document.querySelectorAll("#guide-beauty [data-bshow]").forEach(b => b.onclick = () => openCardModal(b.dataset.bshow));
       document.querySelectorAll("#guide-beauty [data-share]").forEach(b => b.onclick = () => shareItem(b.dataset.share));
       document.querySelectorAll("#guide-beauty [data-cmp]").forEach(b => b.onclick = () => toggleCompare(b.dataset.cmp));
+      document.querySelectorAll("#guide-beauty [data-bcmp]").forEach(b => b.onclick = (e) => { e.stopPropagation(); openCardModal(b.dataset.bcmp, { compare: true }); });
       renderCompareBar();
       renderPicks();
     }
@@ -2960,11 +3116,12 @@
       box.querySelectorAll("[data-remove]").forEach(b => b.onclick = () => toggleSave(b.dataset.remove));
     }
 
-    function openCardModal(id) {
+    function openCardModal(id, opts) {
       const item = ITEMS.find(x => x.id === id) || findBeauty(id);
       if (!item) return;
       state.activeItem = item;
-      state.compareOpen = null;
+      // 카드의 '3곳 비교 ›'에서 열면 판매처 비교표를 바로 펼쳐 보여준다
+      state.compareOpen = opts && opts.compare ? true : null;
       const lang = state.lang || "en";
       const beauty = item.kind === "beauty";
       document.getElementById("modal-item-title").textContent = item.title[lang] || item.title.en;
@@ -2981,6 +3138,11 @@
       renderModalToggles();
       if (beauty) renderBeautyActions(item); else renderModalActions(item);
       document.getElementById("card-modal").classList.add("open");
+      if (opts && opts.compare) {
+        const el = document.getElementById("btn-compare");
+        if (el) el.scrollIntoView({ block: "center" });
+        track("compare", item.id);
+      }
       track("card", item.id);
     }
 
@@ -3100,13 +3262,14 @@
       return p !== null && !!r && p >= r[0] && p <= r[1];
     }
 
-    /** 카테고리("all" | BEAUTY_CATS | "daiso"=채널) · 가격대 · 검색어 · 피부타입으로 거른다. 순서(=인기순위)는 유지. */
-    function filterBeauty(list, { cat = "all", band = "all", q = "", lang = "en", skin = "all" } = {}) {
+    /** 카테고리("all" | BEAUTY_CATS | "daiso"=채널) · 가격대 · 검색어 · 피부타입 · 최저가 비교만으로 거른다. 순서(=인기순위)는 유지. */
+    function filterBeauty(list, { cat = "all", band = "all", q = "", lang = "en", skin = "all", priceOnly = false } = {}) {
       const query = q.trim().toLowerCase();
       return list.filter(b => {
         if (cat === "daiso" ? b.channel !== "daiso" : (cat !== "all" && b.category !== cat)) return false;
         if (!inBand(b, band)) return false;
         if (!skinMatches(b, skin)) return false;
+        if (priceOnly && compareOffers(b.offers).rows.length < 2) return false;
         if (!query) return true;
         return [b.title[lang], b.title.en, b.desc[lang], b.krName, b.brand].join(" ").toLowerCase().includes(query);
       });
@@ -3393,9 +3556,8 @@
       box.innerHTML = parts.join("");
       box.querySelector("[data-find-pharm]").onclick = () => {
         document.getElementById("card-modal").classList.remove("open");
-        goTab("saved");
-        showSeg("map");
-        if (!mapState.center) locate();
+        showSeg("map");      // 내 주변 탭 열기 (찜목록과 분리된 독립 탭)
+        locate();            // 바로 현재 위치 기준으로
       };
       const a = box.querySelector("[data-aff]");
       if (a) a.onclick = () => track("aff", a.dataset.aff);
@@ -3403,21 +3565,26 @@
 
     // ---- 화장품 카드: 가격 비교표 → 제휴 표기 → 오프라인 참고가/정가 → 매장 팁 → 공유 ----
     // 약국 찾기·재고 제보 진입점은 두지 않는다(이슈 #2 §3-4). drug는 sanitizeBeauty에서 이미 걸러짐.
+    function shipTextOf(d, r) {
+      return r.shipping === null ? d.shipUnknown
+        : r.shipping === 0 ? d.shipFree : d.shipFee.replace("{won}", won(r.shipping));
+    }
     function offerRowHtml(item, r) {
       const d = t();
-      const ship = r.shipping === null ? d.shipUnknown
-        : r.shipping === 0 ? d.shipFree : d.shipFee.replace("{won}", won(r.shipping));
+      const ship = shipTextOf(d, r);
       const freeOver = r.shipping > 0 && r.freeOver ? ` · ${d.freeOverTxt.replace("{won}", won(r.freeOver))}` : "";
-      const total = r.total === null ? `<span class="offer-total pending">${esc(d.shipUnknown)}</span>`
-        : `<span class="offer-total">${esc(won(r.total))}</span>`;
+      const inc = r.total === null
+        ? `<div class="offer-inc"><span class="oi-label">${esc(d.inclShip)}</span><span class="b-total pending">${esc(d.shipUnknown)}</span></div>`
+        : `<div class="offer-inc"><span class="oi-label">${esc(d.inclShip)}</span><span class="oi-total">${esc(won(r.total))}</span></div>`;
       const badge = r.best ? `<span class="best-badge">${esc(r.tie ? d.sameTotal : d.bestTotal)}</span>` : "";
       const aff = affiliateOf(item, r);
       const link = aff
         ? `<a href="${esc(aff)}" target="_blank" rel="sponsored noopener noreferrer" data-aff="${esc(item.id)}">${esc(d.store[r.store])} ↗</a>`
         : `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(d.sourceLink)} ↗</a>`;
       return `<li class="offer ${r.best ? "best" : ""}">
-        <div class="offer-top"><strong>${esc(d.store[r.store])}</strong>${badge}${total}</div>
+        <div class="offer-top"><strong>${esc(d.store[r.store])}</strong>${badge}</div>
         <small>${esc(d.itemOnly.replace("{p}", won(r.productPrice)))} · ${esc(ship)}${esc(freeOver)}</small>
+        ${inc}
         <small>${esc(d.checkedOn.replace("{date}", r.checkedAt))} · ${link}</small>
       </li>`;
     }
@@ -3435,8 +3602,13 @@
       } else {
         const open = state.compareOpen === null ? lang === "ko" : state.compareOpen; // 한국어는 기본 펼침
         const dates = [...new Set(cmp.rows.map(r => r.checkedAt))].sort();
-        const head = cmp.min !== null
-          ? `<div class="price-box"><span class="b-sub">${esc(d.bestTotal)}</span> <span class="b-total">${esc(won(cmp.min))}</span></div>`
+        const best = cmp.rows.find(r => r.best);
+        const head = cmp.min !== null && best
+          ? `<div class="price-hero">
+              <span class="ph-label">${esc(d.lowestInc)} · ${esc(d.store[best.store])}</span>
+              <span class="ph-total">${esc(won(cmp.min))}</span>
+              <span class="ph-sub">${esc(d.itemOnly.replace("{p}", won(best.productPrice)))} + ${esc(shipTextOf(d, best))}</span>
+            </div>`
           : `<div class="price-box"><span class="b-total pending">${esc(d.offerChecking)}</span></div>`;
         parts.push(head);
         parts.push(`<button class="btn btn-ghost" type="button" id="btn-compare" aria-expanded="${open}">${esc(open ? d.compareClose : d.compareOpen)}</button>`);
@@ -4351,26 +4523,23 @@
       );
     }
 
+    // 예전에는 찜 탭 안의 [쇼핑리스트 | 주변 약국] 세그먼트였다.
+    // 2026-12-12 개편: 내 주변 찾기는 독립 탭('내 주변')으로 분리했다. 이 이름은 기존 호출부와의 호환용.
     function showSeg(seg) {
-      document.querySelectorAll(".seg-btn[data-seg]").forEach(b => {
-        b.classList.toggle("active", b.dataset.seg === seg);
-        b.setAttribute("aria-selected", b.dataset.seg === seg);
-      });
-      document.getElementById("saved-panel").classList.toggle("hidden", seg !== "list");
-      document.getElementById("map-panel").classList.toggle("hidden", seg !== "map");
-      if (seg === "map") {
-        if (!mapState.center) {
-          // 처음 열면 명동을 중심으로 바로 보여 준다(빈 화면 대신 결과가 먼저 보이게)
-          const d = t();
-          mapState.hotId = HOT_PLACES[0].id;
-          moveTo(HOT_PLACES[0], (Array.isArray(d.hotPlaces) && d.hotPlaces[0]) || "Myeongdong", "hot");
-        } else if (mapState.map) mapState.map.relayout();
-        else if (mapState.pharmacies.length) showMap();
-      }
+      if (seg === "map") goTab("nearby");
+    }
+
+    function openNearby() {
+      if (!mapState.center) {
+        // 처음 열면 명동을 중심으로 바로 보여 준다(빈 화면 대신 결과가 먼저 보이게)
+        const d = t();
+        mapState.hotId = HOT_PLACES[0].id;
+        moveTo(HOT_PLACES[0], (Array.isArray(d.hotPlaces) && d.hotPlaces[0]) || "Myeongdong", "hot");
+      } else if (mapState.map) mapState.map.relayout();
+      else if (mapState.pharmacies.length) showMap();
     }
 
     // Events
-    document.querySelectorAll(".seg-btn[data-seg]").forEach(b => b.onclick = () => showSeg(b.dataset.seg));
     document.getElementById("btn-locate").onclick = locate;
     document.getElementById("map-search-form").onsubmit = (e) => {
       e.preventDefault();
@@ -4386,6 +4555,14 @@
       renderBeauty();
     };
     document.querySelectorAll("#guide-seg .seg-btn").forEach(b => b.onclick = () => setGuideTab(b.dataset.gtab));
+    document.getElementById("price-intel").onclick = () => {
+      setGuideTab("beauty");
+      state.priceOnly = true;
+      state.moreOpen = false;
+      renderBeauty();
+      const h = document.getElementById("beauty-head");
+      if (h) h.scrollIntoView({ block: "start", behavior: "smooth" });
+    };
     document.getElementById("btn-beauty-more").onclick = () => { state.moreOpen = !state.moreOpen; renderBeauty(); };
     document.getElementById("btn-open-lang").onclick = openLangModal;
     document.getElementById("sale-bar").onclick = openSaleModal;
@@ -4433,8 +4610,10 @@
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.getElementById("tab-guide").classList.toggle("hidden", tab !== "guide");
       document.getElementById("tab-scan").classList.toggle("hidden", tab !== "scan");
+      document.getElementById("tab-nearby").classList.toggle("hidden", tab !== "nearby");
       document.getElementById("tab-saved").classList.toggle("hidden", tab !== "saved");
       if (tab === "scan") renderQuota(); // 자정이 지나면 무료 횟수 리셋 반영
+      if (tab === "nearby") openNearby();
       window.scrollTo(0, 0);
     }
     document.querySelectorAll(".nav-btn").forEach(btn => {
