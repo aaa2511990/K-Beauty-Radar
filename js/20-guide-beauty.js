@@ -59,13 +59,14 @@ function renderPriceIntel() {
   el.classList.toggle("hidden", n === 0);
 }
 
-// 💰 최저가 탭: 2곳 이상에서 파는 상품을 배송비 포함 총액이 싼 순서로
+// 💰 최저가 탭: 2곳 이상에서 파는 상품을 ‘판매처를 잘 고르면 아끼는 돈’이 큰 순서로
+// (v12: 예전엔 총액이 싼 순서라 그냥 싼 물건 목록이 됐다. 같으면 총액이 싼 쪽이 먼저)
 function priceSortedBeauty() {
   if (WEEKLY.status !== "ok") return [];
   return WEEKLY.data.beauty
     .filter(b => compareOffers(b.offers).rows.length >= 2)
     .slice()
-    .sort((a, b) => compareOffers(a.offers).min - compareOffers(b.offers).min);
+    .sort((a, b) => savingOf(b) - savingOf(a) || compareOffers(a.offers).min - compareOffers(b.offers).min);
 }
 
 function bindRowActions(root) {
@@ -91,7 +92,7 @@ function renderPriceTab() {
   }
   const list = priceSortedBeauty();
   status.innerHTML = list.length ? "" : `<div class="status-box">${esc(d.noMatch)}</div>`;
-  listEl.innerHTML = list.map((b, i) => beautyRowHtml(b, i + 1)).join("");
+  listEl.innerHTML = list.map((b, i) => beautyRowHtml(b, i + 1, { saving: true })).join("");
   note.textContent = d.priceNote.replace("{date}", WEEKLY.data.updatedAt);
   bindRowActions(listEl);
 }
@@ -149,13 +150,17 @@ function priceSummaryHtml(item) {
   return `<span class="b-total pending">${esc(msg)}</span>`;
 }
 
-function beautyRowHtml(item, rank) {
+function beautyRowHtml(item, rank, opts) {
   const lang = state.lang || "en";
   const d = t();
   const chTab = state.guideTab === "daiso" ? "daiso" : "oliveyoung";
   const chan = item.channel !== "oliveyoung" && item.channel !== chTab ? `<span class="chan ${item.channel}">${esc(d.channel[item.channel])}</span>` : "";
-  const tags = item.tags.map(k => `<span class="b-tag">#${esc(tagText(k))}</span>`).join("");
-  const effs = (item.effects || []).map(k => `<span class="b-eff">#${esc(d.effects[k] || k)}</span>`).join("");
+  // v12: 효과(#soothing)와 태그(#Soothing)가 같은 낱말이면 한 번만 보여 준다
+  const effLabels = uniqueLabels((item.effects || []).map(k => d.effects[k] || k));
+  const effKeys = new Set(effLabels.map(l => l.replace(/\s+/g, "").toLowerCase()));
+  const tagLabels = uniqueLabels(item.tags.map(tagText)).filter(l => !effKeys.has(l.replace(/\s+/g, "").toLowerCase()));
+  const effs = effLabels.map(l => `<span class="b-eff">#${esc(l)}</span>`).join("");
+  const tags = tagLabels.map(l => `<span class="b-tag">#${esc(l)}</span>`).join("");
   const rate = item.rating
     ? `<span class="b-rating" title="${esc(ratingSrcText(d, item.rating.src, WEEKLY.data ? WEEKLY.data.updatedAt : ""))}">${esc(d.ratingLine.replace("{score}", item.rating.score.toFixed(1)))}<span class="b-rev">${esc(d.ratingReviews.replace("{n}", fmtReviews(item.rating.reviews, lang)))}</span></span>`
     : "";
@@ -176,7 +181,7 @@ function beautyRowHtml(item, rank) {
       ${(rate || myRev) ? `<span class="b-meta">${rate}${myRev}</span>` : ""}
       ${(tags || effs) ? `<span class="b-tags">${effs}${tags}</span>` : ""}
     </button>
-    <span class="b-price">${priceSummaryHtml(item)}</span>
+    <span class="b-price">${priceSummaryHtml(item)}${opts && opts.saving && savingOf(item) > 0 ? `<span class="b-save">${esc(d.saveUpTo.replace("{won}", won(savingOf(item))))}</span>` : ""}</span>
     <span class="b-acts">
       ${saveBtnHtml(item.id, "mini-btn")}
       <button class="mini-btn ${inCmp ? "on" : ""}" type="button" data-cmp="${esc(item.id)}" aria-pressed="${inCmp}" aria-label="${esc(d.cmpBtn)}" title="${esc(d.cmpBtn)}">⚖️</button>

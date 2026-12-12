@@ -11,7 +11,7 @@ const beauty = weeklyRaw.beauty;
 
 const ctx = { navigator: { languages: ["en-US"] } };
 vm.runInNewContext(pureBlock +
-  "\n;Object.assign(globalThis, { storePriceOf, showsStorePrice, savedEntries, suggestTerms, SEARCH_SUGGESTS, filterBeauty, priceOf });", ctx);
+  "\n;Object.assign(globalThis, { storePriceOf, showsStorePrice, savedEntries, suggestTerms, SEARCH_SUGGESTS, filterBeauty, priceOf, uniqueLabels, savingOf, compareOffers, readStoredArray });", ctx);
 
 const fnBody = name => {
   const s = script.indexOf(`function ${name}(`);
@@ -114,11 +114,12 @@ test("v12 문구는 7개 국어 모두 있다", () => {
   assert.ok(s >= 0);
   const e = script.indexOf("\n};", s);
   const obj = vm.runInNewContext(`(${script.slice(script.indexOf("{", s), e + 2)})`);
-  const keys = ["savedTitle", "savedDesc", "saveBtn", "storePriceLabel", "storePriceNote", "onlineLow"];
+  const keys = ["savedTitle", "savedDesc", "saveBtn", "storePriceLabel", "storePriceNote", "onlineLow", "saveUpTo", "priceTabDesc"];
   for (const lang of LANG_CODES) {
     assert.ok(obj[lang], `${lang} 없음`);
     for (const k of keys) assert.ok(typeof obj[lang][k] === "string" && obj[lang][k].trim(), `${lang}.${k}`);
     assert.match(obj[lang].onlineLow, /\{won\}/, `${lang}.onlineLow에 {won}`);
+    assert.match(obj[lang].saveUpTo, /\{won\}/, `${lang}.saveUpTo에 {won}`);
   }
 });
 
@@ -127,4 +128,40 @@ test("지도 지역 칩을 바꾸면 초록색(active) 표시도 따라 옮긴�
   assert.match(fnBody("moveTo"), /renderMapHot\(\);/, "칩·내 위치·첫 진입 모두 moveTo를 거친다");
   assert.match(fnBody("locate"), /mapState\.hotId = null;\s*renderMapHot\(\);/);
   assert.match(fnBody("renderMapHot"), /mapState\.hotId === p\.id \? "active" : ""/);
+});
+
+// ---------- 추가 수정 ----------
+test("태그 줄: 대소문자·공백만 다른 같은 낱말은 한 번만", () => {
+  assert.equal(JSON.stringify(ctx.uniqueLabels(["soothing", "Soothing", "진정", "진 정", "", "Matte"])), JSON.stringify(["soothing", "진정", "Matte"]));
+  const row = fnBody("beautyRowHtml");
+  assert.match(row, /uniqueLabels\(/);
+  assert.match(row, /!effKeys\.has\(/, "효과에 이미 있는 낱말은 태그에서 뺀다");
+});
+
+test("최저가 탭은 판매처를 잘 고르면 아끼는 돈이 큰 순서", () => {
+  const item = { offers: [
+    { store: "oliveyoung", productPrice: 16500, shipping: 2500 },
+    { store: "naver", productPrice: 10700, shipping: 3000 },
+    { store: "coupang", productPrice: 12000, shipping: null }
+  ] };
+  assert.equal(ctx.savingOf(item), 19000 - 13700, "배송비 모르는 곳은 빼고 계산");
+  assert.equal(ctx.savingOf({ offers: [{ store: "naver", productPrice: 1000, shipping: 0 }] }), 0);
+  assert.equal(ctx.savingOf(null), 0);
+  const list = beauty.filter(b => ctx.compareOffers(b.offers).rows.length >= 2)
+    .sort((a, b) => ctx.savingOf(b) - ctx.savingOf(a));
+  assert.ok(list.length > 0 && ctx.savingOf(list[0]) >= ctx.savingOf(list[list.length - 1]));
+  assert.match(fnBody("priceSortedBeauty"), /savingOf\(b\) - savingOf\(a\)/);
+  assert.match(fnBody("renderPriceTab"), /beautyRowHtml\(b, i \+ 1, \{ saving: true \}\)/);
+});
+
+test("찜·신고 목록이 기기에 깨진 값으로 남아 있어도 앱이 멈추지 않는다", () => {
+  const store = v => ({ getItem: () => v });
+  assert.equal(ctx.readStoredArray("k", store('["a","b"]')).length, 2);
+  assert.equal(ctx.readStoredArray("k", store("{oops")).length, 0, "깨진 JSON");
+  assert.equal(ctx.readStoredArray("k", store('{"a":1}')).length, 0, "배열이 아님");
+  assert.equal(ctx.readStoredArray("k", store('["a",3,null]')).length, 1, "문자열만");
+  assert.equal(ctx.readStoredArray("k", store(null)).length, 0);
+  assert.equal(ctx.readStoredArray("k", { getItem() { throw new Error("denied"); } }).length, 0);
+  assert.match(script, /saved: readStoredArray\("kbr_saved"\)/);
+  assert.match(script, /flagged: new Set\(readStoredArray\("kbr_flagged"\)\)/);
 });

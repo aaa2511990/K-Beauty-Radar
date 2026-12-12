@@ -1295,6 +1295,8 @@ details.tax-line .tax-more { margin: 7px 0 0; color: var(--ink-muted); line-heig
 .mini-btn.on[data-save] { background: var(--surface); border-color: #E7B53C; color: #C98A00; }
 .btn.on[data-save] { color: #C98A00; }
 .save-wide { width: 100%; }
+/* v12: 최저가 탭 — 판매처를 잘 고르면 아끼는 돈 */
+.b-save { flex: 1 0 100%; font-size: 11.5px; font-weight: 800; color: var(--brand-strong); }
 /* v12: 외국어 화면 카드·모달의 올리브영 매장가 */
 .b-label.store { color: var(--brand-strong); }
 .price-hero.store .ph-label { color: var(--brand-strong); }

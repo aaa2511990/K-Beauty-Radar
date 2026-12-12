@@ -18,7 +18,7 @@ const mapState = {
   center: null, centerName: "", centerKind: "", hotId: null, radius: 1000, soldOutOnly: false,
   type: "pharmacy",
   pharmacies: [], reports: [], reportsEnabled: null,
-  selected: null, openForm: null, flagged: new Set(JSON.parse(localStorage.getItem("kbr_flagged") || "[]")),
+  selected: null, openForm: null, flagged: new Set(readStoredArray("kbr_flagged")),
   map: null, markers: [], kakaoReady: null, loading: false, failed: false, reqId: 0
 };
 const PLACE_TYPES = ["pharmacy", "oliveyoung", "daiso"];

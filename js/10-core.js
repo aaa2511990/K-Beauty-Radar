@@ -5,7 +5,7 @@ let state = {
   lang: localStorage.getItem("kbr_lang") || "",
   cat: "all",
   query: "",
-  saved: JSON.parse(localStorage.getItem("kbr_saved") || "[]"),
+  saved: readStoredArray("kbr_saved"),   // v12: 값이 깨져 있어도 앱 전체가 멈추지 않게
   activeItem: null,
   toggles: new Set(),
   guideTab: defaultGuideTab(localStorage.getItem("kbr_lang") || "", localStorage.getItem("kbr_guide_tab")),

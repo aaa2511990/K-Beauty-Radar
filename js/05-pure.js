@@ -491,3 +491,29 @@ const SEARCH_SUGGESTS = [
   { ko: "조선미녀", en: "Beauty of Joseon" }, { ko: "세라마이드", en: "Ceramide" }, { ko: "다이소", en: "Daiso" }
 ];
 function suggestTerms(lang) { return SEARCH_SUGGESTS.map(s => isKo(lang) ? s.ko : s.en); }
+/** 태그 줄 중복 제거: 대소문자·공백만 다른 같은 낱말(#soothing #Soothing, #진정 #진정)은 처음 것만 남긴다 */
+function uniqueLabels(labels) {
+  const seen = new Set();
+  return (labels || []).filter(l => {
+    const k = String(l || "").replace(/\s+/g, "").toLowerCase();
+    if (!k || seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
+/** 최저가 탭: 확인된 판매처 중 가장 비싼 총액 − 가장 싼 총액(원). 2곳 미만이면 0 */
+function savingOf(item) {
+  const known = compareOffers(item && item.offers).rows.filter(r => r.total !== null);
+  if (known.length < 2) return 0;
+  return known[known.length - 1].total - known[0].total;
+}
+/** 기기에 저장된 문자열 배열을 안전하게 읽는다. 깨진 값·배열이 아닌 값·저장소 접근 오류면 [] (앱이 첫 화면에서 멈추지 않게) */
+function readStoredArray(key, store) {
+  try {
+    const s = store || (typeof localStorage !== "undefined" ? localStorage : null);
+    const v = JSON.parse((s && s.getItem(key)) || "[]");
+    return Array.isArray(v) ? v.filter(x => typeof x === "string") : [];
+  } catch (_) {
+    return [];
+  }
+}

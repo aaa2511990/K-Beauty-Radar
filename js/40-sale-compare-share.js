@@ -305,7 +305,7 @@ function toggleSave(id) {
   } else {
     state.saved.push(id);
   }
-  localStorage.setItem("kbr_saved", JSON.stringify(state.saved));
+  try { localStorage.setItem("kbr_saved", JSON.stringify(state.saved)); } catch (_) { /* 저장 못 해도 화면은 계속 */ }
   // v12: 화면 어디에 있든(약국 카드·화장품 행·최저가 탭·모달) 같은 상품의 ☆를 그 자리에서 바꾼다
   const on = state.saved.includes(id);
   document.querySelectorAll(`[data-save="${CSS.escape(id)}"]`).forEach(b => {
