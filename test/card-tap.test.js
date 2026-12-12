@@ -40,3 +40,31 @@ test("픽 카드: 카탈로그 상품은 상세 팝업(data-pb), 외부 상품�
 test("CSS: 누를 수 있는 카드에 cursor: pointer", () => {
   assert.match(html, /#pick-view \.pick-row,[^{]*\{ cursor: pointer;/);
 });
+
+// 사용자 결정(2026-12-12): 남자·선물 픽은 올리브영 리뷰 많은 순
+import fs from "node:fs";
+vm.runInNewContext(";Object.assign(globalThis, { sortPicksByReviews });", ctx);
+
+test("sortPicksByReviews: 올리브영 리뷰 수 내림차순, 리뷰 없는 외부·글로우픽 상품은 뒤(파일 순서 유지)", () => {
+  const cat = {
+    a: { rating: { score: 4.8, reviews: 100, src: "oliveyoung" } },
+    b: { rating: { score: 4.9, reviews: 9000, src: "oliveyoung" } },
+    g: { rating: { score: 4.3, reviews: 99999, src: "glowpick" } },
+  };
+  const out = ctx.sortPicksByReviews([{ id: "ext_1" }, { id: "a" }, { id: "g" }, { id: "b" }, { id: "ext_2" }], id => cat[id]);
+  assert.equal(out.map(p => p.id).join(","), "b,a,ext_1,g,ext_2");
+  assert.equal(ctx.sortPicksByReviews(null, () => null).length, 0);
+});
+
+test("실데이터: 선물 g20 첫 번째는 리뷰가 가장 많은 메디힐 패드, 화면은 정렬 기준을 7개 국어로 적는다", () => {
+  const w = JSON.parse(fs.readFileSync(new URL("../data/weekly-hot.json", import.meta.url)));
+  const picks = JSON.parse(fs.readFileSync(new URL("../data/gift-picks.json", import.meta.url)));
+  const find = id => w.beauty.find(b => b.id === id);
+  const g20 = ctx.sortPicksByReviews(picks.gifts.filter(g => g.band === "g20"), find);
+  assert.equal(g20[0].id, "cos_mediheal-madecassoside-pad");
+  assert.ok(g20[g20.length - 1].id.startsWith("ext_"));
+  assert.match(script, /sortPicksByReviews\(isMen \? PICKS\.data\.men/);
+  for (const code of ["en", "ja", "zh-CN", "zh-TW", "vi", "th", "ko"]) {
+    assert.ok(new RegExp(`"${code}": \\{ "pickSortNote": "[^"]+", "pickRevCount": "[^"]*\\{n\\}`).test(script), code);
+  }
+});

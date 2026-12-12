@@ -1570,3 +1570,5 @@ body.sheet-lock { overflow: hidden; }
 /* v23 카드 전체 누르기: 누를 수 있다는 걸 손가락·커서로도 알 수 있게 */
 #pick-view .pick-row, #item-grid .card, #saved-list .card, #shade-body .line-card, #shade-body .store-row, #sale-list .sale-item { cursor: pointer; -webkit-tap-highlight-color: rgba(15, 81, 50, .08); }
 #pick-view .pick-row:active, #item-grid .card:active, #saved-list .card:active, #shade-body .line-card:active, #shade-body .store-row:active, #sale-list .sale-item:active { background: var(--surface-2); }
+.pick-sort-note { font-size: 12px; font-weight: 700; color: var(--ink-muted); margin: 2px 0 4px; }
+.pick-rev { color: var(--ink); font-weight: 700; }
