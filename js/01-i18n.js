@@ -151,10 +151,10 @@ const UI = {
     ]
   },
   ko: {
-    subtitle: "약국 · 올영 · 다이소 최저가 & 솔직 리뷰",
+    subtitle: "약국 · 올영 · 다이소 · 백화점 최저가 & 솔직 리뷰",
     heroBadge: "K-BEAUTY RADAR",
-    heroTitle: "약국·올영·다이소 인기템을 한눈에",
-    heroDesc: "인기 약국템·올영·다이소 제품의 가격과 성분을 한눈에 확인하세요.",
+    heroTitle: "약국·올영·다이소·백화점 인기템을 한눈에",
+    heroDesc: "인기 약국·올영·다이소·백화점 제품의 가격과 성분을 한눈에 확인하세요.",
     searchPh: "여드름, 흉터, PDRN, 기미, 감기 검색...",
     navHome: "홈", navScan: "성분", navPrice: "최저가", navNearby: "지도", navSaved: "찜",
     showBtn: "약사에게 보여주기",

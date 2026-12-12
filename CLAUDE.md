@@ -27,8 +27,8 @@
 
 > **한 줄 요약 (2026-12-12)**: 공개 URL https://k-beauty-radar-pied.vercel.app 에서 동작 중. 정적 화면(`index.html` + `css/` + `js/`) + Vercel 서버리스 함수(`/api/*`) + Supabase(재고 제보) 구조다. 빌드 도구 없음.
 >
-> - **하단 5탭**: 홈(`home`, 가이드: 약국·올영·다이소·셰이드) · 성분(`scan`) · 최저가(`price`) · 지도(`nearby`) · 찜(`saved`)
-> - **데이터**: 약국템 `ITEMS` 10종(`js/02-items.js`), 화장품 **113종**(올리브영 78 · 다이소 28 · 약국 7, 클렌징 13)은 `data/weekly-hot.json`, 행사·셰이드·픽은 `data/*.json`
+> - **하단 5탭**: 홈(`home`, 가이드: 약국·올영·다이소·백화점·셰이드) · 성분(`scan`) · 최저가(`price`) · 지도(`nearby`) · 찜(`saved`)
+> - **데이터**: 약국템 `ITEMS` 10종(`js/02-items.js`), 화장품 **133종**(올리브영 78 · 다이소 28 · 백화점 20 · 약국 7, 클렌징 13)은 `data/weekly-hot.json`, 행사·셰이드·픽은 `data/*.json`
 > - **외부 연결**: 카카오 로컬(지도·매장 검색, 반경 500m~3km) ✅ · Supabase 재고 제보 ✅(`migration_v2_price.sql`까지 적용됨, 사용자 확인 2026-12-12) · **Anthropic API 키는 아직 없음 → 사진 성분 스캔은 꺼진 상태**(직접 입력 분석은 서버 사전으로 동작)
 > - **스캔을 켤 때 할 일**: 사용자 결정(2026-12-12) — `lib/scan.js`의 `MODEL`을 지금의 Opus 대신 **더 저렴한 모델**로 바꾸고 나서 키를 넣는다. 아직 바꾸지 않았다(키를 넣는 PR에서 같이 바꿀 것)
 > - 가격 데이터 상태(2026-12-12): `offers` 있는 품목 81종 · 다이소 정가 28종, 확인 날짜는 모두 2026-12-12. 제휴 링크(`affiliateUrl`)는 아직 0개
@@ -38,6 +38,7 @@
 ```
 index.html            # 마크업만 (head 메타·OG, 5개 탭, 모달). CSS/JS는 아래 파일을 불러온다
 css/app.css           # 전체 스타일 (:root 변수, 라이트/다크, 모바일 우선)
+css/v14-department.css # v14 백화점 탭: 가이드 탭 5개 가로 스크롤 · 백화점 배지 색. app.css 뒤에 로드
 js/                   # 화면 코드. 번들러 없이 일반 <script>로 로드한다
   01-i18n.js            LANGS, UI(기본 7개 국어 문자열)
   02-items.js           ITEMS(약국템 10종: 약사 카드 문장·성분·legalType·affiliateUrl)
@@ -97,6 +98,15 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 
 ### 변경 기록 (최신순)
 
+> **✨ 백화점 채널 · 지도 백화점 (2026-12-12, v14)** — `css/app.css`(고대비 배색)와 `js/45-store-tools.js`(매장 도구)는 건드리지 않았다
+> - **가이드 탭 5개**: [약국 | 올영 | 다이소 | ✨ 백화점 | 셰이드] (한국어: 올영 | 다이소 | 백화점 | 약국 | 셰이드). 좁은 화면에서는 줄바꿈 없이 가로 스크롤, 고른 탭이 보이게 스크롤을 옮긴다(`css/v14-department.css`, `renderGuideTab`)
+> - **채널 분리**: `OWN_TAB_CHANNELS = ["daiso", "department"]`(05-pure.js) — 이 채널 제품은 자기 탭에만 나오고 올영 탭에 섞이지 않는다. `beautyChannelOf(guideTab)`로 탭 → 채널. 픽(남자·선물)·최저가 비교 칩은 다이소처럼 숨긴다. 상세 팝업 택스리펀 안내는 백화점에도 나온다
+> - **백화점 20종**(`channel: "department"`, 배열 맨 끝): 설화수 윤조에센스·자음생크림, 헤라 블랙 쿠션(`-dept`, 올영 품목과 별도 id)·센슈얼 누드 밤, 더후 비첩 자생 에센스, 숨37 시크릿 에센스, 오휘 프라임 어드밴서, 프리메라 오가니언스, 디올 어딕트 립 글로우, 입생로랑 엉크르 드 뽀 쿠션·워터 스테인, 에스티 로더 갈색병·더블웨어, 랑콤 뗑 이돌, 맥 맥시멀 매트, 샤넬 레 베쥬 워터 틴트·코코 마드모아젤 헤어 미스트, 겔랑 아베이 로얄 오일, 바비 브라운 비타민 베이스, 키엘 울트라 훼이셜 크림. 7개 국어 설명·팁·장단점·ages·effects·skinTypes·keyIngredients 채움, 태그 `gift`(선물용) 추가
+> - **가격은 비어 있다**(`offers: []`, `fixedPrice: null`) — 쇼핑몰 접속이 막혀 추정값을 넣지 않았다. 화면은 "가격 확인 중". 채우는 법은 `data/README.md` "백화점 채널"(정가 → `fixedPrice`, 네이버 최저가 → `offers`). 평점도 없음
+> - **지도**: 매장 종류 `department` 추가(`lib/pharmacies.js` `PLACE_TYPES`·`SEARCH`, `js/80-map.js`). 카카오에 백화점 카테고리 코드가 없어 "백화점" 키워드 검색 후 `matchesSpec()`로 카테고리 `백화점` + 상호가 신세계·롯데·현대·더현대·갤러리아·AK플라자·NC 등으로 시작하는 본 매장만 남긴다(입점 브랜드 매장·주차장·정문·아울렛 제외). 마커·배지 색 `#5b21b6`(✨)
+> - 문구: `UI_V14`(탭 이름·목록 제목), `UI_BEAUTY.channel.department`, `UI_MAP_TYPES.types.department` — 7개 국어
+> - 테스트: 품목 수 130–140, 백화점 18–22, 가격 없는 품목은 백화점만 허용. 153개 전부 통과
+
 > **매장 도구 (2026-12-12, v13-2)** — 색은 건드리지 않았다(새 CSS는 `css/app.css` 끝의 `v13 매장 도구` 블록, 기존 변수만 사용)
 > - **바코드 스캔**: 검색 칩 맨 앞 `📷 바코드` → 카메라. 연결 순서는 ① `data/weekly-hot.json` 상품의 `barcodes: ["880…"]`(EAN-13/8·UPC, 체크숫자가 맞는 것만 `sanitizeBeauty`가 남김, 최대 5개) ② 이 폰에서 사용자가 한 번 연결해 둔 값(`localStorage.kbr_barcodes` {코드: id}). **2026-12 현재 113종 모두 `barcodes`가 비어 있어** 처음 찍는 상품은 ‘아직 목록에 없음’ → 이름으로 골라 연결 → 다음부터 바로 열린다. 숫자 직접 입력은 항상 된다. 카메라는 브라우저 내장 `BarcodeDetector`(안드로이드 크롬)가 우선이고, 없으면(아이폰 사파리 등) `assets/vendor`의 ZXing을 그때 불러온다. 바코드를 데이터에 넣을 때는 상자 실물이나 판매처 페이지에서 본 값만
 > - **직원에게 보여주는 리스트**: 찜 탭 `🧾` 버튼 → 큰 한국어 제품명 + 작은 외국어 이름·가격, 담은 건 눌러서 체크(`kbr_found`). 아래에 매장 필수 문장 6개(테스터·즉시 택스리펀·다른 호수·카드·봉투·영수증, 한국어 크게 + 내 언어 뜻)와 리스트 공유(공유 시트, 안 되면 복사)
@@ -145,8 +155,8 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 > **한국어 모드 · 연령대 필터 · 필터 줄 다이어트 (2026-12-12, v9)**
 > - **한국어(`ko`)는 손님용 화면이 아니라 한국인용 화면이다.** 판단은 순수 함수 `isKo()` · `showsStaffCard()` · `modalChrome(lang)` · `defaultGuideTab(lang, saved)` · `guideTabOrder(lang)`(모두 지금의 `js/05-pure.js`)에 모여 있다
 >   - 상세 모달: `ko`면 소통 카드(`#modal-card-box`)·조건 칩(`#ui-opt-label`+`#modal-toggles`)·설명 박스(`#modal-usage-note`)를 숨기고, `#modal-ko-head`에 **★평점/리뷰 → 핵심 설명 → 💡팁**(약국템은 **가격·성분·사용 팁**)을 바로 그린다. `modal-actions` 순서도 ko는 **가격 비교 → 좋은 점/주의점 → 한줄 리뷰**, 외국어는 기존(좋은 점 → 평점 → 가격) 그대로
->   - 홈: ko면 부제가 `약국 · 올영 · 다이소 최저가 & 솔직 리뷰`, 큰 초록 배너는 `.hero.slim`(1줄 안내)으로 접힌다. 택스프리는 ko에서 나오지 않는다(`lang !== "ko"`)
->   - 탭: ko는 기본 탭이 **올영**, 탭 순서도 `올영 | 다이소 | 약국 | 셰이드`(`guideTabOrder`). 사용자가 직접 고른 탭(`localStorage["kbr_guide_tab"]`, `state.guideTabUser`)은 언어를 바꿔도 유지된다
+>   - 홈: ko면 부제가 `약국 · 올영 · 다이소 · 백화점 최저가 & 솔직 리뷰`, 큰 초록 배너는 `.hero.slim`(1줄 안내)으로 접힌다. 택스프리는 ko에서 나오지 않는다(`lang !== "ko"`)
+>   - 탭: ko는 기본 탭이 **올영**, 탭 순서도 `올영 | 다이소 | 백화점 | 약국 | 셰이드`(`guideTabOrder`). 사용자가 직접 고른 탭(`localStorage["kbr_guide_tab"]`, `state.guideTabUser`)은 언어를 바꿔도 유지된다
 >   - `defaultGuideTab`은 `state` 초기화 중에 호출된다 — 이 함수 안에서 위쪽 `const`(AGE_BANDS 등)를 쓰면 TDZ로 앱 전체가 죽는다(함부로 리팩터링 금지)
 > - **필터는 3줄**: ① 연령대 1줄 스크롤(`#beauty-ages`) ② 카테고리 1줄 스크롤(`#beauty-cats`) ③ 컴팩트 바(`#beauty-filters`: 추천·정렬·피부타입·효과·가격 드롭다운 + `최저가만`). 각 드롭다운은 `<details class="fdrop">`이고 `#fsum-*`가 지금 고른 값을 보여 준다. 값이 바뀌면 `closeDrops()`로 닫힌다
 >   - 컨테이너 id(`#beauty-picks`·`#beauty-skins`·`#beauty-effects`·`#beauty-sort`·`#beauty-prices`·`#beauty-compare`)는 그대로다(테스트·핸들러 호환)

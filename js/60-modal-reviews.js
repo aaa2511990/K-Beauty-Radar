@@ -182,7 +182,7 @@ function renderBeautyActions(item) {
   const rating = item.rating ? ratingLineHtml(item) : "";
   const price = [];
   if (!item.offers.length) {
-    if (!item.fixedPrice) price.push(`<div class="price-box"><span class="b-total pending">${esc(item.channel === "daiso" ? d.offerChecking : d.offerNone)}</span></div>`);
+    if (!item.fixedPrice) price.push(`<div class="price-box"><span class="b-total pending">${esc(OWN_TAB_CHANNELS.includes(item.channel) ? d.offerChecking : d.offerNone)}</span></div>`);
   } else {
     const open = state.compareOpen === null ? false : state.compareOpen; // 기본은 접힘 — 바로 아래에 한 줄 비교가 보인다
     const dates = [...new Set(cmp.rows.map(r => r.checkedAt))].sort();
@@ -233,7 +233,8 @@ function renderBeautyActions(item) {
     <span class="dupe-label">${esc(d.dupeLabel)}</span>
     <button class="btn btn-ghost" type="button" data-dupe="${esc(dupe.id)}">🔁 ${esc(dupe.title[lang] || dupe.title.en)}</button>
   </div>`);
-  if (item.channel === "oliveyoung" && lang !== "ko") parts.push(`<div class="tax-line"><span class="tax-badge">${esc(d.taxBadge)}</span><span>${esc(d.taxModal)}</span></div>`);
+  // 백화점도 택스리펀 매장이다(v14)
+  if ((item.channel === "oliveyoung" || item.channel === "department") && lang !== "ko") parts.push(`<div class="tax-line"><span class="tax-badge">${esc(d.taxBadge)}</span><span>${esc(d.taxModal)}</span></div>`);
   parts.push(reviewSectionHtml(item));
   parts.push(`<button class="btn btn-ghost" type="button" data-ing-detail="${esc(item.id)}">🧪 ${esc(d.ingDetail)}</button>`);
   parts.push(`<button class="btn btn-ghost" type="button" data-share="${esc(item.id)}">↗ ${esc(d.share)}</button>`);

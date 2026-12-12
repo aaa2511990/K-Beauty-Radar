@@ -88,12 +88,12 @@ test("첫 방문 기본 탭: 한국어는 올영, 외국어는 약국 (사용자
   assert.equal(ctx.defaultGuideTab("en", "nope"), "pharm");
 });
 
-test("홈 탭 순서: 한국어는 [올영 | 다이소 | 약국 | 셰이드], 외국어는 약국이 맨 앞", () => {
-  assert.deepEqual([...ctx.guideTabOrder("ko")], ["oliveyoung", "daiso", "pharm", "shade"]);
-  assert.deepEqual([...ctx.guideTabOrder("en")], ["pharm", "oliveyoung", "daiso", "shade"]);
+test("홈 탭 순서: 한국어는 [올영 | 다이소 | 백화점 | 약국 | 셰이드], 외국어는 약국이 맨 앞", () => {
+  assert.deepEqual([...ctx.guideTabOrder("ko")], ["oliveyoung", "daiso", "department", "pharm", "shade"]);
+  assert.deepEqual([...ctx.guideTabOrder("en")], ["pharm", "oliveyoung", "daiso", "department", "shade"]);
   for (const lang of LANG_CODES) {
     const o = ctx.guideTabOrder(lang);
-    assert.deepEqual([...o].sort(), ["daiso", "oliveyoung", "pharm", "shade"], lang);
+    assert.deepEqual([...o].sort(), ["daiso", "department", "oliveyoung", "pharm", "shade"], lang);
   }
   assert.match(script, /guideTabOrder\(state\.lang \|\| "en"\)\.forEach/, "렌더 시 실제로 순서를 바꿔 끼운다");
   assert.match(script, /if \(!state\.guideTabUser\) state\.guideTab = defaultGuideTab\(state\.lang \|\| "", null\)/);
@@ -103,7 +103,7 @@ test("홈 탭 순서: 한국어는 [올영 | 다이소 | 약국 | 셰이드], �
 
 test("한국어 홈: 부제·1줄 안내로 바뀌고 큰 초록 배너는 접힌다", () => {
   const UI_KO = script.slice(script.indexOf("  ko: {\n    subtitle:"), script.indexOf("const ITEMS = "));
-  assert.match(UI_KO, /subtitle: "약국 · 올영 · 다이소 최저가 & 솔직 리뷰"/);
+  assert.match(UI_KO, /subtitle: "약국 · 올영 · 다이소 · 백화점 최저가 & 솔직 리뷰"/);
   const m = /heroDesc: "([^"]+)"/.exec(UI_KO);
   assert.ok(m, "ko heroDesc");
   assert.ok(m[1].length <= 45, `한 줄 안내여야 한다: ${m[1]}`);
@@ -115,7 +115,8 @@ test("한국어 홈: 부제·1줄 안내로 바뀌고 큰 초록 배너는 접�
 
 test("택스프리 안내는 외국어 모드에서만 나온다", () => {
   assert.match(script, /const show = lang !== "ko" && state\.guideTab !== "daiso"/);
-  assert.match(script, /if \(item\.channel === "oliveyoung" && lang !== "ko"\) parts\.push\(`<div class="tax-line">/);
+  // v14: 백화점도 택스리펀 매장이라 상세 팝업에 같은 안내를 보여 준다
+  assert.match(script, /if \(\(item\.channel === "oliveyoung" \|\| item\.channel === "department"\) && lang !== "ko"\) parts\.push\(`<div class="tax-line">/);
 });
 
 // ---------- 3. 필터 줄 다이어트 ----------

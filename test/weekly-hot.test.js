@@ -183,7 +183,7 @@ test("UI_MAP_TYPES: pharmacy/oliveyoung/daiso labels and {type} placeholders in 
   const T = vm.runInNewContext(script.slice(s, e) + ";UI_MAP_TYPES");
   for (const l of LANG_CODES) {
     const d = T[l];
-    for (const k of ["pharmacy", "oliveyoung", "daiso"]) assert.ok(d.types[k] && d.types[k].trim(), `${l}.types.${k}`);
+    for (const k of ["pharmacy", "oliveyoung", "daiso", "department"]) assert.ok(d.types[k] && d.types[k].trim(), `${l}.types.${k}`);
     assert.notEqual(d.types.pharmacy, d.types.daiso, `${l} types are distinct`);
     assert.match(d.mapTitleFmt, /\{type\}/, `${l}.mapTitleFmt`);
     assert.match(d.locateFmt, /\{type\}/, `${l}.locateFmt`);
@@ -193,23 +193,26 @@ test("UI_MAP_TYPES: pharmacy/oliveyoung/daiso labels and {type} placeholders in 
   }
 });
 
-test("map tab ships [pharmacy|oliveyoung|daiso] chips and asks the API for the selected type", () => {
+test("map tab ships [pharmacy|oliveyoung|daiso|department] chips and asks the API for the selected type", () => {
   assert.match(html, /id="map-types"/);
   assert.match(html, /id="map-store-note"/);
-  assert.match(script, /const PLACE_TYPES = \["pharmacy", "oliveyoung", "daiso"\]/);
+  assert.match(script, /const PLACE_TYPES = \["pharmacy", "oliveyoung", "daiso", "department"\]/);
+  assert.match(script, /department: \{ bg: "#[0-9a-f]{6}", emoji: "✨" \}/, "백화점 마커 스타일");
   assert.match(script, /\/api\/pharmacies\?lat=\$\{lat\}&lng=\$\{lng\}&radius=\$\{mapState\.radius\}&type=/);
   assert.match(script, /data-ptype/);
 });
 
 // ---- 75~85종 품목 확장 · 올영/다이소 탭 분리 · 평점 ----
-test("beauty holds 105–115 items with the category counts v10 asks for", () => {
+test("beauty holds 130–140 items with the category counts v10 asks for", () => {
   const list = data.beauty;
-  assert.ok(list.length >= 105 && list.length <= 115, `beauty length ${list.length}`);
+  // v14: 113종 + 백화점 20종 = 133종
+  assert.ok(list.length >= 130 && list.length <= 140, `beauty length ${list.length}`);
   const byCat = k => list.filter(b => b.category === k).length;
   const byChan = k => list.filter(b => b.channel === k).length;
   assert.ok(byChan("oliveyoung") >= 70 && byChan("oliveyoung") <= 78, `oliveyoung items ${byChan("oliveyoung")}`);
   assert.ok(byChan("daiso") >= 25 && byChan("daiso") <= 30, `daiso items ${byChan("daiso")}`);
   assert.ok(byChan("pharmacy") >= 6 && byChan("pharmacy") <= 8, `pharmacy items ${byChan("pharmacy")}`);
+  assert.ok(byChan("department") >= 18 && byChan("department") <= 22, `department items ${byChan("department")}`);
   assert.ok(byCat("powder") >= 4, `powder ${byCat("powder")}`);
   assert.ok(byCat("cushion") >= 8, `cushion ${byCat("cushion")}`);
   assert.ok(byCat("lip") >= 8, `lip ${byCat("lip")}`);
@@ -229,9 +232,9 @@ test("every item carries 1–3 target age bands and an effects array (v9 rule ho
   }
 });
 
-test("guide tab ships four segments [pharm|oliveyoung|daiso|shade] and no duplicated Daiso category chip", () => {
-  for (const key of ["pharm", "oliveyoung", "daiso", "shade"]) assert.match(html, new RegExp(`data-gtab="${key}"`));
-  assert.match(script, /const GUIDE_TABS = \["pharm", "oliveyoung", "daiso", "shade"\]/);
+test("guide tab ships five segments [pharm|oliveyoung|daiso|department|shade] and no duplicated Daiso category chip", () => {
+  for (const key of ["pharm", "oliveyoung", "daiso", "department", "shade"]) assert.match(html, new RegExp(`data-gtab="${key}"`));
+  assert.match(script, /const GUIDE_TABS = \["pharm", "oliveyoung", "daiso", "department", "shade"\]/);
   assert.match(script, /const cats = \["all", \.\.\.BEAUTY_CATS\];/);
   assert.doesNotMatch(script, /const cats = \["all", \.\.\.BEAUTY_CATS, "daiso"\]/);
   const uiV8 = vm.runInNewContext(script.slice(script.indexOf("const UI_V8 = "), script.indexOf("for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V8")) + ";UI_V8");
@@ -264,7 +267,7 @@ test("ratings and effect tags are optional but validated when present", () => {
 test("filterBeauty: channel tab, effect and sort (popular/rating/price)", () => {
   const list = ctx.sanitizeWeekly(data, ITEM_IDS).beauty;
   const oy = ctx.filterBeauty(list, { channel: "oliveyoung" });
-  assert.ok(oy.length >= 45 && oy.every(b => b.channel !== "daiso"), "oliveyoung tab keeps pharmacy cosmetics only");
+  assert.ok(oy.length >= 45 && oy.every(b => b.channel !== "daiso" && b.channel !== "department"), "oliveyoung tab keeps pharmacy cosmetics only");
   const daiso = ctx.filterBeauty(list, { channel: "daiso" });
   assert.ok(daiso.length >= 25 && daiso.every(b => b.channel === "daiso"));
   const pore = ctx.filterBeauty(list, { effect: "pore" });
@@ -311,7 +314,8 @@ test("every priced offer keeps the Olive Young shipping rule and a checked date"
   for (const b of data.beauty) {
     const all = []; if (b.offers) all.push(...b.offers);
     const priced = all.length > 0 || Number.isInteger(b.fixedPrice);
-    assert.ok(priced, `${b.id} has no price at all`);
+    // v14: 백화점 20종은 가격을 직접 확인한 뒤 채운다(추정 금지) — 그 전까지는 가격 없이 "가격 확인 중"으로 보인다
+    assert.ok(priced || b.channel === "department", `${b.id} has no price at all`);
     for (const o of all) {
       // 올리브영만 2,500원·2만원 이상 무료 규칙을 적용한다(다이소는 정가, 네이버·쿠팡은 판매처 정책).
       if (o.store !== "oliveyoung") {
@@ -328,4 +332,63 @@ test("no duplicated Korean product name across beauty items (krName cleanup)", (
   const names = data.beauty.map(b => b.krName);
   assert.equal(new Set(names).size, names.length, "duplicate krName");
   for (const n of names) assert.ok(!/\d+\s*\/\s*\d+/.test(n), `krName still lists two products: ${n}`);
+});
+
+// ---- v14: 백화점 채널(✨) ----
+const DEPT_TOP = [
+  "cos_sulwhasoo-first-care-serum", "cos_sulwhasoo-ginseng-cream", "cos_hera-black-cushion-dept", "cos_hera-sensual-nude-balm",
+  "cos_whoo-bichup-essence", "cos_sum37-secret-essence", "cos_ohui-prime-advancer", "cos_primera-organience-essence",
+  "cos_dior-addict-lip-glow", "cos_ysl-encre-de-peau-cushion", "cos_ysl-water-stain", "cos_esteelauder-advanced-night-repair",
+  "cos_esteelauder-double-wear", "cos_lancome-teint-idole", "cos_mac-maximal-matte-lipstick", "cos_chanel-les-beiges-water-tint",
+  "cos_chanel-coco-mademoiselle-hair-mist", "cos_guerlain-abeille-royale-oil", "cos_bobbibrown-vitamin-face-base", "cos_kiehls-ultra-facial-cream"
+];
+
+test("department channel: 20 luxury items in order, cosmetic only, fully described in 7 languages", () => {
+  const dept = data.beauty.filter(b => b.channel === "department");
+  assert.deepEqual(dept.map(b => b.id), DEPT_TOP);
+  for (const b of dept) {
+    assert.equal(b.legalType, "cosmetic", b.id);
+    for (const f of ["title", "desc", "note", "pros", "cons", "tip"]) {
+      for (const l of LANG_CODES) assert.ok(b[f] && b[f][l] && b[f][l].trim(), `${b.id}.${f}.${l}`);
+    }
+    assert.ok(b.ages.length >= 1 && b.skinTypes.length >= 1 && b.keyIngredients.length >= 1, `${b.id} meta`);
+    assert.ok(Array.isArray(b.effects), `${b.id}.effects`);
+    assert.ok(!/치료|완치|미백 보장|최저가 보장|실시간/.test([b.pros.ko, b.cons.ko, b.tip.ko].join(" ")), `${b.id} banned wording`);
+  }
+});
+
+test("department prices: empty until checked, and valid once filled (정가 = fixedPrice, 네이버 = offers)", () => {
+  for (const b of data.beauty.filter(x => x.channel === "department")) {
+    // 가격은 판매처에서 직접 본 값만 넣는다. offers[]는 위 테스트의 url·checkedAt 규칙을 그대로 따른다
+    assert.ok(b.fixedPrice === null || (Number.isInteger(b.fixedPrice) && b.fixedPrice >= 1000 && b.fixedPrice <= 1000000), `${b.id}.fixedPrice`);
+    assert.ok(b.offers.every(o => o.store === "naver" || o.store === "coupang" || o.store === "oliveyoung"), `${b.id}.offers store`);
+  }
+  // 비어 있는 동안 화면은 '가격 확인 중'(OWN_TAB_CHANNELS)으로 보인다
+  assert.match(script, /OWN_TAB_CHANNELS\.includes\(item\.channel\) \|\| item\.offers\.length \? d\.offerChecking : d\.offerNone/);
+});
+
+test("filterBeauty: department tab shows only department items; Olive Young tab never mixes them in", () => {
+  const list = ctx.sanitizeWeekly(data, ITEM_IDS).beauty;
+  const dept = ctx.filterBeauty(list, { channel: "department" });
+  assert.equal(dept.length, DEPT_TOP.length);
+  assert.ok(dept.every(b => b.channel === "department"));
+  assert.ok(!ctx.filterBeauty(list, { channel: "daiso" }).some(b => b.channel === "department"));
+  // 검색(채널 all)으로는 채널을 넘어 찾는다
+  assert.ok(ctx.filterBeauty(list, { channel: "all", q: "Kiehl" }).some(b => b.id === "cos_kiehls-ultra-facial-cream"));
+  assert.equal(ctx.sanitizeWeekly(data, ITEM_IDS).beauty.find(b => b.id === "cos_dior-addict-lip-glow").channel, "department");
+});
+
+test("department tab is wired: segment, labels in 7 languages, channel badge and map type", () => {
+  assert.match(html, /data-gtab="department"[^>]*id="gseg-department"/);
+  assert.match(script, /document\.getElementById\("gseg-department"\)\.textContent = d\.tabDepartment/);
+  const V14 = vm.runInNewContext(script.slice(script.indexOf("const UI_V14 = "), script.indexOf("for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V14")) + ";UI_V14");
+  for (const l of LANG_CODES) {
+    assert.ok(V14[l] && V14[l].tabDepartment.startsWith("✨") && V14[l].headDepartment.trim(), `UI_V14.${l}`);
+  }
+  const markup = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(markup, /<link rel="stylesheet" href="\.\/css\/v14-department\.css" \/>/);
+  const css = fs.readFileSync(new URL("../css/v14-department.css", import.meta.url), "utf8");
+  assert.match(css, /#guide-seg \{[^}]*overflow-x: auto/, "5개 탭은 좁은 화면에서 가로 스크롤");
+  assert.match(css, /#guide-seg \.seg-btn \{[^}]*white-space: nowrap/);
+  assert.match(css, /\.type-badge\.department/);
 });

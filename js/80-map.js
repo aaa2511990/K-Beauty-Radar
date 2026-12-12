@@ -21,12 +21,13 @@ const mapState = {
   selected: null, openForm: null, flagged: new Set(readStoredArray("kbr_flagged")),
   map: null, markers: [], kakaoReady: null, loading: false, failed: false, reqId: 0
 };
-const PLACE_TYPES = ["pharmacy", "oliveyoung", "daiso"];
-// 매장 종류별 마커 색(약국 청록 · 올리브영 진초록 · 다이소 빨강)
+const PLACE_TYPES = ["pharmacy", "oliveyoung", "daiso", "department"];
+// 매장 종류별 마커 색(약국 청록 · 올리브영 진초록 · 다이소 빨강 · 백화점 바이올렛)
 const MARKER_STYLE = {
   pharmacy: { bg: "#0F5132", emoji: "💊" },
   oliveyoung: { bg: "#1f4d2b", emoji: "🛍️" },
-  daiso: { bg: "#d21f28", emoji: "🏬" }
+  daiso: { bg: "#d21f28", emoji: "🏬" },
+  department: { bg: "#5b21b6", emoji: "✨" }
 };
 
 let configPromise = null;
@@ -257,7 +258,7 @@ function renderMapTypes() {
   el.querySelectorAll("[data-ptype]").forEach(b => b.onclick = () => setPlaceType(b.dataset.ptype));
 }
 
-/** 약국 ↔ 올리브영 ↔ 다이소. 재고 제보·품절 필터는 약국에서만 쓴다. */
+/** 약국 ↔ 올리브영 ↔ 다이소 ↔ 백화점. 재고 제보·품절 필터는 약국에서만 쓴다. */
 function setPlaceType(type) {
   if (!PLACE_TYPES.includes(type) || mapState.type === type) return;
   mapState.type = type;
