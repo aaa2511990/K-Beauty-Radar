@@ -291,6 +291,12 @@ function renderItems() {
     `;
   }).join("");
 
+  // 검색어가 약국 품목에 없으면 빈 화면 대신 안내 + 올영 탭으로 바로 이동 (인기 검색어 대부분이 화장품 브랜드)
+  if (!list.length) {
+    grid.innerHTML = `<div class="status-box empty-search">${esc(q ? d.pharmNoMatch.replace("{q}", state.query.trim()) : d.noMatch)}${q ? ` <button class="btn btn-ghost" id="pharm-to-oy" type="button">${esc(d.pharmNoMatchBtn)}</button>` : ""}</div>`;
+    const go = document.getElementById("pharm-to-oy");
+    if (go) go.onclick = () => setGuideTab("oliveyoung");
+  }
   grid.querySelectorAll("[data-show]").forEach(btn => {
     btn.onclick = () => openCardModal(btn.dataset.show);
   });
@@ -332,32 +338,36 @@ function saveBtnHtml(id, cls) {
   return `<button class="${cls} ${on ? "on" : ""}" type="button" data-save="${esc(id)}" aria-pressed="${on}" aria-label="${esc(d.saveBtn)}" title="${esc(d.saveBtn)}">${esc(saveBtnText(on, /\bsave-wide\b/.test(cls)))}</button>`;
 }
 
+/** 찜 목록·직원용 리스트에 쓰는 가격 글자(외국어 화면의 화장품은 매장가 우선) */
+function savedPriceText(item, lang) {
+  if (item.kind !== "beauty") return item.price || "";
+  const sp = showsStorePrice(lang, item) ? storePriceOf(item) : null;
+  const p = sp !== null ? sp : priceOf(item);
+  return p === null ? "" : won(p);
+}
+
 function renderSaved() {
   const lang = state.lang || "en";
   const d = t();
   const box = document.getElementById("saved-list");
   const savedItems = savedList();   // v12: 화장품(올영·다이소)도 함께 담긴다
+  renderSavedTools(savedItems);     // v13: 직원에게 보여주는 리스트 · 택스리펀 계산기
   if (!savedItems.length) {
     box.innerHTML = `<div class="empty-state">${d.emptySaved}</div>`;
     return;
   }
-  const priceOfSaved = item => {
-    if (item.kind !== "beauty") return item.price || "";
-    const sp = showsStorePrice(lang, item) ? storePriceOf(item) : null;
-    const p = sp !== null ? sp : priceOf(item);
-    return p === null ? "" : won(p);
-  };
+  const priceOfSaved = item => savedPriceText(item, lang);
   box.innerHTML = `<div class="grid">${savedItems.map(item => `
     <article class="card">
       <div class="card-top">
         <div>
           <h3 class="card-title">${esc(item.title[lang] || item.title.en)}</h3>
-          <div class="card-kr">${esc(item.krName)}</div>
+          ${(item.title[lang] || item.title.en) !== item.krName ? `<div class="card-kr">${esc(item.krName)}</div>` : ""}
         </div>
         ${priceOfSaved(item) ? `<div class="price-badge">${esc(priceOfSaved(item))}</div>` : ""}
       </div>
       <div class="card-actions">
-        <button class="btn btn-primary" data-show="${esc(item.id)}" type="button">💬 ${esc(d.showBtn)}</button>
+        <button class="btn btn-primary" data-show="${esc(item.id)}" type="button">${item.kind === "beauty" ? esc(d.detailBtn) : `💬 ${esc(d.showBtn)}`}</button>
         <button class="btn btn-ghost" data-remove="${esc(item.id)}" type="button" aria-label="${esc(d.saveBtn)}">🗑</button>
       </div>
     </article>
@@ -396,6 +406,7 @@ function openCardModal(id, opts) {
   }
   renderModalToggles();
   if (beauty) renderBeautyActions(item); else renderModalActions(item);
+  renderModalSkin(item);   // v13: 내 피부 기준으로 확인할 성분
   document.getElementById("card-modal").classList.add("open");
   if (opts && opts.compare) {
     const el = document.querySelector("#card-modal .price-hero") || document.getElementById("btn-compare");

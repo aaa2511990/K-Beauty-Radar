@@ -47,6 +47,7 @@ js/                   # 화면 코드. 번들러 없이 일반 <script>로 로�
   20-guide-beauty.js    홈 가이드 탭(약국·올영·다이소), 화장품 카드·필터, 최저가 탭
   30-shade-picks.js     셰이드 파인더, 남자·선물 픽
   40-sale-compare-share.js  행사 바, 비교함, 공유·딥링크, 약국템 목록·찜·약사 카드 모달
+  45-store-tools.js     매장 도구(v13): 바코드 스캔, 직원에게 보여주는 쇼핑 리스트·매장 문장, 택스리펀 계산기, 내 피부 타입
   60-modal-reviews.js   상세 모달 버튼·판매처 표, 한줄 리뷰, 지표(track)
   70-scan.js            성분 탭(사진 스캔·직접 입력)
   80-map.js             지도 탭(카카오맵, 매장 검색, 재고 제보)
@@ -56,6 +57,7 @@ lib/                  # 서버 로직: scan.js(MODEL·프롬프트·검증) · i
 data/                 # weekly-hot.json · events.json · shades.json · gift-picks.json (+ README: 갱신 루틴·스키마)
 supabase/             # schema.sql(reports·report_feed·RLS·레이트 리밋) · migration_v2_price.sql
 assets/               # 로고·파비콘·og-image·webmanifest (scripts/make-brand-assets.py로 생성)
+  vendor/               외부 라이브러리 사본: zxing-library-0.21.3.min.js(Apache-2.0). 바코드 스캔에서 BarcodeDetector가 없을 때만 불러온다
 scripts/              # dev-server.js(로컬 서버) · make-brand-assets.py · v10 데이터 일회성 스크립트(apply-v10.py, v10_item*.py)
 test/                 # node --test. _app.js가 index.html·css·js를 읽어 테스트에 넘긴다
 ```
@@ -94,6 +96,14 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 - 새로고침 후 언어·찜·탭 선택이 유지되는가
 
 ### 변경 기록 (최신순)
+
+> **매장 도구 (2026-12-12, v13-2)** — 색은 건드리지 않았다(새 CSS는 `css/app.css` 끝의 `v13 매장 도구` 블록, 기존 변수만 사용)
+> - **바코드 스캔**: 검색 칩 맨 앞 `📷 바코드` → 카메라. 연결 순서는 ① `data/weekly-hot.json` 상품의 `barcodes: ["880…"]`(EAN-13/8·UPC, 체크숫자가 맞는 것만 `sanitizeBeauty`가 남김, 최대 5개) ② 이 폰에서 사용자가 한 번 연결해 둔 값(`localStorage.kbr_barcodes` {코드: id}). **2026-12 현재 113종 모두 `barcodes`가 비어 있어** 처음 찍는 상품은 ‘아직 목록에 없음’ → 이름으로 골라 연결 → 다음부터 바로 열린다. 숫자 직접 입력은 항상 된다. 카메라는 브라우저 내장 `BarcodeDetector`(안드로이드 크롬)가 우선이고, 없으면(아이폰 사파리 등) `assets/vendor`의 ZXing을 그때 불러온다. 바코드를 데이터에 넣을 때는 상자 실물이나 판매처 페이지에서 본 값만
+> - **직원에게 보여주는 리스트**: 찜 탭 `🧾` 버튼 → 큰 한국어 제품명 + 작은 외국어 이름·가격, 담은 건 눌러서 체크(`kbr_found`). 아래에 매장 필수 문장 6개(테스터·즉시 택스리펀·다른 호수·카드·봉투·영수증, 한국어 크게 + 내 언어 뜻)와 리스트 공유(공유 시트, 안 되면 복사)
+> - **택스리펀 계산기**: 찜 탭(외국어 화면만). 기본값은 찜한 올리브영 상품 매장가 합계. 한국관광공사 안내 기준 — 한 번 결제 ₩15,000 이상, ₩1,000,000 미만은 계산대 즉시환급, 이상은 공항·시내 환급창구, 돌려받는 돈은 대략 5~8%. 상수는 `05-pure.js`의 `TAX_*`
+> - **내 피부 타입**: 화장품 목록 위에서 한 번만 묻는다(`kbr_myskin`, 건너뛰면 `kbr_myskin_skip`). 고르면 인기순에서 맞는 제품이 앞으로(`skinFirst`, 피부 필터를 따로 고르면 그 필터가 우선), 행에 `✓ 내 피부에 맞음`, 상세 팝업에 확인할 성분(`SKIN_WARN_RULES`: 향료·알코올·레티놀·각질 산·무거운 오일). 데이터의 주요 성분(최대 3개)만 보므로 전성분 판정이 아니라고 화면에 적었다
+> - 함께 들어간 작은 수정: 약국 탭 빈 검색 안내 + 올영 탭 이동 버튼, 찜 목록 화장품 버튼 문구(‘자세히 보기’)
+> - 문구는 `UI_V13`(7개 국어) + `STAFF_PHRASES_KO`, 테스트는 `test/store-tools.test.js`·`test/ui-v13.test.js`
 
 > **고대비 배색 · 티르티르 4종 (2026-12-12, v13)**
 > - 색: 사용자가 고른 **후보 1(고대비)**. `css/app.css` `:root` 라이트 변수를 쿨 그레이 바탕(`--bg #F2F4F7`)·잉크 블랙(`--ink #111827`)·딥 그린(`--brand #0F5132` / `--brand-strong #093822`)·시그널 레드(`--accent #DC2626`)로 교체. 대비는 ink 16.1:1 · muted 6.9:1 · brand 9.4:1 · accent 4.8:1 (지난번 아이보리 팔레트의 ink 14.9:1보다 본문이 더 진하다). 다크 모드 변수는 그대로

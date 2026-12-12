@@ -118,6 +118,7 @@
         </div>
         <!-- v12: 택스프리 안내는 한 줄 요약만, 누르면 자세한 조건이 펼쳐진다 -->
         <details class="tax-line hidden" id="tax-line"><summary><span class="tax-badge" id="tax-badge"></span><span id="tax-text"></span><span class="tax-more-ic" aria-hidden="true">›</span></summary><p class="tax-more" id="tax-more"></p></details>
+        <div id="myskin-box"></div>
         <div id="beauty-status" aria-live="polite"></div>
         <h2 class="b-head" id="beauty-head"></h2>
         <ol class="top10-list" id="beauty-list"></ol>
@@ -180,6 +181,7 @@
         <h2 id="ui-saved-title">My Pharmacy Shopping List</h2>
         <p id="ui-saved-desc">Save items you want to buy so you can show them all at once at the pharmacy counter.</p>
         <div id="saved-list"></div>
+        <div id="saved-tools"></div>
       </section>
     </main>
 
@@ -273,6 +275,7 @@
       <div class="check-row" id="modal-toggles"></div>
 
       <div style="font-size:13px; color:var(--ink-muted); background:var(--surface-2); padding:12px; border-radius:12px;" id="modal-usage-note"></div>
+      <div class="hidden" id="modal-skin"></div>
       <div class="modal-actions" id="modal-actions"></div>
       <div class="disclaimer-fixed bottom" data-disclaimer><span aria-hidden="true">ℹ️</span><span class="dtext"></span></div>
     </div>
@@ -302,6 +305,41 @@
     </div>
   </div>
 
+  <!-- v13: 바코드 스캔 팝업 (카메라는 열 때만 켜고 닫으면 끈다) -->
+  <div class="modal-backdrop" id="bc-modal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <strong id="bc-title" style="font-size:16px;"></strong>
+        <button class="btn btn-ghost" id="btn-close-bc" type="button" style="padding:6px 12px;">✕</button>
+      </div>
+      <p class="b-sub" id="bc-hint"></p>
+      <div class="bc-video hidden" id="bc-video-wrap"><video id="bc-video" playsinline muted autoplay></video></div>
+      <div class="b-sub" id="bc-status" aria-live="polite"></div>
+      <form class="bc-manual" id="bc-manual-form" autocomplete="off">
+        <input class="search-input" id="bc-manual" inputmode="numeric" maxlength="20">
+        <button class="btn btn-primary" id="bc-manual-btn" type="submit"></button>
+      </form>
+      <div id="bc-result"></div>
+    </div>
+  </div>
+
+  <!-- v13: 매장에서 직원에게 보여주는 쇼핑 리스트 -->
+  <div class="modal-backdrop" id="list-modal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+        <strong class="staff-head" lang="ko">이 상품들을 찾고 있어요. 어디에 있나요?</strong>
+        <button class="btn btn-ghost" id="btn-close-list" type="button" style="padding:6px 12px;">✕</button>
+      </div>
+      <p class="b-sub" id="list-sub"></p>
+      <div class="staff-phrase hidden" id="list-phrase-show" aria-live="polite"></div>
+      <ul class="staff-list" id="list-items"></ul>
+      <div class="b-sub" id="list-count"></div>
+      <div class="b-sub" id="list-phrase-title" style="margin-top:12px;"></div>
+      <div class="chips" id="list-phrases"></div>
+      <button class="btn btn-ghost" id="btn-list-share" type="button" style="width:100%; margin-top:12px;"></button>
+    </div>
+  </div>
+
   <!-- 7-Language Onboarding Modal -->
   <div class="modal-backdrop" id="lang-modal">
     <div class="modal">
@@ -320,6 +358,7 @@
   <script src="./js/20-guide-beauty.js"></script>
   <script src="./js/30-shade-picks.js"></script>
   <script src="./js/40-sale-compare-share.js"></script>
+  <script src="./js/45-store-tools.js"></script>
   <script src="./js/60-modal-reviews.js"></script>
   <script src="./js/70-scan.js"></script>
   <script src="./js/80-map.js"></script>
