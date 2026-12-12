@@ -3,8 +3,8 @@
   "short_name": "KBeauty",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#FAF9F6",
-  "theme_color": "#1A6656",
+  "background_color": "#F2F4F7",
+  "theme_color": "#0F5132",
   "icons": [
     { "src": "./logo-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "./logo.png", "sizes": "512x512", "type": "image/png" }

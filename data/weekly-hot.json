@@ -3548,6 +3548,382 @@
    }
   },
   {
+   "id": "cos_tirtir-maskfit-red-cushion",
+   "channel": "oliveyoung",
+   "category": "cushion",
+   "brand": "TIRTIR",
+   "legalType": "cosmetic",
+   "krName": "티르티르 마스크 핏 레드 쿠션 파운데이션",
+   "krSpeech": "티르티르 마스크 핏 레드 쿠션 파운데이션 호수별로 있나요?",
+   "ing": [
+    "Titanium Dioxide",
+    "Niacinamide"
+   ],
+   "keyIngredients": [
+    "티타늄디옥사이드",
+    "나이아신아마이드"
+   ],
+   "skinTypes": [
+    "oily",
+    "trouble"
+   ],
+   "effects": [
+    "pore"
+   ],
+   "ages": [
+    "20s",
+    "30s"
+   ],
+   "rating": {
+    "score": 4.8,
+    "reviews": 5949,
+    "src": "oliveyoung"
+   },
+   "tags": [
+    "coverage",
+    "viral"
+   ],
+   "price": null,
+   "fixedPrice": null,
+   "offers": [
+    {
+     "store": "oliveyoung",
+     "productPrice": 21750,
+     "shipping": 0,
+     "freeOver": null,
+     "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000254926",
+     "affiliateUrl": null,
+     "checkedAt": "2026-12-12"
+    }
+   ],
+   "title": {
+    "en": "TIRTIR Mask Fit Red Cushion Foundation",
+    "ja": "ティルティル マスクフィット レッドクッション ファンデーション",
+    "zh-CN": "TIRTIR 面具贴合红气垫粉底",
+    "zh-TW": "TIRTIR 面具貼合紅氣墊粉底",
+    "vi": "Cushion nền TIRTIR Mask Fit Red",
+    "th": "คุชชั่นรองพื้น TIRTIR Mask Fit Red",
+    "ko": "티르티르 마스크 핏 레드 쿠션 파운데이션"
+   },
+   "desc": {
+    "en": "TIRTIR's best-known cushion: 20 shades from 10C to 55N, SPF40 PA++, and full coverage that lasts a long day.",
+    "ja": "ティルティルで最も知られるクッション。10C〜55Nの20色、SPF40 PA++、長時間崩れにくいカバー力です。",
+    "zh-CN": "TIRTIR 最有名的气垫，10C 到 55N 共 20 色，SPF40 PA++，遮瑕又持久。",
+    "zh-TW": "TIRTIR 最有名的氣墊，10C 到 55N 共 20 色，SPF40 PA++，遮瑕又持久。",
+    "vi": "Cushion nổi tiếng nhất của TIRTIR: 20 tông từ 10C đến 55N, SPF40 PA++, che phủ và lâu trôi.",
+    "th": "คุชชั่นที่โด่งดังที่สุดของ TIRTIR 20 เฉด 10C–55N SPF40 PA++ ปกปิดและติดทน",
+    "ko": "티르티르에서 가장 유명한 쿠션으로, 10C~55N 20가지 호수에 SPF40 PA++ 차단과 높은 커버력을 갖췄습니다."
+   },
+   "note": {
+    "en": "Pick your shade at the jawline, and check whether the option is the single or the gift set before paying.",
+    "ja": "色はあごのラインで選び、単品か企画セットかを支払い前に確認してください。",
+    "zh-CN": "请在下颌线选色，付款前确认是单件还是赠品套装。",
+    "zh-TW": "請在下顎線選色，付款前確認是單件還是贈品套裝。",
+    "vi": "Chọn tông theo viền hàm và xem kỹ là bản lẻ hay bản set quà tặng trước khi thanh toán.",
+    "th": "เลือกเฉดที่แนวกราม และตรวจว่าเป็นตัวเดี่ยวหรือเซ็ตของแถมก่อนจ่ายเงิน",
+    "ko": "호수는 턱선에 맞춰 고르고, 단품과 기획은 구성이 달라 결제 전에 옵션을 확인하세요."
+   },
+   "pros": {
+    "en": "One layer hides redness and blemishes, and it stays put through a full day of walking.",
+    "ja": "一度塗りで赤みや肌荒れを隠し、一日歩き回っても崩れにくいです。",
+    "zh-CN": "一层就能遮住泛红和瑕疵，走一整天也不易脱妆。",
+    "zh-TW": "一層就能遮住泛紅與瑕疵，走一整天也不易脫妝。",
+    "vi": "Một lớp che mẩn đỏ và khuyết điểm, đi cả ngày vẫn không trôi.",
+    "th": "ชั้นเดียวปกปิดรอยแดงและจุดบกพร่อง เดินทั้งวันก็ไม่หลุด",
+    "ko": "한 번만 발라도 붉은기와 잡티가 가려지고, 하루 종일 걸어 다녀도 잘 무너지지 않습니다."
+   },
+   "cons": {
+    "en": "Matte and high-coverage, so dry patches show unless you moisturise first.",
+    "ja": "マットでカバー力が高い分、乾燥部分は目立ちます。保湿を先に。",
+    "zh-CN": "哑光高遮瑕，干燥处容易显干纹，先做好保湿。",
+    "zh-TW": "霧面高遮瑕，乾燥處容易顯乾紋，先做好保濕。",
+    "vi": "Lì và che phủ cao nên vùng khô dễ lộ; nên dưỡng ẩm trước.",
+    "th": "เนื้อแมตต์ปกปิดสูง ผิวแห้งจะเห็นรอยแห้ง ควรบำรุงก่อน",
+    "ko": "매트하고 커버력이 높아 건조한 부위는 들뜰 수 있으니 보습을 먼저 하세요."
+   }
+  },
+  {
+   "id": "cos_tirtir-maskfit-red-mini-cushion",
+   "channel": "oliveyoung",
+   "category": "cushion",
+   "brand": "TIRTIR",
+   "legalType": "cosmetic",
+   "krName": "티르티르 마스크 핏 레드 미니 쿠션 4.5g",
+   "krSpeech": "티르티르 마스크 핏 레드 미니 쿠션 있나요?",
+   "ing": [
+    "Titanium Dioxide",
+    "Niacinamide"
+   ],
+   "keyIngredients": [
+    "티타늄디옥사이드",
+    "나이아신아마이드"
+   ],
+   "skinTypes": [
+    "oily",
+    "trouble"
+   ],
+   "effects": [
+    "pore"
+   ],
+   "ages": [
+    "10s",
+    "20s",
+    "30s"
+   ],
+   "rating": {
+    "score": 4.6,
+    "reviews": 672,
+    "src": "oliveyoung"
+   },
+   "tags": [
+    "mini",
+    "coverage"
+   ],
+   "price": null,
+   "fixedPrice": null,
+   "offers": [
+    {
+     "store": "oliveyoung",
+     "productPrice": 13600,
+     "shipping": 2500,
+     "freeOver": 20000,
+     "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000214233",
+     "affiliateUrl": null,
+     "checkedAt": "2026-12-12"
+    }
+   ],
+   "title": {
+    "en": "TIRTIR Mask Fit Red Mini Cushion 4.5g",
+    "ja": "ティルティル マスクフィット レッド ミニクッション 4.5g",
+    "zh-CN": "TIRTIR 面具贴合红色迷你气垫 4.5g",
+    "zh-TW": "TIRTIR 面具貼合紅色迷你氣墊 4.5g",
+    "vi": "Cushion mini TIRTIR Mask Fit Red 4.5g",
+    "th": "คุชชั่นมินิ TIRTIR Mask Fit Red 4.5g",
+    "ko": "티르티르 마스크 핏 레드 미니 쿠션 4.5g"
+   },
+   "desc": {
+    "en": "The 4.5g travel size of the red cushion — the easiest way to try a shade on a short trip.",
+    "ja": "赤クッションの4.5gトラベルサイズ。旅行中に色を試すのに一番手軽です。",
+    "zh-CN": "红气垫的 4.5g 旅行装，短期旅行中试色最方便。",
+    "zh-TW": "紅氣墊的 4.5g 旅行裝，短期旅行中試色最方便。",
+    "vi": "Bản mini 4.5g của red cushion — cách dễ nhất để thử tông trong chuyến đi ngắn.",
+    "th": "เรดคุชชั่นขนาดพกพา 4.5g ทาง่ายที่สุดสำหรับลองเฉดระหว่างทริปสั้น",
+    "ko": "레드 쿠션의 4.5g 휴대용 사이즈로, 짧은 여행 중 호수를 시험해 보기 가장 좋습니다."
+   },
+   "note": {
+    "en": "Cheaper to start with, but per gram it costs more than the full size — buy the big one if you already know your shade.",
+    "ja": "最初の金額は安いですが、1gあたりでは本体より高め。色が決まっているなら本体を。",
+    "zh-CN": "入门价更低，但每克比正装贵；已确定色号就买正装。",
+    "zh-TW": "入門價更低，但每克比正裝貴；已確定色號就買正裝。",
+    "vi": "Giá vào cửa rẻ hơn nhưng tính theo gram thì đắt hơn bản full — biết tông rồi thì mua bản lớn.",
+    "th": "ราคาเริ่มต้นถูกกว่า แต่ต่อกรัมแพงกว่าขนาดเต็ม ถ้ารู้เฉดแล้วซื้อขนาดเต็มคุ้มกว่า",
+    "ko": "처음 사기엔 부담이 적지만 g당으로는 본품보다 비쌉니다. 호수를 아신다면 본품이 낫습니다."
+   },
+   "pros": {
+    "en": "Fits in a small pouch and covers redness just like the full size.",
+    "ja": "小さなポーチに入り、カバー力は本体と同じです。",
+    "zh-CN": "能放进小包，遮瑕力与正装相同。",
+    "zh-TW": "能放進小包，遮瑕力與正裝相同。",
+    "vi": "Vừa túi nhỏ, che phủ như bản full.",
+    "th": "ใส่กระเป๋าเล็กได้ ปกปิดเหมือนขนาดเต็ม",
+    "ko": "작은 파우치에 들어가고 커버력은 본품과 같습니다."
+   },
+   "cons": {
+    "en": "Only 4.5g — daily use empties it in a few weeks.",
+    "ja": "4.5gのみ。毎日使うと数週間でなくなります。",
+    "zh-CN": "只有 4.5g，每天用几周就见底。",
+    "zh-TW": "只有 4.5g，每天用幾週就見底。",
+    "vi": "Chỉ 4.5g, dùng hằng ngày vài tuần là hết.",
+    "th": "มีแค่ 4.5g ใช้ทุกวันไม่กี่สัปดาห์ก็หมด",
+    "ko": "4.5g뿐이라 매일 쓰면 몇 주 안에 다 씁니다."
+   }
+  },
+  {
+   "id": "cos_tirtir-waterism-glow-tint",
+   "channel": "oliveyoung",
+   "category": "lip",
+   "brand": "TIRTIR",
+   "legalType": "cosmetic",
+   "krName": "티르티르 워터리즘 글로우 틴트",
+   "krSpeech": "티르티르 워터리즘 글로우 틴트 색상별로 있나요?",
+   "ing": [
+    "Squalane",
+    "Avocado Oil"
+   ],
+   "keyIngredients": [
+    "스쿠알란",
+    "아보카도열매추출물"
+   ],
+   "skinTypes": [
+    "dry"
+   ],
+   "effects": [
+    "moisture"
+   ],
+   "ages": [
+    "10s",
+    "20s"
+   ],
+   "rating": {
+    "score": 4.7,
+    "reviews": 79,
+    "src": "oliveyoung"
+   },
+   "tags": [
+    "glow",
+    "viral"
+   ],
+   "price": null,
+   "fixedPrice": null,
+   "offers": [
+    {
+     "store": "oliveyoung",
+     "productPrice": 7430,
+     "shipping": 2500,
+     "freeOver": 20000,
+     "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000235512",
+     "affiliateUrl": null,
+     "checkedAt": "2026-12-12"
+    }
+   ],
+   "title": {
+    "en": "TIRTIR Waterism Glow Tint",
+    "ja": "ティルティル ウォータリズム グロウティント",
+    "zh-CN": "TIRTIR Waterism 水光唇釉",
+    "zh-TW": "TIRTIR Waterism 水光唇釉",
+    "vi": "Tint bóng TIRTIR Waterism Glow",
+    "th": "ทินต์เงา TIRTIR Waterism Glow",
+    "ko": "티르티르 워터리즘 글로우 틴트"
+   },
+   "desc": {
+    "en": "A watery gloss tint with an oil blend — the glassy lip look tourists ask for at Olive Young.",
+    "ja": "オイル入りの水光ツヤティント。オリーブヤングで海外のお客様がよく探すガラス唇になります。",
+    "zh-CN": "含精油的玻璃光泽水光唇釉，外国客人在 Olive Young 常找的唇妆。",
+    "zh-TW": "含精油的玻璃光澤水光唇釉，外國客人在 Olive Young 常找的唇妝。",
+    "vi": "Tint bóng nước có dầu dưỡng — kiểu môi thủy tinh mà khách nước ngoài hay tìm ở Olive Young.",
+    "th": "ทินต์เนื้อน้ำเงางามผสมน้ำมัน ให้ลุคปากฉ่ำแบบที่นักท่องเที่ยวหาที่ Olive Young",
+    "ko": "오일이 들어간 물광 틴트로, 해외 손님이 올리브영에서 자주 찾는 유리알 입술을 만듭니다."
+   },
+   "note": {
+    "en": "Shades 08 Summer Pumpkin and 13 Like Lee were listed as short-dated — check the expiry on the box.",
+    "ja": "08サマーパンプキンと13ライクリは使用期限が近い表示でした。箱の期限を確認してください。",
+    "zh-CN": "08 夏日南瓜和 13 Like Lee 标注为临期，请确认包装上的期限。",
+    "zh-TW": "08 夏日南瓜和 13 Like Lee 標示為即期，請確認包裝上的期限。",
+    "vi": "Màu 08 Summer Pumpkin và 13 Like Lee đang ghi là cận hạn — kiểm tra hạn trên hộp.",
+    "th": "สี 08 Summer Pumpkin และ 13 Like Lee ระบุว่าใกล้หมดอายุ ตรวจวันหมดอายุบนกล่อง",
+    "ko": "08 썸머펌킨·13 라이크리는 유통기한 임박으로 표시돼 있어요. 받으면 상자에 적힌 기한을 확인하세요."
+   },
+   "pros": {
+    "en": "Glossy but light, and the oil blend keeps lips from drying out on the plane.",
+    "ja": "ツヤがあるのに軽く、オイル配合で機内でも乾きにくいです。",
+    "zh-CN": "有光泽但不黏，含油配方在飞机上也不易干。",
+    "zh-TW": "有光澤但不黏，含油配方在飛機上也不易乾。",
+    "vi": "Bóng nhưng nhẹ, dầu dưỡng giúp môi không khô trên máy bay.",
+    "th": "เงาแต่บางเบา น้ำมันช่วยให้ปากไม่แห้งบนเครื่องบิน",
+    "ko": "광택이 있지만 가볍고, 오일 배합이라 비행기 안에서도 입술이 덜 마릅니다."
+   },
+   "cons": {
+    "en": "Stays glossy only a few hours — reapply after eating.",
+    "ja": "ツヤは数時間。食事のあとは塗り直しが必要です。",
+    "zh-CN": "光泽只能维持几小时，吃完东西要补涂。",
+    "zh-TW": "光澤只能維持幾小時，吃完東西要補擦。",
+    "vi": "Độ bóng chỉ vài giờ, ăn xong cần thoa lại.",
+    "th": "ความเงาอยู่ได้ไม่กี่ชั่วโมง กินเสร็จต้องทาใหม่",
+    "ko": "광택이 몇 시간만 유지돼 먹은 뒤에는 덧발라야 합니다."
+   }
+  },
+  {
+   "id": "cos_tirtir-matcha-skin-toner",
+   "channel": "oliveyoung",
+   "category": "skincare",
+   "brand": "TIRTIR",
+   "legalType": "cosmetic",
+   "krName": "티르티르 말차 스킨 토너 150ml",
+   "krSpeech": "티르티르 말차 스킨 토너 있나요?",
+   "ing": [
+    "Niacinamide",
+    "Panthenol"
+   ],
+   "keyIngredients": [
+    "나이아신아마이드",
+    "판테놀"
+   ],
+   "skinTypes": [
+    "sensitive",
+    "dry"
+   ],
+   "effects": [
+    "moisture",
+    "soothing"
+   ],
+   "ages": [
+    "20s",
+    "30s"
+   ],
+   "tags": [
+    "soothing",
+    "daily"
+   ],
+   "price": null,
+   "fixedPrice": null,
+   "offers": [
+    {
+     "store": "oliveyoung",
+     "productPrice": 24650,
+     "shipping": 0,
+     "freeOver": null,
+     "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001006318",
+     "affiliateUrl": null,
+     "checkedAt": "2026-12-12"
+    }
+   ],
+   "title": {
+    "en": "TIRTIR Matcha Skin Toner 150ml",
+    "ja": "ティルティル 抹茶スキントナー 150ml",
+    "zh-CN": "TIRTIR 抹茶爽肤水 150ml",
+    "zh-TW": "TIRTIR 抹茶化妝水 150ml",
+    "vi": "Nước hoa hồng trà xanh TIRTIR Matcha Skin Toner 150ml",
+    "th": "โทนเนอร์มัทฉะ TIRTIR Matcha Skin Toner 150ml",
+    "ko": "티르티르 말차 스킨 토너 150ml"
+   },
+   "desc": {
+    "en": "TIRTIR's matcha-line toner with niacinamide and panthenol, and no added fragrance.",
+    "ja": "ナイアシンアミドとパンテノール入りの抹茶ラインの化粧水。無香料です。",
+    "zh-CN": "抹茶系列的爽肤水，含烟酰胺与泛醇，无香精。",
+    "zh-TW": "抹茶系列的化妝水，含菸鹼醯胺與泛醇，無香精。",
+    "vi": "Toner dòng trà xanh của TIRTIR với niacinamide và panthenol, không hương liệu.",
+    "th": "โทนเนอร์สายมัทฉะของ TIRTIR ผสมไนอะซินาไมด์และแพนทีนอล ไม่มีน้ำหอม",
+    "ko": "나이아신아마이드와 판테놀이 들어간 티르티르 말차 라인 토너로, 향료가 없습니다."
+   },
+   "note": {
+    "en": "New at Olive Young, so there are no reviews yet; the brand's Milk Skin Toner is not sold here — this is the TIRTIR toner Olive Young stocks.",
+    "ja": "オリーブヤングでは新商品でレビューはまだありません。ブランドのミルクスキントナーはここでは扱っておらず、これが買えるティルティルの化粧水です。",
+    "zh-CN": "在 Olive Young 是新上架，暂无评价；品牌的牛奶爽肤水这里不卖，这支是这里能买到的 TIRTIR 爽肤水。",
+    "zh-TW": "在 Olive Young 是新上架，暫無評價；品牌的牛奶化妝水這裡不賣，這支是這裡能買到的 TIRTIR 化妝水。",
+    "vi": "Mới lên kệ ở Olive Young nên chưa có đánh giá; toner Milk Skin của hãng không bán ở đây — đây là toner TIRTIR có tại Olive Young.",
+    "th": "เพิ่งเข้า Olive Young จึงยังไม่มีรีวิว โทนเนอร์ Milk Skin ของแบรนด์ไม่ได้ขายที่นี่ นี่คือโทนเนอร์ TIRTIR ที่มีที่ Olive Young",
+    "ko": "올리브영에 새로 들어와 아직 후기가 없습니다. 브랜드의 밀크 스킨 토너는 올리브영에서 팔지 않아, 올리브영에서 살 수 있는 티르티르 토너는 이 제품입니다."
+   },
+   "pros": {
+    "en": "Fragrance-free, with panthenol and centella for soothing.",
+    "ja": "無香料で、パンテノールとツボクサ配合です。",
+    "zh-CN": "无香精，含泛醇与积雪草。",
+    "zh-TW": "無香精，含泛醇與積雪草。",
+    "vi": "Không hương liệu, có panthenol và rau má.",
+    "th": "ไม่มีน้ำหอม มีแพนทีนอลและใบบัวบก",
+    "ko": "향료가 없고 판테놀·병풀(센텔라) 성분이 들어 있습니다."
+   },
+   "cons": {
+    "en": "There are no reviews to check yet, and the moisture is lighter than a cream.",
+    "ja": "まだレビューがなく、保湿はクリームほどではありません。",
+    "zh-CN": "暂无评价可参考，保湿不如面霜厚重。",
+    "zh-TW": "暫無評價可參考，保濕不如乳霜厚重。",
+    "vi": "Chưa có đánh giá để tham khảo, và độ dưỡng nhẹ hơn kem.",
+    "th": "ยังไม่มีรีวิวให้ดู และความชุ่มชื้นเบากว่าครีม",
+    "ko": "아직 후기가 없어 참고하기 어렵고, 보습은 크림만큼 두껍지 않습니다."
+   }
+  },
+  {
    "id": "cos_parkjun-lpp-no-wash-treatment",
    "channel": "oliveyoung",
    "category": "haircare",

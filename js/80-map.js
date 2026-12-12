@@ -24,7 +24,7 @@ const mapState = {
 const PLACE_TYPES = ["pharmacy", "oliveyoung", "daiso"];
 // 매장 종류별 마커 색(약국 청록 · 올리브영 진초록 · 다이소 빨강)
 const MARKER_STYLE = {
-  pharmacy: { bg: "#0f766e", emoji: "💊" },
+  pharmacy: { bg: "#0F5132", emoji: "💊" },
   oliveyoung: { bg: "#1f4d2b", emoji: "🛍️" },
   daiso: { bg: "#d21f28", emoji: "🏬" }
 };
