@@ -757,3 +757,15 @@ const UI_V21 = {
   "ko": { "ocrFreeMode": "무료 OCR 모드 · 이 기기에서 읽어요 · 횟수 제한 없음", "ocrLoading": "사진 속 글자를 읽는 중이에요… 처음 한 번은 글자 인식 데이터(몇 MB)를 내려받아요.", "ocrMatchHead": "사진에서 찾은 상품", "ocrNote": "무료 OCR은 AI보다 정확도가 낮아요. 틀린 글자는 아래 칸에서 고친 뒤 다시 분석해 보세요.", "ocrFail": "이 사진에서 글자를 읽지 못했어요. 밝은 곳에서 성분표를 가까이 찍거나 아래에 직접 입력해 주세요.", "ocrLoadFail": "무료 OCR을 불러오지 못했어요(인터넷 연결 확인). 아래에 성분을 직접 입력해도 분석돼요.", "ocrOpen": "보기" }
 };
 for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V21[code] || UI_V21.en);
+
+// v22: 뒤로가기 두 번 눌러 종료 (7개 국어)
+const UI_V22 = {
+  "en": { "backExit": "Press back again to exit" },
+  "ja": { "backExit": "もう一度押すと終了します" },
+  "zh-CN": { "backExit": "再按一次返回键退出" },
+  "zh-TW": { "backExit": "再按一次返回鍵離開" },
+  "vi": { "backExit": "Nhấn quay lại lần nữa để thoát" },
+  "th": { "backExit": "กดย้อนกลับอีกครั้งเพื่อออก" },
+  "ko": { "backExit": "한 번 더 누르면 종료돼요" }
+};
+for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V22[code] || UI_V22.en);
