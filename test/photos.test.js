@@ -44,7 +44,7 @@ test("screen: thumbnail in list rows and modal, broken photos fall back to the i
   assert.match(script, /\$\{productThumbHtml\(item, 72\)\}/, "v20: 목록 카드 정사각 썸네일 72px");
   assert.match(script, /referrerpolicy="no-referrer"/);
   assert.match(script, /document\.addEventListener\("error", e => \{/);
-  assert.match(script, /box\.textContent = box\.dataset\.icon/);
+  assert.match(script, /ic\.textContent = box\.dataset\.icon/, "v21: 깨진 사진도 이니셜 + 아이콘 플레이스홀더");
   assert.match(html, /id="modal-photo"/);
   const block = script.slice(script.indexOf("const UI_V19"));
   for (const l of ["en", "ja", "zh-CN", "zh-TW", "vi", "th", "ko"]) assert.ok(block.includes(`"${l}": { "photoSrc"`), l);

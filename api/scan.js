@@ -10,9 +10,13 @@ function getClient() {
 }
 
 // 같은 IP 분당 6회 초과 차단 (비용 방어). 실패 응답이므로 클라이언트 무료 횟수는 차감되지 않는다.
-export function makeHandler(clientFactory = getClient, limiter = makeRateLimiter({ limit: 6, windowMs: 60_000 })) {
+// v21: 키가 없으면 Anthropic을 부르지 않고 503 no_key → 화면이 브라우저 무료 OCR로 바꾼다.
+//      테스트·목 서버처럼 클라이언트를 따로 넘기면 키 검사를 하지 않는다.
+export function makeHandler(clientFactory = getClient, limiter = makeRateLimiter({ limit: 6, windowMs: 60_000 }),
+  hasKey = () => clientFactory !== getClient || !!process.env.ANTHROPIC_API_KEY) {
   return async function handler(req, res) {
     if (!methodGuard(req, res, "POST")) return;
+    if (!hasKey()) return sendJson(res, 503, { ok: false, error: "no_key" });
     if (!limiter(clientIp(req))) return sendJson(res, 429, { ok: false, error: "rate_limited" });
     const body = readBody(req);
     if (!body) return sendJson(res, 400, { ok: false, error: "bad_request" });

@@ -112,12 +112,17 @@ function tagText(key) {
 // 행: ‘배송비 포함’ 라벨 + 총액을 가장 크게, 그 아래 상품가+배송비를 따로, 오른쪽에 판매처 비교 입구
 // 카드·모달 공통: 판매처별 총액 한 줄 (모달 없이 바로 비교). 2곳 미만이면 빈 문자열
 /** v19: 제품 사진(없거나 못 불러오면 카테고리 아이콘). 사진 실패는 90-events-init.js의 error 리스너가 아이콘으로 바꾼다 */
+// v21: 사진이 없으면 브랜드 이니셜 + 파스텔 그라데이션(브랜드마다 같은 색) + 카테고리 아이콘 카드
+function placeholderInner(item) {
+  return `<span class="ph-ini">${esc(brandInitial(item))}</span><span class="ph-ic">${esc(categoryIcon(item))}</span>`;
+}
 function productThumbHtml(item, px, cls) {
   const icon = categoryIcon(item);
   const c = `b-thumb${cls ? " " + cls : ""}`;
+  const ph = `ph ph-${pastelIndex(item && (item.brand || item.krName))}`;
   return item && item.image
-    ? `<span class="${c}" data-icon="${esc(icon)}"><img src="${esc(imageAt(item.image, px * 2))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="${px}" height="${px}"></span>`
-    : `<span class="${c} icon" aria-hidden="true">${esc(icon)}</span>`;
+    ? `<span class="${c}" data-icon="${esc(icon)}" data-ini="${esc(brandInitial(item))}" data-ph="${esc(ph)}"><img src="${esc(imageAt(item.image, px * 2))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="${px}" height="${px}"></span>`
+    : `<span class="${c} icon ${ph}" aria-hidden="true">${placeholderInner(item)}</span>`;
 }
 
 function offerLineHtml(cmp) {
