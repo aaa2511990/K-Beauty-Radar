@@ -116,7 +116,9 @@ function sanitizeBeauty(b, tagDict) {
     tags: (Array.isArray(b.tags) ? b.tags : []).filter(k => tagDict && isLangMap(tagDict[k])).slice(0, 3),
     offers: (Array.isArray(b.offers) ? b.offers : []).map(sanitizeOffer).filter(Boolean),
     title: b.title, desc: b.desc, note: b.note,
-    tip: isLangMap(b.tip) ? b.tip : null
+    tip: isLangMap(b.tip) ? b.tip : null,
+    // v13: 상자 바코드(EAN-13/8, UPC). 체크숫자가 맞는 것만, 최대 5개. 없으면 [] → 스캔해도 ‘아직 연결 안 됨’
+    barcodes: (Array.isArray(b.barcodes) ? b.barcodes : []).map(barcodeKey).filter(c => c && gtinCheckOk(c)).slice(0, 5)
   };
 }
 
@@ -517,3 +519,83 @@ function readStoredArray(key, store) {
     return [];
   }
 }
+
+// ---- v13: 매장 도구 (바코드 스캔 · 택스리펀 계산 · 내 피부 타입) ----
+/** 바코드 숫자만 남긴다. 길이가 8·12·13·14자리가 아니면 "" */
+function normBarcode(raw) {
+  const s = String(raw == null ? "" : raw).replace(/\D/g, "");
+  return [8, 12, 13, 14].includes(s.length) ? s : "";
+}
+/** 비교용 키: UPC-A(12자리)는 앞에 0을 붙여 EAN-13과 같게 만든다 */
+function barcodeKey(raw) {
+  const c = normBarcode(raw);
+  return c.length === 12 ? "0" + c : c;
+}
+/** GTIN 체크숫자 검사(EAN-8/13, UPC, GTIN-14 공통) */
+function gtinCheckOk(raw) {
+  const c = normBarcode(raw);
+  if (!c) return false;
+  const digits = c.split("").map(Number);
+  const check = digits.pop();
+  let sum = 0;
+  digits.reverse().forEach((n, i) => { sum += n * (i % 2 === 0 ? 3 : 1); });
+  return (10 - (sum % 10)) % 10 === check;
+}
+/** 880으로 시작하는 EAN-13 = 한국에서 등록한 상품 코드(만든 나라가 아니라 등록한 나라) */
+function isKoreanBarcode(raw) { const c = barcodeKey(raw); return c.length === 13 && c.startsWith("880"); }
+/**
+ * 스캔한 바코드 → 상품 id. ① 데이터의 barcodes ② 이 폰에서 사용자가 직접 연결해 둔 값(learned: {코드: id}).
+ * 어느 쪽에도 없으면 null.
+ */
+function matchBarcode(raw, items, learned) {
+  const key = barcodeKey(raw);
+  if (!key) return null;
+  const list = Array.isArray(items) ? items : [];
+  const hit = list.find(it => it && Array.isArray(it.barcodes) && it.barcodes.some(b => barcodeKey(b) === key));
+  if (hit) return { id: hit.id, source: "data" };
+  const id = learned && typeof learned === "object" ? learned[key] : null;
+  if (typeof id === "string" && list.some(it => it && it.id === id)) return { id, source: "learned" };
+  return null;
+}
+
+// 외국인 관광객 택스리펀(한국관광공사 안내, 2026-12 확인): 한 번 결제 ₩15,000 이상,
+// 즉시환급은 한 번 결제 ₩1,000,000 미만·여행 합계 ₩5,000,000 이하, 체류 6개월 미만. 돌려받는 돈은 대략 5~8%.
+const TAX_MIN = 15000;
+const TAX_INSTANT_MAX = 1000000;
+const TAX_RATE_LOW = 0.05;
+const TAX_RATE_HIGH = 0.08;
+/** 한 번 결제 금액 → { status: "empty" | "under" | "instant" | "airport", short?, low?, high? } */
+function taxRefundInfo(total) {
+  const n = Math.floor(Number(total));
+  if (!Number.isFinite(n) || n <= 0) return { status: "empty" };
+  if (n < TAX_MIN) return { status: "under", short: TAX_MIN - n };
+  const r10 = x => Math.floor(x / 10) * 10;
+  return { status: n < TAX_INSTANT_MAX ? "instant" : "airport", low: r10(n * TAX_RATE_LOW), high: r10(n * TAX_RATE_HIGH) };
+}
+
+/** 내 피부 타입별로 한 번 더 확인할 핵심 성분(데이터의 ing·keyIngredients 최대 3개만 본다) */
+const SKIN_WARN_RULES = [
+  { key: "fragrance", skins: ["sensitive"], re: /fragrance|parfum|perfume|향료/i },
+  { key: "alcohol", skins: ["sensitive", "dry"], re: /\balcohol\b|ethanol|에탄올|알코올|알콜/i },
+  { key: "retinol", skins: ["sensitive"], re: /retin|bakuchiol|레티놀|레티날|레티노/i },
+  { key: "acid", skins: ["sensitive", "dry"], re: /\b(aha|bha|pha|lha)\b|salicylic|glycolic|lactic|살리실|글리콜|젖산/i },
+  { key: "heavyOil", skins: ["oily", "trouble"], re: /shea|coconut|mineral oil|petrolatum|lanolin|시어|코코넛|미네랄 ?오일|페트롤라툼|바세린|라놀린/i }
+];
+function skinWarnings(item, skin) {
+  if (!item || !SKIN_TYPES.includes(skin)) return [];
+  const text = [...(Array.isArray(item.ing) ? item.ing : []), ...(Array.isArray(item.keyIngredients) ? item.keyIngredients : [])].join(" ");
+  return SKIN_WARN_RULES.filter(r => r.skins.includes(skin) && r.re.test(text)).map(r => r.key);
+}
+/** 내 피부에 맞는 제품을 앞으로(같은 그룹 안의 순서는 그대로) */
+function skinFirst(list, skin) {
+  const rows = Array.isArray(list) ? list.slice() : [];
+  if (!SKIN_TYPES.includes(skin)) return rows;
+  return [...rows.filter(b => skinMatches(b, skin)), ...rows.filter(b => !skinMatches(b, skin))];
+}
+/** 찜 목록 중 올리브영 상품의 매장가 합계(택스리펀 계산기 기본값). 매장가가 없으면 최저가로. */
+function savedOliveyoungTotal(entries) {
+  return (Array.isArray(entries) ? entries : [])
+    .filter(x => x && x.kind === "beauty" && x.channel === "oliveyoung")
+    .reduce((sum, x) => { const p = storePriceOf(x) || priceOf(x); return sum + (p || 0); }, 0);
+}
+

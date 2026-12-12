@@ -338,21 +338,25 @@ function saveBtnHtml(id, cls) {
   return `<button class="${cls} ${on ? "on" : ""}" type="button" data-save="${esc(id)}" aria-pressed="${on}" aria-label="${esc(d.saveBtn)}" title="${esc(d.saveBtn)}">${esc(saveBtnText(on, /\bsave-wide\b/.test(cls)))}</button>`;
 }
 
+/** 찜 목록·직원용 리스트에 쓰는 가격 글자(외국어 화면의 화장품은 매장가 우선) */
+function savedPriceText(item, lang) {
+  if (item.kind !== "beauty") return item.price || "";
+  const sp = showsStorePrice(lang, item) ? storePriceOf(item) : null;
+  const p = sp !== null ? sp : priceOf(item);
+  return p === null ? "" : won(p);
+}
+
 function renderSaved() {
   const lang = state.lang || "en";
   const d = t();
   const box = document.getElementById("saved-list");
   const savedItems = savedList();   // v12: 화장품(올영·다이소)도 함께 담긴다
+  renderSavedTools(savedItems);     // v13: 직원에게 보여주는 리스트 · 택스리펀 계산기
   if (!savedItems.length) {
     box.innerHTML = `<div class="empty-state">${d.emptySaved}</div>`;
     return;
   }
-  const priceOfSaved = item => {
-    if (item.kind !== "beauty") return item.price || "";
-    const sp = showsStorePrice(lang, item) ? storePriceOf(item) : null;
-    const p = sp !== null ? sp : priceOf(item);
-    return p === null ? "" : won(p);
-  };
+  const priceOfSaved = item => savedPriceText(item, lang);
   box.innerHTML = `<div class="grid">${savedItems.map(item => `
     <article class="card">
       <div class="card-top">
@@ -402,6 +406,7 @@ function openCardModal(id, opts) {
   }
   renderModalToggles();
   if (beauty) renderBeautyActions(item); else renderModalActions(item);
+  renderModalSkin(item);   // v13: 내 피부 기준으로 확인할 성분
   document.getElementById("card-modal").classList.add("open");
   if (opts && opts.compare) {
     const el = document.querySelector("#card-modal .price-hero") || document.getElementById("btn-compare");

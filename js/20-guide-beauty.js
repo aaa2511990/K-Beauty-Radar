@@ -162,6 +162,7 @@ function beautyRowHtml(item, rank, opts) {
   const tagLabels = uniqueLabels(item.tags.map(tagText)).filter(l => !effKeys.has(l.replace(/\s+/g, "").toLowerCase()));
   const effs = effLabels.map(l => `<span class="b-eff">#${esc(l)}</span>`).join("");
   const tags = tagLabels.map(l => `<span class="b-tag">#${esc(l)}</span>`).join("");
+  const fit = mySkinFitHtml(item);   // v13: ✓ 내 피부에 맞음
   const rate = item.rating
     ? `<span class="b-rating" title="${esc(ratingSrcText(d, item.rating.src, WEEKLY.data ? WEEKLY.data.updatedAt : ""))}">${esc(d.ratingLine.replace("{score}", item.rating.score.toFixed(1)))}<span class="b-rev">${esc(d.ratingReviews.replace("{n}", fmtReviews(item.rating.reviews, lang)))}</span></span>`
     : "";
@@ -180,7 +181,7 @@ function beautyRowHtml(item, rank, opts) {
       <span class="b-title">${chan}${esc(shownName)}</span>
       ${krLine}
       ${(rate || myRev) ? `<span class="b-meta">${rate}${myRev}</span>` : ""}
-      ${(tags || effs) ? `<span class="b-tags">${effs}${tags}</span>` : ""}
+      ${(tags || effs || fit) ? `<span class="b-tags">${fit}${effs}${tags}</span>` : ""}
     </button>
     <span class="b-price">${priceSummaryHtml(item)}${opts && opts.saving && savingOf(item) > 0 ? `<span class="b-save">${esc(d.saveUpTo.replace("{won}", won(savingOf(item))))}</span>` : ""}</span>
     <span class="b-acts">
@@ -197,8 +198,10 @@ function renderSearchSuggests() {
   const el = document.getElementById("search-suggests");
   if (!el) return;
   const cur = state.query.trim();
-  el.innerHTML = suggestTerms(state.lang || "en").map(k =>
+  // v13: 맨 앞은 바코드 스캔(45-store-tools.js)
+  el.innerHTML = bcChipHtml() + suggestTerms(state.lang || "en").map(k =>
     `<button class="chip sugg ${cur === k ? "active" : ""}" type="button" data-sugg="${esc(k)}" aria-pressed="${cur === k}">${esc(k)}</button>`).join("");
+  document.getElementById("btn-bc-open").onclick = openBarcode;
   el.querySelectorAll("[data-sugg]").forEach(b => b.onclick = () => {
     state.query = state.query.trim() === b.dataset.sugg ? "" : b.dataset.sugg;
     const inp = document.getElementById("search-box");
@@ -294,6 +297,7 @@ function renderBeauty() {
   const moreEl = document.getElementById("beauty-more");
   const moreBtn = document.getElementById("btn-beauty-more");
   renderBeautyChips();
+  renderMySkinBox();   // v13: 내 피부 타입(한 번만 묻는다)
   if (WEEKLY.status !== "ok") {
     head.textContent = "";
     listEl.innerHTML = moreEl.innerHTML = "";
@@ -311,7 +315,8 @@ function renderBeauty() {
   const chTab = state.guideTab === "daiso" ? "daiso" : "oliveyoung";
   // 검색어가 있으면 채널을 넘어 찾는다(올영 탭에서 '리들샷'을 쳐도 다이소 템이 나오게)
   const searching = !!state.query.trim();
-  const filtered = filterBeauty(WEEKLY.data.beauty, { cat: state.bcat, band: state.pband, q: state.query, lang, skin: state.skin, priceOnly: state.priceOnly, effect: state.effect, channel: searching ? "all" : chTab, sort: state.sort, age: state.age });
+  // v13: 내 피부 타입을 정해 두면 인기순에서 맞는 제품이 앞에 온다
+  const filtered = applyMySkinOrder(filterBeauty(WEEKLY.data.beauty, { cat: state.bcat, band: state.pband, q: state.query, lang, skin: state.skin, priceOnly: state.priceOnly, effect: state.effect, channel: searching ? "all" : chTab, sort: state.sort, age: state.age }));
   const filtering = state.bcat !== "all" || state.pband !== "all" || searching || state.skin !== "all" || state.priceOnly || state.effect !== "all" || state.age !== "all";
   head.textContent = searching ? d.searchHead.replace("{q}", state.query.trim())
     : !filtering

@@ -1315,3 +1315,37 @@ details.tax-line .tax-more { margin: 7px 0 0; color: var(--ink-muted); line-heig
 /* v13: 약국 탭 검색 결과 없음 안내 */
 .grid > .status-box.empty-search { grid-column: 1 / -1; }
 .status-box.empty-search .btn { display: block; margin-top: 10px; width: 100%; }
+
+/* ---- v13 매장 도구 (바코드 · 직원용 리스트 · 택스리펀 · 내 피부) — 색은 기존 변수만 쓴다 ---- */
+.bc-video { margin: 10px 0; border-radius: 12px; overflow: hidden; background: #000; aspect-ratio: 4 / 3; }
+.bc-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bc-manual { display: flex; gap: 8px; margin: 10px 0; }
+.bc-manual .search-input { flex: 1; min-width: 0; padding-left: 14px; }
+.bc-link-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.bc-link-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.bc-link-list .btn { flex: 0 0 auto; padding: 6px 12px; }
+.staff-head { font-size: 20px; line-height: 1.35; }
+.staff-list { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 8px; }
+.staff-row { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; padding: 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.staff-row.done { border-color: var(--brand); background: var(--brand-soft); }
+.staff-row.done .staff-kr { text-decoration: line-through; opacity: .6; }
+.staff-check { flex: 0 0 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-weight: 800; color: var(--brand); }
+.staff-row.done .staff-check { border-color: var(--brand); }
+.staff-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.staff-kr { font-size: 22px; font-weight: 800; line-height: 1.3; word-break: keep-all; }
+.staff-sub { font-size: 13px; color: var(--ink-muted); }
+.staff-phrase { margin: 10px 0; padding: 16px; border-radius: 14px; border: 2px solid var(--brand); background: var(--brand-soft); text-align: center; }
+.staff-phrase-kr { font-size: 26px; font-weight: 800; line-height: 1.3; word-break: keep-all; }
+.tax-calc { margin-top: 14px; padding: 14px; border-radius: 14px; background: var(--surface-2); }
+.tax-calc h3 { margin: 0 0 8px; font-size: 15px; }
+.tax-calc .search-input { padding-left: 14px; }
+.tax-result { margin: 10px 0 6px; font-weight: 700; }
+.myskin-on, .myskin-ask { margin: 6px 0 10px; font-size: 13px; color: var(--ink-muted); }
+.myskin-ask { padding: 12px; border-radius: 12px; background: var(--surface-2); color: var(--ink); }
+.myskin-ask .chips { margin: 8px 0 0; }
+.myskin-on .link-btn { margin-left: 4px; text-decoration: underline; }
+.b-eff.b-fit { font-weight: 800; color: var(--brand); }
+.skin-warn { margin: 10px 0; padding: 12px; border-radius: 12px; background: var(--warn-soft); color: var(--warn); font-size: 13.5px; }
+.skin-warn ul { margin: 6px 0; padding-left: 18px; color: var(--ink); }
+.skin-fit { margin: 10px 0; font-size: 13.5px; font-weight: 700; color: var(--brand); }
+#saved-tools .save-wide { margin-top: 14px; }
