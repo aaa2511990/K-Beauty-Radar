@@ -18,14 +18,17 @@ create index if not exists kbr_events_name_idx on public.kbr_events (name, creat
 alter table public.kbr_events enable row level security;
 
 -- 앱(anon 키)은 넣기만 한다. 읽기는 아래 집계 뷰로만.
+--  (Supabase SQL Editor로 만든 테이블은 anon 권한이 자동으로 붙지 않는다 — 2026-12-13 401 permission denied로 확인)
+grant insert on public.kbr_events to anon, authenticated;
+
 drop policy if exists kbr_events_insert_only on public.kbr_events;
 create policy kbr_events_insert_only on public.kbr_events
   for insert to anon, authenticated
   with check (true);
 
--- 집계 뷰: 날짜 · 이벤트 · 유입 출처별 건수 (원본 행은 노출하지 않는다)
+-- 집계 뷰: 날짜(한국 시간) · 이벤트 · 유입 출처별 건수 (원본 행은 노출하지 않는다)
 create or replace view public.kbr_event_counts as
-  select date_trunc('day', created_at)::date as day,
+  select (created_at at time zone 'Asia/Seoul')::date as day,
          name,
          coalesce(ref, '(none)') as ref,
          count(*)::int as n

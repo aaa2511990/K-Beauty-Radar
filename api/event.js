@@ -46,9 +46,9 @@ async function insertEvent(row) {
   return !!(r && r.ok);
 }
 
-/** 날짜별·이벤트별·출처별 건수(kbr_event_counts 뷰). 테이블이 없으면 null. */
+/** 날짜별·이벤트별·출처별 건수(kbr_event_counts 뷰, 날짜는 한국 시간). 테이블이 없으면 null. */
 async function readSummary(days) {
-  const since = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+  const since = new Date(Date.now() + 9 * 3600 * 1000 - days * 86400000).toISOString().slice(0, 10);  // KST 기준
   const r = await sbFetch(`kbr_event_counts?day=gte.${since}&select=name,ref,day,n&order=day.desc,name.asc`, { method: "GET" });
   if (!r || !r.ok) return null;
   try { return await r.json(); } catch (_) { return null; }
