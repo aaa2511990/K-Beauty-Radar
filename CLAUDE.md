@@ -98,6 +98,15 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 
 ### 변경 기록 (최신순)
 
+> **📊 Vercel Analytics · 레딧 유입 추적 (2026-12-13, v25)**
+> - **Vercel Web Analytics 켬**(Vercel 대시보드 → k-beauty-radar → Analytics → Enable, Hobby 무료 50,000 events/월, 30일 보관). `index.html` head에 `<script defer src="/_vercel/insights/script.js">`. 페이지뷰·리퍼러(레딧에서 온 사람 수)는 이걸로 본다
+> - **Hobby에는 Custom Events가 없다**(Enable 창에 "No Custom Events — Upgrade to a Pro team"). 그래서 `va('event')`는 Pro가 될 때를 대비해 넣어 두기만 하고, 실제 집계는 `/api/event` → Supabase `kbr_events`로 한다(`supabase/migration_v4_events.sql`, 2026-12-13 적용 완료)
+> - `js/00-analytics.js`(가장 먼저 로드): `?ref=reddit`(또는 `utm_source=`)을 읽어 `sessionStorage.kbr_ref`·`localStorage.kbr_ref_first`에 남기고 `referral_visit`을 방문당 1회 전송. `window.va` 큐도 여기서 만든다(insights 스크립트보다 먼저)
+> - 버튼: `찜 목록 공유`(`shareStaffList`가 실제로 공유·복사됐을 때만, 취소는 안 셈) → `share_saved_list`, `쇼핑 리스트 만들기`(`openStaffList`) → `create_shopping_list`. 기존 기기 로컬 `track()`은 그대로
+> - **집계 확인**: `https://k-beauty-radar-pied.vercel.app/api/event?summary=1&days=7` (이벤트·유입 출처·날짜별 건수 JSON). Supabase 미설정·테이블 없음이면 `ok:false`와 안내. 원본은 Vercel 로그에서 `kbr_event`로도 보인다
+> - 개인정보 없음: 이벤트 이름·ref·경로·시각만(IP·기기 ID·쿠키 저장 안 함). 테이블은 anon INSERT만 허용, 읽기는 집계 뷰 `kbr_event_counts`만
+> - 레딧 링크는 `?ref=reddit`을 붙여 올린다(Vercel Analytics 리퍼러와 이 카운트를 함께 본다). 테스트 `test/analytics.test.js`. 219개 전부 통과
+
 > **👆 카드 전체 누르기 (2026-12-12, v23)**
 > - 사용자 제보: 🎁 남자·선물 탭에서 제품 카드를 눌러도 상세가 안 뜬다. 원인은 픽 카드에서 **제품 이름 글자(`data-pb` 버튼)만** 눌리고 추천 이유·가격 쪽은 반응이 없던 것
 > - 같은 식으로 일부만 눌리던 카드를 함께 고쳤다: 남자·선물 픽, 약국 카드(💬 버튼만), 찜 카드, 셰이드 호수 카드·테스터 매장(작은 링크만), 행사 목록. `TAP_CARDS`·`TAP_PRIMARY`(05-pure.js) + `90-events-init.js`의 위임 클릭 하나로, 카드 빈 곳을 누르면 그 카드의 대표 동작(상세 팝업, 없으면 판매처·지도 링크)을 누른다. 카드 안의 ☆·🗑 같은 다른 버튼·링크는 각자 동작 그대로

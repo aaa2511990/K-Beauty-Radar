@@ -198,6 +198,7 @@ function openStaffList() {
   renderStaffList();
   document.getElementById("list-modal").classList.add("open");
   track("stafflist", String(items.length));
+  analyticsSend("create_shopping_list", { count: items.length });   // v25: 쇼핑 리스트 만들기 수
 }
 
 function renderStaffList() {
@@ -244,14 +245,20 @@ async function shareStaffList() {
   });
   const text = ["이 상품들을 찾고 있어요. 어디에 있나요?", ...lines, "", "KBeauty Radar · " + location.origin].join("\n");
   try {
-    if (navigator.share) { await navigator.share({ title: "KBeauty Radar", text }); return; }
+    if (navigator.share) { await navigator.share({ title: "KBeauty Radar", text }); return markSavedListShared(); }
     await navigator.clipboard.writeText(text);
     toast(d.listCopied);
   } catch (e) {
     if (e && e.name === "AbortError") return;   // 사용자가 공유 창을 닫음
-    try { await navigator.clipboard.writeText(text); toast(d.listCopied); } catch (e2) { /* 복사도 안 되면 조용히 */ }
+    try { await navigator.clipboard.writeText(text); toast(d.listCopied); } catch (e2) { return; }  // 복사도 안 되면 조용히
   }
+  markSavedListShared();
+}
+
+/** v25: 찜 목록 공유가 실제로 끝났을 때(공유 시트·복사) 한 번 센다. */
+function markSavedListShared() {
   track("stafflist", "share");
+  analyticsSend("share_saved_list", { count: savedList().length });
 }
 
 // ======================= 3) 택스리펀 계산기 (찜 탭) =======================

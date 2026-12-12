@@ -31,6 +31,9 @@
   <meta name="twitter:image" content="https://k-beauty-radar-pied.vercel.app/assets/og-image.png" />
   <link rel="stylesheet" href="./css/app.css" />
   <link rel="stylesheet" href="./css/v14-department.css" />
+
+  <!-- Vercel Web Analytics (v25, 2026-12-13 켬): 페이지뷰·리퍼러. Custom Events는 Hobby에 없어 /api/event로 따로 센다 -->
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <div class="app">
@@ -393,6 +396,7 @@
   </div>
 
   <!-- 앱 스크립트: 일반 스크립트라 전역을 공유한다. 순서가 곧 실행 순서 (구조는 CLAUDE.md 참고) -->
+  <script src="./js/00-analytics.js"></script>
   <script src="./js/01-i18n.js"></script>
   <script src="./js/02-items.js"></script>
   <script src="./js/03-i18n-features.js"></script>
