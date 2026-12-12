@@ -4,17 +4,14 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
 import { LANG_CODES } from "../lib/ingredients.js";
+import { html, script, pureBlock } from "./_app.js";
 
-const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
-const script = html.slice(html.indexOf("<script>") + 8, html.lastIndexOf("</script>"));
 const weeklyRaw = JSON.parse(fs.readFileSync(new URL("../data/weekly-hot.json", import.meta.url), "utf8"));
 const beauty = weeklyRaw.beauty;
 
-// 순수 함수 블록: userCountry() ~ renderModalActions 직전 (다른 테스트와 같은 구간)
-const start = script.indexOf("function userCountry()");
-const end = script.indexOf("function renderModalActions");
+// 순수 함수 블록: js/05-pure.js (test/_app.js의 pureBlock)
 const ctx = { navigator: { languages: ["en-US"] } };
-vm.runInNewContext(script.slice(start, end) +
+vm.runInNewContext(pureBlock +
   "\n;Object.assign(globalThis, { isKo, showsStaffCard, modalChrome, defaultGuideTab, guideTabOrder, ageBands, AGE_BANDS, filterBeauty, sanitizeWeekly, compareOffers });", ctx);
 
 function extract(name) {
@@ -105,7 +102,7 @@ test("홈 탭 순서: 한국어는 [올영 | 다이소 | 약국 | 셰이드], �
 });
 
 test("한국어 홈: 부제·1줄 안내로 바뀌고 큰 초록 배너는 접힌다", () => {
-  const UI_KO = script.slice(script.indexOf("      ko: {\n        subtitle:"), script.indexOf("const ITEMS = "));
+  const UI_KO = script.slice(script.indexOf("  ko: {\n    subtitle:"), script.indexOf("const ITEMS = "));
   assert.match(UI_KO, /subtitle: "약국 · 올영 · 다이소 최저가 & 솔직 리뷰"/);
   const m = /heroDesc: "([^"]+)"/.exec(UI_KO);
   assert.ok(m, "ko heroDesc");

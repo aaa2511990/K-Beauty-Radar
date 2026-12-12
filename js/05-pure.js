@@ -1,0 +1,466 @@
+// KBeauty Radar — 순수 함수(테스트 대상): 제휴 가드·한국어 모드·가격/필터·이벤트·셰이드·검증
+// 일반 <script>로 index.html 순서대로 로드된다(전역 공유). 순서를 바꾸지 말 것.
+// 10-core.js의 state 초기값이 defaultGuideTab()을 바로 부르므로 이 파일은 10-core.js보다 먼저 로드해야 한다.
+
+// ---- 제휴 링크 가드 (약사법: 의약품 통신판매·알선 금지) ----
+// 렌더는 반드시 이 헬퍼를 거친다. legalType이 "drug"이면 데이터에 URL이 있어도 null.
+// affiliateUrl은 문자열 하나 또는 국가별 객체 { default, US, JP, ... }.
+function userCountry() {
+  for (const l of navigator.languages || [navigator.language || ""]) {
+    const m = /^[a-z]{2,3}-([A-Z]{2})\b/i.exec(l || "");
+    if (m) return m[1].toUpperCase();
+  }
+  return "";
+}
+// ---- v9: 한국어 모드 · 연령대 필터 (순수 함수: test/ko-mode.test.js가 이 구간을 잘라 실행) ----
+// 한국어일 때는 소통 카드 없이, 올영 탭을 먼저, 필터는 압축해서 보여 준다.
+const AGE_BANDS = ["10s", "20s", "30s", "40s"];
+const GUIDE_TAB_IDS = ["pharm", "oliveyoung", "daiso", "shade"];
+function isKo(lang) { return lang === "ko"; }
+/** 소통 카드(직원·약사님께 보여주세요)는 한국어가 아닐 때만 필요하다 */
+function showsStaffCard(lang) { return !isKo(lang); }
+/** 모달에서 무엇을 보여 줄지: 소통 카드는 외국어만, 한국어는 요약(koHead)만 */
+function modalChrome(lang) {
+  const ko = isKo(lang);
+  return { staffCard: !ko, toggleChips: !ko, usageNote: !ko, koHead: ko };
+}
+/** 첫 방문 기본 가이드 탭: 저장값이 있으면 그대로, 없으면 한국어=올영 / 그 외=약국 */
+function defaultGuideTab(lang, saved) {
+  // 주의: state 초기화 중에 호출된다 — 이 함수 안에서는 위쪽 const(AGE_BANDS 등)를 쓰지 않는다(TDZ).
+  const tabs = ["pharm", "oliveyoung", "daiso", "shade"];
+  const v = saved === "beauty" ? "oliveyoung" : saved;   // v8 이전 저장값 호환
+  if (tabs.indexOf(v) >= 0) return v;
+  return lang === "ko" ? "oliveyoung" : "pharm";
+}
+/** 탭 노출 순서: 한국어는 가장 많이 쓰는 올영·다이소를 앞으로 */
+function guideTabOrder(lang) {
+  return isKo(lang) ? ["oliveyoung", "daiso", "pharm", "shade"] : GUIDE_TAB_IDS.slice();
+}
+/** 연령대 칩(전체 + 4구간) — 데이터에 ages가 없으면 전체에만 나온다 */
+function ageBands() { return ["all"].concat(AGE_BANDS); }
+
+// offer를 넘기면 판매처별 제휴 링크(offers[].affiliateUrl)를 같은 규칙으로 처리한다(이슈 #2 §4-2).
+function affiliateOf(item, offer) {
+  if (!item || item.legalType === "drug" || !item.legalType) return null;
+  const a = offer ? offer.affiliateUrl : item.affiliateUrl;
+  if (!a) return null;
+  const url = typeof a === "string" ? a : (a[userCountry()] || a.default || null);
+  return typeof url === "string" && /^https:\/\//.test(url) ? url : null;
+}
+
+// ---- 주간 핫템 데이터 (data/weekly-hot.json) 검증·가격 계산: 순수 함수 (test/weekly-hot.test.js에서 그대로 실행) ----
+const BEAUTY_LEGAL = ["cosmetic", "quasi-drug"];               // 화장품 탭에 drug 금지
+const BEAUTY_CHANNELS = ["pharmacy", "oliveyoung", "daiso"];
+const BEAUTY_CATS = ["skincare", "suncare", "cushion", "powder", "lip", "cleansing", "mask", "eye", "haircare"];
+// v8: 효과(피부 고민) 칩 — 화해식 필터. 정렬은 인기순(배열 순서) · 평점순 · 최저가순
+const EFFECTS = ["moisture", "soothing", "brightening", "pore", "firming"];
+const BEAUTY_SORTS = ["popular", "rating", "price"];
+const OFFER_STORES = ["oliveyoung", "coupang", "naver"];
+const PRICE_BANDS = { all: [0, Infinity], b5k: [0, 5000], b10k: [5001, 9999], b10s: [10000, 19999], b20s: [20000, 29999], b30: [30000, Infinity] };
+const WEEKLY_LANGS = ["en", "ja", "zh-CN", "zh-TW", "vi", "th", "ko"];
+const TOP_N = 10;
+
+function isDate(s) { return typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s); }
+function isInt(n, min) { return Number.isInteger(n) && n >= min; }
+function isLangMap(o) { return !!o && typeof o === "object" && WEEKLY_LANGS.every(l => typeof o[l] === "string" && o[l].trim() !== ""); }
+function won(n) { return "₩" + Number(n).toLocaleString("en-US"); }
+
+/** 제보 가격 입력 → { ok, value }. 빈칸이면 value null(키 생략). 쉼표·공백·원/₩ 허용, 정수 1~1,000,000만 통과. */
+function parsePrice(raw) {
+  const s = String(raw ?? "").replace(/[\s,₩원]/g, "");
+  if (s === "") return { ok: true, value: null };
+  if (!/^\d+$/.test(s)) return { ok: false, value: null };
+  const n = Number(s);
+  return n >= 1 && n <= 1000000 ? { ok: true, value: n } : { ok: false, value: null };
+}
+
+function sanitizeOffer(o) {
+  if (!o || typeof o !== "object" || !OFFER_STORES.includes(o.store)) return null;
+  if (!isInt(o.productPrice, 1)) return null;
+  if (!(o.shipping === null || isInt(o.shipping, 0))) return null;
+  if (!(o.freeOver === null || o.freeOver === undefined || isInt(o.freeOver, 0))) return null;
+  if (typeof o.url !== "string" || !/^https:\/\//.test(o.url)) return null; // 가격을 확인한 페이지 필수
+  if (!isDate(o.checkedAt)) return null;
+  return {
+    store: o.store, productPrice: o.productPrice, shipping: o.shipping,
+    freeOver: o.shipping === 0 ? null : (o.freeOver ?? null),
+    url: o.url, affiliateUrl: o.affiliateUrl || null, checkedAt: o.checkedAt
+  };
+}
+
+function sanitizeBeauty(b, tagDict) {
+  if (!b || typeof b !== "object" || typeof b.id !== "string" || !/^cos_[a-z0-9-]+$/.test(b.id)) return null;
+  if (!BEAUTY_LEGAL.includes(b.legalType)) return null;
+  if (!BEAUTY_CATS.includes(b.category)) return null;
+  if (!["title", "desc", "note"].every(k => isLangMap(b[k]))) return null;
+  if (typeof b.krName !== "string" || typeof b.krSpeech !== "string" || !Array.isArray(b.ing)) return null;
+  return {
+    id: b.id, kind: "beauty", brand: String(b.brand || ""), legalType: b.legalType,
+    channel: BEAUTY_CHANNELS.includes(b.channel) ? b.channel : "oliveyoung",
+    category: b.category, krName: b.krName, krSpeech: b.krSpeech,
+    price: typeof b.price === "string" && b.price ? b.price : null,
+    fixedPrice: isInt(b.fixedPrice, 1) ? b.fixedPrice : null,
+    // v8: 평점·리뷰 수(판매처 공개값만) · 효과 태그. 둘 다 없으면 null/[]로 두고 화면에서 숨긴다.
+    rating: (b.rating && typeof b.rating === "object" && Number.isFinite(b.rating.score)
+      && b.rating.score > 0 && b.rating.score <= 5)
+      ? { score: Math.round(b.rating.score * 10) / 10, reviews: isInt(b.rating.reviews, 0) ? b.rating.reviews : 0, src: ["daiso", "glowpick"].includes(b.rating.src) ? b.rating.src : "oliveyoung" }
+      : null,
+    effects: (Array.isArray(b.effects) ? b.effects : []).filter(k => EFFECTS.includes(k)).slice(0, 3),
+    skinTypes: (Array.isArray(b.skinTypes) ? b.skinTypes : []).filter(k => SKIN_TYPES.includes(k)).slice(0, 3),
+    // v9: 타깃 연령대(1~3개). 없으면 빈 배열 → 연령대 필터에서 빠진다.
+    ages: (Array.isArray(b.ages) ? b.ages : []).filter(k => AGE_BANDS.includes(k)).slice(0, 3),
+    keyIngredients: (Array.isArray(b.keyIngredients) ? b.keyIngredients : []).filter(x => typeof x === "string" && x.trim()).slice(0, 3),
+    pros: isLangMap(b.pros) ? b.pros : null,
+    cons: isLangMap(b.cons) ? b.cons : null,
+    ing: b.ing.filter(x => typeof x === "string").slice(0, 3),
+    tags: (Array.isArray(b.tags) ? b.tags : []).filter(k => tagDict && isLangMap(tagDict[k])).slice(0, 3),
+    offers: (Array.isArray(b.offers) ? b.offers : []).map(sanitizeOffer).filter(Boolean),
+    title: b.title, desc: b.desc, note: b.note,
+    tip: isLangMap(b.tip) ? b.tip : null
+  };
+}
+
+/** 주간 파일 전체 검증. updatedAt이 틀리면 null(파일 전체 무시). order가 ITEMS와 다르면 order만 null(ITEMS 순서 폴백). */
+function sanitizeWeekly(raw, itemIds) {
+  if (!raw || typeof raw !== "object" || !isDate(raw.updatedAt)) return null;
+  const order = raw.pharm && Array.isArray(raw.pharm.order) ? raw.pharm.order : null;
+  const orderOk = !!order && order.length === itemIds.length && new Set(order).size === order.length && order.every(id => itemIds.includes(id));
+  const tagDict = raw.tagDict && typeof raw.tagDict === "object" ? raw.tagDict : {};
+  const seen = new Set();
+  const beauty = (Array.isArray(raw.beauty) ? raw.beauty : [])
+    .map(b => sanitizeBeauty(b, tagDict))
+    .filter(b => b && !seen.has(b.id) && seen.add(b.id));
+  return { updatedAt: raw.updatedAt, order: orderOk ? order.slice() : null, tagDict, beauty };
+}
+
+/** 총액 = 상품가 + 배송비. 확인된 총액 오름차순, 배송비 미확인(null)은 맨 뒤·최저 후보 제외. 동률은 모두 best. */
+function compareOffers(offers) {
+  const rows = (offers || []).map(o => ({ ...o, total: o.shipping === null ? null : o.productPrice + o.shipping, best: false }));
+  const known = rows.filter(r => r.total !== null).sort((a, b) => a.total - b.total);
+  const unknown = rows.filter(r => r.total === null);
+  const min = known.length ? known[0].total : null;
+  known.forEach(r => { r.best = r.total === min; });
+  return { rows: known.concat(unknown), min, tie: known.filter(r => r.best).length > 1 };
+}
+
+/** 가격 필터·공유에 쓰는 대표 가격: 확인된 최저 총액 → 없으면 다이소 등 정가 → 없으면 null */
+function priceOf(item) {
+  const { min } = compareOffers(item.offers);
+  return min !== null ? min : (item.fixedPrice || null);
+}
+
+function inBand(item, band) {
+  if (!band || band === "all") return true;
+  const p = priceOf(item);
+  const r = PRICE_BANDS[band];
+  return p !== null && !!r && p >= r[0] && p <= r[1];
+}
+
+/** 카테고리 · 채널 · 가격대 · 검색어 · 피부타입 · 효과 · 연령대 · 최저가 비교로 거르고, 고른 정렬을 적용한다. */
+function filterBeauty(list, { cat = "all", band = "all", q = "", lang = "en", skin = "all", priceOnly = false, effect = "all", channel = "all", sort = "popular", age = "all" } = {}) {
+  const query = q.trim().toLowerCase();
+  const rows = list.filter(b => {
+    if (channel === "daiso" && b.channel !== "daiso") return false;
+    // 올영 탭: 올리브영 + 약국에서 팔리는 화장품(더모 코스메틱)을 함께 본다. 약국 전용 탭은 없다.
+    if (channel === "oliveyoung" && b.channel === "daiso") return false;
+    if (cat === "daiso" ? b.channel !== "daiso" : (cat !== "all" && b.category !== cat)) return false;
+    if (age && age !== "all" && !(Array.isArray(b.ages) && b.ages.includes(age))) return false;
+    if (effect !== "all" && !(Array.isArray(b.effects) && b.effects.includes(effect))) return false;
+    if (!inBand(b, band)) return false;
+    if (!skinMatches(b, skin)) return false;
+    if (priceOnly && compareOffers(b.offers).rows.length < 2) return false;
+    if (!query) return true;
+    return [b.title[lang], b.title.en, b.desc[lang], b.krName, b.brand, ...(b.effects || [])].join(" ").toLowerCase().includes(query);
+  });
+  if (sort === "rating") {
+    return rows.slice().sort((a, b) => ratingScore(b) - ratingScore(a) || reviewCount(b) - reviewCount(a));
+  }
+  if (sort === "price") {
+    const p = x => { const v = priceOf(x); return v === null ? Infinity : v; };
+    return rows.slice().sort((a, b) => p(a) - p(b));
+  }
+  return rows; // popular = 배열 순서(노출 순위)
+}
+
+function ratingScore(item) { return item && item.rating ? item.rating.score : 0; }
+/** 평점 출처 문구: 올리브영·다이소는 판매처 리뷰, glowpick은 리뷰 플랫폼 값 */
+function ratingSrcText(d, src, date) {
+  const tpl = src === "glowpick" ? (d.ratingSrcGlow || d.ratingSrc) : d.ratingSrc;
+  return String(tpl || "").replace("{date}", date || "");
+}
+function reviewCount(item) { return item && item.rating ? item.rating.reviews : 0; }
+
+/** 리뷰 수를 언어별 축약 표기로 (en: 42K · ko: 4.2만). 실패하면 쉼표 표기. */
+function fmtReviews(n, lang) {
+  if (!Number.isInteger(n) || n < 0) return "0";
+  try {
+    return new Intl.NumberFormat(lang || "en", { notation: "compact", maximumFractionDigits: 1 }).format(n);
+  } catch (_) {
+    return Number(n).toLocaleString("en-US");
+  }
+}
+
+// ---- v6(화해 벤치마킹): 할인행사 날짜 필터 · 피부타입 · 비교함 — 순수 함수 (test/v6.test.js)
+const EVENTS_CHANNELS = ["oliveyoung", "pharmacy", "daiso"];
+const SKIN_TYPES = ["dry", "oily", "sensitive", "trouble"];
+const CMP_MAX = 3;
+
+/** data/events.json 검증. 날짜가 틀리거나 링크가 없는 행사는 버린다. */
+function sanitizeEvents(raw) {
+  if (!raw || typeof raw !== "object" || !isDate(raw.updatedAt) || !Array.isArray(raw.events)) return null;
+  const seen = new Set();
+  const events = raw.events.map(e => {
+    if (!e || typeof e !== "object" || typeof e.id !== "string" || !/^[a-z0-9-]+$/.test(e.id)) return null;
+    if (!EVENTS_CHANNELS.includes(e.channel) || !isLangMap(e.title)) return null;
+    if (typeof e.url !== "string" || !/^https:\/\//.test(e.url)) return null;
+    const always = e.always === true;
+    if (!always && !(isDate(e.start) && isDate(e.end) && e.start <= e.end)) return null;
+    return { id: e.id, channel: e.channel, title: e.title, url: e.url,
+      start: always ? null : e.start, end: always ? null : e.end, always,
+      note: isLangMap(e.note) ? e.note : null };
+  }).filter(e => e && !seen.has(e.id) && seen.add(e.id));
+  return { updatedAt: raw.updatedAt, events };
+}
+
+/** 오늘 기준 상태: active(진행 중) | upcoming(곧 시작) | ended(끝남 → 화면에서 숨김) */
+function eventStatus(ev, today) {
+  if (!ev) return "ended";
+  if (ev.always) return "active";
+  if (isDate(today) && today < ev.start) return "upcoming";
+  if (isDate(today) && today > ev.end) return "ended";
+  return "active";
+}
+
+/** 종료까지 남은 일수(오늘=0). 상시 행사는 null */
+function dDayOf(ev, today) {
+  if (!ev || ev.always || !isDate(today)) return null;
+  const diff = Math.round((Date.parse(ev.end) - Date.parse(today)) / 86400000);
+  return Number.isNaN(diff) ? null : diff;
+}
+
+/** 진행 중은 마감 임박 순, 곧 시작은 시작일 순. 끝난 행사는 뺀다. */
+function splitEvents(events, today) {
+  const live = (Array.isArray(events) ? events : []).filter(e => e && eventStatus(e, today) !== "ended");
+  const endKey = e => (e.always ? Number.MAX_SAFE_INTEGER : (dDayOf(e, today) ?? Number.MAX_SAFE_INTEGER));
+  const active = live.filter(e => eventStatus(e, today) === "active").sort((a, b) => endKey(a) - endKey(b));
+  const upcoming = live.filter(e => eventStatus(e, today) === "upcoming").sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0));
+  return { active, upcoming };
+}
+
+function skinMatches(item, skin) {
+  if (!skin || skin === "all") return true;
+  return !!item && Array.isArray(item.skinTypes) && item.skinTypes.includes(skin);
+}
+
+/** 비교함 토글: 있으면 빼고, 없으면 3개까지 담는다. */
+function cmpToggle(list, id) {
+  const cur = (Array.isArray(list) ? list : []).filter(x => typeof x === "string");
+  if (typeof id !== "string" || !id) return { list: cur, added: false, full: false, reason: "invalid" };
+  if (cur.includes(id)) return { list: cur.filter(x => x !== id), added: false, full: false, reason: "removed" };
+  if (cur.length >= CMP_MAX) return { list: cur, added: false, full: true, reason: "full" };
+  return { list: cur.concat([id]), added: true, full: false, reason: "added" };
+}
+
+/** 비교함 id 목록 → 실제 상품(없는 id는 버리고, 최대 3개) */
+function cmpItems(list, all) {
+  const ids = (Array.isArray(list) ? list : []).filter(x => typeof x === "string");
+  const out = [];
+  for (const id of ids) {
+    const hit = Array.isArray(all) ? all.find(x => x && x.id === id) : null;
+    if (hit && !out.includes(hit)) out.push(hit);
+    if (out.length >= CMP_MAX) break;
+  }
+  return out;
+}
+
+/** 기기 로컬 날짜(YYYY-MM-DD). UTC가 아니라 사용자가 보고 있는 날짜 기준. */
+function todayISO(date) {
+  const dt = date || new Date();
+  const p = n => String(n).padStart(2, "0");
+  return `${dt.getFullYear()}-${p(dt.getMonth() + 1)}-${p(dt.getDate())}`;
+}
+
+// ---- v7 순수 함수: 셰이드 매칭 · 퍼스널컬러 · 대체템 · 선물 밴드 ----
+const SHADE_DEPTHS = ["fair", "medium", "tan", "deep"];
+const SHADE_UNDERS = ["cool", "neutral", "warm", "olive"];
+
+// 쿠션 호수의 숫자 → 피부 밝기 밴드 (예: 21N → medium)
+function depthOfNum(n, bands) {
+  if (!Number.isInteger(n)) return null;
+  const list = Array.isArray(bands) ? bands : [];
+  const hit = list.find(b => n >= b.min && n <= b.max);
+  return hit ? hit.id : null;
+}
+
+// 쿠션 호수의 알파벳 → 언더톤 (C=cool, N=neutral, W=warm). 21N1 같은 헤라 표기도 받는다
+function underOfCode(code) {
+  const m = /^(\d{2})([CNW])(\d?)$/.exec(String(code || ""));
+  return m ? { num: Number(m[1]), under: m[2] === "C" ? "cool" : m[2] === "W" ? "warm" : "neutral" } : null;
+}
+
+// MAC/Fenty 앵커 → (밝기, 언더톤)
+function toneFromAnchor(system, code, anchors) {
+  const list = Array.isArray(anchors) ? anchors : [];
+  const hit = list.find(a => a && a.system === system && String(a.code) === String(code));
+  return hit ? { depth: hit.depth, undertone: hit.undertone } : null;
+}
+
+function underGap(a, b) {
+  if (a === b) return 0;
+  if (a === "olive" || b === "olive") return a === "neutral" || b === "neutral" ? 1 : 1.5;
+  if (a === "neutral" || b === "neutral") return 1;
+  return 2; // cool ↔ warm
+}
+
+// 한 라인 안에서 (밝기, 언더톤)에 가장 가까운 호수 하나
+function shadeForLine(line, depth, under) {
+  const shades = line && Array.isArray(line.shades) ? line.shades : [];
+  const di = SHADE_DEPTHS.indexOf(depth);
+  if (di < 0) return null;
+  let best = null, bestScore = Infinity;
+  for (const s of shades) {
+    const sdi = SHADE_DEPTHS.indexOf(s.depth);
+    if (sdi < 0) continue;
+    const score = Math.abs(sdi - di) * 3 + underGap(under, s.under);
+    if (score < bestScore) { bestScore = score; best = s; }
+  }
+  return best;
+}
+
+function matchCushions(lines, depth, under) {
+  return (Array.isArray(lines) ? lines : []).map(line => {
+    const s = shadeForLine(line, depth, under);
+    return s ? { lineId: line.id, brand: line.brand, code: s.code, name: s.name } : null;
+  }).filter(Boolean);
+}
+
+// 밝기 + 언더톤 → 퍼스널컬러 (4계절 + 뉴트럴·올리브)
+function seasonOf(depth, under) {
+  if (under === "olive") return "olive";
+  if (under === "neutral") return "neutral";
+  const light = depth === "fair" || depth === "medium";
+  if (under === "cool") return light ? "summer" : "winter";
+  if (under === "warm") return light ? "spring" : "autumn";
+  return "neutral";
+}
+
+// 같은 "제형"(세럼·크림·선크림·쿠션 등)인지 보고 대체템 후보에 가점을 준다
+const DUPE_FORMS = ["serum", "ampoule", "toner", "cream", "pad", "cleanser", "sunscreen", "sun serum", "cushion", "tint", "balm", "mask", "powder", "pact", "shading"];
+function dupeForms(item) {
+  const t = String((item && item.title && item.title.en) || "").toLowerCase();
+  return DUPE_FORMS.filter(f => t.includes(f));
+}
+
+// 품절 대체템: 같은 카테고리 · 태그/핵심 성분/피부타입 겹침 · 가격이 가까운 순
+function dupeOf(item, list) {
+  if (!item || !Array.isArray(list)) return null;
+  const keys = new Set([...(item.keyIngredients || []), ...(item.ing || [])].map(k => String(k).toLowerCase()));
+  const skins = new Set(item.skinTypes || []);
+  const tags = new Set(item.tags || []);
+  const forms = new Set(dupeForms(item));
+  const base = priceOf(item);
+  const others = list.filter(c => c && c.id !== item.id);
+  const sameCat = others.filter(c => c.category === item.category);
+  const pool = sameCat.length ? sameCat : others; // 같은 카테고리 안에서 먼저 찾는다
+  const formMatch = pool.filter(c => dupeForms(c).some(f => forms.has(f)));
+  const finalPool = formMatch.length ? formMatch : pool; // 같은 제형이 있으면 그 안에서
+  let best = null, bestScore = -Infinity;
+  for (const cand of finalPool) {
+    let score = 0;
+    if (cand.category === item.category) score += 3;
+    if (dupeForms(cand).some(f => forms.has(f))) score += 2;
+    const shared = [...new Set([...(cand.keyIngredients || []), ...(cand.ing || [])].map(k => String(k).toLowerCase()))]
+      .filter(k => keys.has(k)).length;
+    score += Math.min(shared, 2) * 1.5;
+    score += Math.min((cand.tags || []).filter(k => tags.has(k)).length, 2) * 1.5;
+    score += Math.min((cand.skinTypes || []).filter(k => skins.has(k)).length, 2);
+    const cp = priceOf(cand);
+    if (base !== null && cp !== null) score -= Math.min(Math.abs(cp - base) / 20000, 1.5);
+    if (score > bestScore) { bestScore = score; best = cand; }
+  }
+  return best && bestScore > 0 ? best : null;
+}
+
+// 선물 가격대: 3만원 미만(g20) / 3만원 이상(g30)
+function pickBandOf(price) {
+  if (!Number.isInteger(price) || price <= 0) return null;
+  return price >= 30000 ? "g30" : price >= 10000 ? "g20" : null;
+}
+
+function sanitizeShades(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const isD = s => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
+  if (!isD(raw.updatedAt)) return null;
+  const depths = (Array.isArray(raw.depths) ? raw.depths : [])
+    .filter(dp => dp && SHADE_DEPTHS.includes(dp.id) && isLangMap(dp.label) && isLangMap(dp.hint));
+  const unders = (Array.isArray(raw.undertones) ? raw.undertones : [])
+    .filter(u => u && SHADE_UNDERS.includes(u.id) && isLangMap(u.label) && isLangMap(u.desc));
+  if (depths.length !== SHADE_DEPTHS.length || unders.length !== SHADE_UNDERS.length) return null;
+  const bands = (Array.isArray(raw.depthBands) ? raw.depthBands : [])
+    .filter(b => b && SHADE_DEPTHS.includes(b.id) && Number.isInteger(b.min) && Number.isInteger(b.max) && b.min <= b.max)
+    .slice().sort((a, b) => a.min - b.min);
+  if (bands.length !== SHADE_DEPTHS.length) return null;
+  const seasons = (Array.isArray(raw.seasons) ? raw.seasons : [])
+    .filter(s => s && typeof s.id === "string" && isLangMap(s.label) && isLangMap(s.desc) && isLangMap(s.tip));
+  const tips = (Array.isArray(raw.tips) ? raw.tips : [])
+    .filter(x => x && typeof x.id === "string" && isLangMap(x.text));
+  const anchors = (Array.isArray(raw.anchors) ? raw.anchors : [])
+    .filter(a => a && (a.system === "mac" || a.system === "fenty") && typeof a.code === "string" && a.code.trim() !== ""
+      && SHADE_DEPTHS.includes(a.depth) && SHADE_UNDERS.includes(a.undertone));
+  const lines = (Array.isArray(raw.lines) ? raw.lines : []).map(line => {
+    if (!line || typeof line.id !== "string") return null;
+    if (!(typeof line.brand === "string" && line.brand.trim())) return null;
+    if (!(Number.isInteger(line.price) && line.price > 0)) return null;
+    if (!(Number.isInteger(line.listPrice) && line.listPrice >= line.price)) return null;
+    if (!(typeof line.url === "string" && /^https?:\/\//.test(line.url))) return null;
+    if (!isD(line.checkedAt)) return null;
+    const seen = new Set();
+    const shades = (Array.isArray(line.shades) ? line.shades : []).filter(s => {
+      if (!s || typeof s.code !== "string" || seen.has(s.code)) return false;
+      const parsed = underOfCode(s.code);
+      if (!parsed) return false;
+      if (s.depth !== depthOfNum(parsed.num, bands) || s.under !== parsed.under) return false;
+      if (!(typeof s.name === "string" && s.name.trim())) return false;
+      seen.add(s.code);
+      return true;
+    });
+    if (shades.length < 4) return null;
+    return {
+      id: line.id, brand: line.brand,
+      name: typeof line.name === "string" ? line.name : line.brand,
+      nameKo: typeof line.nameKo === "string" ? line.nameKo : "",
+      store: line.store, price: line.price, listPrice: line.listPrice,
+      url: line.url, checkedAt: line.checkedAt, shades
+    };
+  }).filter(Boolean);
+  const stores = (Array.isArray(raw.stores) ? raw.stores : [])
+    .filter(s => s && typeof s.id === "string" && isLangMap(s.name) && isLangMap(s.area)
+      && typeof s.url === "string" && /^https?:\/\//.test(s.url) && Number.isFinite(s.lat) && Number.isFinite(s.lng))
+    .map(s => ({ id: s.id, name: s.name, area: s.area, hours: typeof s.hours === "string" && s.hours.trim() ? s.hours : null, url: s.url, lat: s.lat, lng: s.lng }));
+  if (!lines.length || !anchors.length || !seasons.length || !isLangMap(raw.storeNote)) return null;
+  return { updatedAt: raw.updatedAt, depthBands: bands, depths, undertones: unders, seasons, tips, anchors, lines, stores, storeNote: raw.storeNote };
+}
+
+function sanitizePicks(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const BANDS = ["g20", "g30"];
+  const one = (p, needBand) => {
+    if (!p || typeof p.id !== "string" || !isLangMap(p.why)) return null;
+    if (needBand && !BANDS.includes(p.band)) return null;
+    if (p.id.startsWith("ext_")) {
+      if (!(typeof p.brand === "string" && p.brand.trim())) return null;
+      if (!isLangMap(p.name)) return null;
+      if (!(Number.isInteger(p.price) && p.price > 0)) return null;
+      if (!(typeof p.url === "string" && /^https?:\/\//.test(p.url))) return null;
+      if (p.store !== "brand" && !OFFER_STORES.includes(p.store)) return null;
+      if (p.store === "brand" && !(typeof p.storeLabel === "string" && p.storeLabel.trim())) return null;
+      if (needBand && pickBandOf(p.price) !== p.band) return null;
+      return { ...p, band: needBand ? p.band : null };
+    }
+    return { ...p, band: needBand ? p.band : null };
+  };
+  const men = (Array.isArray(raw.men) ? raw.men : []).map(p => one(p, false)).filter(Boolean);
+  const gifts = (Array.isArray(raw.gifts) ? raw.gifts : []).map(p => one(p, true)).filter(Boolean);
+  if (!men.length && !gifts.length) return null;
+  return { updatedAt: typeof raw.updatedAt === "string" ? raw.updatedAt : "", men, gifts };
+}

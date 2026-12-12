@@ -4,9 +4,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
 import { LANG_CODES } from "../lib/ingredients.js";
+import { html, script } from "./_app.js";
 
-const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
-const script = html.slice(html.indexOf("<script>") + 8, html.lastIndexOf("</script>"));
 const DOM = require_globals();
 
 function require_globals() {

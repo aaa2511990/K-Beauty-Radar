@@ -4,9 +4,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
 import { LANG_CODES } from "../lib/ingredients.js";
+import { html, script, pureBlock } from "./_app.js";
 
-const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
-const script = html.slice(html.indexOf("<script>") + 8, html.lastIndexOf("</script>"));
 
 function extract(name) {
   const start = script.indexOf(`const ${name} = `);
@@ -57,10 +56,8 @@ test("drug items never carry an affiliate URL", () => {
 });
 
 test("affiliateOf() ignores links on drug items even if data is wrong", () => {
-  const start = script.indexOf("function userCountry()");
-  const end = script.indexOf("function renderModalActions");
   const ctx = { navigator: { languages: ["ja-JP"] } };
-  vm.runInNewContext(script.slice(start, end), ctx);
+  vm.runInNewContext(pureBlock, ctx);
   assert.equal(ctx.affiliateOf({ legalType: "drug", affiliateUrl: "https://example.com/x" }), null);
   assert.equal(ctx.affiliateOf({ affiliateUrl: "https://example.com/x" }), null, "unknown legalType → no link");
   assert.equal(ctx.affiliateOf({ legalType: "cosmetic", affiliateUrl: "javascript:alert(1)" }), null);
