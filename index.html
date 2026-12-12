@@ -3,7 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>KBeauty Radar</title>
+  <title>KBeauty Radar — 약국 · 올영 · 다이소 최저가 &amp; 솔직 리뷰</title>
+  <meta name="description" content="K-beauty price &amp; review guide for Korea travellers: Olive Young, Daiso and pharmacy items with shipping-included prices, in 7 languages. / 외국인 관광객을 위한 K뷰티 가격·리뷰 가이드." />
+
+  <!-- 브랜드 에셋 (assets/, scripts/make-brand-assets.py로 생성) -->
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/logo-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <link rel="manifest" href="./assets/site.webmanifest" />
+  <meta name="theme-color" content="#1A6656" />
+
+  <!-- 링크 공유 카드 (카카오톡·스레드·레딧·X): 회색 빈 카드 대신 브랜드 썸네일 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KBeauty Radar" />
+  <meta property="og:url" content="https://k-beauty-radar-pied.vercel.app/" />
+  <meta property="og:title" content="KBeauty Radar — 약국 · 올영 · 다이소 최저가 &amp; 솔직 리뷰" />
+  <meta property="og:description" content="Olive Young · Daiso · pharmacy prices with shipping, honest one-line reviews, 7 languages. Show the Korean card at the counter." />
+  <meta property="og:image" content="https://k-beauty-radar-pied.vercel.app/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="KBeauty Radar — 약국 · 올영 · 다이소 배송비 포함 최저가 &amp; 솔직 리뷰" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KBeauty Radar — 약국 · 올영 · 다이소 최저가 &amp; 솔직 리뷰" />
+  <meta name="twitter:description" content="Olive Young · Daiso · pharmacy prices with shipping, honest one-line reviews, 7 languages." />
+  <meta name="twitter:image" content="https://k-beauty-radar-pied.vercel.app/assets/og-image.png" />
   <style>
     /* KBeauty Radar 시그니처 팔레트 (2026-12-12): 따뜻한 아이보리 바탕 + 딥 세이지 그린 + 테라코타 코랄
        본문 대비는 WCAG AA를 넘긴다: ink 14.9:1, muted 5.8:1, brand 6.4:1, accent 5.1:1 */
@@ -75,18 +100,14 @@
       align-items: center;
       gap: 10px;
     }
+    /* 브랜드 로고 (선택 1번 아이콘) — 텍스트 KR 박스를 대체한다 */
     .brand-mark {
       width: 38px;
       height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--brand), var(--brand-strong));
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-family: "Barlow Condensed", Pretendard, sans-serif;
-      font-size: 20px;
-      letter-spacing: -0.02em;
+      border-radius: 11px;
+      display: block;
+      flex: 0 0 auto;
+      object-fit: contain;
       box-shadow: 0 4px 12px rgba(26, 102, 86, 0.22);
     }
     .brand-title {
@@ -1307,7 +1328,7 @@
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark">KR</div>
+        <img class="brand-mark" src="./assets/logo-192.png" alt="KBeauty Radar" width="38" height="38" decoding="async" />
         <div>
           <div class="brand-title">KBeauty Radar</div>
           <div class="brand-sub" id="ui-subtitle">Korean Pharmacy &amp; Skincare Guide</div>

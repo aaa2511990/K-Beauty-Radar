@@ -105,7 +105,7 @@ test("sanitizeEvents rejects a broken date range, a missing link, and a bad chan
 
 // ---------- 2. 피부타입 · 80종 메타데이터 ----------
 test("every beauty item carries skinTypes, keyIngredients, pros and cons", () => {
-  assert.ok(beauty.length >= 75 && beauty.length <= 85, `beauty length ${beauty.length}`);
+  assert.ok(beauty.length >= 105 && beauty.length <= 115, `beauty length ${beauty.length}`);
   for (const b of beauty) {
     assert.ok(Array.isArray(b.skinTypes) && b.skinTypes.length >= 1 && b.skinTypes.length <= 3, `${b.id}.skinTypes`);
     for (const s of b.skinTypes) assert.ok(ctx.SKIN_TYPES.includes(s), `${b.id}: unknown skin type ${s}`);

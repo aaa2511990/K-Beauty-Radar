@@ -205,21 +205,31 @@ test("map tab ships [pharmacy|oliveyoung|daiso] chips and asks the API for the s
 });
 
 // ---- 75~85종 품목 확장 · 올영/다이소 탭 분리 · 평점 ----
-test("beauty holds 75+ items with the Olive Young, Daiso and pharmacy counts the plan asks for", () => {
+test("beauty holds 105–115 items with the category counts v10 asks for", () => {
   const list = data.beauty;
-  assert.ok(list.length >= 75 && list.length <= 85, `beauty length ${list.length}`);
+  assert.ok(list.length >= 105 && list.length <= 115, `beauty length ${list.length}`);
   const byCat = k => list.filter(b => b.category === k).length;
   const byChan = k => list.filter(b => b.channel === k).length;
-  assert.ok(byChan("oliveyoung") >= 45 && byChan("oliveyoung") <= 50, `oliveyoung items ${byChan("oliveyoung")}`);
+  assert.ok(byChan("oliveyoung") >= 70 && byChan("oliveyoung") <= 78, `oliveyoung items ${byChan("oliveyoung")}`);
   assert.ok(byChan("daiso") >= 25 && byChan("daiso") <= 30, `daiso items ${byChan("daiso")}`);
   assert.ok(byChan("pharmacy") >= 6 && byChan("pharmacy") <= 8, `pharmacy items ${byChan("pharmacy")}`);
   assert.ok(byCat("powder") >= 4, `powder ${byCat("powder")}`);
-  assert.ok(byCat("cushion") >= 5, `cushion ${byCat("cushion")}`);
-  assert.ok(byCat("lip") >= 6, `lip ${byCat("lip")}`);
-  assert.ok(byCat("suncare") >= 4, `suncare ${byCat("suncare")}`);
-  assert.ok(byCat("cleansing") >= 4, `cleansing ${byCat("cleansing")}`);
-  assert.ok(byCat("mask") >= 4, `mask ${byCat("mask")}`);
-  assert.ok(byCat("eye") >= 2, `eye ${byCat("eye")}`);
+  assert.ok(byCat("cushion") >= 8, `cushion ${byCat("cushion")}`);
+  assert.ok(byCat("lip") >= 8, `lip ${byCat("lip")}`);
+  assert.ok(byCat("suncare") >= 6, `suncare ${byCat("suncare")}`);
+  // v10: 클렌징을 4종에서 12종으로 확충(사용자 요청)
+  assert.ok(byCat("cleansing") >= 12, `cleansing ${byCat("cleansing")}`);
+  assert.ok(byCat("mask") >= 8, `mask ${byCat("mask")}`);
+  assert.ok(byCat("eye") >= 4, `eye ${byCat("eye")}`);
+  assert.ok(byCat("haircare") >= 5, `haircare ${byCat("haircare")}`);
+});
+
+test("every item carries 1–3 target age bands and an effects array (v9 rule holds after v10)", () => {
+  for (const b of data.beauty) {
+    assert.ok(Array.isArray(b.ages) && b.ages.length >= 1 && b.ages.length <= 3, `${b.id}.ages`);
+    for (const a of b.ages) assert.ok(["10s", "20s", "30s", "40s"].includes(a), `${b.id}.ages ${a}`);
+    assert.ok(Array.isArray(b.effects), `${b.id}.effects`);
+  }
 });
 
 test("guide tab ships four segments [pharm|oliveyoung|daiso|shade] and no duplicated Daiso category chip", () => {
@@ -236,7 +246,7 @@ test("guide tab ships four segments [pharm|oliveyoung|daiso|shade] and no duplic
 test("ratings and effect tags are optional but validated when present", () => {
   const list = data.beauty;
   const rated = list.filter(b => b.rating);
-  assert.ok(rated.length >= 60, `rated items ${rated.length}`);
+  assert.ok(rated.length >= 90, `rated items ${rated.length}`);
   for (const b of rated) {
     assert.ok(b.rating.score > 0 && b.rating.score <= 5, `${b.id}.rating.score`);
     assert.ok(Number.isInteger(b.rating.reviews) && b.rating.reviews >= 0, `${b.id}.rating.reviews`);

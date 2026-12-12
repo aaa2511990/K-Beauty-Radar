@@ -25,6 +25,19 @@
 
 ## 2. 현재 상태 (Current state)
 
+> **브랜드 로고 · og:image · 108종 확충 (2026-12-12, v10)**
+> - **로고**: 사용자가 고른 1번 아이콘(`downloads/kbr-logo-1-radar.png`)을 `scripts/make-brand-assets.py`로 잘라 `assets/`에 생성 (`logo.png` 512, `logo-192.png`, `logo-96.png`, `favicon.png`, `apple-touch-icon.png` 180, `og-image.png` 1200×630, `site.webmanifest`). 상단 헤더의 텍스트 `KR` 박스는 `<img class="brand-mark">`로 교체
+>   - 아이콘의 둥근 모서리 밖은 알파 0으로 잘라 아이보리·다크 모드 어디에나 얹힌다. `og-image.png`는 `#FAF9F6` 바탕 + 로고 + `KBeauty Radar` + `약국 · 올영 · 다이소 / 배송비 포함 최저가 / & 솔직 리뷰`
+>   - `index.html` head: `og:image`(절대 URL `https://k-beauty-radar-pied.vercel.app/assets/og-image.png`), `og:title`·`og:description`·`og:image:width/height`·`twitter:card=summary_large_image`·`theme-color`·`icon`·`apple-touch-icon`·`manifest`
+> - **108종**(올리브영 73 · 다이소 28 · 약국 7) — v10에서 **28종 추가**. 카테고리: 클렌징 **12**, 헤어케어 5, 마스크 9, 선케어 9, 아이 5, 립 11, 파우더 6, 쿠션 14, 스킨케어 37
+>   - 클렌징: 닥터지 약산성 젤 폼·센카 퍼펙트 휩·에스네이처 아쿠아 라이스·마녀공장(소이빈 폼·허브 그린 오일)·아누아 피지쏙 오일·바이오더마 센시비오 H2O·코스알엑스 굿모닝 젤
+>   - 헤어: 라보에이치 두피강화·닥터포헤어 폴리젠·어노브 딥 데미지 헤어 마스크·박준뷰티랩 LPP 노워시 / 마스크: 메디힐 에센셜 10+2·토리든 다이브인·아누아 데일리·아비브 약산성 pH
+>   - 선케어: 달바 핑크 톤업·라운드랩 자작나무 톤업 1+1·메디힐 마데카소사이드 선세럼 / 아이: 클리오 킬래쉬·캔메이크 크리미 터치 라이너 / 립: 롬앤 글래스팅 컬러 글로스·YNM 허니 컬러 립밤
+>   - 쿠션: 바닐라코 커버리셔스 모이스처·티르티르 마스크 핏 AI 필터 / 스킨케어: 라네즈 워터뱅크 크림·아누아 어성초 77 B3 크림 / 파우더: 롬앤 베러 댄 치크
+>   - 가격은 **올리브영 상품 페이지에서 직접 확인한 판매가**(2026-12-12), 평점·리뷰 수는 올리브영 리뷰 공개값(표본은 올리브영 페이지에서 직접 대조: 닥터지 4.8·13,949). `checkedAt` = `updatedAt`
+>   - 배열 순서는 리뷰 수 내림차순으로 **TOP 10 바로 뒤**에 삽입 → 기본 '인기순'에서 신규 인기템이 위쪽에 보인다. 앞 10개(이슈 표)는 그대로
+>   - 테스트: `test/weekly-hot.test.js`(105~115종·클렌징 12종 이상·연령대 1–3개), `test/v6.test.js` 길이 범위 갱신
+>
 > **한국어 모드 · 연령대 필터 · 필터 줄 다이어트 (2026-12-12, v9)**
 > - **한국어(`ko`)는 손님용 화면이 아니라 한국인용 화면이다.** 판단은 순수 함수 `isKo()` · `showsStaffCard()` · `modalChrome(lang)` · `defaultGuideTab(lang, saved)` · `guideTabOrder(lang)`(모두 `userCountry()`~`renderModalActions` 구간)에 모여 있다
 >   - 상세 모달: `ko`면 소통 카드(`#modal-card-box`)·조건 칩(`#ui-opt-label`+`#modal-toggles`)·설명 박스(`#modal-usage-note`)를 숨기고, `#modal-ko-head`에 **★평점/리뷰 → 핵심 설명 → 💡팁**(약국템은 **가격·성분·사용 팁**)을 바로 그린다. `modal-actions` 순서도 ko는 **가격 비교 → 좋은 점/주의점 → 한줄 리뷰**, 외국어는 기존(좋은 점 → 평점 → 가격) 그대로
