@@ -153,14 +153,20 @@ test("필터 버튼은 지금 고른 값을 요약해 보여 주고, 값이 있�
   assert.match(script, /function closeDrops\(\)/);
 });
 
-// ---------- 4. 카드 안 판매처별 총액 한 줄 ----------
-test("2곳 이상 팔리면 카드에서 바로 '가게 총액(최저)' 한 줄을 보여 준다", () => {
-  const fn = script.slice(script.indexOf("function priceSummaryHtml"), script.indexOf("function beautyRowHtml"));
-  assert.match(fn, /n >= 2/);
-  assert.match(fn, /b-offers/);
-  assert.match(fn, /r\.best \? "best" : ""/);
-  assert.match(fn, /d\.bestShort/, "'최저' 표시");
-  assert.match(fn, /won\(r\.total\)|r\.total === null \? d\.shipUnknown : won\(r\.total\)/);
+// ---------- 4. 카드·모달 안 판매처별 총액 한 줄 ----------
+test("2곳 이상 팔리면 카드와 모달에서 바로 '가게 총액(최저)' 한 줄을 보여 준다", () => {
+  const helper = script.slice(script.indexOf("function offerLineHtml"), script.indexOf("function priceSummaryHtml"));
+  assert.match(helper, /rows.length < 2/);
+  assert.match(helper, /b-offers/);
+  assert.match(helper, /r\.best \? "best" : ""/);
+  assert.match(helper, /d\.bestShort/, "'최저' 표시");
+  assert.match(helper, /r\.total === null \? d\.shipUnknown : won\(r\.total\)/);
+  const card = script.slice(script.indexOf("function priceSummaryHtml"), script.indexOf("function beautyRowHtml"));
+  assert.match(card, /n >= 2/);
+  assert.match(card, /offerLineHtml\(cmp\)/, "카드는 공용 헬퍼 사용");
+  const modal = script.slice(script.indexOf("function renderBeautyActions"), script.indexOf("function track("));
+  assert.match(modal, /offerLineHtml\(cmp\)/, "모달도 접힌 상태에서 한 줄 비교");
+  assert.match(modal, /class="price-line"/);
   assert.match(html, /\.b-offers \{/);
   assert.match(html, /\.b-offers \.bo\.best \{ color: var\(--brand-strong\); font-weight: 800; \}/);
 });

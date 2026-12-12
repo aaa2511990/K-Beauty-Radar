@@ -240,6 +240,7 @@
     .b-offers .bo.best { color: var(--brand-strong); font-weight: 800; }
     .b-offers .bo.best b { font-weight: 800; margin-left: 3px; }
     .b-offers .bo-dot { color: var(--line); }
+    .price-line { margin: 0 0 2px; }
     /* 한국어 모달: 소통 카드 대신 바로 읽히는 요약 */
     .ko-head { display: grid; gap: 8px; margin: 8px 0 4px; }
     .ko-head .ko-desc { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink); }
@@ -2675,6 +2676,15 @@
     }
 
     // 행: ‘배송비 포함’ 라벨 + 총액을 가장 크게, 그 아래 상품가+배송비를 따로, 오른쪽에 판매처 비교 입구
+    // 카드·모달 공통: 판매처별 총액 한 줄 (모달 없이 바로 비교). 2곳 미만이면 빈 문자열
+    function offerLineHtml(cmp) {
+      const d = t();
+      if (!cmp || !Array.isArray(cmp.rows) || cmp.rows.length < 2) return "";
+      return `<span class="b-offers">${cmp.rows.map((r, i) =>
+        `${i ? `<span class="bo-dot">·</span>` : ""}<span class="bo ${r.best ? "best" : ""}">${esc(d.store[r.store])} ${esc(r.total === null ? d.shipUnknown : won(r.total))}${r.best ? ` <b>${esc(d.bestShort)}</b>` : ""}</span>`
+      ).join("")}</span>`;
+    }
+
     function priceSummaryHtml(item) {
       const d = t();
       const cmp = compareOffers(item.offers);
@@ -2693,11 +2703,9 @@
         const chip = n >= 2
           ? `<button class="b-cmp-hint" type="button" data-bcmp="${esc(item.id)}" aria-label="${esc(d.cmpOnlyHead)}">${esc(chipText)}</button>`
           : "";
-        // v9: 2곳 이상이면 모달 없이 카드 안에서 판매처별 총액을 한 줄로 바로 비교한다
+        // v9: 2곳 이상이면 모달 없이 카드 안에서 판매처별 총66액을 한 줄로 바로 비교한다
         const offerLine = n >= 2
-          ? `<span class="b-offers">${cmp.rows.map((r, i) =>
-              `${i ? `<span class="bo-dot">·</span>` : ""}<span class="bo ${r.best ? "best" : ""}">${esc(d.store[r.store])} ${esc(r.total === null ? d.shipUnknown : won(r.total))}${r.best ? ` <b>${esc(d.bestShort)}</b>` : ""}</span>`
-            ).join("")}</span>`
+          ? offerLineHtml(cmp)
           : `<span class="b-sub">${esc(stores)} · ${esc(d.itemOnly.replace("{p}", won(b.productPrice)))} · ${esc(ship)}</span>`;
         return `<span class="b-label">${esc(d.inclShip)}</span><span class="b-total">${esc(won(cmp.min))}</span>${chip}${offerLine}`;
       }
@@ -4149,7 +4157,7 @@
       if (!item.offers.length) {
         if (!item.fixedPrice) price.push(`<div class="price-box"><span class="b-total pending">${esc(item.channel === "daiso" ? d.offerChecking : d.offerNone)}</span></div>`);
       } else {
-        const open = state.compareOpen === null ? lang === "ko" : state.compareOpen; // 한국어는 기본 펼침
+        const open = state.compareOpen === null ? false : state.compareOpen; // 기본은 접힘 — 바로 아래에 한 줄 비교가 보인다
         const dates = [...new Set(cmp.rows.map(r => r.checkedAt))].sort();
         const best = cmp.rows.find(r => r.best);
         const head = cmp.min !== null && best
@@ -4160,6 +4168,9 @@
             </div>`
           : `<div class="price-box"><span class="b-total pending">${esc(d.offerChecking)}</span></div>`;
         price.push(head);
+        // 접혀 있어도 판매처별 총액은 한 줄로 보여 준다(한눈에 비교)
+        const offerLine = offerLineHtml(cmp);
+        if (offerLine) price.push(`<div class="price-line">${offerLine}</div>`);
         price.push(`<button class="btn btn-ghost" type="button" id="btn-compare" aria-expanded="${open}">${esc(open ? d.compareClose : d.compareOpen)}</button>`);
         if (open) {
           price.push(`<ol class="offers">${cmp.rows.map(r => offerRowHtml(item, r)).join("")}</ol>`);
@@ -4194,7 +4205,7 @@
       box.innerHTML = parts.join("");
       const cb = box.querySelector("#btn-compare");
       if (cb) cb.onclick = () => {
-        const cur = state.compareOpen === null ? lang === "ko" : state.compareOpen;
+        const cur = state.compareOpen === null ? false : state.compareOpen;
         state.compareOpen = !cur;
         renderBeautyActions(item);
       };
