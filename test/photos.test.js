@@ -9,9 +9,12 @@ const ctx = { navigator: { languages: ["en"] } };
 vm.runInNewContext(pureBlock + "\n;Object.assign(globalThis, { sanitizeImageUrl, imageAt, categoryIcon, sanitizeBeauty });", ctx);
 const weekly = JSON.parse(fs.readFileSync(new URL("../data/weekly-hot.json", import.meta.url), "utf8"));
 
-test("sanitizeImageUrl keeps only https Olive Young image URLs", () => {
+test("sanitizeImageUrl keeps only https Olive Young / Daiso mall image URLs", () => {
   const ok = "https://image.oliveyoung.co.kr/cfimages/cf-goods/uploads/images/thumbnails/10/0000/0025/A00000025829806ko.jpg?l=ko";
   assert.equal(ctx.sanitizeImageUrl(ok), ok);
+  const daiso = "https://cdn.daisomall.co.kr/file/resize/PD/20260402/thumb/300/zs4IuvvzXTUWWtsmvRi61044554_00_00zs4IuvvzXTUWWtsmvRi6.jpg";
+  assert.equal(ctx.sanitizeImageUrl(daiso), daiso);
+  assert.equal(ctx.sanitizeImageUrl("http://cdn.daisomall.co.kr/file/x.jpg"), null);
   assert.equal(ctx.sanitizeImageUrl("http://image.oliveyoung.co.kr/x.jpg"), null);
   assert.equal(ctx.sanitizeImageUrl("https://evil.example/x.jpg"), null);
   assert.equal(ctx.sanitizeImageUrl("https://image.oliveyoung.co.kr.evil.example/x.jpg"), null);
@@ -31,12 +34,16 @@ test("category icons cover every category, pharmacy items get 💊", () => {
   assert.equal(ctx.categoryIcon({ kind: "pharm" }), "💊");
 });
 
-test("data: image is optional; when present it is an allowed Olive Young URL on an Olive Young item", () => {
+test("data: image is optional; when present it comes from that item's own official channel", () => {
   const withImg = weekly.beauty.filter(b => b.image !== undefined);
   assert.ok(withImg.length >= 1);
   for (const b of withImg) {
     assert.equal(ctx.sanitizeImageUrl(b.image), b.image, b.id);
-    assert.ok((b.offers || []).some(o => o.store === "oliveyoung"), `${b.id}: photo comes from its Olive Young page`);
+    if (b.channel === "daiso") {
+      assert.match(b.image, /^https:\/\/cdn\.daisomall\.co\.kr\//, `${b.id}: 다이소몰 공식 썸네일`);
+    } else {
+      assert.ok((b.offers || []).some(o => o.store === "oliveyoung"), `${b.id}: photo comes from its Olive Young page`);
+    }
   }
 });
 

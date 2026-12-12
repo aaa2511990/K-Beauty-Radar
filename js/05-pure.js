@@ -739,7 +739,8 @@ function mergeReviewLists(shared, local, myIds) {
 }
 
 // ---- v19: 제품 사진 — 판매처 대표 이미지 주소(허용 서버만) + 없거나 깨지면 카테고리 아이콘 ----
-const IMAGE_HOSTS = ["image.oliveyoung.co.kr"];
+// v24: 올리브영(정품 매장) + 다이소몰(공식 판매처) 이미지 서버만 허용. 다른 서버는 null → 카테고리 아이콘
+const IMAGE_HOSTS = ["image.oliveyoung.co.kr", "cdn.daisomall.co.kr"];
 function sanitizeImageUrl(u) {
   if (typeof u !== "string" || u.length > 300 || /["'<>\s\\]/.test(u)) return null;
   const m = u.match(/^https:\/\/([a-z0-9.-]+)\//i);
