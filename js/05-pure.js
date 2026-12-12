@@ -15,7 +15,8 @@ function userCountry() {
 // ---- v9: 한국어 모드 · 연령대 필터 (순수 함수: test/ko-mode.test.js가 이 구간을 잘라 실행) ----
 // 한국어일 때는 소통 카드 없이, 올영 탭을 먼저, 필터는 압축해서 보여 준다.
 const AGE_BANDS = ["10s", "20s", "30s", "40s"];
-const GUIDE_TAB_IDS = ["pharm", "oliveyoung", "daiso", "department", "shade"];
+// v20: 남자·선물 픽(picks)이 필터 칩에서 채널 탭으로 올라왔다(맨 끝)
+const GUIDE_TAB_IDS = ["pharm", "oliveyoung", "daiso", "department", "shade", "picks"];
 function isKo(lang) { return lang === "ko"; }
 /** 소통 카드(직원·약사님께 보여주세요)는 한국어가 아닐 때만 필요하다 */
 function showsStaffCard(lang) { return !isKo(lang); }
@@ -27,14 +28,26 @@ function modalChrome(lang) {
 /** 첫 방문 기본 가이드 탭: 저장값이 있으면 그대로, 없으면 한국어=올영 / 그 외=약국 */
 function defaultGuideTab(lang, saved) {
   // 주의: state 초기화 중에 호출된다 — 이 함수 안에서는 위쪽 const(AGE_BANDS 등)를 쓰지 않는다(TDZ).
-  const tabs = ["pharm", "oliveyoung", "daiso", "department", "shade"];
+  const tabs = ["pharm", "oliveyoung", "daiso", "department", "shade", "picks"];
   const v = saved === "beauty" ? "oliveyoung" : saved;   // v8 이전 저장값 호환
   if (tabs.indexOf(v) >= 0) return v;
   return lang === "ko" ? "oliveyoung" : "pharm";
 }
 /** 탭 노출 순서: 한국어는 가장 많이 쓰는 올영·다이소를 앞으로 */
 function guideTabOrder(lang) {
-  return isKo(lang) ? ["oliveyoung", "daiso", "department", "pharm", "shade"] : GUIDE_TAB_IDS.slice();
+  return isKo(lang) ? ["oliveyoung", "daiso", "department", "pharm", "shade", "picks"] : GUIDE_TAB_IDS.slice();
+}
+/** v20: 홈 [필터] 버튼 뱃지 — 지금 탭에서 기본값이 아닌 필터 개수(검색어는 세지 않는다).
+ *  약국 탭은 증상 카테고리 1개, 화장품 탭(올영·다이소·백화점)은 카테고리·피부·연령·효과·가격·최저가 비교·정렬. 셰이드·픽 탭은 0 */
+function activeFilterCount(s, tab) {
+  if (!s) return 0;
+  if (tab === "pharm") return s.cat && s.cat !== "all" ? 1 : 0;
+  if (!["oliveyoung", "daiso", "department"].includes(tab)) return 0;
+  let n = 0;
+  for (const k of ["bcat", "skin", "age", "effect", "pband"]) if (s[k] && s[k] !== "all") n++;
+  if (s.priceOnly) n++;
+  if (s.sort && s.sort !== "popular") n++;
+  return n;
 }
 /** 연령대 칩(전체 + 4구간) — 데이터에 ages가 없으면 전체에만 나온다 */
 function ageBands() { return ["all"].concat(AGE_BANDS); }

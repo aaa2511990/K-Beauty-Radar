@@ -2,7 +2,8 @@
 // 일반 <script>로 index.html 순서대로 로드된다(전역 공유). 순서를 바꾸지 말 것.
 
 // ---- 가이드 탭: [약국] / [올영] / [다이소] / [백화점] / [셰이드] (한국어는 올영·다이소·백화점이 앞) ----
-const GUIDE_TABS = ["pharm", "oliveyoung", "daiso", "department", "shade"];
+// v20: 남자·선물 픽은 필터 칩이 아니라 채널 탭(picks)
+const GUIDE_TABS = ["pharm", "oliveyoung", "daiso", "department", "shade", "picks"];
 function renderGuideTab() {
   const d = t();
   document.getElementById("gseg-pharm").textContent = d.tabPharm;
@@ -10,6 +11,7 @@ function renderGuideTab() {
   document.getElementById("gseg-daiso").textContent = d.tabDaiso;
   document.getElementById("gseg-department").textContent = d.tabDepartment;
   document.getElementById("gseg-shade").textContent = d.tabShade;
+  document.getElementById("gseg-picks").textContent = d.tabPicks;
   // 언어에 맞춰 탭 순서를 바꿔 끼운다(한국어: 올영 | 다이소 | 약국 | 셰이드)
   const seg = document.getElementById("guide-seg");
   guideTabOrder(state.lang || "en").forEach(tab => {
@@ -23,7 +25,8 @@ function renderGuideTab() {
     // v14: 탭이 5개라 좁은 화면에서는 가로로 넘친다 — 고른 탭이 보이도록 줄을 옮긴다
     if (on && seg.scrollWidth > seg.clientWidth) seg.scrollLeft = Math.max(0, b.offsetLeft - (seg.clientWidth - b.offsetWidth) / 2);
   });
-  const beautyTab = state.guideTab === "oliveyoung" || OWN_TAB_CHANNELS.includes(state.guideTab);
+  const beautyTab = state.guideTab === "oliveyoung" || state.guideTab === "picks" || OWN_TAB_CHANNELS.includes(state.guideTab);
+  renderFilterButton();
   document.getElementById("guide-pharm").classList.toggle("hidden", state.guideTab !== "pharm");
   document.getElementById("guide-beauty").classList.toggle("hidden", !beautyTab);
   document.getElementById("guide-shade").classList.toggle("hidden", state.guideTab !== "shade");
@@ -32,7 +35,8 @@ function setGuideTab(tab) {
   state.guideTab = GUIDE_TABS.includes(tab) ? tab : "pharm";
   state.guideTabUser = true;   // 직접 고른 탭은 언어를 바꿔도 유지한다
   state.moreOpen = false;
-  if (OWN_TAB_CHANNELS.includes(state.guideTab) && state.pick !== "all") state.pick = "all";
+  // v20: 픽 탭에 들어오면 남자 픽부터(예전에 고른 픽이 있으면 그대로)
+  if (state.guideTab === "picks" && state.pick === "all") state.pick = "men";
   try { localStorage.setItem("kbr_guide_tab", state.guideTab); } catch (_) { /* 무시 */ }
   renderGuideTab();
   renderBeauty();
@@ -162,49 +166,64 @@ function priceSummaryHtml(item) {
   return `<span class="b-total pending">${esc(msg)}</span>`;
 }
 
-function beautyRowHtml(item, rank, opts) {
-  const lang = state.lang || "en";
+/** v20: 목록 카드에서 뺀 태그·효과·내 피부 표시 — 상세 팝업 위쪽에 한 줄로 모은다 */
+function beautyTagsHtml(item) {
   const d = t();
-  const chTab = beautyChannelOf(state.guideTab);
-  const chan = item.channel !== "oliveyoung" && item.channel !== chTab ? `<span class="chan ${item.channel}">${esc(d.channel[item.channel])}</span>` : "";
   // v12: 효과(#soothing)와 태그(#Soothing)가 같은 낱말이면 한 번만 보여 준다
   const effLabels = uniqueLabels((item.effects || []).map(k => d.effects[k] || k));
   // ‘수분·보습’처럼 효과 이름이 여러 낱말이면 낱말마다 따로 본다(#수분·보습 #수분 → #수분·보습)
   const effKeys = new Set(effLabels.flatMap(l => [l, ...l.split(/[·・,\/&]/)]).map(l => l.replace(/\s+/g, "").toLowerCase()).filter(Boolean));
-  const tagLabels = uniqueLabels(item.tags.map(tagText)).filter(l => !effKeys.has(l.replace(/\s+/g, "").toLowerCase()));
+  const tagLabels = uniqueLabels((item.tags || []).map(tagText)).filter(l => !effKeys.has(l.replace(/\s+/g, "").toLowerCase()));
   const effs = effLabels.map(l => `<span class="b-eff">#${esc(l)}</span>`).join("");
   const tags = tagLabels.map(l => `<span class="b-tag">#${esc(l)}</span>`).join("");
   const fit = mySkinFitHtml(item);   // v13: ✓ 내 피부에 맞음
+  return (tags || effs || fit) ? `<div class="b-tags modal-tags">${fit}${effs}${tags}</div>` : "";
+}
+
+/** v20: 카드의 가격 한 줄 — 배송비 포함 최저가(외국어 화면은 v12대로 올리브영 매장가) */
+function cardPriceHtml(item) {
+  const d = t();
+  const cmp = compareOffers(item.offers);
+  if (cmp.min !== null) {
+    if (showsStorePrice(state.lang || "en", item)) {
+      return `<span class="b-line"><b class="b-total">${esc(won(storePriceOf(item)))}</b><span class="b-pl">${esc(d.cardStore)}</span></span>`;
+    }
+    return `<span class="b-line"><b class="b-total">${esc(won(cmp.min))}</b><span class="b-pl">${esc(d.cardFromShip)}</span></span>`;
+  }
+  if (item.fixedPrice) return `<span class="b-line"><b class="b-total">${esc(won(item.fixedPrice))}</b><span class="b-pl">${esc(d.cardFixed)}</span></span>`;
+  const msg = OWN_TAB_CHANNELS.includes(item.channel) || item.offers.length ? d.offerChecking : d.offerNone;
+  return `<span class="b-line"><span class="b-total pending">${esc(msg)}</span></span>`;
+}
+
+// v20: 목록 카드는 핵심 3줄만 — ① 정사각 썸네일 ② 브랜드(작고 연한 회색) + 상품명(최대 2줄) + ★평점 ③ 가격 한 줄.
+// 순위·태그·판매처 비교·찜/비교/공유 버튼은 카드를 눌러 여는 상세 팝업으로 옮겼다(renderBeautyActions).
+// 최저가 탭(opts.saving)은 비교가 목적이라 판매처별 총액·절약액을 그대로 붙인다.
+function beautyRowHtml(item, rank, opts) {
+  const lang = state.lang || "en";
+  const d = t();
+  const chTab = beautyChannelOf(state.guideTab);
+  // 검색으로 다른 채널 제품이 섞이면 브랜드 옆에 채널 이름을 글자로만 붙인다(뱃지 대신)
+  const chan = item.channel !== "oliveyoung" && item.channel !== chTab ? ` · ${d.channel[item.channel]}` : "";
   const rate = item.rating
-    ? `<span class="b-rating" title="${esc(ratingSrcText(d, item.rating.src, WEEKLY.data ? WEEKLY.data.updatedAt : ""))}">${esc(d.ratingLine.replace("{score}", item.rating.score.toFixed(1)))}<span class="b-rev">${esc(d.ratingReviews.replace("{n}", fmtReviews(item.rating.reviews, lang)))}</span></span>`
+    ? `<span class="b-rating" title="${esc(ratingSrcText(d, item.rating.src, WEEKLY.data ? WEEKLY.data.updatedAt : ""))}">${esc(d.ratingLine.replace("{score}", item.rating.score.toFixed(1)))}<span class="b-rev">(${esc(fmtReviews(item.rating.reviews, lang))})</span></span>`
     : "";
   const mine = myReviewStats(item.id);
-  const myRev = mine.count ? `<span class="b-myrev">★ ${mine.avg.toFixed(1)} · ${esc(d.reviewCount.replace("{n}", String(mine.count)))}</span>` : "";
-  const inCmp = state.cmp.includes(item.id);
-  // 한국어 화면에서 제품명과 krName이 거의 같으면(공백·용량 표기만 다름) 두 번 쓰지 않는다
-  const norm = s => String(s || "").replace(/\s+/g, "").toLowerCase();
+  const myRev = !rate && mine.count ? `<span class="b-rating mine">★ ${mine.avg.toFixed(1)}<span class="b-rev">(${mine.count})</span></span>` : "";
   const shownName = item.title[lang] || item.title.en;
-  const krLine = !item.krName || norm(item.krName) === norm(shownName)
-    || norm(shownName).includes(norm(item.krName)) || norm(item.krName).includes(norm(shownName))
-    ? "" : `<span class="b-kr" lang="ko">${esc(item.krName)}</span>`;
-  return `<li><div class="b-row">
-    <span class="rank ${rank <= 3 ? "top3" : ""}" aria-hidden="true">${rank}</span>
-    <button class="b-main" type="button" data-bshow="${esc(item.id)}">
-      ${productThumbHtml(item, 56)}
-      <span class="b-text">
-      <span class="b-title">${chan}${esc(shownName)}</span>
-      ${krLine}
+  const saving = opts && opts.saving;
+  // 판매처 비교 칩(버튼)이 들어가므로 카드 버튼 밖, 카드 아래에 둔다(버튼 안에 버튼 금지)
+  const extra = saving
+    ? `<div class="b-price b-cmp-row">${priceSummaryHtml(item)}${savingOf(item) > 0 ? `<span class="b-save">${esc(d.saveUpTo.replace("{won}", won(savingOf(item))))}</span>` : ""}</div>`
+    : "";
+  return `<li class="b-item${saving ? " has-cmp" : ""}"><button class="b-card" type="button" data-bshow="${esc(item.id)}" data-rank="${rank}">
+    ${productThumbHtml(item, 72)}
+    <span class="b-text">
+      <span class="b-brand">${esc((item.brand || "") + chan)}</span>
+      <span class="b-title">${esc(shownName)}</span>
       ${(rate || myRev) ? `<span class="b-meta">${rate}${myRev}</span>` : ""}
-      ${(tags || effs || fit) ? `<span class="b-tags">${fit}${effs}${tags}</span>` : ""}
-      </span>
-    </button>
-    <span class="b-price">${priceSummaryHtml(item)}${opts && opts.saving && savingOf(item) > 0 ? `<span class="b-save">${esc(d.saveUpTo.replace("{won}", won(savingOf(item))))}</span>` : ""}</span>
-    <span class="b-acts">
-      ${saveBtnHtml(item.id, "mini-btn")}
-      <button class="mini-btn ${inCmp ? "on" : ""}" type="button" data-cmp="${esc(item.id)}" aria-pressed="${inCmp}" aria-label="${esc(d.cmpBtn)}" title="${esc(d.cmpBtn)}">⚖️</button>
-      <button class="mini-btn" type="button" data-share="${esc(item.id)}" aria-label="${esc(d.share)}" title="${esc(d.share)}">↗</button>
+      ${saving ? "" : cardPriceHtml(item)}
     </span>
-  </div></li>`;
+  </button>${extra}</li>`;
 }
 
 // v8: 인기 검색어 칩 — 자기가 쓰던 브랜드·제품을 바로 찾게 한다. 목록은 05-pure.js의 SEARCH_SUGGESTS
@@ -230,7 +249,85 @@ function renderSearchSuggests() {
 
 /** 열린 필터 드롭다운을 모두 닫는다(값을 고르면 바로 닫히게) */
 function closeDrops() {
-  document.querySelectorAll(".fdrop[open]").forEach(el => el.removeAttribute("open"));
+  // v20: 필터 바텀시트 안의 섹션은 늘 펼쳐 둔다
+  document.querySelectorAll(".fdrop[open]").forEach(el => { if (!el.closest("#filter-sheet")) el.removeAttribute("open"); });
+}
+
+// ---- v20: 홈 [필터] 버튼 + 바텀시트 ----
+/** 필터 버튼: 셰이드·픽 탭에서는 숨기고, 기본값이 아닌 필터 개수를 뱃지로 */
+function renderFilterButton() {
+  const d = t();
+  const btn = document.getElementById("btn-filter");
+  if (!btn) return;
+  const tab = state.guideTab;
+  const usable = tab === "pharm" || tab === "oliveyoung" || OWN_TAB_CHANNELS.includes(tab);
+  btn.classList.toggle("hidden", !usable);
+  const n = activeFilterCount(state, tab);
+  const badge = document.getElementById("filter-count");
+  badge.textContent = n ? String(n) : "";
+  badge.classList.toggle("hidden", !n);
+  btn.classList.toggle("on", n > 0);
+  const label = n ? `${d.filterBtn} · ${d.filterCount.replace("{n}", String(n))}` : d.filterBtn;
+  document.getElementById("filter-btn-label").textContent = label;
+  btn.setAttribute("aria-label", label);
+  btn.title = d.filterBtn;
+  const bc = document.getElementById("btn-bc-inline");
+  if (bc) { bc.setAttribute("aria-label", d.bcScan); bc.title = d.bcScan; }
+  if (document.getElementById("filter-sheet").classList.contains("open")) renderFilterSheet();
+}
+/** 지금 조건으로 보일 상품 수(바텀시트 [N개 상품 보기] 버튼) */
+function filterResultCount() {
+  if (state.guideTab === "pharm") {
+    return orderedItems().filter(item => state.cat === "all" || item.cat === state.cat).length;
+  }
+  if (WEEKLY.status !== "ok") return null;
+  const searching = !!state.query.trim();
+  return filterBeauty(WEEKLY.data.beauty, { cat: state.bcat, band: state.pband, q: state.query, lang: state.lang || "en", skin: state.skin, priceOnly: state.priceOnly, effect: state.effect, channel: searching ? "all" : beautyChannelOf(state.guideTab), sort: state.sort, age: state.age }).length;
+}
+function renderFilterSheet() {
+  const d = t();
+  const pharm = state.guideTab === "pharm";
+  document.getElementById("fsec-pharm").classList.toggle("hidden", !pharm);
+  document.getElementById("fsec-beauty").classList.toggle("hidden", pharm);
+  document.getElementById("filter-title").textContent = d.filterTitle;
+  document.getElementById("btn-filter-reset").textContent = d.filterReset;
+  const heads = { "fsec-h-pcat": d.fsecPcat, "fsec-h-sort": d.fsecSort, "fsec-h-skin": d.fsecSkin, "fsec-h-age": d.fsecAge, "fsec-h-cat": d.fsecCat, "fsec-h-effect": d.fsecEffect, "fsec-h-price": d.fsecPrice };
+  for (const id of Object.keys(heads)) document.getElementById(id).textContent = heads[id];
+  const n = filterResultCount();
+  document.getElementById("btn-filter-apply").textContent = n === null ? d.filterApplyPlain : d.filterApply.replace("{n}", String(n));
+}
+function openFilterSheet() {
+  const sheet = document.getElementById("filter-sheet");
+  renderFilterSheet();
+  sheet.classList.add("open");
+  document.getElementById("btn-filter").setAttribute("aria-expanded", "true");
+  document.body.classList.add("sheet-lock");
+  const first = sheet.querySelector(".sheet-body .chip");
+  if (first) first.focus({ preventScroll: true });
+}
+function closeFilterSheet() {
+  const sheet = document.getElementById("filter-sheet");
+  if (!sheet.classList.contains("open")) return;
+  sheet.classList.remove("open");
+  document.getElementById("btn-filter").setAttribute("aria-expanded", "false");
+  document.body.classList.remove("sheet-lock");
+  document.getElementById("btn-filter").focus({ preventScroll: true });
+}
+/** [초기화]: 지금 탭의 필터만 기본값으로(검색어·내 피부 타입·찜은 그대로) */
+function resetFilters() {
+  if (state.guideTab === "pharm") {
+    state.cat = "all";
+    renderCategories();
+    renderItems();
+  } else {
+    state.bcat = state.skin = state.effect = state.pband = state.age = "all";
+    state.priceOnly = false;
+    state.sort = "popular";
+    try { localStorage.setItem("kbr_age", "all"); localStorage.setItem("kbr_sort", "popular"); } catch (_) { /* 무시 */ }
+    state.moreOpen = false;
+    renderBeauty();
+  }
+  renderFilterButton();
 }
 
 function renderBeautyChips() {
@@ -351,10 +448,7 @@ function renderBeauty() {
   moreBtn.textContent = state.moreOpen ? d.showLess : d.moreBtn.replace("{n}", rest.length);
   moreBtn.setAttribute("aria-expanded", state.moreOpen);
   document.querySelectorAll("#guide-beauty [data-bshow]").forEach(b => b.onclick = () => openCardModal(b.dataset.bshow));
-  document.querySelectorAll("#guide-beauty [data-share]").forEach(b => b.onclick = () => shareItem(b.dataset.share));
-  document.querySelectorAll("#guide-beauty [data-cmp]").forEach(b => b.onclick = () => toggleCompare(b.dataset.cmp));
-  document.querySelectorAll("#guide-beauty [data-save]").forEach(b => b.onclick = () => toggleSave(b.dataset.save));
-  document.querySelectorAll("#guide-beauty [data-bcmp]").forEach(b => b.onclick = (e) => { e.stopPropagation(); openCardModal(b.dataset.bcmp, { compare: true }); });
   renderCompareBar();
   renderPicks();
+  renderFilterButton();
 }

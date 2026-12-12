@@ -375,8 +375,13 @@ function renderBeautyActions(item) {
   if ((item.channel === "oliveyoung" || item.channel === "department") && lang !== "ko") parts.push(`<div class="tax-line"><span class="tax-badge">${esc(d.taxBadge)}</span><span>${esc(d.taxModal)}</span></div>`);
   parts.push(reviewSectionHtml(item));
   parts.push(`<button class="btn btn-ghost" type="button" data-ing-detail="${esc(item.id)}">🧪 ${esc(d.ingDetail)}</button>`);
-  parts.push(`<button class="btn btn-ghost" type="button" data-share="${esc(item.id)}">↗ ${esc(d.share)}</button>`);
+  // v20: 목록 카드에서 뺀 ⚖️ 비교함 담기도 팝업에서(찜·공유와 함께)
+  const inCmp = state.cmp.includes(item.id);
+  parts.push(`<div class="modal-row-btns"><button class="btn btn-ghost ${inCmp ? "on" : ""}" type="button" data-cmp="${esc(item.id)}" aria-pressed="${inCmp}">⚖️ ${esc(d.cmpBtn)}</button><button class="btn btn-ghost" type="button" data-share="${esc(item.id)}">↗ ${esc(d.share)}</button></div>`);
   parts.unshift(saveBtnHtml(item.id, "btn btn-ghost save-wide"));   // v12: 화장품도 모달에서 바로 찜
+  // v20: 목록 카드에서 뺀 #태그·효과·내 피부 표시는 팝업 맨 위 한 줄로
+  const tagRow = beautyTagsHtml(item);
+  if (tagRow) parts.unshift(tagRow);
   box.innerHTML = parts.join("");
   const cb = box.querySelector("#btn-compare");
   if (cb) cb.onclick = () => {
@@ -390,6 +395,7 @@ function renderBeautyActions(item) {
   box.querySelectorAll("[data-dupe]").forEach(b => b.onclick = () => openCardModal(b.dataset.dupe));
   box.querySelectorAll("[data-save]").forEach(b => b.onclick = () => toggleSave(b.dataset.save));
   box.querySelector("[data-share]").onclick = () => shareItem(item.id);
+  box.querySelectorAll("[data-cmp]").forEach(b => b.onclick = () => toggleCompare(b.dataset.cmp));
   bindReviewBox(item);
   const idb = box.querySelector("[data-ing-detail]");
   if (idb) idb.onclick = () => openIngredientDetail(item);

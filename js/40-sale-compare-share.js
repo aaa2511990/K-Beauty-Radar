@@ -251,7 +251,7 @@ function renderCategories() {
     `<button class="chip ${state.cat === k ? "active" : ""}" data-cat="${k}" type="button">${label}</button>`
   ).join("");
   el.querySelectorAll(".chip").forEach(btn => {
-    btn.onclick = () => { state.cat = btn.dataset.cat; renderCategories(); renderItems(); };
+    btn.onclick = () => { state.cat = btn.dataset.cat; renderCategories(); renderItems(); renderFilterButton(); };
   });
 }
 

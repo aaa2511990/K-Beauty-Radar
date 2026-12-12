@@ -88,12 +88,12 @@ test("첫 방문 기본 탭: 한국어는 올영, 외국어는 약국 (사용자
   assert.equal(ctx.defaultGuideTab("en", "nope"), "pharm");
 });
 
-test("홈 탭 순서: 한국어는 [올영 | 다이소 | 백화점 | 약국 | 셰이드], 외국어는 약국이 맨 앞", () => {
-  assert.deepEqual([...ctx.guideTabOrder("ko")], ["oliveyoung", "daiso", "department", "pharm", "shade"]);
-  assert.deepEqual([...ctx.guideTabOrder("en")], ["pharm", "oliveyoung", "daiso", "department", "shade"]);
+test("홈 탭 순서: 한국어는 [올영 | 다이소 | 백화점 | 약국 | 셰이드 | 남자·선물], 외국어는 약국이 맨 앞", () => {
+  assert.deepEqual([...ctx.guideTabOrder("ko")], ["oliveyoung", "daiso", "department", "pharm", "shade", "picks"]);
+  assert.deepEqual([...ctx.guideTabOrder("en")], ["pharm", "oliveyoung", "daiso", "department", "shade", "picks"]);
   for (const lang of LANG_CODES) {
     const o = ctx.guideTabOrder(lang);
-    assert.deepEqual([...o].sort(), ["daiso", "department", "oliveyoung", "pharm", "shade"], lang);
+    assert.deepEqual([...o].sort(), ["daiso", "department", "oliveyoung", "pharm", "picks", "shade"], lang);
   }
   assert.match(script, /guideTabOrder\(state\.lang \|\| "en"\)\.forEach/, "렌더 시 실제로 순서를 바꿔 끼운다");
   assert.match(script, /if \(!state\.guideTabUser\) state\.guideTab = defaultGuideTab\(state\.lang \|\| "", null\)/);
@@ -120,30 +120,26 @@ test("택스프리 안내는 외국어 모드에서만 나온다", () => {
 });
 
 // ---------- 3. 필터 줄 다이어트 ----------
-test("화장품 탭 필터는 연령대 1줄 + 카테고리 1줄 + 컴팩트 바 3줄뿐이고 제품 목록이 바로 뒤따른다", () => {
+test("v20: 화장품 탭 첫 화면엔 칩 줄이 없고, 필터는 전부 [필터] 바텀시트 안에 있다", () => {
   const panel = html.slice(html.indexOf('id="guide-beauty"'), html.indexOf('id="guide-shade"'));
-  const rows = panel.match(/class="chips[^"]*"/g) || [];
-  const plainRows = rows.filter(c => !/scroll-x|fchips/.test(c));
-  assert.ok(plainRows.length <= 2, `첫 화면에 깔리는 칩 줄: ${plainRows.join(" | ")}`);
-  assert.match(panel, /id="beauty-ages"[^>]*class="chips tight scroll-x"|class="chips tight scroll-x"[^>]*id="beauty-ages"/);
-  assert.match(html, /\.chips\.scroll-x \{ flex-wrap: nowrap;/);
-  assert.match(panel, /class="fbar" id="beauty-filters"/);
-  // 가로 스크롤을 걸면 드롭다운 패널이 잘린다 → 바는 줄바꿈, 패널은 바 왼쪽에 붙인다
-  const fbarCss = html.slice(html.indexOf(".fbar {"), html.indexOf(".fbar .chips"));
-  assert.match(fbarCss, /flex-wrap: wrap;/);
-  assert.ok(!/overflow-x:\s*auto/.test(fbarCss), ".fbar에 가로 스크롤 금지(패널 잘림)");
-  assert.match(fbarCss, /position: relative;/);
-  assert.match(html, /\.fdrop\[open\] > \.fchips \{[\s\S]{0,120}position: absolute;/);
+  const rows = (panel.match(/class="chips[^"]*"/g) || []).filter(c => !/hidden/.test(c));
+  assert.equal(rows.length, 0, `목록 위에 깔리는 칩 줄: ${rows.join(" | ")}`);
+  const sheet = html.slice(html.indexOf('id="filter-sheet"'), html.indexOf('id="guide-pharm"'));
+  assert.match(sheet, /class="fbar" id="beauty-filters"/);
   for (const id of ["fdrop-pick", "fdrop-sort", "fdrop-skin", "fdrop-effect", "fdrop-price"]) {
-    assert.match(panel, new RegExp(`class="fdrop" id="${id}"`), id);
+    assert.match(sheet, new RegExp(`class="fdrop[^"]*" id="${id}"`), id);
   }
-  for (const id of ["beauty-picks", "beauty-sort", "beauty-skins", "beauty-effects", "beauty-prices", "beauty-compare", "beauty-cats"]) {
-    assert.ok(panel.includes(`id="${id}"`), `기존 컨테이너 유지: ${id}`);
+  for (const id of ["beauty-picks", "beauty-sort", "beauty-skins", "beauty-effects", "beauty-prices", "beauty-compare", "beauty-cats", "beauty-ages", "category-chips"]) {
+    assert.ok(sheet.includes(`id="${id}"`), `기존 컨테이너 유지(시트 안): ${id}`);
   }
-  // 순서: 검색창 → 필터 → 제품
-  assert.ok(html.indexOf('id="search-box"') < html.indexOf('id="beauty-filters"'));
+  // 시트 안에서는 드롭다운이 아니라 늘 펼친 칩 묶음
+  assert.match(html, /#filter-sheet \.fdrop > summary \{ display: none; \}/);
+  assert.match(html, /#filter-sheet \.fdrop\[open\] > \.fchips \{[\s\S]{0,80}position: static;/);
+  assert.match(script, /if \(!el\.closest\("#filter-sheet"\)\) el\.removeAttribute\("open"\)/, "closeDrops가 시트 섹션은 접지 않는다");
+  // 순서: 검색창 → 채널 탭 → 시트 → 목록
+  assert.ok(html.indexOf('id="search-box"') < html.indexOf('id="guide-seg"'));
+  assert.ok(html.indexOf('id="guide-seg"') < html.indexOf('id="beauty-list"'));
   assert.ok(html.indexOf('id="beauty-filters"') < html.indexOf('id="beauty-list"'));
-  assert.ok(html.indexOf('id="beauty-ages"') < html.indexOf('id="beauty-list"'));
 });
 
 test("필터 버튼은 지금 고른 값을 요약해 보여 주고, 값이 있으면 on 표시", () => {

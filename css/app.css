@@ -1383,3 +1383,151 @@ details.tax-line .tax-more { margin: 7px 0 0; color: var(--ink-muted); line-heig
   .b-thumb { flex-basis: 48px; width: 48px; height: 48px; }
   .b-thumb.icon { font-size: 22px; }
 }
+
+/* ===== v20 미니멀 홈 (화해·올리브영식): 상단은 [검색 + 필터] + [채널 탭]만, 필터는 바텀시트, 카드는 핵심 3줄 =====
+   배색은 그대로(#0F5132 · #F2F4F7). 카드만 순백 + 아주 옅은 선(라이트 #FFFFFF / #E5E7EB, 다크는 기존 변수) */
+:root { --card-bg: #FFFFFF; --card-line: #E5E7EB; }
+@media (prefers-color-scheme: dark) { :root { --card-bg: var(--surface); --card-line: var(--line); } }
+
+/* 첫 화면에서 빼는 것: 큰 안내 배너 · 주간 기준일 · 최저가 입구(하단 💰 탭이 같은 일을 한다) */
+#tab-home > #hero, #tab-home > #weekly-badge, #tab-home > #price-intel { display: none !important; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.home-top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+  margin: 0 -16px 14px;
+  padding: 10px 16px 8px;
+}
+.search-row { display: flex; align-items: center; gap: 8px; }
+.home-top .search-wrap { flex: 1 1 auto; min-width: 0; margin: 0; }
+.home-top .search-input { box-shadow: none; border-color: var(--card-line); background: var(--card-bg); border-radius: 12px; padding: 12px 44px 12px 40px; font-size: 14.5px; }
+.home-top .search-input:focus { border-color: var(--brand); }
+.search-bc {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  width: 38px; height: 38px; border: 0; border-radius: 10px;
+  background: transparent; color: var(--ink-muted); display: grid; place-items: center; cursor: pointer;
+}
+.search-bc:active { background: var(--surface-2); }
+.filter-btn {
+  position: relative; flex: 0 0 auto;
+  width: 46px; height: 46px; border-radius: 12px;
+  border: 1px solid var(--card-line); background: var(--card-bg); color: var(--ink);
+  display: grid; place-items: center; cursor: pointer;
+}
+.filter-btn.on { border-color: var(--brand); color: var(--brand); }
+.filter-count {
+  position: absolute; top: -6px; right: -6px;
+  min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
+  background: var(--brand); color: #fff; font-size: 11.5px; font-weight: 800; line-height: 20px; text-align: center;
+  border: 2px solid var(--bg);
+}
+/* 인기 검색어·바코드 칩: 검색창을 눌렀을 때만 */
+.home-top .suggest-row { display: none; margin: 10px 0 0; }
+.home-top.searching .suggest-row { display: flex; }
+/* 채널 탭: 회색 덩어리 대신 밑줄 탭 1줄 가로 스크롤 */
+.home-top #guide-seg {
+  background: transparent; padding: 0; gap: 4px; margin: 10px 0 0; border-radius: 0;
+  border-bottom: 1px solid var(--card-line);
+}
+.home-top #guide-seg .seg-btn {
+  flex: 0 0 auto; background: transparent; box-shadow: none; border-radius: 0;
+  padding: 10px 10px 11px; font-size: 14px; font-weight: 700; color: var(--ink-muted);
+  border-bottom: 2.5px solid transparent; margin-bottom: -1px;
+}
+.home-top #guide-seg .seg-btn.active { color: var(--ink); border-bottom-color: var(--brand); background: transparent; box-shadow: none; }
+
+/* 필터 바텀시트 */
+.sheet-backdrop {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(17, 24, 39, 0.45);
+  display: flex; align-items: flex-end; justify-content: center;
+  opacity: 0; visibility: hidden; transition: opacity 0.18s ease, visibility 0.18s;
+}
+.sheet-backdrop.open { opacity: 1; visibility: visible; }
+.sheet {
+  width: 100%; max-width: 560px; max-height: 82vh;
+  background: var(--card-bg); color: var(--ink);
+  border-radius: 20px 20px 0 0;
+  display: flex; flex-direction: column;
+  transform: translateY(100%); transition: transform 0.22s ease;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.sheet-backdrop.open .sheet { transform: none; }
+.sheet-grip { width: 40px; height: 4px; border-radius: 999px; background: var(--card-line); margin: 8px auto 2px; }
+.sheet-head { display: flex; align-items: center; gap: 10px; padding: 8px 18px 12px; border-bottom: 1px solid var(--card-line); }
+.sheet-head strong { flex: 1; font-size: 17px; font-weight: 800; }
+.sheet-head .link-btn { font-size: 13.5px; }
+.sheet-x { min-height: 36px; width: 36px; padding: 0; border-radius: 10px; }
+.sheet-body { overflow-y: auto; padding: 6px 18px 18px; -webkit-overflow-scrolling: touch; }
+.sheet-foot { padding: 12px 18px 14px; border-top: 1px solid var(--card-line); }
+.sheet-foot .btn { width: 100%; min-height: 50px; font-size: 15px; }
+body.sheet-lock { overflow: hidden; }
+.fsec-h { margin: 18px 0 10px; font-size: 14px; font-weight: 800; color: var(--ink); }
+/* 시트 안에서는 드롭다운이 아니라 늘 펼친 칩 묶음 */
+#filter-sheet .fbar { display: block; margin: 0; padding: 0; }
+#filter-sheet .fdrop > summary { display: none; }
+#filter-sheet .fdrop > .fchips,
+#filter-sheet .fdrop[open] > .fchips {
+  position: static; display: flex; flex-wrap: wrap; gap: 8px;
+  min-width: 0; max-width: none; padding: 0; margin: 0;
+  background: none; border: 0; border-radius: 0; box-shadow: none;
+}
+#filter-sheet .chips { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; gap: 8px; }
+#filter-sheet .chip { min-height: 38px; padding: 7px 14px; font-size: 13.5px; }
+#filter-sheet #beauty-compare { margin-top: 18px; }
+
+/* 목록 카드: 핵심 3줄 (썸네일 | 브랜드 · 상품명 2줄 · ★ | 가격 한 줄) */
+#beauty-list, #beauty-more, #price-list { gap: 12px; }
+.b-item { list-style: none; min-width: 0; }
+.b-card {
+  width: 100%; display: flex; align-items: flex-start; gap: 14px;
+  background: var(--card-bg); border: 1px solid var(--card-line); border-radius: 16px;
+  padding: 16px; color: var(--ink); font-family: inherit; text-align: left; cursor: pointer; min-width: 0;
+}
+.b-card:active { background: var(--surface-2); }
+.b-card .b-thumb { flex: 0 0 72px; width: 72px; height: 72px; border-radius: 12px; border-color: var(--card-line); }
+.b-card .b-thumb.icon { background: var(--bg); font-size: 30px; }
+.b-card .b-text { display: flex; flex-direction: column; gap: 4px; }
+.b-brand { font-size: 12px; font-weight: 600; color: #6B7280; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.b-card .b-title {
+  font-size: 15px; font-weight: 700; line-height: 1.4; color: var(--ink);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
+}
+.b-card .b-meta { margin: 0; }
+.b-card .b-rating { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+.b-card .b-rating .b-rev { margin-left: 3px; }
+.b-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; margin-top: 2px; }
+.b-line .b-total { font-size: 16.5px; font-weight: 800; }
+.b-pl { font-size: 11.5px; font-weight: 600; color: var(--ink-muted); }
+/* 최저가 탭: 카드 아래 판매처별 총액·절약액 */
+.b-item.has-cmp .b-card { border-radius: 16px 16px 0 0; border-bottom: 0; }
+.b-cmp-row {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px;
+  background: var(--card-bg); border: 1px solid var(--card-line); border-top: 1px dashed var(--card-line);
+  border-radius: 0 0 16px 16px; padding: 10px 16px 14px;
+}
+/* 상세 팝업: 목록에서 옮긴 태그 줄 · 비교/공유 버튼 */
+.modal-tags { margin: 0 0 2px; gap: 6px; }
+.modal-row-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.modal-row-btns .btn.on[data-cmp] { border-color: var(--brand); color: var(--brand-strong); background: var(--brand-soft); }
+
+/* 약국 탭 카드도 같은 결: 순백 + 옅은 선 + 넉넉한 여백 */
+#item-grid { gap: 14px; }
+#item-grid .card { background: var(--card-bg); border-color: var(--card-line); box-shadow: none; padding: 18px; border-radius: 16px; }
+#guide-pharm .top10 { margin-bottom: 4px; }
+#pick-tabs { margin: 0 0 12px; }
+.pick-row { background: var(--card-bg); border-color: var(--card-line); }
+@media (max-width: 380px) {
+  .b-card { gap: 12px; padding: 14px; }
+  .b-card .b-thumb { flex-basis: 64px; width: 64px; height: 64px; }
+}
+/* 픽 카드: 제품명 아래에 한국어 이름(v19의 .b-main flex가 옆으로 붙이던 것 바로잡음) */
+.pick-row { padding: 16px; border-radius: 16px; margin-top: 12px; }
+.pick-row .b-main { display: block; flex: 1 1 auto; min-width: 0; }
+/* 외국어 화면 택스프리 안내: 접혀 있을 땐 한 줄 */
+#guide-beauty .tax-line:not([open]) > summary { display: flex; align-items: center; gap: 8px; min-width: 0; }
+#guide-beauty .tax-line:not([open]) #tax-text { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

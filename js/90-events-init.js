@@ -17,6 +17,34 @@ document.getElementById("search-box").oninput = (e) => {
   renderBeauty();
 };
 document.querySelectorAll("#guide-seg .seg-btn").forEach(b => b.onclick = () => setGuideTab(b.dataset.gtab));
+// v20: [필터] 버튼 → 바텀시트. 칩을 누르면 목록은 바로 바뀌고, [N개 상품 보기]·✕·바깥·Esc로 닫는다
+document.getElementById("btn-filter").onclick = openFilterSheet;
+document.getElementById("btn-filter-close").onclick = closeFilterSheet;
+document.getElementById("btn-filter-apply").onclick = closeFilterSheet;
+document.getElementById("btn-filter-reset").onclick = resetFilters;
+document.getElementById("filter-sheet").onclick = (e) => { if (e.target.id === "filter-sheet") closeFilterSheet(); };
+document.getElementById("filter-sheet").addEventListener("click", (e) => {
+  // 시트 안의 칩을 누르면 결과 수·뱃지를 바로 갱신(렌더 함수가 칩을 다시 그린 뒤)
+  if (e.target.closest && e.target.closest(".chip")) setTimeout(renderFilterButton, 0);
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeFilterSheet(); });
+// 시트 안 섹션(details)은 접히지 않게 한다
+document.querySelectorAll("#filter-sheet .fdrop > summary").forEach(sm => sm.addEventListener("click", e => e.preventDefault()));
+// v20: 인기 검색어·바코드 칩은 검색창을 눌렀을 때(또는 검색어가 있을 때)만 펼친다
+(function () {
+  const top = document.getElementById("home-top");
+  const box = document.getElementById("search-box");
+  const row = document.getElementById("search-suggests");
+  const sync = () => top.classList.toggle("searching", document.activeElement === box || !!state.query.trim());
+  box.addEventListener("focus", sync);
+  box.addEventListener("blur", () => setTimeout(sync, 150));
+  box.addEventListener("input", sync);
+  // 칩을 눌러도 검색창 포커스를 뺏지 않게(줄이 접히기 전에 클릭이 먹도록)
+  row.addEventListener("mousedown", e => e.preventDefault());
+  row.addEventListener("click", () => setTimeout(sync, 0));
+  sync();
+})();
+document.getElementById("btn-bc-inline").onclick = openBarcode;
 document.getElementById("price-intel").onclick = () => {
   goTab("price");
   const h = document.getElementById("ui-price-title");
@@ -83,6 +111,7 @@ document.querySelectorAll(".nav-btn").forEach(btn => {
 
 // 필터 드롭다운: 하나를 열면 다른 것은 닫고, 바깥을 누르면 모두 닫는다
 document.querySelectorAll(".fdrop").forEach(drop => {
+  if (drop.closest("#filter-sheet")) return;   // v20: 시트 안 섹션은 늘 펼침
   drop.addEventListener("toggle", () => {
     if (!drop.open) return;
     document.querySelectorAll(".fdrop[open]").forEach(other => { if (other !== drop) other.removeAttribute("open"); });
