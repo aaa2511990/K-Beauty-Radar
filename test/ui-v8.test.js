@@ -28,13 +28,16 @@ function extract(name) {
   throw new Error("unbalanced " + name);
 }
 
-test("찜목록과 내 주변 찾기는 서로 다른 탭이다 (찜목록 안에 지도 없음)", () => {
+test("하단 탭 5개가 각각 다른 화면을 연다 (홈·성분·최저가·지도·찜)", () => {
   const nav = [...html.matchAll(/class="nav-btn[^"]*" data-tab="([a-z]+)"/g)].map(m => m[1]);
-  assert.deepEqual(nav, ["guide", "scan", "nearby", "saved"], "bottom nav order");
-  assert.match(html, /id="nav-nearby"/);
-  const saved = html.slice(html.indexOf('id="tab-saved"'), html.indexOf('id="tab-nearby"'));
+  assert.deepEqual(nav, ["home", "scan", "price", "nearby", "saved"], "bottom nav order");
+  for (const id of ["nav-home", "nav-scan", "nav-price", "nav-nearby", "nav-saved"]) assert.match(html, new RegExp(`id="${id}"`));
+  const saved = html.slice(html.indexOf('id="tab-saved"'), html.indexOf('id="tab-price"') > 0 ? html.indexOf('<!-- Tab 3-1') : html.indexOf('id="tab-nearby"'));
   assert.ok(!/id="map-panel"|id="map-search-form"|id="btn-locate"/.test(saved), "saved tab must not carry the map");
   assert.ok(!/class="seg-btn[^"]*" data-seg=/.test(saved), "saved tab has no list/map segment");
+  const price = html.slice(html.indexOf('id="tab-price"'), html.indexOf('id="tab-nearby"'));
+  assert.match(price, /id="price-list"/, "price tab has its own list");
+  assert.ok(!/id="map-search-form"|id="saved-list"/.test(price), "price tab does not mix map or wishlist");
   const nearby = html.slice(html.indexOf('id="tab-nearby"'), html.indexOf("</main>", html.indexOf('id="tab-nearby"')));
   for (const id of ["map-panel", "map-search-form", "map-search-input", "map-hot", "map-center-line", "btn-locate", "map"]) {
     assert.ok(nearby.includes(`id="${id}"`), `nearby tab keeps #${id}`);
@@ -47,7 +50,9 @@ test("첫 화면에 최저가 비교 입구(배너 + 필터 칩 + 카드 힌트)
   assert.match(script, /data-bcmp="\$\{esc\(item\.id\)\}"/, "row price hint opens that item's comparison");
   assert.match(script, /openCardModal\(b\.dataset\.bcmp, \{ compare: true \}\)/);
   assert.match(script, /priceOnly/, "compare-only filter");
-  assert.match(script, /state\.priceOnly = true/);
+  assert.match(script, /function renderPriceTab\(/);
+  assert.match(script, /function priceSortedBeauty\(/);
+  assert.match(script, /goTab\("price"\)/, "첫 화면 배너가 최저가 탭으로 이동");
 });
 
 test("가격 줄은 ‘배송비 포함’ 라벨 + 총액 + 상품가/배송비 분리 표기를 쓴다", () => {
