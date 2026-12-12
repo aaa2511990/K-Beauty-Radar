@@ -143,6 +143,17 @@ function useScan() {
 }
 function renderQuota() {
   const d = t();
+  // v21: 키가 없는 서버면 무료 OCR 모드 — 기기에서 읽으니 하루 3회 제한이 없다
+  if (scanMode === null && typeof getConfig === "function") {
+    scanMode = "checking";
+    getConfig().then(cfg => { scanMode = cfg && cfg.scanAi === false ? "free" : "ai"; renderQuota(); });
+  }
+  if (scanMode === "free") {
+    document.getElementById("upload-box").classList.remove("hidden");
+    document.getElementById("quota-out").classList.add("hidden");
+    document.getElementById("quota-left").textContent = d.ocrFreeMode;
+    return;
+  }
   const left = scansLeft();
   document.getElementById("upload-box").classList.toggle("hidden", left === 0);
   document.getElementById("quota-out").classList.toggle("hidden", left !== 0);
@@ -154,6 +165,7 @@ let scanSeq = 0;
 async function scanLabel(file) {
   const status = document.getElementById("scan-status");
   const out = document.getElementById("scan-results");
+  if (scanMode === "free") return freeOcrScan(file);
   if (scansLeft() === 0) { renderQuota(); return; }
   const seq = ++scanSeq;
   out.innerHTML = "";
@@ -171,6 +183,11 @@ async function scanLabel(file) {
     track("scan", "ok");
     setStatus(status, "", false);
     out.innerHTML = renderReport(resp.data);
+  } else if (shouldUseFreeOcr(resp.status, resp.data)) {
+    // v21: 서버에 AI 키가 없거나(503 no_key) AI가 응답하지 않으면 무료 OCR로 바로 다시 읽는다
+    scanMode = "free";
+    renderQuota();
+    return freeOcrScan(file);
   } else {
     // 실패(unreadable/upstream/네트워크)는 차감하지 않는다. 폴백: 직접 입력 경로로 안내
     track("scan", "fail");
@@ -178,4 +195,96 @@ async function scanLabel(file) {
     document.getElementById("ing-input").focus();
   }
   renderQuota();
+}
+
+// ---- v21: 무료 OCR 폴백 (ANTHROPIC_API_KEY가 없을 때) ----
+// Tesseract.js(Apache-2.0)를 필요할 때만 jsDelivr에서 불러와 기기 안에서 kor+eng로 읽는다(사진은 서버로 보내지 않는다).
+// 읽은 글자 → ① 133종 + 약국템 이름 매칭(matchProductsFromText) ② 서버 성분 사전 분석(/api/analyze, AI 호출 없음)
+let scanMode = null;   // null(아직 모름) | "checking" | "ai" | "free"
+const TESSERACT_URL = "https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js";
+let tesseractLoading = null;
+function shouldUseFreeOcr(status, data) {
+  const code = data && data.error;
+  return code === "no_key" || status === 503 || code === "upstream";
+}
+function loadTesseract() {
+  if (window.Tesseract) return Promise.resolve();
+  if (tesseractLoading) return tesseractLoading;
+  tesseractLoading = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = TESSERACT_URL;
+    s.async = true;
+    s.crossOrigin = "anonymous";
+    s.onload = () => (window.Tesseract ? resolve() : reject(new Error("load")));
+    s.onerror = () => { tesseractLoading = null; reject(new Error("load")); };
+    document.head.appendChild(s);
+  });
+  return tesseractLoading;
+}
+async function ocrText(dataUrl) {
+  await loadTesseract();
+  const worker = await window.Tesseract.createWorker(["kor", "eng"]);
+  try {
+    const { data } = await worker.recognize(dataUrl);
+    return (data && data.text) || "";
+  } finally {
+    worker.terminate();
+  }
+}
+function ocrMatchesHtml(matches) {
+  const d = t();
+  const lang = state.lang || "en";
+  if (!matches.length) return "";
+  const rows = matches.map(m => {
+    const it = m.kind === "beauty" ? findBeauty(m.id) : ITEMS.find(x => x.id === m.id);
+    if (!it) return "";
+    const name = (it.title && (it.title[lang] || it.title.en)) || it.krName;
+    return `<li><button class="ocr-hit" type="button" data-ocr-open="${esc(m.id)}">
+      ${productThumbHtml(m.kind === "beauty" ? it : { ...it, kind: "item" }, 44)}
+      <span class="ocr-hit-text"><span class="ocr-hit-name">${esc(name)}</span>${it.krName && it.krName !== name ? `<span class="ocr-hit-kr" lang="ko">${esc(it.krName)}</span>` : ""}</span>
+      <span class="ocr-hit-go">${esc(d.ocrOpen)} ›</span></button></li>`;
+  }).join("");
+  return `<div class="result-h">${esc(d.ocrMatchHead)}</div><ul class="ocr-hits">${rows}</ul>`;
+}
+async function freeOcrScan(file) {
+  const d = t();
+  const status = document.getElementById("scan-status");
+  const out = document.getElementById("scan-results");
+  const seq = ++scanSeq;
+  out.innerHTML = "";
+  setStatus(status, d.ocrLoading, false);
+  let text = "";
+  try {
+    const image = await resizeImage(file, 1600, 0.9);   // OCR은 조금 더 크게
+    text = await ocrText(image);
+  } catch (err) {
+    if (seq !== scanSeq) return;
+    track("scan", "ocr_fail");
+    setStatus(status, err && err.message === "decode" ? d.readFail : d.ocrLoadFail, true);
+    document.getElementById("ing-input").focus();
+    return;
+  }
+  if (seq !== scanSeq) return;
+  const clean = text.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+  if (ocrNorm(clean).length < 4) {
+    track("scan", "ocr_fail");
+    setStatus(status, d.ocrFail, true);
+    document.getElementById("ing-input").focus();
+    return;
+  }
+  const matches = matchProductsFromText(clean, WEEKLY.status === "ok" ? WEEKLY.data.beauty : [], ITEMS);
+  // 읽은 글자는 직접 입력 칸에도 넣어 둔다 — 고쳐서 다시 분석할 수 있게
+  const box = document.getElementById("ing-input");
+  if (box) box.value = clean;
+  let report = null;
+  try {
+    const resp = await postJson("/api/analyze", { text: clean, lang: state.lang || "en" }, 15000);
+    if (resp.status === 200 && resp.data && resp.data.ok) report = resp.data;
+  } catch (_) { /* 성분 분석이 안 돼도 상품 후보와 읽은 글자는 보여 준다 */ }
+  if (seq !== scanSeq) return;
+  track("scan", "ocr_ok");
+  setStatus(status, "", false);
+  out.innerHTML = `<div class="ocr-note">ℹ️ ${esc(d.ocrNote)}</div>` + ocrMatchesHtml(matches) +
+    renderReport(Object.assign({ warnings: [], actives: [], ingredients: [] }, report || {}, { rawKo: clean }));
+  out.querySelectorAll("[data-ocr-open]").forEach(b => b.onclick = () => openCardModal(b.dataset.ocrOpen));
 }

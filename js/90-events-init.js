@@ -128,8 +128,13 @@ document.addEventListener("error", e => {
   const box = img.closest(".b-thumb");
   if (!box) return;
   box.classList.add("icon");
+  // v21: 깨진 사진 자리도 사진 없는 상품과 같은 플레이스홀더(이니셜 + 파스텔 + 카테고리 아이콘)
+  (box.dataset.ph || "ph ph-0").split(" ").forEach(c => box.classList.add(c));
   box.setAttribute("aria-hidden", "true");
-  box.textContent = box.dataset.icon || "✨";
+  box.textContent = "";
+  const ini = document.createElement("span"); ini.className = "ph-ini"; ini.textContent = box.dataset.ini || "K";
+  const ic = document.createElement("span"); ic.className = "ph-ic"; ic.textContent = box.dataset.icon || "✨";
+  box.append(ini, ic);
 }, true);
 
 // Init

@@ -757,3 +757,54 @@ function categoryIcon(item) {
   if (item && item.kind !== "beauty") return "💊";
   return CAT_ICONS[item && item.category] || "✨";
 }
+
+// ---- v21: 무료 OCR(Tesseract.js) 결과 → 상품 후보 매칭 · 사진 없는 상품 플레이스홀더 ----
+/** OCR 글자 비교용: 소문자, 공백·기호 제거(한글·영문·숫자만) */
+function ocrNorm(s) {
+  return String(s == null ? "" : s).toLowerCase().replace(/[^0-9a-z가-힣]/g, "");
+}
+/** OCR로 읽은 글자에서 우리 상품(화장품 + 약국템) 후보를 찾는다. 오탈자가 많아 낱말 단위로 점수를 매긴다.
+ *  - 한국어 이름 전체가 들어 있으면 가장 높게, 아니면 브랜드가 맞고 이름 낱말이 하나 이상 맞아야 후보
+ *  - 반환: [{ id, kind, score }] 점수 높은 순, 최대 max개 */
+function matchProductsFromText(text, beauty, items, max = 3) {
+  const hay = ocrNorm(text);
+  if (hay.length < 2) return [];
+  const words = s => String(s || "").split(/[\s·,()\/\[\]+-]+/).map(ocrNorm).filter(w => w.length >= 2);
+  const rows = [];
+  const consider = (id, kind, krName, enName, brand) => {
+    const kr = ocrNorm(krName);
+    let score = 0;
+    if (kr.length >= 4 && hay.includes(kr)) score += 10;
+    const krWords = words(krName);
+    const brandWords = [...words(brand), krWords[0]].filter(Boolean);
+    const brandHit = brandWords.some(w => hay.includes(w));
+    const nameWords = [...new Set([...krWords.slice(1), ...words(enName).filter(w => !brandWords.includes(w))])].filter(w => w.length >= 2);
+    const hits = nameWords.filter(w => hay.includes(w)).length;
+    if (brandHit) score += 3;
+    score += hits * 2;
+    if (score >= 10 || (brandHit && hits >= 1) || hits >= 3) rows.push({ id, kind, score });
+  };
+  for (const b of Array.isArray(beauty) ? beauty : []) {
+    if (b && b.id) consider(b.id, "beauty", b.krName, b.title && b.title.en, b.brand);
+  }
+  for (const it of Array.isArray(items) ? items : []) {
+    if (it && it.id) consider(it.id, "item", it.krName, it.title && it.title.en, "");
+  }
+  rows.sort((a, b) => b.score - a.score);
+  // 1등보다 한참 낮은 후보(공통 낱말 몇 개만 겹친 것)는 뺀다
+  const top = rows.length ? rows[0].score : 0;
+  return rows.filter(r => r.score >= top * 0.4).slice(0, max);
+}
+/** 플레이스홀더 이니셜: 브랜드 첫 글자(영문은 대문자), 없으면 한국어 이름 첫 글자 */
+function brandInitial(item) {
+  const src = String((item && (item.brand || item.krName || (item.title && item.title.en))) || "").trim();
+  const ch = Array.from(src.replace(/^[^0-9A-Za-z가-힣]+/, ""))[0] || "K";
+  return ch.toUpperCase();
+}
+/** 같은 브랜드는 늘 같은 파스텔 색(0~5) */
+const PASTEL_COUNT = 6;
+function pastelIndex(key) {
+  let h = 0;
+  for (const c of String(key || "")) h = (h * 31 + c.codePointAt(0)) >>> 0;
+  return h % PASTEL_COUNT;
+}

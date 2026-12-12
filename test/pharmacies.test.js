@@ -214,7 +214,8 @@ test("config exposes only public keys", () => {
   configHandler({ method: "GET" }, res);
   const s = JSON.stringify(res.body);
   assert.ok(!s.includes("should-not-leak"));
-  assert.deepEqual(Object.keys(res.body).sort(), ["kakaoJsKey", "ok", "supabaseAnonKey", "supabaseUrl"]);
+  assert.deepEqual(Object.keys(res.body).sort(), ["kakaoJsKey", "ok", "scanAi", "supabaseAnonKey", "supabaseUrl"]);
+  assert.equal(res.body.scanAi, true, "키가 있다는 사실(불리언)만 알려 준다");
   delete process.env.ANTHROPIC_API_KEY; delete process.env.KAKAO_REST_KEY;
 });
 
