@@ -954,7 +954,7 @@
       cursor: pointer;
     }
     .more-btn { width: 100%; margin-top: 10px; }
-    .offers { display: grid; gap: 8px; margin-top: 8px; }
+    .offers { display: grid; gap: 8px; margin-top: 8px; list-style: none; padding-left: 0; }
     .offer { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--bg); }
     .offer.best { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
     .offer-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
@@ -3146,7 +3146,7 @@
       if (beauty) renderBeautyActions(item); else renderModalActions(item);
       document.getElementById("card-modal").classList.add("open");
       if (opts && opts.compare) {
-        const el = document.getElementById("btn-compare");
+        const el = document.querySelector("#card-modal .price-hero") || document.getElementById("btn-compare");
         if (el) el.scrollIntoView({ block: "center" });
         track("compare", item.id);
       }
