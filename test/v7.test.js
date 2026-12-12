@@ -4,18 +4,15 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
 import { LANG_CODES } from "../lib/ingredients.js";
+import { html, script, pureBlock } from "./_app.js";
 
 const rawShades = fs.readFileSync(new URL("../data/shades.json", import.meta.url), "utf8");
 const rawPicks = fs.readFileSync(new URL("../data/gift-picks.json", import.meta.url), "utf8");
 const rawWeekly = fs.readFileSync(new URL("../data/weekly-hot.json", import.meta.url), "utf8");
-const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
-const script = html.slice(html.indexOf("<script>") + 8, html.lastIndexOf("</script>"));
 
-// 순수 함수 블록: userCountry() ~ renderModalActions 직전 (기존 테스트와 같은 구간)
-const start = script.indexOf("function userCountry()");
-const end = script.indexOf("function renderModalActions");
+// 순수 함수 블록: js/05-pure.js (test/_app.js의 pureBlock)
 const ctx = { navigator: { languages: ["en-US"] } };
-vm.runInNewContext(script.slice(start, end) +
+vm.runInNewContext(pureBlock +
   "\n;Object.assign(globalThis, { affiliateOf, sanitizeWeekly, compareOffers, filterBeauty, priceOf, parsePrice, won," +
   " BEAUTY_CATS, BEAUTY_CHANNELS, OFFER_STORES, SHADE_DEPTHS, SHADE_UNDERS, depthOfNum, underOfCode, toneFromAnchor," +
   " shadeForLine, matchCushions, seasonOf, dupeOf, pickBandOf, sanitizeShades, sanitizePicks });", ctx);
@@ -228,7 +225,7 @@ test("sanitizePicks drops schema breaks (band mismatch, missing language, bad ex
 
 // ---------- 4. 품절 대체템 ----------
 test("dupeOf suggests a different item with the same category and shared key ingredients", () => {
-  const list = ctx.sanitizeWeekly(weekly, [...script.slice(script.indexOf("const ITEMS = "), script.indexOf("const ING_DB") > 0 ? script.indexOf("const ING_DB") : undefined).matchAll(/^\s{8}id: "([a-z0-9]+)"/gm)].map(m => m[1])).beauty;
+  const list = ctx.sanitizeWeekly(weekly, [...script.slice(script.indexOf("const ITEMS = "), script.indexOf("const ING_DB") > 0 ? script.indexOf("const ING_DB") : undefined).matchAll(/^\s{4}id: "([a-z0-9]+)"/gm)].map(m => m[1])).beauty;
   const sun = list.find(b => b.id === "cos_beautyofjoseon-rice-sunscreen");
   const dupe = ctx.dupeOf(sun, list);
   assert.ok(dupe, "no dupe for the rice sunscreen");

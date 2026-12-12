@@ -4,20 +4,17 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
 import { LANG_CODES } from "../lib/ingredients.js";
+import { html, script, pureBlock } from "./_app.js";
 
 const raw = fs.readFileSync(new URL("../data/weekly-hot.json", import.meta.url), "utf8");
-const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
-const script = html.slice(html.indexOf("<script>") + 8, html.lastIndexOf("</script>"));
 
 // index.html의 ITEMS id (약국 핫템 순서 비교용)
 const ITEM_IDS = [...script.slice(script.indexOf("const ITEMS = "), script.indexOf("const ING_DB") > 0 ? script.indexOf("const ING_DB") : undefined)
-  .matchAll(/^\s{8}id: "([a-z0-9]+)"/gm)].map(m => m[1]);
+  .matchAll(/^\s{4}id: "([a-z0-9]+)"/gm)].map(m => m[1]);
 
-// 순수 함수 블록: userCountry() ~ renderModalActions 직전
-const start = script.indexOf("function userCountry()");
-const end = script.indexOf("function renderModalActions");
+// 순수 함수 블록: js/05-pure.js (test/_app.js의 pureBlock)
 const ctx = { navigator: { languages: ["en-US"] } };
-vm.runInNewContext(script.slice(start, end) +
+vm.runInNewContext(pureBlock +
   "\n;Object.assign(globalThis, { affiliateOf, sanitizeWeekly, compareOffers, filterBeauty, priceOf, parsePrice, won, BEAUTY_CATS, BEAUTY_CHANNELS, OFFER_STORES, EFFECTS, BEAUTY_SORTS, ratingScore, reviewCount });", ctx);
 
 const data = JSON.parse(raw);

@@ -1,0 +1,326 @@
+// KBeauty Radar — 가이드 탭(약국/올영/다이소/셰이드)·최저가 탭·화장품 목록·필터
+// 일반 <script>로 index.html 순서대로 로드된다(전역 공유). 순서를 바꾸지 말 것.
+
+// ---- 가이드 탭: [약국] / [올영] / [다이소] / [셰이드] (한국어는 올영·다이소가 앞) ----
+const GUIDE_TABS = ["pharm", "oliveyoung", "daiso", "shade"];
+function renderGuideTab() {
+  const d = t();
+  document.getElementById("gseg-pharm").textContent = d.tabPharm;
+  document.getElementById("gseg-oliveyoung").textContent = d.tabOliveyoung;
+  document.getElementById("gseg-daiso").textContent = d.tabDaiso;
+  document.getElementById("gseg-shade").textContent = d.tabShade;
+  // 언어에 맞춰 탭 순서를 바꿔 끼운다(한국어: 올영 | 다이소 | 약국 | 셰이드)
+  const seg = document.getElementById("guide-seg");
+  guideTabOrder(state.lang || "en").forEach(tab => {
+    const btn = seg.querySelector(`.seg-btn[data-gtab="${tab}"]`);
+    if (btn) seg.appendChild(btn);
+  });
+  seg.querySelectorAll(".seg-btn").forEach(b => {
+    const on = b.dataset.gtab === state.guideTab;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on);
+  });
+  const beautyTab = state.guideTab === "oliveyoung" || state.guideTab === "daiso";
+  document.getElementById("guide-pharm").classList.toggle("hidden", state.guideTab !== "pharm");
+  document.getElementById("guide-beauty").classList.toggle("hidden", !beautyTab);
+  document.getElementById("guide-shade").classList.toggle("hidden", state.guideTab !== "shade");
+}
+function setGuideTab(tab) {
+  state.guideTab = GUIDE_TABS.includes(tab) ? tab : "pharm";
+  state.guideTabUser = true;   // 직접 고른 탭은 언어를 바꿔도 유지한다
+  state.moreOpen = false;
+  if (state.guideTab === "daiso" && state.pick !== "all") state.pick = "all";
+  try { localStorage.setItem("kbr_guide_tab", state.guideTab); } catch (_) { /* 무시 */ }
+  renderGuideTab();
+  renderBeauty();
+  renderTaxLine();
+}
+function renderWeeklyBadge() {
+  const el = document.getElementById("weekly-badge");
+  const ok = WEEKLY.status === "ok";
+  el.classList.toggle("hidden", !ok);
+  if (ok) el.textContent = `🗓️ ${t().updatedOn.replace("{date}", WEEKLY.data.updatedAt)}`;
+}
+
+// 2곳 이상에서 팔리는 상품 수 — 첫 화면 ‘최저가 비교’ 바와 필터 칩이 같은 값을 쓴다
+function comparableCount() {
+  const list = WEEKLY.status === "ok" ? WEEKLY.data.beauty : [];
+  return list.filter(b => compareOffers(b.offers).rows.length >= 2).length;
+}
+
+function renderPriceIntel() {
+  const d = t();
+  const n = comparableCount();
+  const el = document.getElementById("price-intel");
+  if (!el) return;
+  document.getElementById("ui-pi-title").textContent = d.piTitle;
+  document.getElementById("ui-pi-sub").textContent = d.piSub.replace("{n}", String(n));
+  document.getElementById("ui-pi-go").textContent = d.piGo;
+  el.classList.toggle("hidden", n === 0);
+}
+
+// 💰 최저가 탭: 2곳 이상에서 파는 상품을 배송비 포함 총액이 싼 순서로
+function priceSortedBeauty() {
+  if (WEEKLY.status !== "ok") return [];
+  return WEEKLY.data.beauty
+    .filter(b => compareOffers(b.offers).rows.length >= 2)
+    .slice()
+    .sort((a, b) => compareOffers(a.offers).min - compareOffers(b.offers).min);
+}
+
+function bindRowActions(root) {
+  root.querySelectorAll("[data-bshow]").forEach(b => b.onclick = () => openCardModal(b.dataset.bshow));
+  root.querySelectorAll("[data-bcmp]").forEach(b => b.onclick = (e) => { e.stopPropagation(); openCardModal(b.dataset.bcmp, { compare: true }); });
+  root.querySelectorAll("[data-share]").forEach(b => b.onclick = () => shareItem(b.dataset.share));
+  root.querySelectorAll("[data-cmp]").forEach(b => b.onclick = () => toggleCompare(b.dataset.cmp));
+}
+
+function renderPriceTab() {
+  const d = t();
+  const status = document.getElementById("price-status");
+  const listEl = document.getElementById("price-list");
+  const note = document.getElementById("ui-price-note");
+  document.getElementById("ui-price-title").textContent = d.priceTabTitle;
+  document.getElementById("ui-price-desc").textContent = d.priceTabDesc;
+  if (WEEKLY.status !== "ok") {
+    listEl.innerHTML = "";
+    note.textContent = "";
+    status.innerHTML = `<div class="status-box${WEEKLY.status === "fail" ? " error" : ""}">${esc(WEEKLY.status === "fail" ? d.weeklyFail : d.weeklyLoading)}</div>`;
+    return;
+  }
+  const list = priceSortedBeauty();
+  status.innerHTML = list.length ? "" : `<div class="status-box">${esc(d.noMatch)}</div>`;
+  listEl.innerHTML = list.map((b, i) => beautyRowHtml(b, i + 1)).join("");
+  note.textContent = d.priceNote.replace("{date}", WEEKLY.data.updatedAt);
+  bindRowActions(listEl);
+}
+
+function tagText(key) {
+  const m = WEEKLY.data && WEEKLY.data.tagDict[key];
+  return m ? (m[state.lang || "en"] || m.en) : "";
+}
+
+// 행: ‘배송비 포함’ 라벨 + 총액을 가장 크게, 그 아래 상품가+배송비를 따로, 오른쪽에 판매처 비교 입구
+// 카드·모달 공통: 판매처별 총액 한 줄 (모달 없이 바로 비교). 2곳 미만이면 빈 문자열
+function offerLineHtml(cmp) {
+  const d = t();
+  if (!cmp || !Array.isArray(cmp.rows) || cmp.rows.length < 2) return "";
+  return `<span class="b-offers">${cmp.rows.map((r, i) =>
+    `${i ? `<span class="bo-dot">·</span>` : ""}<span class="bo ${r.best ? "best" : ""}">${esc(d.store[r.store])} ${esc(r.total === null ? d.shipUnknown : won(r.total))}${r.best ? ` <b>${esc(d.bestShort)}</b>` : ""}</span>`
+  ).join("")}</span>`;
+}
+
+function priceSummaryHtml(item) {
+  const d = t();
+  const cmp = compareOffers(item.offers);
+  if (cmp.min !== null) {
+    const best = cmp.rows.filter(r => r.best);
+    const b = best[0];
+    const stores = best.map(r => d.store[r.store]).join(" / ");
+    const ship = b.shipping === 0 ? d.shipFree : d.shipFee.replace("{won}", won(b.shipping));
+    const n = cmp.rows.length;
+    const others = cmp.rows.filter(r => !r.best);
+    // 2곳이면 가게 이름을 둘 다 보여 주고, 3곳 이상이면 ‘{첫 가게} 외 N곳’
+    const chipText = n === 2
+      ? (best.length >= 2 ? `${d.store[best[0].store]} · ${d.store[best[1].store]} ›`
+        : `${d.store[best[0].store]} · ${d.store[others[0].store]} ›`)
+      : d.cmpChip.replace("{s}", d.store[b.store]).replace("{n}", String(n - 1));
+    const chip = n >= 2
+      ? `<button class="b-cmp-hint" type="button" data-bcmp="${esc(item.id)}" aria-label="${esc(d.cmpOnlyHead)}">${esc(chipText)}</button>`
+      : "";
+    // v9: 2곳 이상이면 모달 없이 카드 안에서 판매처별 총66액을 한 줄로 바로 비교한다
+    const offerLine = n >= 2
+      ? offerLineHtml(cmp)
+      : `<span class="b-sub">${esc(stores)} · ${esc(d.itemOnly.replace("{p}", won(b.productPrice)))} · ${esc(ship)}</span>`;
+    return `<span class="b-label">${esc(d.inclShip)}</span><span class="b-total">${esc(won(cmp.min))}</span>${chip}${offerLine}`;
+  }
+  if (item.fixedPrice) {
+    return `<span class="b-label fixed">${esc(d.fixedLabel)}</span><span class="b-total">${esc(won(item.fixedPrice))}</span>` +
+      `<span class="b-sub">${esc(d.channel[item.channel])}</span>`;
+  }
+  const msg = item.channel === "daiso" || item.offers.length ? d.offerChecking : d.offerNone;
+  return `<span class="b-total pending">${esc(msg)}</span>`;
+}
+
+function beautyRowHtml(item, rank) {
+  const lang = state.lang || "en";
+  const d = t();
+  const chTab = state.guideTab === "daiso" ? "daiso" : "oliveyoung";
+  const chan = item.channel !== "oliveyoung" && item.channel !== chTab ? `<span class="chan ${item.channel}">${esc(d.channel[item.channel])}</span>` : "";
+  const tags = item.tags.map(k => `<span class="b-tag">#${esc(tagText(k))}</span>`).join("");
+  const effs = (item.effects || []).map(k => `<span class="b-eff">#${esc(d.effects[k] || k)}</span>`).join("");
+  const rate = item.rating
+    ? `<span class="b-rating" title="${esc(ratingSrcText(d, item.rating.src, WEEKLY.data ? WEEKLY.data.updatedAt : ""))}">${esc(d.ratingLine.replace("{score}", item.rating.score.toFixed(1)))}<span class="b-rev">${esc(d.ratingReviews.replace("{n}", fmtReviews(item.rating.reviews, lang)))}</span></span>`
+    : "";
+  const mine = myReviewStats(item.id);
+  const myRev = mine.count ? `<span class="b-myrev">★ ${mine.avg.toFixed(1)} · ${esc(d.reviewCount.replace("{n}", String(mine.count)))}</span>` : "";
+  const inCmp = state.cmp.includes(item.id);
+  // 한국어 화면에서 제품명과 krName이 거의 같으면(공백·용량 표기만 다름) 두 번 쓰지 않는다
+  const norm = s => String(s || "").replace(/\s+/g, "").toLowerCase();
+  const shownName = item.title[lang] || item.title.en;
+  const krLine = !item.krName || norm(item.krName) === norm(shownName)
+    || norm(shownName).includes(norm(item.krName)) || norm(item.krName).includes(norm(shownName))
+    ? "" : `<span class="b-kr" lang="ko">${esc(item.krName)}</span>`;
+  return `<li><div class="b-row">
+    <span class="rank ${rank <= 3 ? "top3" : ""}" aria-hidden="true">${rank}</span>
+    <button class="b-main" type="button" data-bshow="${esc(item.id)}">
+      <span class="b-title">${chan}${esc(shownName)}</span>
+      ${krLine}
+      ${(rate || myRev) ? `<span class="b-meta">${rate}${myRev}</span>` : ""}
+      ${(tags || effs) ? `<span class="b-tags">${effs}${tags}</span>` : ""}
+    </button>
+    <span class="b-price">${priceSummaryHtml(item)}</span>
+    <span class="b-acts">
+      <button class="mini-btn ${inCmp ? "on" : ""}" type="button" data-cmp="${esc(item.id)}" aria-pressed="${inCmp}" aria-label="${esc(d.cmpBtn)}" title="${esc(d.cmpBtn)}">⚖️</button>
+      <button class="mini-btn" type="button" data-share="${esc(item.id)}" aria-label="${esc(d.share)}" title="${esc(d.share)}">↗</button>
+    </span>
+  </div></li>`;
+}
+
+// v8: 인기 검색어 칩 — 한국인 사용자가 자기 쓰던 브랜드·제품을 바로 찾게 한다.
+// 값은 데이터(krName·brand)에 실제로 있는 낱말만 쓴다(누르면 결과가 바로 나온다).
+const SEARCH_SUGGESTS = ["마녀공장", "일리윤", "아토베리어", "리들샷", "헤라", "토리든", "조선미녀", "세라마이드", "다이소"];
+function renderSearchSuggests() {
+  const el = document.getElementById("search-suggests");
+  if (!el) return;
+  const cur = state.query.trim();
+  el.innerHTML = SEARCH_SUGGESTS.map(k =>
+    `<button class="chip sugg ${cur === k ? "active" : ""}" type="button" data-sugg="${esc(k)}" aria-pressed="${cur === k}">${esc(k)}</button>`).join("");
+  el.querySelectorAll("[data-sugg]").forEach(b => b.onclick = () => {
+    state.query = state.query.trim() === b.dataset.sugg ? "" : b.dataset.sugg;
+    const inp = document.getElementById("search-box");
+    if (inp) inp.value = state.query;
+    state.moreOpen = false;
+    renderItems();
+    renderBeauty();
+    renderSearchSuggests();
+  });
+}
+
+/** 열린 필터 드롭다운을 모두 닫는다(값을 고르면 바로 닫히게) */
+function closeDrops() {
+  document.querySelectorAll(".fdrop[open]").forEach(el => el.removeAttribute("open"));
+}
+
+function renderBeautyChips() {
+  const d = t();
+  // v9: 연령대 칩(전체 | 10대 | 20대 | 30대 | 40대+) — 1줄 가로 스크롤
+  const ageEl = document.getElementById("beauty-ages");
+  ageEl.innerHTML = ageBands().map(k =>
+    `<button class="chip ${state.age === k ? "active" : ""}" data-age="${k}" type="button" aria-pressed="${state.age === k}">${esc(k === "all" ? d.ageAll : (d.ages[k] || k))}</button>`).join("");
+  ageEl.querySelectorAll("[data-age]").forEach(b => b.onclick = () => {
+    state.age = b.dataset.age; state.moreOpen = false;
+    try { localStorage.setItem("kbr_age", state.age); } catch (_) { /* 무시 */ }
+    renderBeauty();
+  });
+  const skinEl = document.getElementById("beauty-skins");
+  const skins = ["all", ...SKIN_TYPES];
+  skinEl.innerHTML = skins.map(k =>
+    `<button class="chip ${state.skin === k ? "active" : ""}" data-skin="${k}" type="button" aria-pressed="${state.skin === k}">${esc(k === "all" ? d.skinAll : (d.skin[k] || k))}</button>`).join("");
+  skinEl.querySelectorAll("[data-skin]").forEach(b => b.onclick = () => { state.skin = b.dataset.skin; state.moreOpen = false; renderBeauty(); });
+  const cats = ["all", ...BEAUTY_CATS];
+  const catEl = document.getElementById("beauty-cats");
+  catEl.innerHTML = cats.map(k =>
+    `<button class="chip ${state.bcat === k ? "active" : ""}" data-bcat="${k}" type="button" aria-pressed="${state.bcat === k}">${esc(d.bcats[k] || k)}</button>`).join("");
+  catEl.querySelectorAll("[data-bcat]").forEach(b => b.onclick = () => { state.bcat = b.dataset.bcat; state.moreOpen = false; renderBeauty(); });
+  // v8: 효과(고민) 칩 — 화해식. 하나만 고를 수 있다.
+  const effEl = document.getElementById("beauty-effects");
+  const effs = ["all", ...EFFECTS];
+  effEl.innerHTML = effs.map(k =>
+    `<button class="chip ${state.effect === k ? "active" : ""}" data-effect="${k}" type="button" aria-pressed="${state.effect === k}">${esc(k === "all" ? d.effectAll : "#" + (d.effects[k] || k))}</button>`).join("");
+  effEl.querySelectorAll("[data-effect]").forEach(b => b.onclick = () => { state.effect = b.dataset.effect; state.moreOpen = false; renderBeauty(); });
+  // v8: 정렬 칩
+  const sortEl = document.getElementById("beauty-sort");
+  const sortLabels = { popular: d.sortPopular, rating: d.sortRating, price: d.sortPrice };
+  sortEl.innerHTML = BEAUTY_SORTS.map(k =>
+    `<button class="chip sort ${state.sort === k ? "active" : ""}" data-sort="${k}" type="button" aria-pressed="${state.sort === k}">${esc(sortLabels[k])}</button>`).join("");
+  sortEl.querySelectorAll("[data-sort]").forEach(b => b.onclick = () => {
+    state.sort = b.dataset.sort; state.moreOpen = false;
+    try { localStorage.setItem("kbr_sort", state.sort); } catch (_) { /* 무시 */ }
+    renderBeauty();
+  });
+  const pEl = document.getElementById("beauty-prices");
+  pEl.innerHTML = Object.keys(PRICE_BANDS).map(k =>
+    `<button class="chip ${state.pband === k ? "active" : ""}" data-pband="${k}" type="button" aria-pressed="${state.pband === k}">${esc(d.pbands[k])}</button>`).join("");
+  pEl.querySelectorAll("[data-pband]").forEach(b => b.onclick = () => { state.pband = b.dataset.pband; state.moreOpen = false; renderBeauty(); });
+  // ‘최저가 비교’ 칩: 2곳 이상 판매처가 있는 상품만 모아 본다
+  const cEl = document.getElementById("beauty-compare");
+  const n = comparableCount();
+  cEl.classList.toggle("hidden", n === 0 || state.guideTab === "daiso");
+  cEl.innerHTML = `<button class="chip cmp-only ${state.priceOnly ? "active" : ""}" data-cmponly="1" type="button" aria-pressed="${state.priceOnly}">${esc(d.cmpFilter)} (${n})</button>`;
+  const cBtn = cEl.querySelector("[data-cmponly]");
+  if (cBtn) cBtn.onclick = () => { state.priceOnly = !state.priceOnly; state.moreOpen = false; renderBeauty(); };
+  renderFilterSummaries();
+}
+
+// 컴팩트 필터 바 버튼에 지금 고른 값을 바로 보여 준다(열지 않아도 상태를 알게)
+function renderFilterSummaries() {
+  const d = t();
+  const set = (id, text, on) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = text;
+    if (el.parentElement) el.parentElement.classList.toggle("on", !!on);
+  };
+  const pickText = { all: d.fPick, men: d.pickMen, g20: d.pickGift20, g30: d.pickGift30 }[state.pick] || d.fPick;
+  const sortText = { popular: d.sortPopular, rating: d.sortRating, price: d.sortPrice }[state.sort] || d.sortLabel;
+  set("fsum-pick", pickText, state.pick !== "all");
+  set("fsum-sort", sortText, state.sort !== "popular");
+  set("fsum-skin", state.skin === "all" ? d.fSkin : (d.skin[state.skin] || state.skin), state.skin !== "all");
+  set("fsum-effect", state.effect === "all" ? d.fEffect : "#" + (d.effects[state.effect] || state.effect), state.effect !== "all");
+  set("fsum-price", state.pband === "all" ? d.fPrice : (d.pbands[state.pband] || state.pband), state.pband !== "all");
+}
+
+function renderBeauty() {
+  const d = t();
+  const lang = state.lang || "en";
+  closeDrops();   // 값을 고르면 열려 있던 필터 드롭다운은 닫는다
+  const status = document.getElementById("beauty-status");
+  const head = document.getElementById("beauty-head");
+  const listEl = document.getElementById("beauty-list");
+  const moreEl = document.getElementById("beauty-more");
+  const moreBtn = document.getElementById("btn-beauty-more");
+  renderBeautyChips();
+  if (WEEKLY.status !== "ok") {
+    head.textContent = "";
+    listEl.innerHTML = moreEl.innerHTML = "";
+    moreBtn.classList.add("hidden");
+    if (WEEKLY.status === "fail") {
+      status.innerHTML = `<div class="status-box error">${esc(d.weeklyFail)}
+        <button class="btn btn-ghost" type="button" id="btn-weekly-retry" style="margin-top:8px; width:100%;">${esc(d.retry)}</button></div>`;
+      document.getElementById("btn-weekly-retry").onclick = loadWeekly;
+    } else {
+      status.innerHTML = `<div class="status-box">${esc(d.weeklyLoading)}</div>`;
+    }
+    renderPicks();
+    return;
+  }
+  const chTab = state.guideTab === "daiso" ? "daiso" : "oliveyoung";
+  // 검색어가 있으면 채널을 넘어 찾는다(올영 탭에서 '리들샷'을 쳐도 다이소 템이 나오게)
+  const searching = !!state.query.trim();
+  const filtered = filterBeauty(WEEKLY.data.beauty, { cat: state.bcat, band: state.pband, q: state.query, lang, skin: state.skin, priceOnly: state.priceOnly, effect: state.effect, channel: searching ? "all" : chTab, sort: state.sort, age: state.age });
+  const filtering = state.bcat !== "all" || state.pband !== "all" || searching || state.skin !== "all" || state.priceOnly || state.effect !== "all" || state.age !== "all";
+  head.textContent = searching ? d.searchHead.replace("{q}", state.query.trim())
+    : !filtering
+    ? (chTab === "daiso" ? d.headDaiso : d.headOliveyoung)
+    : state.priceOnly && state.bcat === "all" && state.skin === "all" ? d.cmpOnlyHead
+    : state.age !== "all" && state.bcat === "all" && state.skin === "all" && state.effect === "all" ? d.rankTitle.replace("{cat}", d.ages[state.age] || state.age)
+    : state.effect !== "all" ? d.rankTitle.replace("{cat}", "#" + (d.effects[state.effect] || state.effect))
+    : state.bcat === "all" && state.skin !== "all" ? d.rankTitle.replace("{cat}", d.skin[state.skin] || state.skin)
+    : d.rankTitle.replace("{cat}", d.bcats[state.bcat] || state.bcat);
+  status.innerHTML = filtered.length ? ""
+    : `<div class="status-box">${esc(state.pband !== "all" ? d.priceNoMatch : d.noMatch)}</div>`;
+  listEl.innerHTML = filtered.slice(0, TOP_N).map((b, i) => beautyRowHtml(b, i + 1)).join("");
+  const rest = filtered.slice(TOP_N);
+  moreEl.innerHTML = rest.map((b, i) => beautyRowHtml(b, TOP_N + i + 1)).join("");
+  moreEl.classList.toggle("hidden", !state.moreOpen || !rest.length);
+  moreBtn.classList.toggle("hidden", !rest.length);
+  moreBtn.textContent = state.moreOpen ? d.showLess : d.moreBtn.replace("{n}", rest.length);
+  moreBtn.setAttribute("aria-expanded", state.moreOpen);
+  document.querySelectorAll("#guide-beauty [data-bshow]").forEach(b => b.onclick = () => openCardModal(b.dataset.bshow));
+  document.querySelectorAll("#guide-beauty [data-share]").forEach(b => b.onclick = () => shareItem(b.dataset.share));
+  document.querySelectorAll("#guide-beauty [data-cmp]").forEach(b => b.onclick = () => toggleCompare(b.dataset.cmp));
+  document.querySelectorAll("#guide-beauty [data-bcmp]").forEach(b => b.onclick = (e) => { e.stopPropagation(); openCardModal(b.dataset.bcmp, { compare: true }); });
+  renderCompareBar();
+  renderPicks();
+}

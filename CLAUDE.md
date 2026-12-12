@@ -25,11 +25,85 @@
 
 ## 2. 현재 상태 (Current state)
 
+> **한 줄 요약 (2026-12-12)**: 공개 URL https://k-beauty-radar-pied.vercel.app 에서 동작 중. 정적 화면(`index.html` + `css/` + `js/`) + Vercel 서버리스 함수(`/api/*`) + Supabase(재고 제보) 구조다. 빌드 도구 없음.
+>
+> - **하단 5탭**: 홈(`home`, 가이드: 약국·올영·다이소·셰이드) · 성분(`scan`) · 최저가(`price`) · 지도(`nearby`) · 찜(`saved`)
+> - **데이터**: 약국템 `ITEMS` 10종(`js/02-items.js`), 화장품 **109종**(올리브영 74 · 다이소 28 · 약국 7, 클렌징 13)은 `data/weekly-hot.json`, 행사·셰이드·픽은 `data/*.json`
+> - **외부 연결**: 카카오 로컬(지도·매장 검색, 반경 500m~3km) ✅ · Supabase 재고 제보 ✅(`migration_v2_price.sql`까지 적용됨, 사용자 확인 2026-12-12) · **Anthropic API 키는 아직 없음 → 사진 성분 스캔은 꺼진 상태**(직접 입력 분석은 서버 사전으로 동작)
+> - **스캔을 켤 때 할 일**: 사용자 결정(2026-12-12) — `lib/scan.js`의 `MODEL`을 지금의 Opus 대신 **더 저렴한 모델**로 바꾸고 나서 키를 넣는다. 아직 바꾸지 않았다(키를 넣는 PR에서 같이 바꿀 것)
+> - 가격 데이터 상태(2026-12-12): `offers` 있는 품목 81종 · 다이소 정가 28종, 확인 날짜는 모두 2026-12-12. 제휴 링크(`affiliateUrl`)는 아직 0개
+
+### 파일 구조 (2026-12-12, v11에서 `index.html` 분리)
+
+```
+index.html            # 마크업만 (head 메타·OG, 5개 탭, 모달). CSS/JS는 아래 파일을 불러온다
+css/app.css           # 전체 스타일 (:root 변수, 라이트/다크, 모바일 우선)
+js/                   # 화면 코드. 번들러 없이 일반 <script>로 로드한다
+  01-i18n.js            LANGS, UI(기본 7개 국어 문자열)
+  02-items.js           ITEMS(약국템 10종: 약사 카드 문장·성분·legalType·affiliateUrl)
+  03-i18n-features.js   UI_SCAN·UI_MAP·UI_V2·UI_BEAUTY·UI_V6~UI_V9 + UI[lang]에 병합
+  05-pure.js            순수 함수 모음(userCountry ~ sanitizePicks): 필터·정렬·가격비교·검증·ko 모드 판단
+  10-core.js            state, 데이터 로드(loadWeekly/loadEvents), t(), applyTranslations, TOP10
+  20-guide-beauty.js    홈 가이드 탭(약국·올영·다이소), 화장품 카드·필터, 최저가 탭
+  30-shade-picks.js     셰이드 파인더, 남자·선물 픽
+  40-sale-compare-share.js  행사 바, 비교함, 공유·딥링크, 약국템 목록·찜·약사 카드 모달
+  60-modal-reviews.js   상세 모달 버튼·판매처 표, 한줄 리뷰, 지표(track)
+  70-scan.js            성분 탭(사진 스캔·직접 입력)
+  80-map.js             지도 탭(카카오맵, 매장 검색, 재고 제보)
+  90-events-init.js     이벤트 연결 + 앱 시작(Init) — 반드시 마지막
+api/                  # Vercel 서버리스: scan.js(Claude Vision) · analyze.js(직접 입력) · pharmacies.js(카카오) · config.js(공개 키)
+lib/                  # 서버 로직: scan.js(MODEL·프롬프트·검증) · ingredients.js(ING_DB·경고 문구) · pharmacies.js · http.js
+data/                 # weekly-hot.json · events.json · shades.json · gift-picks.json (+ README: 갱신 루틴·스키마)
+supabase/             # schema.sql(reports·report_feed·RLS·레이트 리밋) · migration_v2_price.sql
+assets/               # 로고·파비콘·og-image·webmanifest (scripts/make-brand-assets.py로 생성)
+scripts/              # dev-server.js(로컬 서버) · make-brand-assets.py · v10 데이터 일회성 스크립트(apply-v10.py, v10_item*.py)
+test/                 # node --test. _app.js가 index.html·css·js를 읽어 테스트에 넘긴다
+```
+
+**`js/` 파일 규칙 (꼭 지킬 것)**
+- 모든 파일은 일반 `<script>`라서 **전역을 공유**하고, `index.html`에 적힌 **순서대로 실행**된다. 파일 사이에서는 함수 호이스팅이 안 된다 — 앞 파일이 로드되는 순간 실행하는 코드는 **뒤 파일의 함수를 부를 수 없다**
+  - 그래서 `05-pure.js`가 `10-core.js`보다 먼저다(`state` 초기값이 `defaultGuideTab()`을 바로 부른다). `defaultGuideTab` 안에서 위쪽 `const`를 쓰면 TDZ로 앱 전체가 죽는 것도 그대로다
+  - 이벤트 핸들러·렌더 함수 안에서 부르는 건 실행 시점에 모두 로드돼 있으니 상관없다
+- 새 코드는 **맞는 파일에** 넣는다: 새 문자열 → `03-i18n-features.js`(새 `UI_*` + 병합), 테스트할 계산·검증 → `05-pure.js`, 화면 → 해당 기능 파일. 새 파일을 만들면 `index.html`에 `<script src="./js/…">`를 순서에 맞게 추가한다
+- `index.html`에 인라인 `<script>`/`<style>`을 다시 넣지 않는다. `test/structure.test.js`가 로드 순서·누락·인라인 코드를 검사한다
+- 테스트는 `test/_app.js`의 `html`(마크업 + CSS), `script`(js 파일을 로드 순서대로 이어 붙인 코드), `pureBlock`(`05-pure.js`의 `userCountry()`~끝)을 쓴다. 예전 문서의 "`userCountry()`~`renderModalActions` 구간"은 이제 **`js/05-pure.js`**를 뜻한다
+
+### 로컬 실행 · 테스트
+
+```bash
+npm install
+npm run dev:mock    # 키 없이: 비전 API·약국 검색은 고정 목 응답 → http://localhost:8000
+npm run dev         # .env의 실제 키 사용
+npm test            # node --test "test/*.test.js" (외부 호출 없음)
+```
+
+### 데이터 추가 규칙 (반드시 지킬 것)
+
+- **언어 추가**: `js/01-i18n.js`의 `LANGS`·`UI[code]` → `js/03-i18n-features.js`의 모든 `UI_*` → `js/02-items.js` `ITEMS`의 `title`/`desc`/`note` → `data/*.json`의 7개 국어 필드. 하나라도 빠지면 `undefined`가 화면에 노출된다
+- **약국템 추가**: `js/02-items.js`의 `ITEMS`. `krSpeech`는 실제 약사에게 말하듯 자연스러운 존댓말. id를 바꾸거나 추가하면 `supabase/schema.sql`의 `reports_product_id_check`도 같이(테스트가 잡아냄)
+- **화장품 추가/가격 갱신**: `data/weekly-hot.json`만. 루틴·스키마는 `data/README.md`. 판매처 페이지에서 직접 본 값만, 추정 금지
+- **성분 추가**: `lib/ingredients.js`의 `ING_DB`(서버). `keys`에 한글명·영문명·동의어를 모두(소문자 매칭)
+- 새 UI 문자열은 `applyTranslations()`(`js/10-core.js`) 또는 해당 렌더 함수에서 DOM에 연결해야 실제로 바뀐다
+
+### 검증 체크리스트 (변경 후 직접 확인)
+
+- `npm test` 통과
+- 7개 언어 각각에서 온보딩 → 홈 → 성분 → 최저가 → 지도 → 찜이 깨지지 않는가 (`undefined` 노출 금지). 한국어는 손님용이 아닌 한국인용 화면(v9)인지
+- 다크 모드에서 약사 카드가 여전히 흰 바탕 + 고대비인가
+- 360px 폭에서 가로 스크롤이 생기지 않는가
+- 새로고침 후 언어·찜·탭 선택이 유지되는가
+
+### 변경 기록 (최신순)
+
+> **`index.html` 분리 · 문서 최신화 (2026-12-12, v11)**
+> - 5,238줄이던 `index.html`을 마크업(327줄) + `css/app.css` + `js/` 12개 파일로 나눴다. 코드는 한 줄도 바꾸지 않고 옮기기만 했다(들여쓰기 4칸만 정리). 예외는 실행 순서: 순수 함수 묶음을 `05-pure.js`로 앞당겼다(위 "js/ 파일 규칙")
+> - 테스트는 `test/_app.js`로 소스를 읽게 바꿨고, `test/structure.test.js`를 추가했다
+>
 > **브랜드 로고 · og:image · 108종 확충 (2026-12-12, v10)**
 > - **로고**: 사용자가 고른 1번 아이콘(`downloads/kbr-logo-1-radar.png`)을 `scripts/make-brand-assets.py`로 잘라 `assets/`에 생성 (`logo.png` 512, `logo-192.png`, `logo-96.png`, `favicon.png`, `apple-touch-icon.png` 180, `og-image.png` 1200×630, `site.webmanifest`). 상단 헤더의 텍스트 `KR` 박스는 `<img class="brand-mark">`로 교체
 >   - 아이콘의 둥근 모서리 밖은 알파 0으로 잘라 아이보리·다크 모드 어디에나 얹힌다. `og-image.png`는 `#FAF9F6` 바탕 + 로고 + `KBeauty Radar` + `약국 · 올영 · 다이소 / 배송비 포함 최저가 / & 솔직 리뷰`
 >   - `index.html` head: `og:image`(절대 URL `https://k-beauty-radar-pied.vercel.app/assets/og-image.png`), `og:title`·`og:description`·`og:image:width/height`·`twitter:card=summary_large_image`·`theme-color`·`icon`·`apple-touch-icon`·`manifest`
-> - **108종**(올리브영 73 · 다이소 28 · 약국 7) — v10에서 **28종 추가**. 카테고리: 클렌징 **12**, 헤어케어 5, 마스크 9, 선케어 9, 아이 5, 립 11, 파우더 6, 쿠션 14, 스킨케어 37
+> - **108종**(올리브영 73 · 다이소 28 · 약국 7, 이후 닥터지 수딩 폼 추가로 지금은 109종 · 클렌징 13) — v10에서 **28종 추가**. 카테고리: 클렌징 **12**, 헤어케어 5, 마스크 9, 선케어 9, 아이 5, 립 11, 파우더 6, 쿠션 14, 스킨케어 37
 >   - 클렌징: 닥터지 약산성 젤 폼·센카 퍼펙트 휩·에스네이처 아쿠아 라이스·마녀공장(소이빈 폼·허브 그린 오일)·아누아 피지쏙 오일·바이오더마 센시비오 H2O·코스알엑스 굿모닝 젤
 >   - 헤어: 라보에이치 두피강화·닥터포헤어 폴리젠·어노브 딥 데미지 헤어 마스크·박준뷰티랩 LPP 노워시 / 마스크: 메디힐 에센셜 10+2·토리든 다이브인·아누아 데일리·아비브 약산성 pH
 >   - 선케어: 달바 핑크 톤업·라운드랩 자작나무 톤업 1+1·메디힐 마데카소사이드 선세럼 / 아이: 클리오 킬래쉬·캔메이크 크리미 터치 라이너 / 립: 롬앤 글래스팅 컬러 글로스·YNM 허니 컬러 립밤
@@ -39,7 +113,7 @@
 >   - 테스트: `test/weekly-hot.test.js`(105~115종·클렌징 12종 이상·연령대 1–3개), `test/v6.test.js` 길이 범위 갱신
 >
 > **한국어 모드 · 연령대 필터 · 필터 줄 다이어트 (2026-12-12, v9)**
-> - **한국어(`ko`)는 손님용 화면이 아니라 한국인용 화면이다.** 판단은 순수 함수 `isKo()` · `showsStaffCard()` · `modalChrome(lang)` · `defaultGuideTab(lang, saved)` · `guideTabOrder(lang)`(모두 `userCountry()`~`renderModalActions` 구간)에 모여 있다
+> - **한국어(`ko`)는 손님용 화면이 아니라 한국인용 화면이다.** 판단은 순수 함수 `isKo()` · `showsStaffCard()` · `modalChrome(lang)` · `defaultGuideTab(lang, saved)` · `guideTabOrder(lang)`(모두 지금의 `js/05-pure.js`)에 모여 있다
 >   - 상세 모달: `ko`면 소통 카드(`#modal-card-box`)·조건 칩(`#ui-opt-label`+`#modal-toggles`)·설명 박스(`#modal-usage-note`)를 숨기고, `#modal-ko-head`에 **★평점/리뷰 → 핵심 설명 → 💡팁**(약국템은 **가격·성분·사용 팁**)을 바로 그린다. `modal-actions` 순서도 ko는 **가격 비교 → 좋은 점/주의점 → 한줄 리뷰**, 외국어는 기존(좋은 점 → 평점 → 가격) 그대로
 >   - 홈: ko면 부제가 `약국 · 올영 · 다이소 최저가 & 솔직 리뷰`, 큰 초록 배너는 `.hero.slim`(1줄 안내)으로 접힌다. 택스프리는 ko에서 나오지 않는다(`lang !== "ko"`)
 >   - 탭: ko는 기본 탭이 **올영**, 탭 순서도 `올영 | 다이소 | 약국 | 셰이드`(`guideTabOrder`). 사용자가 직접 고른 탭(`localStorage["kbr_guide_tab"]`, `state.guideTabUser`)은 언어를 바꿔도 유지된다
@@ -81,7 +155,7 @@
 >   - 픽 밴드: **g20 = ₩10,000–29,999 / g30 = ₩30,000 이상**(`pickBandOf`). 가격과 밴드가 어긋나면 버린다
 > - **즉시 면세 안내**: 외국어(ko 제외)에서 화장품 탭 `#tax-line`과 올리브영 상품 모달에 표시. 기준은 **1회 ₩15,000 이상 + 실물 여권, 약 5–8%**(올리브영 명동 글로벌 FAQ, 2026-12 확인). 약국은 매장별이라 "먼저 물어보세요"로 둔다
 > - **품절 대체템**: 상품 모달 `dupeOf(item, beauty)` — 같은 카테고리 → 같은 제형(세럼·크림·선크림·쿠션 등) → 성분·태그·피부타입 겹침 → 가격 근접 순. `data-dupe` 버튼으로 그 상품 모달을 연다
-> - 순수 함수는 기존과 같은 구간(`userCountry()`~`renderModalActions` 직전)에 둔다. 테스트: `test/v7.test.js`
+> - 순수 함수는 `userCountry()`~`renderModalActions` 직전 구간(지금의 `js/05-pure.js`)에 둔다. 테스트: `test/v7.test.js`
 > - 새 문자열은 `UI_V7`(7개 국어). `data/README.md`에 `shades.json`·`gift-picks.json` 스키마와 갱신 규칙을 적었다
 >
 > **할인행사 · 화해 벤치마킹 (2026-12-12, v6)**
@@ -97,7 +171,7 @@
 > - **화장품 데이터는 `data/weekly-hot.json`에만** 있다(`index.html` 하드코딩 금지). 갱신 루틴·스키마·legalType 근거는 `data/README.md`
 > - `pharm.order`가 약국 핫템 순서(틀리거나 로드 실패 시 `ITEMS` 순서 폴백). `beauty[]` 배열 순서 = 노출 순위, 앞 10개 TOP 10 + "대표템 더보기"
 > - 가이드 탭 세그먼트 `state.guideTab` / `localStorage["kbr_guide_tab"]`(`pharm`|`beauty`). 검색창은 공용. 하단 3탭 그대로
-> - 순수 함수(`sanitizeWeekly`, `compareOffers`, `priceOf`, `filterBeauty`, `parsePrice`, `affiliateOf(item, offer)`)는 `userCountry()`~`renderModalActions` 사이에 둔다 — `test/weekly-hot.test.js`가 그 구간을 잘라 실행한다
+> - 순수 함수(`sanitizeWeekly`, `compareOffers`, `priceOf`, `filterBeauty`, `parsePrice`, `affiliateOf(item, offer)`)는 `userCountry()`~`renderModalActions` 사이(지금의 `js/05-pure.js`)에 둔다 — `test/weekly-hot.test.js`가 그 부분을 실행한다
 > - 총액 = 상품가 + 배송비, `shipping: null`은 맨 뒤·최저 제외, 동률은 "동일 총액". "최저가 보장/실시간" 표현·환율 환산 금지
 > - 화장품 카드: 약국 찾기·재고 제보 진입점 없음, 공유 버튼(`#item=<id>` 딥링크). `beauty`에 `legalType: "drug"`는 앱이 버린다
 > - 재고 제보 가격(선택) `price_krw`: 빈칸이면 키 생략, 정수 1–1,000,000. 기존 DB는 `supabase/migration_v2_price.sql`, `report_feed` 새 컬럼은 항상 **맨 끝**
@@ -121,81 +195,17 @@
 > - `lib/ingredients.js`: **ING_DB는 이제 서버에 있다** (클라이언트의 ING_DB는 삭제됨). 성분 추가는 여기서, 경고 문구는 `WARN_CATEGORIES` 7개 국어
 > - `api/analyze.js`: 직접 입력 텍스트 → 서버 사전 분석 (AI 호출 없음)
 > - `api/pharmacies.js`(카카오 로컬 PM9), `api/config.js`(공개 키만), `supabase/schema.sql`(RLS: 익명 INSERT, 조회는 `report_feed` 뷰)
-> - 지도는 **저장 탭 안의 세그먼트**([쇼핑 리스트 | 주변 약국])로 넣었다 — 하단 3탭 유지
+> - 지도는 처음에 저장 탭 안의 세그먼트로 넣었다(지금은 하단 `지도` 탭으로 분리됨)
 > - 새 UI 문자열은 `UI_SCAN`, `UI_MAP` 객체(7개 국어)에 있고 `UI[lang]`에 병합된다
 > - 로컬: `npm run dev:mock`(키 없이 목 응답) / `npm run dev`(.env 사용), 테스트: `npm test`
 > - 남은 일: 실제 키로 3-1 완료 기준 검증(실사진 3장), Vercel 배포 + 환경변수, 3-3 결제·제휴·분석·법적 고지
 >
-> 아래 표와 구조는 1차 MVP 기준 기록이다.
-
-**단일 파일 프로토타입입니다.** 빌드 도구·패키지·프레임워크 없음.
-
-```
-index.html      # 전체 앱: 마크업 + CSS + JS (약 1,176줄, 외부 의존성 0)
-CLAUDE.md       # 이 문서
-README.md       # 프로젝트 소개 / 실행법 / 로드맵
-```
-
-### 동작하는 것 (Working)
-
-| 기능 | 구현 방식 | 위치 |
-|---|---|---|
-| 7개 국어 온보딩 | 첫 방문 시 언어 선택 모달, 선택값 `localStorage["kbr_lang"]` 저장 | `#lang-modal`, `LANGS`, `UI` |
-| UI 전체 번역 | `UI[lang]` 객체 → `applyTranslations()`가 DOM 텍스트 교체 | `UI`, `applyTranslations()` |
-| 약사 소통 카드 | 아이템 카드 → 모달. 큰 한글 문장(`krSpeech`) + 제품명 + 조건문(임신/비스테로이드/택스리펀) | `ITEMS[].krSpeech`, `openCardModal()`, `#card-modal` |
-| 아이템 탐색 | 검색어 + 카테고리 칩(All / Skin / Acne / Care) 필터 | `renderItems()`, `renderCategories()` |
-| 쇼핑 리스트 | ☆ 저장 → `localStorage["kbr_saved"]`, 한 화면에서 한 번에 보여주기 | `toggleSave()`, `renderSaved()` |
-| 성분 안전 체크 | 입력 텍스트를 `ING_DB` 키워드와 매칭 → 안전/주의 카드 렌더 | `analyzeIngredients()`, `ING_DB` |
-| 사진 업로드 | `capture="environment"` 파일 입력 + 미리보기만 (OCR 없음) | `#label-file`, `#preview-img` |
-
-### 아직 없는 것 (Not implemented — 다음 작업 대상)
-
-- 사진 → 실제 OCR/번역 (지금은 미리보기만 뜨고 아무 분석도 하지 않음)
-- 서버·DB·인증 전부 없음 (모든 데이터가 `index.html` 안에 하드코딩)
-- 지도, 재고 제보, 결제, 배포 설정 없음
-- 아이템 6개, 성분 사전 7개 — 데이터는 샘플 수준
-
-### 코드 구조 (읽는 순서)
-
-```
-<style>   :root CSS 변수(라이트/다크 자동), 모바일 우선, .kr-card-box가 약사 카드
-<body>    .topbar / #tab-guide / #tab-scan / #tab-saved / .bottom-nav / 모달 2개
-<script>
-  LANGS   → 언어 7개 정의 (code, flag, name, native)
-  UI      → 언어별 UI 문자열 (subtitle, hero*, nav*, cats, toggles ...)
-  ITEMS   → 제품/증상 카드 데이터 (id, cat, hot, price, krName, krSpeech, ing,
-            title/desc/note: 7개 국어)
-  ING_DB  → 성분 사전 (keys[], name, safe, note)
-  state   → { lang, cat, query, saved[], activeItem, toggles:Set }
-  render* / open* / analyze* → 화면 갱신 함수
-  3개 탭 전환은 .nav-btn[data-tab] → #tab-* 토글
-```
-
-### 로컬 실행
-
-```bash
-python3 -m http.server 8000     # 또는 npx serve .
-# 브라우저에서 http://localhost:8000
-```
-`file://`로 열어도 대부분 동작하지만, 이후 카메라/API 작업을 위해 http로 띄우는 습관을 권장.
-
-### 데이터 추가 규칙 (반드시 지킬 것)
-
-- **언어 추가**: `LANGS`에 항목 추가 → `UI[code]` 추가 → `ITEMS` 각 항목의 `title`/`desc`/`note`에 해당 언어 키 추가. 세 곳 중 하나라도 빠지면 그 언어에서 `undefined`가 화면에 노출된다.
-- **아이템 추가**: `ITEMS`에 객체 추가. `krSpeech`는 반드시 **실제 약사에게 말하듯 자연스러운 한국어 존댓말**.
-- **성분 추가**: `ING_DB`에 추가. `keys`에는 한글명·영문명·동의어를 모두 넣는다(매칭이 `text.includes(key)`이므로 소문자 기준).
-- 새 UI 문자열은 `applyTranslations()`에 DOM 연결을 추가해야 실제로 바뀐다.
-
-### 검증 체크리스트 (변경 후 직접 확인)
-
-- 7개 언어 각각에서 온보딩 → 카드 → 성분 탭 → 저장 탭이 깨지지 않는가 (`undefined` 노출 금지)
-- 다크 모드(iOS/Android 시스템 설정)에서 약사 카드가 여전히 흰 바탕 + 고대비인가
-- 360px 폭에서 가로 스크롤이 생기지 않는가
-- 새로고침 후 언어와 저장 목록이 유지되는가
 
 ---
 
 ## 3. 다음 우선순위 작업 (Your job — in this order)
+
+> **진행 상황 (2026-12-12)**: 3-1(성분 스캔 백엔드)·3-2(지도·재고 제보)는 구현·배포 완료. 3-1은 Anthropic 키가 없어 꺼져 있고, 켤 때 모델을 저렴한 것으로 바꾼다(2장 참고). 3-3은 무료 개방 + 제휴 링크 가드까지만. 아래 요구사항은 기록용이다.
 
 ### 3-1. 실제 성분표 OCR 번역 백엔드  ★최우선
 
@@ -256,12 +266,12 @@ python3 -m http.server 8000     # 또는 npx serve .
 
 ## 4. 디자인 원칙 (Do not break these)
 
-1. **모바일 우선, 한 손 조작.** 주요 액션은 엄지 반경 안. 하단 내비 3탭 구조 유지. `@media (min-width: 720px)`에서만 2열.
+1. **모바일 우선, 한 손 조작.** 주요 액션은 엄지 반경 안. 하단 내비 5탭(홈·성분·최저가·지도·찜) 구조 유지 — 새 기능은 탭을 늘리지 말고 기존 탭 안에 넣는다. `@media (min-width: 720px)`에서만 2열.
 2. **약사 소통 카드는 1초에 읽혀야 한다.** `.kr-card-box`는 다크 모드에서도 **흰 배경 + 검정 텍스트 + 큰 한글(현재 22px, 줄이지 말 것)**. 색은 브랜드 틸(`--brand`) 테두리만. `word-break: keep-all` 유지.
 3. **경고는 색으로 구분하되 색만으로 구분하지 않는다.** 위험 성분은 `--warn` 계열 + ⚠️ 아이콘 + 텍스트 라벨.
 4. **상태는 로컬에 남긴다.** 언어/저장 목록은 이미 `localStorage`. 서버 붙인 뒤에도 로그인 없이 쓰는 경험을 유지.
 5. **의료 조언이 아니라 안내.** "복용하세요/바르세요" 같은 처방형 문장 금지. "약사에게 확인하세요"를 유지.
-6. **외부 의존성 최소화.** 지도·결제 SDK 외에는 CDN 추가 금지. 지금 속도가 이 앱의 무기다(단일 파일, 즉시 로드).
+6. **외부 의존성 최소화.** 지도·결제 SDK 외에는 CDN 추가 금지. 지금 속도가 이 앱의 무기다(빌드 없는 정적 파일, 즉시 로드). 번들러·프레임워크를 들이지 말 것.
 
 ---
 
@@ -269,7 +279,8 @@ python3 -m http.server 8000     # 또는 npx serve .
 
 - 한국어 카드 문구(`krSpeech`, `toggles[].kr`)는 **원어민이 약국에서 실제로 말하는 톤**. 기계 번역체 금지.
 - 새 문자열을 넣으면 **7개 국어 전부** 채운다. 비워두지 말 것(미지원 언어는 영어로 폴백).
-- 커밋은 기능 단위로, 메시지는 `feat:`, `fix:`, `docs:`, `chore:` 접두어.
+- 커밋은 기능 단위로, 메시지는 `feat:`, `fix:`, `docs:`, `chore:`, `refactor:` 접두어. `main`에 직접 커밋하지 말고 브랜치 → PR(Vercel 미리보기 확인 후 머지).
+- 화면 코드는 `js/`의 맞는 파일에 넣는다(2장 "js/ 파일 규칙"). 기능을 바꾸면 2장 "변경 기록"에 한 블록 추가한다.
 - 비밀키·API 키·개인정보를 저장소에 커밋하지 않는다(`.env`는 `.gitignore`).
 - 데이터(제품·성분)를 추가할 때는 **출처를 주석으로 남긴다**(식약처 허가사항, 제품 성분표 등).
 - 이 앱의 사용자는 한국어를 못 읽는다. **모든 에러 메시지도 사용자 언어로** 나가야 한다.
