@@ -204,6 +204,18 @@ function activeTab() {
   });
 })();
 
+// v23 카드 전체 누르기: 제목·작은 버튼만 눌리고 카드 나머지는 반응이 없던 곳(남자·선물 픽, 약국 카드, 찜 카드,
+// 셰이드 호수·매장, 행사 목록)을 카드 어디를 눌러도 그 카드의 대표 동작(상세 팝업 또는 판매처 링크)이 실행되게 한다.
+// 카드 안의 다른 버튼·링크(☆, 🗑 등)를 누른 경우는 그 버튼이 처리하므로 건드리지 않는다.
+document.addEventListener("click", (e) => {
+  if (e.defaultPrevented || e.button) return;
+  const card = e.target.closest(TAP_CARDS.join(","));
+  if (!card || e.target.closest("button, a, input, select, textarea, label, summary")) return;
+  if (window.getSelection && String(window.getSelection()).length) return; // 글자를 길게 눌러 고르는 중
+  const primary = card.querySelector(TAP_PRIMARY);
+  if (primary) primary.click();
+});
+
 // Init
 renderQuickIngChips();
 applyTranslations();    loadWeekly();

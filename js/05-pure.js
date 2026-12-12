@@ -818,3 +818,7 @@ function backAction({ overlayOpen = false, tab = "home", lastBackAt = 0, now = 0
   if (tab && tab !== "home") return "home";
   return lastBackAt && now - lastBackAt <= windowMs ? "exit" : "warn";
 }
+
+// v23: 카드 어디를 눌러도 대표 동작이 실행되는 카드들(90-events-init.js의 위임 클릭)과 그 대표 동작 요소
+const TAP_CARDS = ["#pick-view .pick-row", "#item-grid .card", "#saved-list .card", "#shade-body .line-card", "#shade-body .store-row", "#sale-list .sale-item"];
+const TAP_PRIMARY = "[data-pb], [data-show], a[href]";
