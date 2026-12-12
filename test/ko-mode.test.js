@@ -103,7 +103,7 @@ test("홈 탭 순서: 한국어는 [올영 | 다이소 | 백화점 | 약국 | �
 
 test("한국어 홈: 부제·1줄 안내로 바뀌고 큰 초록 배너는 접힌다", () => {
   const UI_KO = script.slice(script.indexOf("  ko: {\n    subtitle:"), script.indexOf("const ITEMS = "));
-  assert.match(UI_KO, /subtitle: "약국 · 올영 · 다이소 최저가 & 솔직 리뷰"/);
+  assert.match(UI_KO, /subtitle: "약국 · 올영 · 다이소 · 백화점 최저가 & 솔직 리뷰"/);
   const m = /heroDesc: "([^"]+)"/.exec(UI_KO);
   assert.ok(m, "ko heroDesc");
   assert.ok(m[1].length <= 45, `한 줄 안내여야 한다: ${m[1]}`);

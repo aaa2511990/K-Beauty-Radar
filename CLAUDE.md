@@ -155,8 +155,8 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 > **한국어 모드 · 연령대 필터 · 필터 줄 다이어트 (2026-12-12, v9)**
 > - **한국어(`ko`)는 손님용 화면이 아니라 한국인용 화면이다.** 판단은 순수 함수 `isKo()` · `showsStaffCard()` · `modalChrome(lang)` · `defaultGuideTab(lang, saved)` · `guideTabOrder(lang)`(모두 지금의 `js/05-pure.js`)에 모여 있다
 >   - 상세 모달: `ko`면 소통 카드(`#modal-card-box`)·조건 칩(`#ui-opt-label`+`#modal-toggles`)·설명 박스(`#modal-usage-note`)를 숨기고, `#modal-ko-head`에 **★평점/리뷰 → 핵심 설명 → 💡팁**(약국템은 **가격·성분·사용 팁**)을 바로 그린다. `modal-actions` 순서도 ko는 **가격 비교 → 좋은 점/주의점 → 한줄 리뷰**, 외국어는 기존(좋은 점 → 평점 → 가격) 그대로
->   - 홈: ko면 부제가 `약국 · 올영 · 다이소 최저가 & 솔직 리뷰`, 큰 초록 배너는 `.hero.slim`(1줄 안내)으로 접힌다. 택스프리는 ko에서 나오지 않는다(`lang !== "ko"`)
->   - 탭: ko는 기본 탭이 **올영**, 탭 순서도 `올영 | 다이소 | 약국 | 셰이드`(`guideTabOrder`). 사용자가 직접 고른 탭(`localStorage["kbr_guide_tab"]`, `state.guideTabUser`)은 언어를 바꿔도 유지된다
+>   - 홈: ko면 부제가 `약국 · 올영 · 다이소 · 백화점 최저가 & 솔직 리뷰`, 큰 초록 배너는 `.hero.slim`(1줄 안내)으로 접힌다. 택스프리는 ko에서 나오지 않는다(`lang !== "ko"`)
+>   - 탭: ko는 기본 탭이 **올영**, 탭 순서도 `올영 | 다이소 | 백화점 | 약국 | 셰이드`(`guideTabOrder`). 사용자가 직접 고른 탭(`localStorage["kbr_guide_tab"]`, `state.guideTabUser`)은 언어를 바꿔도 유지된다
 >   - `defaultGuideTab`은 `state` 초기화 중에 호출된다 — 이 함수 안에서 위쪽 `const`(AGE_BANDS 등)를 쓰면 TDZ로 앱 전체가 죽는다(함부로 리팩터링 금지)
 > - **필터는 3줄**: ① 연령대 1줄 스크롤(`#beauty-ages`) ② 카테고리 1줄 스크롤(`#beauty-cats`) ③ 컴팩트 바(`#beauty-filters`: 추천·정렬·피부타입·효과·가격 드롭다운 + `최저가만`). 각 드롭다운은 `<details class="fdrop">`이고 `#fsum-*`가 지금 고른 값을 보여 준다. 값이 바뀌면 `closeDrops()`로 닫힌다
 >   - 컨테이너 id(`#beauty-picks`·`#beauty-skins`·`#beauty-effects`·`#beauty-sort`·`#beauty-prices`·`#beauty-compare`)는 그대로다(테스트·핸들러 호환)

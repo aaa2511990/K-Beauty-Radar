@@ -10691,7 +10691,7 @@
    "category": "skincare",
    "krName": "설화수 윤조에센스",
    "price": null,
-   "fixedPrice": null,
+   "fixedPrice": 105000,
    "krSpeech": "설화수 윤조에센스 테스트해 볼 수 있을까요?",
    "ing": [
     "Peony Root Extract",
@@ -10701,7 +10701,17 @@
     "hydrating",
     "gift"
    ],
-   "offers": [],
+   "offers":    [
+    {
+     "store": "naver",
+     "productPrice": 94500,
+     "shipping": 0,
+     "freeOver": null,
+     "url": "https://search.shopping.naver.com/search/all?query=%EC%84%A4%ED%99%94%EC%88%98%20%EC%9C%A4%EC%A1%B0%EC%97%90%EC%84%BC%EC%8A%A4%2060ml",
+     "affiliateUrl": null,
+     "checkedAt": "2026-12-12"
+    }
+   ],
    "title": {
     "en": "Sulwhasoo First Care Activating Serum",
     "ja": "雪花秀 潤燥エッセンス",
@@ -10789,7 +10799,17 @@
     "hydrating",
     "gift"
    ],
-   "offers": [],
+   "offers":    [
+    {
+     "store": "naver",
+     "productPrice": 91990,
+     "shipping": 3000,
+     "freeOver": null,
+     "url": "https://search.shopping.naver.com/search/all?query=%EC%84%A4%ED%99%94%EC%88%98%20%EC%9E%90%EC%9D%8C%EC%83%9D%ED%81%AC%EB%A6%BC%2050ml",
+     "affiliateUrl": null,
+     "checkedAt": "2026-12-12"
+    }
+   ],
    "title": {
     "en": "Sulwhasoo Concentrated Ginseng Cream",
     "ja": "雪花秀 滋陰生クリーム",
@@ -10876,7 +10896,17 @@
     "coverage",
     "matte"
    ],
-   "offers": [],
+   "offers":    [
+    {
+     "store": "naver",
+     "productPrice": 19640,
+     "shipping": 3000,
+     "freeOver": null,
+     "url": "https://search.shopping.naver.com/search/all?query=%ED%97%A4%EB%9D%BC%20%EB%B8%94%EB%9E%99%EC%BF%A0%EC%85%98%20%EB%B3%B8%ED%92%88%2015g",
+     "affiliateUrl": null,
+     "checkedAt": "2026-12-12"
+    }
+   ],
    "title": {
     "en": "HERA Black Cushion Foundation",
     "ja": "HERA ブラッククッション",
@@ -10952,7 +10982,7 @@
    "category": "lip",
    "krName": "헤라 센슈얼 누드 밤",
    "price": null,
-   "fixedPrice": null,
+   "fixedPrice": 40000,
    "krSpeech": "헤라 센슈얼 누드 밤 발색 볼 수 있을까요?",
    "ing": [
     "Shea Butter"
@@ -10961,7 +10991,17 @@
     "glow",
     "hydrating"
    ],
-   "offers": [],
+   "offers":    [
+    {
+     "store": "naver",
+     "productPrice": 23720,
+     "shipping": 3000,
+     "freeOver": null,
+     "url": "https://search.shopping.naver.com/search/all?query=%ED%97%A4%EB%9D%BC%20%EC%84%BC%EC%8A%88%EC%96%BC%20%EB%88%84%EB%93%9C%20%EB%B0%A4%203.5g",
+     "affiliateUrl": null,
+     "checkedAt": "2026-12-12"
+    }
+   ],
    "title": {
     "en": "HERA Sensual Nude Balm",
     "ja": "HERA センシュアルヌードバーム",
@@ -11039,7 +11079,7 @@
    "category": "skincare",
    "krName": "더후 비첩 자생 에센스",
    "price": null,
-   "fixedPrice": null,
+   "fixedPrice": 165000,
    "krSpeech": "더후 비첩 자생 에센스 있나요?",
    "ing": [
     "Fermented Herbal Extract"
@@ -11048,7 +11088,17 @@
     "hydrating",
     "gift"
    ],
-   "offers": [],
+   "offers":    [
+    {
+     "store": "naver",
+     "productPrice": 76900,
+     "shipping": 3000,
+     "freeOver": null,
+     "url": "https://search.shopping.naver.com/search/all?query=%EB%8D%94%ED%9B%84%20%EB%B9%84%EC%B2%A9%20%EC%9E%90%EC%83%9D%20%EC%97%90%EC%84%BC%EC%8A%A4%2050ml",
+     "affiliateUrl": null,
+     "checkedAt": "2026-12-12"
+    }
+   ],
    "title": {
     "en": "The History of Whoo Bichup First Moisture Essence",
     "ja": "后（フー）秘貼 自生エッセンス",
@@ -11135,7 +11185,17 @@
     "hydrating",
     "glow"
    ],
-   "offers": [],
+   "offers":    [
+    {
+     "store": "naver",
+     "productPrice": 66520,
+     "shipping": 3000,
+     "freeOver": null,
+     "url": "https://search.shopping.naver.com/search/all?query=%EC%88%A837%20%EC%8B%9C%ED%81%AC%EB%A6%BF%20%EC%97%90%EC%84%BC%EC%8A%A4%2080ml",
+     "affiliateUrl": null,
+     "checkedAt": "2026-12-12"
+    }
+   ],
    "title": {
     "en": "su:m37 Secret Essence",
     "ja": "su:m37 シークレットエッセンス",
@@ -11215,7 +11275,7 @@
    "category": "skincare",
    "krName": "오휘 프라임 어드밴서 앰플 세럼",
    "price": null,
-   "fixedPrice": null,
+   "fixedPrice": 125000,
    "krSpeech": "오휘 프라임 어드밴서 앰플 세럼 있나요?",
    "ing": [
     "Moisturizing complex"
@@ -11224,7 +11284,17 @@
     "hydrating",
     "gift"
    ],
-   "offers": [],
+   "offers":    [
+    {
+     "store": "naver",
+     "productPrice": 38700,
+     "shipping": 3000,
+     "freeOver": null,
+     "url": "https://search.shopping.naver.com/search/all?query=%EC%98%A4%ED%9C%98%20%ED%94%84%EB%9D%BC%EC%9E%84%20%EC%96%B4%EB%93%9C%EB%B0%B4%EC%84%9C%20%EB%94%94%EC%97%90%EC%9D%B4%EC%A7%95%20%EC%95%B0%ED%94%8C%20%EC%84%B8%EB%9F%BC%2050ml",
+     "affiliateUrl": null,
+     "checkedAt": "2026-12-12"
+    }
+   ],
    "title": {
     "en": "O HUI Prime Advancer Ampoule Serum",
     "ja": "O HUI プライムアドバンサー アンプルセラム",
@@ -11302,7 +11372,7 @@
    "category": "skincare",
    "krName": "프리메라 오가니언스 에센스",
    "price": null,
-   "fixedPrice": null,
+   "fixedPrice": 34000,
    "krSpeech": "프리메라 오가니언스 에센스 있나요?",
    "ing": [
     "Sprout Extract"
@@ -11311,7 +11381,17 @@
     "mild",
     "hydrating"
    ],
-   "offers": [],
+   "offers":    [
+    {
+     "store": "naver",
+     "productPrice": 18100,
+     "shipping": 3000,
+     "freeOver": null,
+     "url": "https://search.shopping.naver.com/search/all?query=%ED%94%84%EB%A6%AC%EB%A9%94%EB%9D%BC%20%EC%98%A4%EA%B0%80%EB%8B%88%EC%96%B8%EC%8A%A4%20%EC%9B%8C%ED%84%B0%EB%A6%AC%20%EC%97%90%EC%84%BC%EC%8A%A4%20250ml",
+     "affiliateUrl": null,
+     "checkedAt": "2026-12-12"
+    }
+   ],
    "title": {
     "en": "Primera Organience Essence",
     "ja": "プリメーラ オーガニエンス エッセンス",
@@ -11390,7 +11470,7 @@
    "category": "lip",
    "krName": "디올 어딕트 립 글로우",
    "price": null,
-   "fixedPrice": null,
+   "fixedPrice": 50000,
    "krSpeech": "디올 어딕트 립 글로우 테스트해 볼 수 있을까요?",
    "ing": [
     "Cherry Oil"
@@ -11400,7 +11480,17 @@
     "hydrating",
     "gift"
    ],
-   "offers": [],
+   "offers":    [
+    {
+     "store": "naver",
+     "productPrice": 34000,
+     "shipping": 0,
+     "freeOver": null,
+     "url": "https://search.shopping.naver.com/search/all?query=%EB%94%94%EC%98%AC%20%EC%96%B4%EB%94%95%ED%8A%B8%20%EB%A6%BD%20%EA%B8%80%EB%A1%9C%EC%9A%B0%203.2g",
+     "affiliateUrl": null,
+     "checkedAt": "2026-12-12"
+    }
+   ],
    "title": {
     "en": "Dior Addict Lip Glow",
     "ja": "ディオール アディクト リップ グロウ",
@@ -11480,7 +11570,7 @@
    "category": "cushion",
    "krName": "입생로랑 엉크르 드 뽀 올 아워즈 쿠션",
    "price": null,
-   "fixedPrice": null,
+   "fixedPrice": 78000,
    "krSpeech": "입생로랑 엉크르 드 뽀 쿠션 호수 맞춰 주실 수 있나요?",
    "ing": [
     "Titanium Dioxide"
@@ -11490,7 +11580,17 @@
     "matte",
     "gift"
    ],
-   "offers": [],
+   "offers":    [
+    {
+     "store": "naver",
+     "productPrice": 75120,
+     "shipping": 3000,
+     "freeOver": null,
+     "url": "https://search.shopping.naver.com/search/all?query=%EC%9E%85%EC%83%9D%EB%A1%9C%EB%9E%91%20%EC%97%89%ED%81%AC%EB%A5%B4%20%EB%93%9C%20%EB%BD%80%20%EC%BF%A0%EC%85%98%2014g%20%EB%B3%B8%ED%92%88",
+     "affiliateUrl": null,
+     "checkedAt": "2026-12-12"
+    }
+   ],
    "title": {
     "en": "YSL Encre de Peau All Hours Cushion",
     "ja": "イヴ・サンローラン アンクル ド ポー オール アワーズ クッション",
@@ -11574,7 +11674,7 @@
     "glow",
     "light"
    ],
-   "offers": [],
+   "offers":    [],
    "title": {
     "en": "YSL Vernis à Lèvres Water Stain",
     "ja": "イヴ・サンローラン ウォーターステイン",
@@ -11650,7 +11750,7 @@
    "category": "skincare",
    "krName": "에스티 로더 어드밴스드 나이트 리페어 갈색병",
    "price": null,
-   "fixedPrice": null,
+   "fixedPrice": 200000,
    "krSpeech": "에스티 로더 갈색병 세럼 있나요?",
    "ing": [
     "Bifida Ferment Lysate",
@@ -11660,7 +11760,17 @@
     "hydrating",
     "gift"
    ],
-   "offers": [],
+   "offers":    [
+    {
+     "store": "naver",
+     "productPrice": 81910,
+     "shipping": 3000,
+     "freeOver": null,
+     "url": "https://search.shopping.naver.com/search/all?query=%EC%97%90%EC%8A%A4%ED%8B%B0%EB%A1%9C%EB%8D%94%20%EC%96%B4%EB%93%9C%EB%B0%B4%EC%8A%A4%EB%93%9C%20%EB%82%98%EC%9D%B4%ED%8A%B8%20%EB%A6%AC%ED%8E%98%EC%96%B4%2050ml",
+     "affiliateUrl": null,
+     "checkedAt": "2026-12-12"
+    }
+   ],
    "title": {
     "en": "Estée Lauder Advanced Night Repair Serum",
     "ja": "エスティ ローダー アドバンス ナイト リペア",
@@ -11750,7 +11860,17 @@
     "coverage",
     "matte"
    ],
-   "offers": [],
+   "offers":    [
+    {
+     "store": "naver",
+     "productPrice": 53750,
+     "shipping": 0,
+     "freeOver": null,
+     "url": "https://search.shopping.naver.com/search/all?query=%EC%97%90%EC%8A%A4%ED%8B%B0%EB%A1%9C%EB%8D%94%20%EB%8D%94%EB%B8%94%EC%9B%A8%EC%96%B4%20%ED%8C%8C%EC%9A%B4%EB%8D%B0%EC%9D%B4%EC%85%98%2030ml",
+     "affiliateUrl": null,
+     "checkedAt": "2026-12-12"
+    }
+   ],
    "title": {
     "en": "Estée Lauder Double Wear Stay-in-Place Foundation",
     "ja": "エスティ ローダー ダブル ウェア ステイ イン プレイス メークアップ",
@@ -11827,7 +11947,7 @@
    "category": "cushion",
    "krName": "랑콤 뗑 이돌 울트라 웨어 파운데이션",
    "price": null,
-   "fixedPrice": null,
+   "fixedPrice": 94000,
    "krSpeech": "랑콤 뗑 이돌 파운데이션 테스트해 볼 수 있을까요?",
    "ing": [
     "Titanium Dioxide"
@@ -11836,7 +11956,17 @@
     "coverage",
     "matte"
    ],
-   "offers": [],
+   "offers":    [
+    {
+     "store": "naver",
+     "productPrice": 60320,
+     "shipping": 0,
+     "freeOver": null,
+     "url": "https://search.shopping.naver.com/search/all?query=%EB%9E%91%EC%BD%A4%20%EB%97%91%20%EC%9D%B4%EB%8F%8C%20%EC%9A%B8%ED%8A%B8%EB%9D%BC%20%EC%9B%A8%EC%96%B4%20%ED%8C%8C%EC%9A%B4%EB%8D%B0%EC%9D%B4%EC%85%98%2030ml",
+     "affiliateUrl": null,
+     "checkedAt": "2026-12-12"
+    }
+   ],
    "title": {
     "en": "Lancôme Teint Idole Ultra Wear Foundation",
     "ja": "ランコム タンイドル ウルトラ ウェア リキッド",
@@ -11912,7 +12042,7 @@
    "category": "lip",
    "krName": "맥 맥시멀 실키 매트 립스틱",
    "price": null,
-   "fixedPrice": null,
+   "fixedPrice": 39000,
    "krSpeech": "맥 맥시멀 매트 립스틱 인기 색상 보여 주실 수 있나요?",
    "ing": [
     "Pigments"
@@ -11921,7 +12051,17 @@
     "matte",
     "gift"
    ],
-   "offers": [],
+   "offers":    [
+    {
+     "store": "naver",
+     "productPrice": 29830,
+     "shipping": 0,
+     "freeOver": null,
+     "url": "https://search.shopping.naver.com/search/all?query=%EB%A7%A5%20%EB%A7%A5%EC%8B%9C%EB%A9%80%20%EC%8B%A4%ED%82%A4%20%EB%A7%A4%ED%8A%B8%20%EB%A6%BD%EC%8A%A4%ED%8B%B1%203.5g",
+     "affiliateUrl": null,
+     "checkedAt": "2026-12-12"
+    }
+   ],
    "title": {
     "en": "M·A·C Macximal Silky Matte Lipstick",
     "ja": "M·A·C マキシマル シルキー マット リップスティック",
@@ -12006,7 +12146,17 @@
     "light",
     "glow"
    ],
-   "offers": [],
+   "offers":    [
+    {
+     "store": "naver",
+     "productPrice": 123300,
+     "shipping": 0,
+     "freeOver": null,
+     "url": "https://search.shopping.naver.com/search/all?query=%EC%83%A4%EB%84%AC%20%EB%A0%88%20%EB%B2%A0%EC%A5%AC%20%EC%9B%8C%ED%84%B0%20%ED%94%84%EB%A0%88%EC%8B%9C%20%ED%8B%B4%ED%8A%B8",
+     "affiliateUrl": null,
+     "checkedAt": "2026-12-12"
+    }
+   ],
    "title": {
     "en": "CHANEL Les Beiges Water-Fresh Tint",
     "ja": "シャネル レ ベージュ オー ドゥ タン",
@@ -12085,7 +12235,7 @@
    "category": "haircare",
    "krName": "샤넬 코코 마드모아젤 헤어 미스트",
    "price": null,
-   "fixedPrice": null,
+   "fixedPrice": 89000,
    "krSpeech": "샤넬 코코 마드모아젤 헤어 미스트 시향해 볼 수 있을까요?",
    "ing": [
     "Fragrance"
@@ -12094,7 +12244,7 @@
     "mist",
     "gift"
    ],
-   "offers": [],
+   "offers":    [],
    "title": {
     "en": "CHANEL Coco Mademoiselle Hair Mist",
     "ja": "シャネル ココ マドモアゼル ヘア ミスト",
@@ -12169,7 +12319,7 @@
    "category": "skincare",
    "krName": "겔랑 아베이 로얄 어드밴스드 유스 워터리 오일",
    "price": null,
-   "fixedPrice": null,
+   "fixedPrice": 154000,
    "krSpeech": "겔랑 아베이 로얄 워터리 오일 있나요?",
    "ing": [
     "Royal Jelly",
@@ -12179,7 +12329,17 @@
     "glow",
     "gift"
    ],
-   "offers": [],
+   "offers":    [
+    {
+     "store": "naver",
+     "productPrice": 108910,
+     "shipping": 3000,
+     "freeOver": null,
+     "url": "https://search.shopping.naver.com/search/all?query=%EA%B2%94%EB%9E%91%20%EC%95%84%EB%B2%A0%EC%9D%B4%20%EB%A1%9C%EC%96%84%20%EC%9B%8C%ED%84%B0%EB%A6%AC%20%EC%98%A4%EC%9D%BC%2030ml",
+     "affiliateUrl": null,
+     "checkedAt": "2026-12-12"
+    }
+   ],
    "title": {
     "en": "Guerlain Abeille Royale Advanced Youth Watery Oil",
     "ja": "ゲラン アベイユ ロイヤル アドバンスト ウォータリー オイル",
@@ -12258,7 +12418,7 @@
    "category": "skincare",
    "krName": "바비 브라운 비타민 인리치드 페이스 베이스",
    "price": null,
-   "fixedPrice": null,
+   "fixedPrice": 109000,
    "krSpeech": "바비 브라운 비타민 인리치드 페이스 베이스 있나요?",
    "ing": [
     "Vitamin B, C, E",
@@ -12268,7 +12428,17 @@
     "hydrating",
     "daily"
    ],
-   "offers": [],
+   "offers":    [
+    {
+     "store": "naver",
+     "productPrice": 58080,
+     "shipping": 3000,
+     "freeOver": null,
+     "url": "https://search.shopping.naver.com/search/all?query=%EB%B0%94%EB%B9%84%EB%B8%8C%EB%9D%BC%EC%9A%B4%20%EB%B9%84%ED%83%80%EB%AF%BC%20%EC%9D%B8%EB%A6%AC%EC%B9%98%EB%93%9C%20%ED%8E%98%EC%9D%B4%EC%8A%A4%20%EB%B2%A0%EC%9D%B4%EC%8A%A4%2050ml",
+     "affiliateUrl": null,
+     "checkedAt": "2026-12-12"
+    }
+   ],
    "title": {
     "en": "Bobbi Brown Vitamin Enriched Face Base",
     "ja": "ボビイ ブラウン ビタエンリッチド フェイスベース",
@@ -12347,7 +12517,7 @@
    "category": "skincare",
    "krName": "키엘 울트라 훼이셜 크림",
    "price": null,
-   "fixedPrice": null,
+   "fixedPrice": 49000,
    "krSpeech": "키엘 울트라 훼이셜 크림 있나요?",
    "ing": [
     "Squalane",
@@ -12357,7 +12527,17 @@
     "hydrating",
     "daily"
    ],
-   "offers": [],
+   "offers":    [
+    {
+     "store": "naver",
+     "productPrice": 29640,
+     "shipping": 3000,
+     "freeOver": null,
+     "url": "https://search.shopping.naver.com/search/all?query=%ED%82%A4%EC%97%98%20%EC%9A%B8%ED%8A%B8%EB%9D%BC%20%ED%9B%BC%EC%9D%B4%EC%85%9C%20%ED%81%AC%EB%A6%BC%2050ml",
+     "affiliateUrl": null,
+     "checkedAt": "2026-12-12"
+    }
+   ],
    "title": {
     "en": "Kiehl's Ultra Facial Cream",
     "ja": "キールズ クリーム UFC",
