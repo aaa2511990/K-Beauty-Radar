@@ -16,12 +16,15 @@ const STALE_MS = 7 * 24 * 3600 * 1000;   // 7일 지나면 흐리게
 const FLAG_HIDE = 3;                      // 오류 신고 3건 이상이면 숨김
 const mapState = {
   center: null, centerName: "", centerKind: "", hotId: null, radius: 1000, soldOutOnly: false,
-  type: "pharmacy",
+  type: "pharmacy", radiusPref: {},
   pharmacies: [], reports: [], reportsEnabled: null,
   selected: null, openForm: null, flagged: new Set(readStoredArray("kbr_flagged")),
   map: null, markers: [], kakaoReady: null, loading: false, failed: false, reqId: 0
 };
 const PLACE_TYPES = ["pharmacy", "oliveyoung", "daiso", "department"];
+// 백화점은 목적지라 동네 약국처럼 촘촘하지 않다. 강남역 1km 안에는 백화점이 없어(v15 확인)
+// 1km 기본값으로는 또 "0곳"이 되므로, 백화점으로 바꿀 때만 3km를 기본으로 연다.
+const DEFAULT_RADIUS = { pharmacy: 1000, oliveyoung: 1000, daiso: 1000, department: 3000 };
 // 매장 종류별 마커 색(약국 청록 · 올리브영 진초록 · 다이소 빨강 · 백화점 바이올렛)
 const MARKER_STYLE = {
   pharmacy: { bg: "#0F5132", emoji: "💊" },
@@ -262,6 +265,7 @@ function renderMapTypes() {
 function setPlaceType(type) {
   if (!PLACE_TYPES.includes(type) || mapState.type === type) return;
   mapState.type = type;
+  mapState.radius = mapState.radiusPref[type] || DEFAULT_RADIUS[type] || mapState.radius;
   mapState.selected = null;
   mapState.openForm = null;
   mapState.soldOutOnly = false;
@@ -290,6 +294,7 @@ function renderMapFilters() {
     : "");
   el.querySelectorAll("[data-radius]").forEach(b => b.onclick = () => {
     mapState.radius = Number(b.dataset.radius);
+    mapState.radiusPref[mapState.type] = mapState.radius;
     renderMapFilters();
     renderMapCenter();
     if (mapState.center) loadPharmacies();

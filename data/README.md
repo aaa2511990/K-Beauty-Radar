@@ -136,6 +136,39 @@
   | 키엘 울트라 훼이셜 크림 | 50ml | 49,000 (키엘 공식) | 29,640 + 3,000 |
 - 화장품 탭이 따로 있는 채널은 `OWN_TAB_CHANNELS`(05-pure.js)에 있다. 새 채널을 추가하면 여기와 `GUIDE_TABS`·`guideTabOrder`·`UI_BEAUTY.channel`·탭 문구(`UI_V14` 등)를 함께 고친다.
 
+### 지도 ✨백화점 고정목록 (`department-stores.json`, v15, 2026-12-12)
+
+카카오 로컬 API로는 백화점을 안정적으로 찾을 수 없어(카테고리 코드 없음, 키워드 검색은 입점 브랜드·주차장이 먼저 차서 0곳) 좌표를 파일에 고정했다.
+API(`/api/pharmacies?type=department&lat=..&lng=..&radius=..`)는 이 파일을 읽어 하버사인 거리로 걸러 가까운 순으로 준다(카카오 호출 없음).
+
+```jsonc
+{
+  "updatedAt": "YYYY-MM-DD",
+  "source": "Kakao Local API keyword search (place_name/road_address_name/x/y/place_url)",
+  "count": 60,
+  "stores": [
+    {
+      "id": "7858517",                 // 카카오 place id (중복 금지)
+      "name": "롯데백화점 본점",         // 화면에 보이는 상호
+      "kakaoName": "…",                // (선택) 카카오 상호가 다를 때만. 예: 신세계 본점의 '더 리저브'
+      "brand": "롯데백화점",
+      "region": "서울",                 // 서울·경기·인천·부산·대구·대전·광주·울산 등
+      "address": "서울 중구 남대문로 81", // road_address_name
+      "phone": "1577-0001",
+      "lat": 37.564906, "lng": 126.981754,
+      "placeUrl": "http://place.map.kakao.com/7858517"
+    }
+  ]
+}
+```
+
+규칙
+- **카카오 로컬 키워드 검색 응답으로 확인한 본 매장만** 넣는다. 좌표를 추정하거나 손으로 고치지 않는다.
+- 입점 브랜드 매장(샤넬 롯데백화점본점 등)·주차장·출입구·별관·신관·아울렛·면세점·문화센터는 뺀다.
+- 지점을 추가할 때: `GET https://dapi.kakao.com/v2/local/search/keyword.json?query=지점명&size=5` (헤더 `Authorization: KakaoAK {REST 키}`) → 상호가 정확히 맞는 문서의 `place_name`·`road_address_name`·`x`·`y`·`place_url`을 넣고 `count`를 고친다.
+- 테스트(`test/pharmacies.test.js`)가 45~60곳·id 중복·국내 좌표·`placeUrl` 형식을 검사한다.
+- 지도에서 백화점을 고르면 기본 반경은 3km다(강남역 1km 안에는 백화점이 실제로 없음). 사용자가 고른 반경은 종류별로 기억한다(`radiusPref`).
+
 ### 제휴 링크
 
 - `affiliateUrl`은 **제휴 프로그램이 확정된 판매처만** 채운다. 그 전에는 `null` → 일반 "가격 확인 페이지" 링크로만 보인다.

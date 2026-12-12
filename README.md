@@ -115,6 +115,7 @@ npm run dev            # 실제 API 사용
 │   └── config.js         #   GET  브라우저 공개 키
 ├── lib/                  # 서버 공통 로직 (성분 사전, 스캔, 약국 검색)
 ├── data/weekly-hot.json  # 주간 핫템 (약국 순서 + 화장품·올영·다이소) — 갱신법은 data/README.md
+├── data/department-stores.json # 지도 ✨백화점 고정 좌표 60곳 (카카오 로컬 API로 확인)
 ├── supabase/
 │   ├── schema.sql        #   재고 제보 테이블 + RLS (최종 상태, 신규 설치용)
 │   └── migration_v2_price.sql # 기존 DB에 구매 가격 컬럼 추가

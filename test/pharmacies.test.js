@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseQuery, findPharmacies, findPlaces, mapDoc, normalizeType, PLACE_TYPES } from "../lib/pharmacies.js";
+import { parseQuery, findPharmacies, findPlaces, mapDoc, normalizeType, PLACE_TYPES, DEPARTMENT_STORES, haversineMeters } from "../lib/pharmacies.js";
 import { makeHandler } from "../api/pharmacies.js";
 import configHandler from "../api/config.js";
 
@@ -77,33 +77,74 @@ test("findPlaces: oliveyoung/daiso use keyword search and drop stores without th
   assert.ok(daiso.every(p => p.type === "daiso"));
 });
 
-test("findPlaces: department uses keyword search and keeps only main department stores", async () => {
-  const urls = [];
-  const fetchImpl = async (url) => {
-    urls.push(url);
-    return { ok: true, json: async () => ({
-      documents: [
-        { ...doc(1), place_name: "신세계백화점 본점", category_name: "가정,생활 > 백화점 > 신세계백화점" },
-        { ...doc(2), place_name: "롯데백화점 본점 주차장", category_name: "교통,수송 > 주차장" },
-        { ...doc(3), place_name: "샤넬 롯데백화점본점", category_name: "가정,생활 > 백화점 > 롯데백화점" },
-        { ...doc(4), place_name: "롯데마트 서울역점", category_name: "가정,생활 > 대형마트 > 롯데마트" },
-        { ...doc(5), place_name: "더현대 서울", category_name: "가정,생활 > 백화점 > 현대백화점" },
-        { ...doc(6), place_name: "갤러리아백화점 명품관", category_name: "가정,생활 > 백화점 > 갤러리아백화점" },
-        { ...doc(7), place_name: "현대프리미엄아울렛 김포점", category_name: "가정,생활 > 아울렛 > 현대아울렛" },
-        { ...doc(8), place_name: "롯데백화점 본점 정문", category_name: "가정,생활 > 백화점 > 롯데백화점" }
-      ],
-      meta: { is_end: true }
-    }) };
-  };
-  const list = await findPlaces({ lat: 37.56, lng: 126.98, radius: 3000, type: "department", key: "test-key", fetchImpl });
-  const asked = urls.map(u => decodeURIComponent(new URL(u).searchParams.get("query")));
-  assert.ok(asked.includes("신세계백화점") && asked.includes("롯데백화점") && asked.includes("현대백화점"), asked.join(","));
-  assert.equal(asked.filter(q => q === "백화점").length, 3, "한 단어 '백화점' 검색도 3페이지까지 함께 보낸다");
-  assert.match(urls[0], /\/search\/keyword\.json\?query=/);
-  assert.match(urls[0], /radius=3000/);
-  assert.deepEqual(list.map(p => p.name), ["신세계백화점 본점", "더현대 서울", "갤러리아백화점 명품관"]);
-  assert.equal(new Set(list.map(p => p.id)).size, list.length, "브랜드별 응답이 겹쳐도 한 번만");
+test("department-stores.json: 45~60 verified stores, unique ids, Korean coordinates", () => {
+  assert.ok(DEPARTMENT_STORES.length >= 45 && DEPARTMENT_STORES.length <= 60, String(DEPARTMENT_STORES.length));
+  const ids = new Set();
+  for (const s of DEPARTMENT_STORES) {
+    assert.ok(s.id && s.name && s.address, JSON.stringify(s));
+    assert.ok(!ids.has(s.id), `duplicate id ${s.id}`);
+    ids.add(s.id);
+    assert.ok(s.lat > 33 && s.lat < 39 && s.lng > 124 && s.lng < 132, `${s.name} ${s.lat},${s.lng}`);
+    assert.match(s.placeUrl, /^http:\/\/place\.map\.kakao\.com\/\d+$/);
+  }
+  const brands = new Set(DEPARTMENT_STORES.map(s => s.brand));
+  for (const b of ["롯데백화점", "신세계백화점", "현대백화점", "갤러리아백화점", "AK플라자"]) assert.ok(brands.has(b), b);
+  const regions = new Set(DEPARTMENT_STORES.map(s => s.region));
+  for (const r of ["서울", "경기", "부산", "대구", "대전", "광주", "울산"]) assert.ok(regions.has(r), r);
+});
+
+test("haversineMeters: 명동→롯데 본점 is ~160m and ignoring order", () => {
+  const d = haversineMeters(37.5636, 126.9827, 37.564906, 126.981754);
+  assert.ok(d > 120 && d < 220, String(d));
+  assert.equal(Math.round(d), Math.round(haversineMeters(37.564906, 126.981754, 37.5636, 126.9827)));
+});
+
+test("department: fixed list with haversine radius, sorted by distance, no Kakao call", async () => {
+  let called = false;
+  const fetchImpl = async () => { called = true; return { ok: true, json: async () => ({ documents: [] }) }; };
+  const list = await findPlaces({ lat: 37.5636, lng: 126.9827, radius: 1000, type: "department", key: "test-key", fetchImpl });
+  assert.equal(called, false, "고정목록은 카카오를 부르지 않는다");
+  const names = list.map(p => p.name);
+  for (const n of ["롯데백화점 본점", "롯데에비뉴엘 본점", "롯데영플라자 본점", "신세계백화점 본점"]) {
+    assert.ok(names.includes(n), `${n} missing in ${names.join(",")}`);
+  }
   assert.ok(list.every(p => p.type === "department"));
+  assert.ok(list.every(p => p.distance <= 1000));
+  assert.deepEqual(list.map(p => p.distance), [...list.map(p => p.distance)].sort((a, b) => a - b));
+  const lotte = list.find(p => p.name === "롯데백화점 본점");
+  assert.equal(lotte.placeUrl, "http://place.map.kakao.com/7858517");
+  assert.equal(lotte.url, lotte.placeUrl, "기존 클라이언트(p.url) 호환");
+  assert.equal(lotte.lat, 37.564906);
+});
+
+test("department: radius filters out stores and grows with 3km", async () => {
+  const small = await findPlaces({ lat: 37.5219, lng: 126.9245, radius: 1000, type: "department", key: "k" }); // 여의도
+  const big = await findPlaces({ lat: 37.5219, lng: 126.9245, radius: 3000, type: "department", key: "k" });
+  assert.ok(big.length > small.length, `${small.length} vs ${big.length}`);
+  assert.ok(small.every(p => p.distance <= 1000));
+  assert.ok(big.every(p => p.distance <= 3000));
+  assert.ok(small.some(p => p.name === "더현대 서울"));
+  assert.ok(big.some(p => p.name === "롯데백화점 영등포점"));
+});
+
+test("department: 강남역·잠실·부산 서면 cores are no longer empty", async () => {
+  const gangnam = await findPlaces({ lat: 37.4979, lng: 127.0276, radius: 3000, type: "department" });
+  assert.ok(gangnam.some(p => p.name === "롯데백화점 강남점"), gangnam.map(p => p.name).join(","));
+  assert.ok(gangnam.some(p => p.name === "신세계백화점 강남점"));
+  const jamsil = await findPlaces({ lat: 37.5133, lng: 127.1001, radius: 1000, type: "department" });
+  assert.ok(jamsil.some(p => p.name === "롯데백화점 잠실점"));
+  const seomyeon = await findPlaces({ lat: 35.1579, lng: 129.0594, radius: 1000, type: "department" });
+  assert.ok(seomyeon.some(p => p.name === "롯데백화점 부산본점"));
+});
+
+test("handler: department works without a Kakao key (fixed list)", async () => {
+  const res = mockRes();
+  await makeHandler({ key: "" })({ method: "GET", query: { lat: "37.5636", lng: "126.9827", radius: "1000", type: "department" } }, res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.type, "department");
+  assert.ok(res.body.places.length >= 4, String(res.body.places.length));
+  assert.ok(res.body.places.every(p => p.type === "department"));
+  assert.ok(res.body.places.every(p => p.distance <= 1000));
 });
 
 test("handler (mock): type=department returns department stores within the radius", async () => {

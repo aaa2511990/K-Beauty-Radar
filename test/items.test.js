@@ -115,3 +115,9 @@ test("national map UI: 3 km radius chip, area line, brand badges and a direction
   assert.match(script, /map\.kakao\.com\/link\/to\//);
   assert.match(script, /showSeg\("map"\)|showSeg\('map'\)|seg === "map"/);
 });
+
+test("department map: 3 km default radius, per-type radius kept after a manual choice", () => {
+  assert.match(script, /DEFAULT_RADIUS = \{ pharmacy: 1000, oliveyoung: 1000, daiso: 1000, department: 3000 \}/);
+  assert.match(script, /mapState\.radius = mapState\.radiusPref\[type\] \|\| DEFAULT_RADIUS\[type\]/);
+  assert.match(script, /mapState\.radiusPref\[mapState\.type\] = mapState\.radius/);
+});
