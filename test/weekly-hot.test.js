@@ -75,7 +75,8 @@ test("no efficacy claims or banned wording in beauty copy", () => {
   }
 });
 
-test("offers follow the integer/url rules; shipping null is allowed; checkedAt = updatedAt", () => {
+test("offers follow the integer/url rules; shipping null is allowed; checkedAt is a real date no newer than updatedAt", () => {
+  let checkedToday = 0;
   for (const b of data.beauty) {
     assert.ok(Array.isArray(b.offers), `${b.id}.offers`);
     if (b.fixedPrice !== undefined) assert.ok(b.fixedPrice === null || (Number.isInteger(b.fixedPrice) && b.fixedPrice > 0), `${b.id}.fixedPrice`);
@@ -86,9 +87,13 @@ test("offers follow the integer/url rules; shipping null is allowed; checkedAt =
       assert.ok(o.freeOver === null || Number.isInteger(o.freeOver), `${b.id}.freeOver`);
       assert.match(o.url, /^https:\/\//, `${b.id}.url`);
       assert.ok(o.affiliateUrl === null || /^https:\/\//.test(o.affiliateUrl), `${b.id}.affiliateUrl`);
-      assert.equal(o.checkedAt, data.updatedAt, `${b.id}.checkedAt`);
+      // 판매처마다 실제로 확인한 날이 다를 수 있다: 미래 날짜는 틀린 값으로 본다
+      assert.ok(isDate(o.checkedAt), `${b.id}.checkedAt=${o.checkedAt}`);
+      assert.ok(o.checkedAt <= data.updatedAt, `${b.id}.checkedAt ${o.checkedAt} is newer than updatedAt ${data.updatedAt}`);
+      if (o.checkedAt === data.updatedAt) checkedToday++;
     }
   }
+  assert.ok(checkedToday >= 10, `only ${checkedToday} offers were checked on updatedAt`);
 });
 
 test("sanitizeWeekly keeps every item of the real file and falls back on a broken pharm.order", () => {

@@ -1,135 +1,187 @@
 {
-  "updatedAt": "2026-12-12",
-  "events": [
-    {
-      "id": "oy-coupon-16000",
-      "channel": "oliveyoung",
-      "start": "2026-12-09",
-      "end": "2026-12-13",
-      "always": false,
-      "url": "https://www.oliveyoung.co.kr/store/main/getEventList.do",
-      "title": {
-        "en": "Olive Young: up to ₩16,000 coupon",
-        "ja": "オリーブヤング 最大16,000ウォンクーポン",
-        "zh-CN": "Olive Young 最高1.6万韩元优惠券",
-        "zh-TW": "Olive Young 最高1.6萬韓元折價券",
-        "vi": "Olive Young: coupon lên đến 16.000 won",
-        "th": "Olive Young: คูปองสูงสุด 16,000 วอน",
-        "ko": "올리브영 최대 1만6천원 쿠폰"
-      },
-      "note": {
-        "en": "Download the coupon on the event page and apply it before checkout.",
-        "ja": "クーポンはイベントページで受け取り、決済前に適用してください。",
-        "zh-CN": "请在活动页领取优惠券，并在结算前使用。",
-        "zh-TW": "請在活動頁領取折價券，並在結帳前使用。",
-        "vi": "Nhận coupon ở trang sự kiện và áp dụng trước khi thanh toán.",
-        "th": "รับคูปองที่หน้าอีเวนต์แล้วใช้ก่อนชำระเงิน",
-        "ko": "결제 전에 이벤트 페이지에서 쿠폰을 받아 적용하세요."
-      }
-    },
-    {
-      "id": "oy-olivebetterpick-dec",
-      "channel": "oliveyoung",
-      "start": "2026-11-29",
-      "end": "2026-12-30",
-      "always": false,
-      "url": "https://www.oliveyoung.co.kr/store/main/getEventList.do",
-      "title": {
-        "en": "December Olive Better Pick: coupons & deals",
-        "ja": "12月オリーブベターピック クーポン＆特価",
-        "zh-CN": "12月 Olive Better Pick 优惠券与特价",
-        "zh-TW": "12月 Olive Better Pick 折價券與特價",
-        "vi": "Olive Better Pick tháng 12: coupon & giá tốt",
-        "th": "Olive Better Pick ธันวาคม: คูปองและราคาพิเศษ",
-        "ko": "12월 올리브베러픽 쿠폰&특가"
-      },
-      "note": {
-        "en": "Coupons and special prices for December Olive Better Pick items.",
-        "ja": "12月のオリーブベターピック対象商品のクーポンと特価。",
-        "zh-CN": "12月 Olive Better Pick 商品的优惠券与特价。",
-        "zh-TW": "12月 Olive Better Pick 商品的折價券與特價。",
-        "vi": "Coupon và giá tốt cho sản phẩm Olive Better Pick tháng 12.",
-        "th": "คูปองและราคาพิเศษสำหรับสินค้า Olive Better Pick ประจำเดือนธันวาคม",
-        "ko": "12월 올리브베러픽 쿠폰과 특가 상품이 함께 열려요."
-      }
-    },
-    {
-      "id": "oy-yearend-random-coupon",
-      "channel": "oliveyoung",
-      "start": "2026-12-07",
-      "end": "2026-12-27",
-      "always": false,
-      "url": "https://www.oliveyoung.co.kr/store/main/getEventList.do",
-      "title": {
-        "en": "Year-end last haul · random coupon",
-        "ja": "年末ラストチャンス・ランダムクーポン",
-        "zh-CN": "年末最后捡漏 · 随机优惠券",
-        "zh-TW": "年末最後撿便宜 · 隨機折價券",
-        "vi": "Săn sale cuối năm · coupon ngẫu nhiên",
-        "th": "ช้อปส่งท้ายปี · คูปองสุ่ม",
-        "ko": "연말 마지막 득템 · 랜덤 쿠폰"
-      },
-      "note": {
-        "en": "Random coupons for year-end shoppers; conditions are on the event page.",
-        "ja": "年末のランダムクーポン。条件はイベントページで確認してください。",
-        "zh-CN": "年末随机优惠券，条件请见活动页。",
-        "zh-TW": "年末隨機折價券，條件請見活動頁。",
-        "vi": "Coupon ngẫu nhiên dịp cuối năm, điều kiện xem ở trang sự kiện.",
-        "th": "คูปองสุ่มส่งท้ายปี เงื่อนไขดูที่หน้าอีเวนต์",
-        "ko": "연말 랜덤 쿠폰 행사예요. 조건은 이벤트 페이지에서 확인하세요."
-      }
-    },
-    {
-      "id": "oy-awards-week-2026",
-      "channel": "oliveyoung",
-      "start": "2026-12-18",
-      "end": "2026-12-24",
-      "always": false,
-      "url": "https://www.oliveyoung.co.kr/store/main/getEventList.do",
-      "title": {
-        "en": "2026 Olive Young Awards Week",
-        "ja": "2026 オリーブヤングアワーズウィーク",
-        "zh-CN": "2026 Olive Young 大赏周",
-        "zh-TW": "2026 Olive Young 大賞週",
-        "vi": "Tuần lễ Awards 2026 của Olive Young",
-        "th": "Olive Young Awards Week 2026",
-        "ko": "2026 올리브영 어워즈 위크"
-      },
-      "note": {
-        "en": "Awards week for the products of the year — opens on the start date.",
-        "ja": "今年の商品を決めるアワーズウィーク。開始日から参加できます。",
-        "zh-CN": "评选年度产品的大赏周，开始日起可参加。",
-        "zh-TW": "評選年度產品的大賞週，開始日起可參加。",
-        "vi": "Tuần lễ bình chọn sản phẩm của năm, bắt đầu từ ngày khai mạc.",
-        "th": "สัปดาห์อวอร์ดสินค้าแห่งปี เริ่มร่วมได้ตั้งแต่วันแรก",
-        "ko": "올해의 제품을 뽑는 어워즈 주간이에요. 시작일부터 참여할 수 있어요."
-      }
-    },
-    {
-      "id": "daiso-beauty-flat-price",
-      "channel": "daiso",
-      "start": null,
-      "end": null,
-      "always": true,
-      "url": "https://www.daisomall.co.kr/",
-      "title": {
-        "en": "Daiso beauty: flat ₩1,000–5,000 · winter new items",
-        "ja": "ダイソーコスメ 均一価格1,000～5,000ウォン・冬の新作",
-        "zh-CN": "大创美妆 统一价1,000~5,000韩元 · 冬季新品",
-        "zh-TW": "大創美妝 均一價1,000~5,000韓元 · 冬季新品",
-        "vi": "Mỹ phẩm Daiso: đồng giá 1.000–5.000 won · hàng mới mùa đông",
-        "th": "บิวตี้ Daiso ราคาเดียว 1,000–5,000 วอน · สินค้าใหม่หน้าหนาว",
-        "ko": "다이소 뷰티 균일가 1,000~5,000원 · 겨울 신상"
-      },
-      "note": {
-        "en": "Beauty items at flat ₩1,000–5,000; stock varies by store.",
-        "ja": "コスメ雑貨は1,000～5,000ウォンの均一価格。在庫は店舗ごとに異なります。",
-        "zh-CN": "美妆小物统一价1,000~5,000韩元，各门店库存可能不同。",
-        "zh-TW": "美妝小物均一價1,000~5,000韓元，各門市庫存可能不同。",
-        "vi": "Đồ mỹ phẩm đồng giá 1.000–5.000 won; tồn kho tùy cửa hàng.",
-        "th": "เครื่องสำอางราคาเดียว 1,000–5,000 วอน สต็อกแต่ละสาขาอาจต่างกัน",
-        "ko": "뷰티 잡화는 1,000~5,000원 균일가예요. 매장별 재고는 다를 수 있어요."
-      }
-    }
-  ]
+ "updatedAt": "2026-12-14",
+ "events": [
+  {
+   "id": "oy-olivebetterpick-dec",
+   "channel": "oliveyoung",
+   "start": "2026-11-29",
+   "end": "2026-12-30",
+   "always": false,
+   "url": "https://www.oliveyoung.co.kr/store/main/getEventList.do",
+   "title": {
+    "en": "December Olive Better Pick: coupons & deals",
+    "ja": "12月オリーブベターピック クーポン＆特価",
+    "zh-CN": "12月 Olive Better Pick 优惠券与特价",
+    "zh-TW": "12月 Olive Better Pick 折價券與特價",
+    "vi": "Olive Better Pick tháng 12: coupon & giá tốt",
+    "th": "Olive Better Pick ธันวาคม: คูปองและราคาพิเศษ",
+    "ko": "12월 올리브베러픽 쿠폰&특가"
+   },
+   "note": {
+    "en": "Coupons and special prices for December Olive Better Pick items.",
+    "ja": "12月のオリーブベターピック対象商品のクーポンと特価。",
+    "zh-CN": "12月 Olive Better Pick 商品的优惠券与特价。",
+    "zh-TW": "12月 Olive Better Pick 商品的折價券與特價。",
+    "vi": "Coupon và giá tốt cho sản phẩm Olive Better Pick tháng 12.",
+    "th": "คูปองและราคาพิเศษสำหรับสินค้า Olive Better Pick ประจำเดือนธันวาคม",
+    "ko": "12월 올리브베러픽 쿠폰과 특가 상품이 함께 열려요."
+   }
+  },
+  {
+   "id": "oy-yearend-random-coupon",
+   "channel": "oliveyoung",
+   "start": "2026-12-07",
+   "end": "2026-12-27",
+   "always": false,
+   "url": "https://www.oliveyoung.co.kr/store/main/getEventList.do",
+   "title": {
+    "en": "Year-end last haul · random coupon",
+    "ja": "年末ラストチャンス・ランダムクーポン",
+    "zh-CN": "年末最后捡漏 · 随机优惠券",
+    "zh-TW": "年末最後撿便宜 · 隨機折價券",
+    "vi": "Săn sale cuối năm · coupon ngẫu nhiên",
+    "th": "ช้อปส่งท้ายปี · คูปองสุ่ม",
+    "ko": "연말 마지막 득템 · 랜덤 쿠폰"
+   },
+   "note": {
+    "en": "Random coupons for year-end shoppers; conditions are on the event page.",
+    "ja": "年末のランダムクーポン。条件はイベントページで確認してください。",
+    "zh-CN": "年末随机优惠券，条件请见活动页。",
+    "zh-TW": "年末隨機折價券，條件請見活動頁。",
+    "vi": "Coupon ngẫu nhiên dịp cuối năm, điều kiện xem ở trang sự kiện.",
+    "th": "คูปองสุ่มส่งท้ายปี เงื่อนไขดูที่หน้าอีเวนต์",
+    "ko": "연말 랜덤 쿠폰 행사예요. 조건은 이벤트 페이지에서 확인하세요."
+   }
+  },
+  {
+   "id": "oy-coupon-freeship-dec",
+   "channel": "oliveyoung",
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "always": false,
+   "url": "https://www.oliveyoung.co.kr/store/main/getEventList.do",
+   "title": {
+    "en": "Olive Young December coupons, free shipping & payment perks",
+    "ja": "オリーブヤング 12月クーポン・送料無料・決済特典",
+    "zh-CN": "Olive Young 12月优惠券·包邮·支付优惠",
+    "zh-TW": "Olive Young 12月折價券·免運·支付優惠",
+    "vi": "Olive Young tháng 12: coupon, miễn phí ship, ưu đãi thanh toán",
+    "th": "Olive Young ธันวาคม: คูปอง ส่งฟรี และสิทธิพิเศษการชำระเงิน",
+    "ko": "올리브영 12월 쿠폰·무료배송·결제 혜택"
+   },
+   "note": {
+    "en": "Download the coupons first; standard shipping is free from ₩20,000. Conditions are on the event page.",
+    "ja": "先にクーポンを受け取ってください。通常配送は2万ウォン以上で無料です。条件はイベントページで確認を。",
+    "zh-CN": "请先领取优惠券，满2万韩元普通配送包邮。条件见活动页。",
+    "zh-TW": "請先領取折價券，滿2萬韓元一般配送免運。條件見活動頁。",
+    "vi": "Hãy nhận coupon trước; đơn từ 20.000 won được miễn phí ship thường. Điều kiện xem ở trang sự kiện.",
+    "th": "รับคูปองก่อน ซื้อครบ 20,000 วอน ส่งฟรีแบบปกติ เงื่อนไขดูที่หน้าอีเวนต์",
+    "ko": "쿠폰을 먼저 받아 두세요. 일반배송은 2만 원 이상이면 무료예요. 조건은 이벤트 페이지에서 확인하세요."
+   }
+  },
+  {
+   "id": "oy-menz-dec",
+   "channel": "oliveyoung",
+   "start": "2026-12-14",
+   "end": "2026-12-18",
+   "always": false,
+   "url": "https://www.oliveyoung.co.kr/store/main/getEventList.do",
+   "title": {
+    "en": "Olive Young December men's care deals",
+    "ja": "オリーブヤング 12月メンズ最大特典",
+    "zh-CN": "Olive Young 12月男士护理优惠",
+    "zh-TW": "Olive Young 12月男士保養優惠",
+    "vi": "Olive Young ưu đãi chăm sóc nam giới tháng 12",
+    "th": "Olive Young โปรดูแลผิวผู้ชาย ธันวาคม",
+    "ko": "올리브영 12월 맨즈 최대 혜택"
+   },
+   "note": {
+    "en": "Five days of deals on men's skincare and grooming picks. Conditions are on the event page.",
+    "ja": "メンズスキンケア・グルーミングの人気商品を集めた5日間の特典です。条件はイベントページで確認を。",
+    "zh-CN": "男士护肤与理容人气单品5天特惠，条件见活动页。",
+    "zh-TW": "男士保養與理容人氣單品5天優惠，條件見活動頁。",
+    "vi": "5 ngày ưu đãi cho sản phẩm chăm sóc da và chăm sóc nam giới. Điều kiện xem ở trang sự kiện.",
+    "th": "โปร 5 วันสำหรับสินค้าดูแลผิวและกรูมมิ่งผู้ชาย เงื่อนไขดูที่หน้าอีเวนต์",
+    "ko": "남성 스킨케어·그루밍 인기 품목을 모은 5일 행사예요. 조건은 이벤트 페이지에서 확인하세요."
+   }
+  },
+  {
+   "id": "oy-awards-week-2026",
+   "channel": "oliveyoung",
+   "start": "2026-12-18",
+   "end": "2026-12-24",
+   "always": false,
+   "url": "https://www.oliveyoung.co.kr/store/main/getEventList.do",
+   "title": {
+    "en": "2026 Olive Young Awards Week",
+    "ja": "2026 オリーブヤングアワーズウィーク",
+    "zh-CN": "2026 Olive Young 大赏周",
+    "zh-TW": "2026 Olive Young 大賞週",
+    "vi": "Tuần lễ Awards 2026 của Olive Young",
+    "th": "Olive Young Awards Week 2026",
+    "ko": "2026 올리브영 어워즈 위크"
+   },
+   "note": {
+    "en": "Awards week: every 2026 Olive Young Awards winner is discounted for these days.",
+    "ja": "アワーズウィーク。2026年の受賞商品が期間中すべて割引になります。",
+    "zh-CN": "大赏周，2026年获奖商品在此期间全部参加折扣。",
+    "zh-TW": "大賞週，2026年得獎商品在此期間全部折扣。",
+    "vi": "Tuần lễ Awards: toàn bộ sản phẩm đoạt giải 2026 của Olive Young được giảm giá trong những ngày này.",
+    "th": "สัปดาห์อวอร์ด สินค้าที่ชนะรางวัลปี 2026 ของ Olive Young ลดราคาทั้งหมดในช่วงนี้",
+    "ko": "어워즈 위크예요. 2026 올리브영 어워즈 수상 상품이 이 기간 모두 할인돼요."
+   }
+  },
+  {
+   "id": "daiso-beauty-flat-price",
+   "channel": "daiso",
+   "start": null,
+   "end": null,
+   "always": true,
+   "url": "https://www.daisomall.co.kr/",
+   "title": {
+    "en": "Daiso beauty: flat ₩1,000–5,000 · winter new items",
+    "ja": "ダイソーコスメ 均一価格1,000～5,000ウォン・冬の新作",
+    "zh-CN": "大创美妆 统一价1,000~5,000韩元 · 冬季新品",
+    "zh-TW": "大創美妝 均一價1,000~5,000韓元 · 冬季新品",
+    "vi": "Mỹ phẩm Daiso: đồng giá 1.000–5.000 won · hàng mới mùa đông",
+    "th": "บิวตี้ Daiso ราคาเดียว 1,000–5,000 วอน · สินค้าใหม่หน้าหนาว",
+    "ko": "다이소 뷰티 균일가 1,000~5,000원 · 겨울 신상"
+   },
+   "note": {
+    "en": "Beauty items at flat ₩1,000–5,000; stock varies by store.",
+    "ja": "コスメ雑貨は1,000～5,000ウォンの均一価格。在庫は店舗ごとに異なります。",
+    "zh-CN": "美妆小物统一价1,000~5,000韩元，各门店库存可能不同。",
+    "zh-TW": "美妝小物均一價1,000~5,000韓元，各門市庫存可能不同。",
+    "vi": "Đồ mỹ phẩm đồng giá 1.000–5.000 won; tồn kho tùy cửa hàng.",
+    "th": "เครื่องสำอางราคาเดียว 1,000–5,000 วอน สต็อกแต่ละสาขาอาจต่างกัน",
+    "ko": "뷰티 잡화는 1,000~5,000원 균일가예요. 매장별 재고는 다를 수 있어요."
+   }
+  },
+  {
+   "id": "daiso-yearend-settlement",
+   "channel": "daiso",
+   "start": "2026-12-07",
+   "end": "2026-12-18",
+   "always": false,
+   "url": "https://www.daisomall.co.kr/ev/evc/SCR_EVC_0001",
+   "title": {
+    "en": "Daiso Mall year-end wrap-up: No.1 sellers",
+    "ja": "ダイソーモール年末総決算・販売1位商品",
+    "zh-CN": "大创商城年终盘点·销量第一商品",
+    "zh-TW": "大創商城年終盤點·銷量第一商品",
+    "vi": "Daiso Mall tổng kết cuối năm: sản phẩm bán chạy số 1",
+    "th": "Daiso Mall สรุปส่งท้ายปี สินค้าขายดีอันดับ 1",
+    "ko": "다이소몰 연말결산 · 판매 1위 상품"
+   },
+   "note": {
+    "en": "Rounds up the best sellers in each category. Beauty No.1 is Mamicare sea-grape skin pack (80 sheets).",
+    "ja": "各カテゴリーの販売1位をまとめた企画です。ビューティー1位はマミケアの海ぶどうスキンパック80枚。",
+    "zh-CN": "汇集各品类销量第一的活动。美妆第一是大创海葡萄面膜80片。",
+    "zh-TW": "彙集各品類銷量第一的活動。美妝第一是海葡萄面膜80片。",
+    "vi": "Tổng hợp sản phẩm bán chạy nhất từng ngành hàng. Mỹ phẩm số 1 là mặt nạ rong biển Mamicare 80 miếng.",
+    "th": "รวมสินค้าขายดีอันดับ 1 ของแต่ละหมวด บิวตี้อันดับ 1 คือมาส์กสาหร่ายทะเล 80 แผ่น",
+    "ko": "상품군별 판매 1위를 모아 소개하는 행사예요. 뷰티 1위는 마미케어 바다포도 스킨팩 80매예요."
+   }
+  }
+ ]
 }

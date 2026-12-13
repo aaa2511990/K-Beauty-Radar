@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12",
+ "updatedAt": "2026-12-14",
  "pharm": {
   "order": [
    "rejuvenex",
@@ -197,7 +197,7 @@
      "freeOver": 20000,
      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000258298",
      "affiliateUrl": null,
-     "checkedAt": "2026-12-12"
+     "checkedAt": "2026-12-14"
     },
     {
      "store": "naver",
@@ -311,7 +311,7 @@
      "freeOver": null,
      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000252696",
      "affiliateUrl": null,
-     "checkedAt": "2026-12-12"
+     "checkedAt": "2026-12-14"
     },
     {
      "store": "naver",
@@ -414,7 +414,7 @@
      "freeOver": 20000,
      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000171426",
      "affiliateUrl": null,
-     "checkedAt": "2026-12-12"
+     "checkedAt": "2026-12-14"
     },
     {
      "store": "naver",
@@ -519,7 +519,7 @@
      "freeOver": null,
      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000259554",
      "affiliateUrl": null,
-     "checkedAt": "2026-12-12"
+     "checkedAt": "2026-12-14"
     },
     {
      "store": "naver",
@@ -624,7 +624,7 @@
      "freeOver": 20000,
      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000188610",
      "affiliateUrl": null,
-     "checkedAt": "2026-12-12"
+     "checkedAt": "2026-12-14"
     },
     {
      "store": "naver",
@@ -727,7 +727,7 @@
      "freeOver": 20000,
      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000149135",
      "affiliateUrl": null,
-     "checkedAt": "2026-12-12"
+     "checkedAt": "2026-12-14"
     },
     {
      "store": "naver",
@@ -823,12 +823,12 @@
    "offers": [
     {
      "store": "oliveyoung",
-     "productPrice": 22100,
+     "productPrice": 21000,
      "shipping": 0,
      "freeOver": null,
      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000255430",
      "affiliateUrl": null,
-     "checkedAt": "2026-12-12"
+     "checkedAt": "2026-12-14"
     },
     {
      "store": "naver",
@@ -930,7 +930,7 @@
      "freeOver": null,
      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000255752",
      "affiliateUrl": null,
-     "checkedAt": "2026-12-12"
+     "checkedAt": "2026-12-14"
     },
     {
      "store": "naver",
@@ -1028,12 +1028,12 @@
    "offers": [
     {
      "store": "oliveyoung",
-     "productPrice": 24500,
+     "productPrice": 24900,
      "shipping": 0,
      "freeOver": null,
      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001003985",
      "affiliateUrl": null,
-     "checkedAt": "2026-12-12"
+     "checkedAt": "2026-12-14"
     },
     {
      "store": "naver",
@@ -1134,7 +1134,7 @@
      "freeOver": 20000,
      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000184064",
      "affiliateUrl": null,
-     "checkedAt": "2026-12-12"
+     "checkedAt": "2026-12-14"
     },
     {
      "store": "naver",
@@ -1259,7 +1259,7 @@
      "freeOver": 20000,
      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000223414",
      "affiliateUrl": null,
-     "checkedAt": "2026-12-12"
+     "checkedAt": "2026-12-14"
     }
    ],
    "title": {
@@ -1306,6 +1306,15 @@
     "vi": "Bộ 10+2 chỉ bán online, cửa hàng bán lẻ từng miếng.",
     "th": "ชุด 10+2 ขายออนไลน์เท่านั้น หน้าร้านขายเป็นแผ่น",
     "ko": "10+2 세트는 온라인 전용이고 매장에서는 낱장으로 팝니다."
+   },
+   "tip": {
+    "en": "Some options ship from Dec 17 (pre-order). If you need it sooner, buy it in a store.",
+    "ja": "一部のオプションは12月17日からの予約配送です。急ぐなら店頭購入が早いです。",
+    "zh-CN": "部分选项为12月17日起的预约配送，急用建议到店购买。",
+    "zh-TW": "部分選項為12月17日起的預約配送，急用建議到店購買。",
+    "vi": "Một số lựa chọn là đặt trước, giao từ 17/12. Nếu cần gấp, mua tại cửa hàng sẽ nhanh hơn.",
+    "th": "บางตัวเลือกเป็นการสั่งจอง จัดส่งตั้งแต่ 17 ธ.ค. ถ้าต้องการเร็ว ซื้อที่ร้านจะเร็วกว่า",
+    "ko": "일부 옵션은 12월 17일부터 순차 배송되는 예약배송이에요. 급하면 매장에서 사는 게 빨라요."
    }
   },
   {
@@ -1353,7 +1362,7 @@
      "freeOver": 20000,
      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000154169",
      "affiliateUrl": null,
-     "checkedAt": "2026-12-12"
+     "checkedAt": "2026-12-14"
     }
    ],
    "title": {
@@ -1446,7 +1455,7 @@
      "freeOver": 20000,
      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000197231",
      "affiliateUrl": null,
-     "checkedAt": "2026-12-12"
+     "checkedAt": "2026-12-14"
     }
    ],
    "title": {
@@ -1541,7 +1550,7 @@
      "freeOver": 20000,
      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000120688",
      "affiliateUrl": null,
-     "checkedAt": "2026-12-12"
+     "checkedAt": "2026-12-14"
     }
    ],
    "title": {
@@ -1628,12 +1637,12 @@
    "offers": [
     {
      "store": "oliveyoung",
-     "productPrice": 17300,
+     "productPrice": 17400,
      "shipping": 2500,
      "freeOver": 20000,
      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000121749",
      "affiliateUrl": null,
-     "checkedAt": "2026-12-12"
+     "checkedAt": "2026-12-14"
     }
    ],
    "title": {
@@ -1724,7 +1733,7 @@
      "freeOver": 20000,
      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000172610",
      "affiliateUrl": null,
-     "checkedAt": "2026-12-12"
+     "checkedAt": "2026-12-14"
     }
    ],
    "title": {
@@ -1818,7 +1827,7 @@
      "freeOver": 20000,
      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000149988",
      "affiliateUrl": null,
-     "checkedAt": "2026-12-12"
+     "checkedAt": "2026-12-14"
     }
    ],
    "title": {
@@ -1911,7 +1920,7 @@
      "freeOver": null,
      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005314",
      "affiliateUrl": null,
-     "checkedAt": "2026-12-12"
+     "checkedAt": "2026-12-14"
     }
    ],
    "title": {
@@ -2006,7 +2015,7 @@
      "freeOver": null,
      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000232672",
      "affiliateUrl": null,
-     "checkedAt": "2026-12-12"
+     "checkedAt": "2026-12-14"
     }
    ],
    "title": {
@@ -2094,12 +2103,12 @@
    "offers": [
     {
      "store": "oliveyoung",
-     "productPrice": 28000,
+     "productPrice": 28900,
      "shipping": 0,
      "freeOver": null,
      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005228",
      "affiliateUrl": null,
-     "checkedAt": "2026-12-12"
+     "checkedAt": "2026-12-14"
     }
    ],
    "title": {
@@ -2193,7 +2202,7 @@
      "freeOver": 20000,
      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001003206",
      "affiliateUrl": null,
-     "checkedAt": "2026-12-12"
+     "checkedAt": "2026-12-14"
     }
    ],
    "title": {
@@ -2288,7 +2297,7 @@
      "freeOver": 20000,
      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000262614",
      "affiliateUrl": null,
-     "checkedAt": "2026-12-12"
+     "checkedAt": "2026-12-14"
     }
    ],
    "title": {
@@ -4343,7 +4352,7 @@
      "freeOver": 20000,
      "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000223414",
      "affiliateUrl": null,
-     "checkedAt": "2026-12-12"
+     "checkedAt": "2026-12-14"
     }
    ],
    "title": {
