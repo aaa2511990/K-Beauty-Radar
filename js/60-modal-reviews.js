@@ -473,3 +473,53 @@ function renderQuickIngChips() {
     };
   });
 }
+
+// ---- v26: 화장품 상세 맨 위 요약 줄 ----
+// 확인된 값만 보여 준다: 올리브영 매장가 → 정가(다이소·백화점) → 배송비 포함 최저 총액 순. 없으면 '가격 미확인'.
+// 확인일은 그 값을 가져온 판매처 행의 checkedAt. 약국 품목(kind !== beauty)에는 그리지 않는다.
+function quickPriceOf(item) {
+  const sp = storePriceOf(item);
+  if (sp !== null) {
+    const o = item.offers.find(x => x.store === "oliveyoung" && x.productPrice === sp);
+    return { won: sp, date: o ? o.checkedAt : null, store: "oliveyoung" };
+  }
+  if (item.fixedPrice) return { won: item.fixedPrice, date: null, fixed: true };
+  const cmp = compareOffers(item.offers);
+  const best = cmp.rows.find(r => r.best);
+  if (cmp.min !== null && best) return { won: cmp.min, date: best.checkedAt, store: best.store, total: true };
+  return null;
+}
+function renderBeautyQuick(item, beauty) {
+  const el = document.getElementById("modal-quick");
+  if (!el) return;
+  el.classList.toggle("hidden", !beauty);
+  if (!beauty) { el.innerHTML = ""; return; }
+  const d = t();
+  const q = quickPriceOf(item);
+  const label = !q ? "" : q.fixed ? d.fixedPrice.replace("{won}", won(q.won))
+    : q.total ? `${d.lowestInc} · ${d.store[q.store]}` : d.storePriceLabel;
+  const price = !q
+    ? `<div class="mq-price pending">${esc(d.qPriceNone)}</div>`
+    : `<div class="mq-price"><strong>${esc(q.fixed ? label : won(q.won))}</strong>${q.fixed ? "" : `<small>${esc(label)}</small>`}${q.date ? `<small class="mq-date">${esc(d.checkedOn.replace("{date}", q.date))}</small>` : ""}</div>`;
+  const place = PLACE_TYPES.includes(item.channel) ? item.channel : null;
+  const btns = [];
+  if (place) btns.push(`<button class="btn btn-ghost" type="button" data-q-near="${esc(place)}">${esc(d.qNear.replace("{store}", d.channel[place] || ""))}</button>`);
+  if (item.offers.length) btns.push(`<button class="btn btn-ghost" type="button" data-q-online="1">${esc(d.qOnline)}</button>`);
+  el.innerHTML = price + (btns.length ? `<div class="mq-btns">${btns.join("")}</div>` : "");
+  const nb = el.querySelector("[data-q-near]");
+  if (nb) nb.onclick = () => {
+    document.getElementById("card-modal").classList.remove("open");
+    showSeg("map");
+    setPlaceType(nb.dataset.qNear);
+    locate();
+    track("near", item.id);
+  };
+  const ob = el.querySelector("[data-q-online]");
+  if (ob) ob.onclick = () => {
+    state.compareOpen = true;
+    renderBeautyActions(item);
+    const x = document.getElementById("btn-compare");
+    if (x) x.scrollIntoView({ block: "start", behavior: "smooth" });
+    track("compare", item.id);
+  };
+}

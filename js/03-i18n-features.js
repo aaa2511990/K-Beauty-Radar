@@ -781,3 +781,15 @@ const UI_V23 = {
   "ko": { "pickSortNote": "올리브영 리뷰 많은 순이에요. 올리브영 리뷰가 없는 상품은 맨 뒤에 있어요.", "pickRevCount": "리뷰 {n}" }
 };
 for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V23[code] || UI_V23.en);
+
+// v26: 화장품 상세 맨 위 요약 줄 — 확인된 가격·확인일 + 근처 매장 / 온라인 가격 보기
+const UI_V26 = {
+  "en": { "qNear": "📍 Nearby {store}", "qOnline": "🛒 Online prices", "qPriceNone": "Price not confirmed yet" },
+  "ja": { "qNear": "📍 近くの{store}", "qOnline": "🛒 オンライン価格", "qPriceNone": "価格は未確認です" },
+  "zh-CN": { "qNear": "📍 附近的{store}", "qOnline": "🛒 网上价格", "qPriceNone": "价格尚未核实" },
+  "zh-TW": { "qNear": "📍 附近的{store}", "qOnline": "🛒 網路價格", "qPriceNone": "價格尚未確認" },
+  "vi": { "qNear": "📍 {store} gần đây", "qOnline": "🛒 Giá online", "qPriceNone": "Chưa xác nhận giá" },
+  "th": { "qNear": "📍 {store} ใกล้ฉัน", "qOnline": "🛒 ราคาออนไลน์", "qPriceNone": "ยังไม่ได้ยืนยันราคา" },
+  "ko": { "qNear": "📍 근처 {store}", "qOnline": "🛒 온라인 가격 보기", "qPriceNone": "가격 미확인" }
+};
+for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V26[code] || UI_V26.en);
