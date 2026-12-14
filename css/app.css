@@ -1572,3 +1572,12 @@ body.sheet-lock { overflow: hidden; }
 #pick-view .pick-row:active, #item-grid .card:active, #saved-list .card:active, #shade-body .line-card:active, #shade-body .store-row:active, #sale-list .sale-item:active { background: var(--surface-2); }
 .pick-sort-note { font-size: 12px; font-weight: 700; color: var(--ink-muted); margin: 2px 0 4px; }
 .pick-rev { color: var(--ink); font-weight: 700; }
+
+/* v26: 화장품 상세 맨 위 요약 줄 */
+.modal-quick { display: flex; flex-direction: column; gap: 8px; margin: 6px 0 10px; padding: 12px; border-radius: 14px; background: var(--surface-2); }
+.modal-quick .mq-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.modal-quick .mq-price strong { font-size: 20px; }
+.modal-quick .mq-price small { font-size: 12px; color: var(--ink-muted); }
+.modal-quick .mq-price.pending { font-size: 14px; color: var(--ink-muted); }
+.modal-quick .mq-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.modal-quick .mq-btns .btn { min-height: 44px; }

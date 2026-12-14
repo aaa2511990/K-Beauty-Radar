@@ -405,6 +405,7 @@ function openCardModal(id, opts) {
   document.getElementById("modal-toggles").classList.toggle("hidden", !chrome.toggleChips);
   document.getElementById("modal-usage-note").classList.toggle("hidden", !chrome.usageNote);
   renderKoHead(item, beauty, chrome.koHead);
+  renderBeautyQuick(item, beauty);   // v26: 가격·확인일 + 근처 매장 / 온라인 가격을 맨 위로
   const noteEl = document.getElementById("modal-usage-note");
   if (beauty) {
     noteEl.innerHTML = `<div>${esc(item.desc[lang] || item.desc.en)}</div><div style="margin-top:6px;">💡 ${esc(item.note[lang] || item.note.en)}</div>`;
