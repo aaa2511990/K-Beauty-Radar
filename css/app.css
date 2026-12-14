@@ -1579,5 +1579,6 @@ body.sheet-lock { overflow: hidden; }
 .modal-quick .mq-price strong { font-size: 20px; }
 .modal-quick .mq-price small { font-size: 12px; color: var(--ink-muted); }
 .modal-quick .mq-price.pending { font-size: 14px; color: var(--ink-muted); }
-.modal-quick .mq-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
-.modal-quick .mq-btns .btn { min-height: 44px; }
+.modal-quick .mq-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 8px; }
+/* v27: 390px 폰에서 'Nearby Olive / Young'처럼 두 줄로 깨지던 문제 — 한 줄에 안 들어가면 버튼을 세로로 쌓는다 */
+.modal-quick .mq-btns .btn { min-height: 44px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
