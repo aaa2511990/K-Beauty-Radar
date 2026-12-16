@@ -422,4 +422,5 @@ function openCardModal(id, opts) {
     track("compare", item.id);
   }
   track("card", item.id);
+  if (item.kind !== "beauty") analyticsSend("pharmacist_card_open");   // v28 전환: 약사에게 보여줄 한국어 카드
 }

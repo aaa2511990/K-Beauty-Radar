@@ -639,9 +639,13 @@ function locate() {
   mapState.hotId = null;
   renderMapHot();   // v12: 내 위치로 가면 지역 칩 선택을 지운다
   const fallback = () => {
+    // v28: 위치를 못 받으면 '내 위치'라고 쓰지 않고 명동 칩을 고른 것처럼 보여 준다
+    //  (예전엔 'Viewing My location' + 거리 숫자가 떠서 실제 내 위치·거리로 오해할 수 있었다)
     mapState.center = { ...MYEONGDONG };
-    mapState.centerName = d.myLocation;
-    mapState.centerKind = "self";
+    mapState.hotId = HOT_PLACES[0].id;
+    mapState.centerName = (Array.isArray(d.hotPlaces) && d.hotPlaces[0]) || "Myeongdong";
+    mapState.centerKind = "hot";
+    renderMapHot();
     loadPharmacies().then(() => { if (mapState.pharmacies.length) setMapStatus(d.locFallback, false); });
   };
   if (!navigator.geolocation) return fallback();
