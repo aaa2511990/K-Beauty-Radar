@@ -19,9 +19,10 @@ function renderModalActions(item) {
     document.getElementById("card-modal").classList.remove("open");
     showSeg("map");      // 내 주변 탭 열기 (찜목록과 분리된 독립 탭)
     locate();            // 바로 현재 위치 기준으로
+    analyticsSend("nearby_store");
   };
   const a = box.querySelector("[data-aff]");
-  if (a) a.onclick = () => track("aff", a.dataset.aff);
+  if (a) a.onclick = () => { track("aff", a.dataset.aff); analyticsSend("outbound_click"); };
   box.querySelectorAll("[data-save]").forEach(b => b.onclick = () => toggleSave(b.dataset.save));
 }
 
@@ -389,9 +390,9 @@ function renderBeautyActions(item) {
     state.compareOpen = !cur;
     renderBeautyActions(item);
   };
-  box.querySelectorAll("[data-aff]").forEach(a => a.onclick = () => track("aff", a.dataset.aff));
+  box.querySelectorAll("[data-aff]").forEach(a => a.onclick = () => { track("aff", a.dataset.aff); analyticsSend("outbound_click"); });
   // v17: 구매 버튼 클릭도 기기 로컬에만 센다(판매처별) — 접힌 상태에서도 눌린다
-  box.querySelectorAll("[data-buy]").forEach(a => a.onclick = () => track("buy", a.dataset.store));
+  box.querySelectorAll("[data-buy]").forEach(a => a.onclick = () => { track("buy", a.dataset.store); analyticsSend("outbound_click"); });
   box.querySelectorAll("[data-dupe]").forEach(b => b.onclick = () => openCardModal(b.dataset.dupe));
   box.querySelectorAll("[data-save]").forEach(b => b.onclick = () => toggleSave(b.dataset.save));
   box.querySelector("[data-share]").onclick = () => shareItem(item.id);
@@ -513,6 +514,7 @@ function renderBeautyQuick(item, beauty) {
     setPlaceType(nb.dataset.qNear);
     locate();
     track("near", item.id);
+    analyticsSend("nearby_store");
   };
   const ob = el.querySelector("[data-q-online]");
   if (ob) ob.onclick = () => {

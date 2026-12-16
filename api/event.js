@@ -4,7 +4,7 @@ import { sendJson, readBody, methodGuard, makeRateLimiter, clientIp } from "../l
 //  - POST /api/event  { name, ref?, path? }  → Supabase kbr_events에 한 줄 INSERT (없으면 Vercel 로그에만)
 //  - GET  /api/event?summary=1&days=7        → 집계(이벤트·유입 출처·날짜별 건수). kbr_event_counts 뷰를 읽는다
 // 개인정보는 받지 않는다: 이벤트 이름 · 유입 출처(ref) · 경로 · 시각만. 쿠키·IP 저장 없음.
-const EVENTS = new Set(["referral_visit", "share_saved_list", "create_shopping_list"]);
+const EVENTS = new Set(["referral_visit", "share_saved_list", "create_shopping_list", "pharmacist_card_open", "nearby_store", "outbound_click"]);
 const allow = makeRateLimiter({ limit: 60, windowMs: 60 * 1000 });
 
 function cleanRef(v) {

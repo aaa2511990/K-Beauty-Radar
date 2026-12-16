@@ -10,7 +10,8 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
 const REF_SESSION_KEY = "kbr_ref";            // 이번 방문의 유입 출처(탭이 닫히면 사라짐)
 const REF_FIRST_KEY = "kbr_ref_first";        // 마지막으로 남은 유입 출처(기기에 남김, 확인용)
 const REF_VISIT_KEY = "kbr_ref_visit_sent";   // referral_visit을 이미 보냈는지(같은 방문에 한 번만)
-const ANALYTICS_NAMES = ["referral_visit", "share_saved_list", "create_shopping_list"];
+// v28: 전환 3종 — 약사 카드 열기 · 근처 매장 찾기 · 판매처/제휴 링크로 나가기
+const ANALYTICS_NAMES = ["referral_visit", "share_saved_list", "create_shopping_list", "pharmacist_card_open", "nearby_store", "outbound_click"];
 
 /** 유입 출처는 짧은 영문·숫자만 남긴다(주소에 실려 오는 값이라 그대로 쓰지 않는다). */
 function cleanRef(v) {

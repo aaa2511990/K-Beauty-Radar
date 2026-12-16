@@ -107,3 +107,38 @@ test("api/event: 허용한 이벤트만 202로 받고, 그 밖은 400 · GET 집
   assert.equal(get.body.ok, false);
   assert.match(get.body.hint, /migration_v4_events\.sql/);
 });
+
+test("v28 전환 3종: 약사 카드 열기·근처 매장·판매처/제휴 클릭을 보내고, 서버·DB 허용 목록이 같다", async () => {
+  // 클라이언트 허용 목록
+  for (const n of ["pharmacist_card_open", "nearby_store", "outbound_click"]) {
+    assert.match(analyticsCode, new RegExp(`"${n}"`));
+  }
+  // 약사 카드는 약국 상품(beauty가 아닌 것)에서만
+  const i = script.indexOf("function openCardModal(");
+  const open = script.slice(i, script.indexOf("\n}", i));
+  assert.match(open, /if \(item\.kind !== "beauty"\) analyticsSend\("pharmacist_card_open"\)/);
+  // 근처 매장 버튼 2곳, 외부 링크(제휴·구매) 3곳
+  assert.equal((script.match(/analyticsSend\("nearby_store"\)/g) || []).length, 2);
+  assert.equal((script.match(/analyticsSend\("outbound_click"\)/g) || []).length, 3);
+  // 서버가 받아 준다
+  for (const name of ["pharmacist_card_open", "nearby_store", "outbound_click"]) {
+    const r = resStub();
+    await handler({ method: "POST", headers: {}, body: { name } }, r);
+    assert.equal(r.statusCode, 202, name);
+  }
+  // DB check 제약도 같은 이름을 허용한다
+  const sql = fs.readFileSync(new URL("../supabase/migration_v5_conversion_events.sql", import.meta.url), "utf8");
+  for (const n of ["referral_visit", "share_saved_list", "create_shopping_list", "pharmacist_card_open", "nearby_store", "outbound_click"]) {
+    assert.match(sql, new RegExp(`'${n}'`));
+  }
+});
+
+test("v28 위치 거부: '내 위치'가 아니라 명동 칩 기준으로 표시한다", () => {
+  const i = script.indexOf("function locate()");
+  const body = script.slice(i, script.indexOf("\n}", i));
+  const fb = body.slice(body.indexOf("const fallback"), body.indexOf("if (!navigator.geolocation)"));
+  assert.match(fb, /centerKind = "hot"/);
+  assert.match(fb, /hotId = HOT_PLACES\[0\]\.id/);
+  assert.doesNotMatch(fb, /centerKind = "self"/);
+  assert.doesNotMatch(fb, /d\.myLocation/);
+});
