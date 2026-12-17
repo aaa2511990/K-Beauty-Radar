@@ -52,6 +52,7 @@ document.getElementById("price-intel").onclick = () => {
 };
 document.getElementById("btn-beauty-more").onclick = () => { state.moreOpen = !state.moreOpen; renderBeauty(); };
 document.getElementById("btn-open-lang").onclick = openLangModal;
+document.getElementById("req-form").onsubmit = submitProductRequest;   // v29: 비공개 제품 요청함(검색 0건일 때만 보임)
 document.getElementById("sale-bar").onclick = openSaleModal;
 document.getElementById("btn-close-sale").onclick = () => document.getElementById("sale-modal").classList.remove("open");
 document.getElementById("sale-modal").onclick = (e) => {

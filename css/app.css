@@ -1582,3 +1582,18 @@ body.sheet-lock { overflow: hidden; }
 .modal-quick .mq-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 8px; }
 /* v27: 390px 폰에서 'Nearby Olive / Young'처럼 두 줄로 깨지던 문제 — 한 줄에 안 들어가면 버튼을 세로로 쌓는다 */
 .modal-quick .mq-btns .btn { min-height: 44px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* v29: 비공개 제품 요청함 — 검색 결과가 0건일 때만 보인다(로그인·이메일 없음) */
+.req-box { margin: 2px 0 12px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.req-box.hidden { display: none; }
+.req-title { margin: 0 0 8px; font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--ink); word-break: keep-all; }
+.req-row { display: flex; gap: 8px; align-items: center; }
+.req-input { flex: 1 1 auto; min-width: 0; height: 44px; padding: 0 12px; font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.req-input:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+.req-send { flex: 0 0 auto; height: 44px; padding: 0 16px; white-space: nowrap; }
+.req-send:disabled { opacity: .6; }
+.req-msg { margin: 8px 0 0; font-size: 12.5px; font-weight: 700; color: var(--ink-muted); }
+.req-msg:empty { margin: 0; }
+.req-msg.on { color: var(--brand); }
+.req-msg.warn { color: var(--accent); }
+@media (max-width: 360px) { .req-send { padding: 0 12px; } }

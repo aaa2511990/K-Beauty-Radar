@@ -259,14 +259,7 @@ function renderItems() {
   const lang = state.lang || "en";
   const d = t();
   const q = state.query.trim().toLowerCase();
-  const list = orderedItems().filter(item => {
-    if (state.cat !== "all" && item.cat !== state.cat) return false;
-    if (!q) return true;
-    const hay = [
-      item.title[lang], item.title.en, item.krName, item.desc[lang], item.ing.join(" ")
-    ].join(" ").toLowerCase();
-    return hay.includes(q);
-  });
+  const list = filterPharmItems(orderedItems(), { cat: state.cat, q: state.query, lang });
 
   const grid = document.getElementById("item-grid");
   grid.innerHTML = list.map(item => {
@@ -303,6 +296,7 @@ function renderItems() {
   grid.querySelectorAll("[data-save]").forEach(btn => {
     btn.onclick = () => toggleSave(btn.dataset.save);
   });
+  if (typeof renderRequestBox === "function") renderRequestBox();   // v29: 0건이면 요청함
 }
 
 function toggleSave(id) {

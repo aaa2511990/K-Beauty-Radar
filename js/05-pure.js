@@ -268,6 +268,43 @@ function filterBeauty(list, { cat = "all", band = "all", q = "", lang = "en", sk
   return rows; // popular = 배열 순서(노출 순위)
 }
 
+// ---- v29: 비공개 제품 요청함(검색 결과 0건일 때만) ----
+const REQUEST_MAX = 100;
+// 링크·주소는 받지 않는다. lib/product-request.js와 같은 규칙(한쪽을 고치면 같이 고칠 것)
+const REQUEST_LINK_RE = /(https?:\/\/|ftp:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|co|kr|io|ly|me|app|shop|store|info|biz|xyz)\b|@[a-z0-9._-]+\.[a-z]{2,})/i;
+
+/** 약국템(ITEMS) 검색·증상 필터 — 카드 목록과 요청함 노출 판단이 같은 규칙을 쓴다. */
+function filterPharmItems(items, { cat = "all", q = "", lang = "en" } = {}) {
+  const query = String(q == null ? "" : q).trim().toLowerCase();
+  return (Array.isArray(items) ? items : []).filter(item => {
+    if (!item) return false;
+    if (cat !== "all" && item.cat !== cat) return false;
+    if (!query) return true;
+    const hay = [
+      (item.title || {})[lang], (item.title || {}).en, item.krName, (item.desc || {})[lang], (item.ing || []).join(" ")
+    ].join(" ").toLowerCase();
+    return hay.includes(query);
+  });
+}
+
+/** 요청함은 '검색어가 있고, 약국·화장품 어디에도 결과가 0건'일 때만 보인다. 화장품 데이터를 아직 못 읽었으면(-1) 숨긴다. */
+function requestBoxVisible(query, pharmCount, beautyCount) {
+  if (!String(query == null ? "" : query).trim()) return false;
+  return Number(pharmCount) === 0 && Number(beautyCount) === 0;
+}
+
+/** 제품 이름 1줄 검증(1~100자, 링크 금지). 서버(lib/product-request.js)와 같은 규칙. */
+function productRequestCheck(raw) {
+  const text = String(raw == null ? "" : raw)
+    .replace(/[\u0000-\u001f\u007f]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!text) return { ok: false, why: "empty" };
+  if (text.length > REQUEST_MAX) return { ok: false, why: "too_long", text };
+  if (REQUEST_LINK_RE.test(text)) return { ok: false, why: "link", text };
+  return { ok: true, text };
+}
+
 function ratingScore(item) { return item && item.rating ? item.rating.score : 0; }
 /** 평점 출처 문구: 올리브영·다이소는 판매처 리뷰, glowpick은 리뷰 플랫폼 값 */
 function ratingSrcText(d, src, date) {

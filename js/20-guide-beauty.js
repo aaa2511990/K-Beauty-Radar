@@ -427,6 +427,7 @@ function renderBeauty() {
       status.innerHTML = `<div class="status-box">${esc(d.weeklyLoading)}</div>`;
     }
     renderPicks();
+    if (typeof renderRequestBox === "function") renderRequestBox();   // v29: 화장품 데이터를 못 읽으면 요청함은 숨긴다
     return;
   }
   const chTab = beautyChannelOf(state.guideTab);
@@ -456,4 +457,5 @@ function renderBeauty() {
   renderCompareBar();
   renderPicks();
   renderFilterButton();
+  if (typeof renderRequestBox === "function") renderRequestBox();   // v29: 검색 결과가 0건이면 요청함
 }
