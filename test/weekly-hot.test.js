@@ -277,7 +277,8 @@ test("beauty holds 130–140 items with the category counts v10 asks for", () =>
   const byChan = k => list.filter(b => b.channel === k).length;
   assert.ok(byChan("oliveyoung") >= 70 && byChan("oliveyoung") <= 78, `oliveyoung items ${byChan("oliveyoung")}`);
   assert.ok(byChan("daiso") >= 25 && byChan("daiso") <= 30, `daiso items ${byChan("daiso")}`);
-  assert.ok(byChan("pharmacy") >= 6 && byChan("pharmacy") <= 8, `pharmacy items ${byChan("pharmacy")}`);
+  // v30: 약국 전용 더마 신상 4종 추가(2026-12-17) → 7종에서 11종
+  assert.ok(byChan("pharmacy") >= 6 && byChan("pharmacy") <= 12, `pharmacy items ${byChan("pharmacy")}`);
   assert.ok(byChan("department") >= 18 && byChan("department") <= 22, `department items ${byChan("department")}`);
   assert.ok(byCat("powder") >= 4, `powder ${byCat("powder")}`);
   assert.ok(byCat("cushion") >= 8, `cushion ${byCat("cushion")}`);
