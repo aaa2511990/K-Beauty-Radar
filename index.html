@@ -146,6 +146,16 @@
         </div>
       </div>
 
+      <!-- v29: 비공개 제품 요청함 — 검색 결과가 0건일 때만 보인다(로그인·이메일 없음, 제품 이름 1줄 + 화면 언어만) -->
+      <section class="req-box hidden" id="request-box" aria-labelledby="req-title">
+        <p class="req-title" id="req-title"></p>
+        <form class="req-row" id="req-form" autocomplete="off">
+          <input class="req-input" id="req-text" type="text" maxlength="100" enterkeyhint="send" aria-labelledby="req-title" />
+          <button class="btn btn-primary req-send" id="req-send" type="submit"></button>
+        </form>
+        <p class="req-msg" id="req-msg" aria-live="polite"></p>
+      </section>
+
       <div id="guide-pharm">
         <section class="top10" aria-labelledby="ui-top10-title">
           <h2 class="top10-h" id="ui-top10-title">K-Pharmacy &amp; Olive Young Top 10</h2>
@@ -407,6 +417,7 @@
   <script src="./js/30-shade-picks.js"></script>
   <script src="./js/40-sale-compare-share.js"></script>
   <script src="./js/45-store-tools.js"></script>
+  <script src="./js/50-request-box.js"></script>
   <script src="./js/60-modal-reviews.js"></script>
   <script src="./js/70-scan.js"></script>
   <script src="./js/80-map.js"></script>

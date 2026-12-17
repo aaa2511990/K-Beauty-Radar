@@ -49,14 +49,15 @@ js/                   # 화면 코드. 번들러 없이 일반 <script>로 로�
   30-shade-picks.js     셰이드 파인더, 남자·선물 픽
   40-sale-compare-share.js  행사 바, 비교함, 공유·딥링크, 약국템 목록·찜·약사 카드 모달
   45-store-tools.js     매장 도구(v13): 바코드 스캔, 직원에게 보여주는 쇼핑 리스트·매장 문장, 택스리펀 계산기, 내 피부 타입
+  50-request-box.js     비공개 제품 요청함(v29): 검색 결과 0건일 때만 1줄 요청 — 화면·전송·기기 하루 3건
   60-modal-reviews.js   상세 모달 버튼·판매처 표, 한줄 리뷰, 지표(track)
   70-scan.js            성분 탭(사진 스캔·직접 입력)
   80-map.js             지도 탭(카카오맵, 매장 검색, 재고 제보)
   90-events-init.js     이벤트 연결 + 앱 시작(Init) — 반드시 마지막
-api/                  # Vercel 서버리스: scan.js(Claude Vision) · analyze.js(직접 입력) · pharmacies.js(카카오) · config.js(공개 키)
-lib/                  # 서버 로직: scan.js(MODEL·프롬프트·검증) · ingredients.js(ING_DB·경고 문구) · pharmacies.js · http.js
+api/                  # Vercel 서버리스: scan.js(Claude Vision) · analyze.js(직접 입력) · pharmacies.js(카카오) · config.js(공개 키) · event.js(이벤트 카운트) · request-product.js(제품 요청함)
+lib/                  # 서버 로직: scan.js(MODEL·프롬프트·검증) · ingredients.js(ING_DB·경고 문구) · pharmacies.js · product-request.js(제품 이름 검증·IP 해시) · http.js
 data/                 # weekly-hot.json · events.json · shades.json · gift-picks.json (+ README: 갱신 루틴·스키마)
-supabase/             # schema.sql(reports·report_feed·RLS·레이트 리밋) · migration_v2_price.sql
+supabase/             # schema.sql(reports·report_feed·RLS·레이트 리밋) · migration_v2~v6 (v3 리뷰 · v4 이벤트 · v5 전환 이벤트 · v6 제품 요청함)
 assets/               # 로고·파비콘·og-image·webmanifest (scripts/make-brand-assets.py로 생성)
   vendor/               외부 라이브러리 사본: zxing-library-0.21.3.min.js(Apache-2.0). 바코드 스캔에서 BarcodeDetector가 없을 때만 불러온다
 scripts/              # dev-server.js(로컬 서버) · make-brand-assets.py · v10 데이터 일회성 스크립트(apply-v10.py, v10_item*.py)
@@ -97,6 +98,13 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 - 새로고침 후 언어·찜·탭 선택이 유지되는가
 
 ### 변경 기록 (최신순)
+
+> **📝 비공개 제품 요청함 (2026-12-17, v29)** — 사용자 승인(2026-12-17): "검색 결과 0건일 때만" 보이는 1줄 요청. 공개 게시판 없음
+> - **노출 조건**: 검색어가 있고 **약국·화장품 모두 0건**일 때만 `#request-box`가 열린다(순수 함수 `requestBoxVisible`, `05-pure.js`). `renderItems`·`renderBeauty` 끝에서 `renderRequestBox()`가 다시 계산하므로 검색·필터를 바꾸면 바로 사라진다. 셰이드·픽 화면에서는 숨긴다. 카드 목록이 빈 화면 안내 문구는 그대로 둔다
+> - **입력**: 제품 이름 한 줄(1~100자, `maxlength="100"`) + 지금 화면 언어. 링크(`http://`·`www.`·`.com`·`.co.kr`·메일 주소)는 앱(`productRequestCheck`)과 서버(`lib/product-request.js`)가 같은 정규식으로 막는다. **이메일·연락처·피부 고민은 받지 않는다**
+> - **API** `POST /api/request-product { text, lang }`: 검증 → IP를 소금(`PRODUCT_REQUEST_IP_SALT`, 기본값 있음)과 섞어 SHA-256 해시 → Supabase `product_requests`에 INSERT → kbr_events에 `product_request_submit`. 분당 5건(서버 메모리) + 24시간 5건(DB 트리거 `PT429`) + 이 기기 하루 3건(`localStorage["kbr_req_day"]`). Supabase 미설정이면 202 `stored:false`(로컬), 연결 실패면 503
+> - **DB**: `supabase/migration_v6_product_requests.sql` — `product_requests(id, query_text, lang, ip_hash, created_at)`, RLS 켜고 **익명 INSERT만**(SELECT·UPDATE·DELETE 정책 없음, 컬럼 단위 grant). 요청 내용 확인은 Supabase Dashboard → Table editor(소유자만). kbr_events 이름 제한에 `product_request_submit` 추가
+> - 문구 `UI_V29`(7개 국어: 안내·입력 힌트·보내기·빈 값·100자 초과·링크·하루 제한·감사·실패). 테스트 `test/product-request.test.js`(앱=서버 검증 대조, 가짜 DOM으로 노출·전송·한도, API 응답 429/400/503/202, 마이그레이션 검사). 233개 전부 통과
 
 > **📊 Vercel Analytics · 레딧 유입 추적 (2026-12-13, v25)**
 > - **Vercel Web Analytics 켬**(Vercel 대시보드 → k-beauty-radar → Analytics → Enable, Hobby 무료 50,000 events/월, 30일 보관). `index.html` head에 `<script defer src="/_vercel/insights/script.js">`. 페이지뷰·리퍼러(레딧에서 온 사람 수)는 이걸로 본다
