@@ -343,7 +343,7 @@ for (const code of Object.keys(UI)) Object.assign(UI[code], UI_MAP_NATIONAL[code
 // 2차 마무리(이슈 #1) 문자열: TOP 10 · 상시 면책 · 제휴 표기 · OCR 무료 3회/일 (7개 국어)
 const UI_V2 = {
   en: {
-    top10Title: "K-Pharmacy & Olive Young Top 10", top10Sub: "Most-requested at Korean pharmacies — not a live sales ranking.",
+    top10Title: "K-Pharmacy Top 10", top10Sub: "Most-requested at Korean pharmacies — not a live sales ranking.",
     disclaimerFixed: "For information only — always consult a pharmacist before taking or using any product.",
     affLabel: "Affiliate link — we may earn a commission.", affBtn: "🛒 Re-buy online after your trip",
     coupangBtn: "🛒 View on Coupang · Check price ↗",
@@ -355,7 +355,7 @@ const UI_V2 = {
     tooMany: "Too many scans in a row. Please wait a minute and try again."
   },
   ja: {
-    top10Title: "韓国薬局・オリーブヤング人気TOP10", top10Sub: "韓国の薬局でよく求められる順（リアルタイムの販売ランキングではありません）",
+    top10Title: "韓国薬局 人気TOP10", top10Sub: "韓国の薬局でよく求められる順（リアルタイムの販売ランキングではありません）",
     disclaimerFixed: "情報提供のみを目的としています。服用・使用前に必ず薬剤師にご相談ください。",
     affLabel: "アフィリエイトリンク（広告）— 購入時に手数料が発生する場合があります。", affBtn: "🛒 帰国後にオンラインで再購入",
     coupangBtn: "🛒 Coupangで見る・価格を確認 ↗",
@@ -367,7 +367,7 @@ const UI_V2 = {
     tooMany: "短時間にスキャンが集中しています。1分ほど待ってからもう一度お試しください。"
   },
   "zh-CN": {
-    top10Title: "韩国药店·Olive Young 热门 TOP 10", top10Sub: "按在韩国药店被询问的频率排列（非实时销量排名）",
+    top10Title: "韩国药店 热门 TOP 10", top10Sub: "按在韩国药店被询问的频率排列（非实时销量排名）",
     disclaimerFixed: "仅供参考，服用或使用前请务必咨询药师。",
     affLabel: "联盟（广告）链接，购买后我们可能获得佣金。", affBtn: "🛒 回国后网上回购",
     coupangBtn: "🛒 在Coupang查看·确认价格 ↗",
@@ -379,7 +379,7 @@ const UI_V2 = {
     tooMany: "扫描过于频繁，请稍等一分钟后再试。"
   },
   "zh-TW": {
-    top10Title: "韓國藥局·Olive Young 熱門 TOP 10", top10Sub: "依在韓國藥局被詢問的頻率排列（非即時銷售排名）",
+    top10Title: "韓國藥局 熱門 TOP 10", top10Sub: "依在韓國藥局被詢問的頻率排列（非即時銷售排名）",
     disclaimerFixed: "僅供參考，服用或使用前請務必諮詢藥師。",
     affLabel: "聯盟（廣告）連結，購買後我們可能獲得佣金。", affBtn: "🛒 回國後線上回購",
     coupangBtn: "🛒 在Coupang查看·確認價格 ↗",
@@ -391,7 +391,7 @@ const UI_V2 = {
     tooMany: "掃描過於頻繁，請稍等一分鐘後再試。"
   },
   vi: {
-    top10Title: "Top 10 hàng hot ở nhà thuốc & Olive Young Hàn Quốc", top10Sub: "Xếp theo mức độ được hỏi mua nhiều ở nhà thuốc Hàn — không phải bảng xếp hạng doanh số.",
+    top10Title: "Top 10 hàng hot ở nhà thuốc Hàn Quốc", top10Sub: "Xếp theo mức độ được hỏi mua nhiều ở nhà thuốc Hàn — không phải bảng xếp hạng doanh số.",
     disclaimerFixed: "Chỉ nhằm mục đích tham khảo — hãy hỏi dược sĩ trước khi dùng bất kỳ sản phẩm nào.",
     affLabel: "Liên kết tiếp thị (quảng cáo) — chúng tôi có thể nhận hoa hồng.", affBtn: "🛒 Mua lại online sau chuyến đi",
     coupangBtn: "🛒 Xem trên Coupang · Kiểm tra giá ↗",
@@ -403,7 +403,7 @@ const UI_V2 = {
     tooMany: "Bạn quét quá nhiều lần liên tiếp. Vui lòng chờ một phút rồi thử lại."
   },
   th: {
-    top10Title: "TOP 10 สินค้าฮิตร้านขายยาและ Olive Young เกาหลี", top10Sub: "เรียงตามที่มีคนถามหาบ่อยในร้านขายยาเกาหลี ไม่ใช่อันดับยอดขายจริง",
+    top10Title: "TOP 10 สินค้าฮิตร้านขายยาเกาหลี", top10Sub: "เรียงตามที่มีคนถามหาบ่อยในร้านขายยาเกาหลี ไม่ใช่อันดับยอดขายจริง",
     disclaimerFixed: "เพื่อให้ข้อมูลเท่านั้น กรุณาปรึกษาเภสัชกรก่อนใช้หรือรับประทานทุกครั้ง",
     affLabel: "ลิงก์พันธมิตร (โฆษณา) — เราอาจได้รับค่าคอมมิชชัน", affBtn: "🛒 ซื้อซ้ำออนไลน์หลังกลับบ้าน",
     coupangBtn: "🛒 ดูบน Coupang · เช็กราคา ↗",
@@ -415,7 +415,7 @@ const UI_V2 = {
     tooMany: "สแกนถี่เกินไป กรุณารอสักครู่แล้วลองใหม่"
   },
   ko: {
-    top10Title: "한국 약국·올영 핫템 TOP 10", top10Sub: "한국 약국에서 많이 찾는 순서예요 (실시간 판매 순위 아님)",
+    top10Title: "한국 약국 핫템 TOP 10", top10Sub: "한국 약국에서 많이 찾는 순서예요 (실시간 판매 순위 아님)",
     disclaimerFixed: "정보 제공 목적이며, 복용·사용 전 반드시 약사와 상담하세요.",
     affLabel: "제휴(광고) 링크 — 구매 시 수수료를 받을 수 있습니다.", affBtn: "🛒 귀국 후 온라인 재구매",
     coupangBtn: "🛒 쿠팡에서 보기 · 최저가 확인 ↗",

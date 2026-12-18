@@ -365,7 +365,9 @@ function dDayOf(ev, today) {
 function splitEvents(events, today) {
   const live = (Array.isArray(events) ? events : []).filter(e => e && eventStatus(e, today) !== "ended");
   const endKey = e => (e.always ? Number.MAX_SAFE_INTEGER : (dDayOf(e, today) ?? Number.MAX_SAFE_INTEGER));
-  const active = live.filter(e => eventStatus(e, today) === "active").sort((a, b) => endKey(a) - endKey(b));
+  // 오늘 시작한 행사를 맨 앞에(새 행사 첫날이 배너에 보이게), 나머지는 마감 임박 순
+  const startsToday = e => (!e.always && e.start === today ? 0 : 1);
+  const active = live.filter(e => eventStatus(e, today) === "active").sort((a, b) => (startsToday(a) - startsToday(b)) || (endKey(a) - endKey(b)));
   const upcoming = live.filter(e => eventStatus(e, today) === "upcoming").sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0));
   return { active, upcoming };
 }

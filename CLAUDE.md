@@ -110,6 +110,10 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 > - **테스트**: `test/weekly-hot.test.js`의 약국 채널 상한을 8 → 12로 올렸다(데이터가 늘어난 만큼). 233개 전부 통과
 > - **넣지 않은 것**: 종근당 "더마그램 PDRN 크림"(2026-10, 외국어 칼럼 소개)은 **일반의약품**이라 `js/02-items.js` ITEMS로만 넣을 수 있고, 그러려면 `supabase/schema.sql`의 `reports_product_id_check`와 `pharm.order`·"TOP 10" 문구를 함께 고쳐야 해서 이번 범위에서 뺐다
 
+> **🏷️ 행사 배너 첫날 우선 · 약국 목록 제목 (2026-12-18, v30)** — 대표 승인(2026-12-18)
+> - 배너(`splitEvents`, 05-pure.js): 진행 중 행사 중 **오늘 시작한 행사를 맨 앞**, 나머지는 예전대로 마감 임박 순. 12/18에 "남성 케어 Ends today"가 Awards Week(12/18~24)를 가리던 문제. 다음 날부터는 다시 마감 임박 순
+> - 💊 약국 탭 제목이 "K-Pharmacy & Olive Young Top 10"이었으나 목록은 약국템 10종뿐 → 7개 국어에서 올리브영 표기를 뺐다(`top10Title`, `index.html` 기본값). 테스트 `test/v6.test.js`
+
 > **📝 비공개 제품 요청함 (2026-12-17, v29)** — 사용자 승인(2026-12-17): "검색 결과 0건일 때만" 보이는 1줄 요청. 공개 게시판 없음
 > - **노출 조건**: 검색어가 있고 **약국·화장품 모두 0건**일 때만 `#request-box`가 열린다(순수 함수 `requestBoxVisible`, `05-pure.js`). `renderItems`·`renderBeauty` 끝에서 `renderRequestBox()`가 다시 계산하므로 검색·필터를 바꾸면 바로 사라진다. 셰이드·픽 화면에서는 숨긴다. 카드 목록이 빈 화면 안내 문구는 그대로 둔다
 > - **입력**: 제품 이름 한 줄(1~100자, `maxlength="100"`) + 지금 화면 언어. 링크(`http://`·`www.`·`.com`·`.co.kr`·메일 주소)는 앱(`productRequestCheck`)과 서버(`lib/product-request.js`)가 같은 정규식으로 막는다. **이메일·연락처·피부 고민은 받지 않는다**
