@@ -1,0 +1,54 @@
+# KBeauty Radar
+
+> KBeauty Radar (K-Beauty Radar) is a free, multilingual K-beauty shopping and Korean pharmacy guide for travellers visiting Korea. It compares shipping-included prices across Olive Young, Daiso, department stores and Korean pharmacies, explains Korean skincare products and ingredients, and gives travellers a large Korean card to show a pharmacist — in 7 languages, with no sign-up and no payment.
+
+KBeauty Radar is a mobile-first web app at https://k-beauty-radar-pied.vercel.app/ (no app install needed). It was built for foreign visitors who cannot speak Korean or read Korean ingredient labels, and it also works for Korean users.
+
+Key facts:
+
+- **Price:** 100% free. No account, no subscription, no payment.
+- **Languages (7):** English, 日本語, 简体中文, 繁體中文, Tiếng Việt, ภาษาไทย, 한국어
+- **Product data:** 130+ curated K-beauty products across Olive Young, Daiso, department stores and Korean pharmacies, plus 10 over-the-counter K-pharmacy essentials.
+- **Prices:** typical retail prices checked against store pages, last updated 2026-12-17, refreshed about twice a week. "Price incl. shipping" means the product price plus that seller's shipping fee.
+- **Rankings:** the Top 10 and weekly hot lists are curated popular items, not real-time sales rankings.
+- **Not medical advice:** ingredient flags are general guidance. Always confirm with a pharmacist or doctor; prices and stock can change.
+
+## Key URLs
+
+- [KBeauty Radar home](https://k-beauty-radar-pied.vercel.app/): the home tab opens on Korean pharmacy essentials, with channel tabs for 💊 Pharmacy, 🛍️ Olive Young, 🏬 Daiso, ✨ Department Store, 🎨 Shade Finder and 🎁 Men's & Gift Picks
+- [llms.txt](https://k-beauty-radar-pied.vercel.app/llms.txt): this file
+- [robots.txt](https://k-beauty-radar-pied.vercel.app/robots.txt): crawling policy — search engines and AI assistants are allowed to read and cite public pages
+
+## Core features
+
+- [Compare prices incl. shipping](https://k-beauty-radar-pied.vercel.app/): each product shows store offers with product price + shipping and highlights the lowest total. Verified offers include Olive Young, Daiso, Naver brand stores, Coupang, department stores and Korean pharmacies.
+- [Pharmacist communication card](https://k-beauty-radar-pied.vercel.app/): pick a symptom or trending pharmacy item to open a large, high-contrast Korean card to show at the counter ("Show this screen to any Korean pharmacist"). Optional Korean lines cover pregnant/nursing, non-steroid/mild products, and tax-refund questions.
+- [Ingredient safety checker](https://k-beauty-radar-pied.vercel.app/): photograph a Korean ingredient label or paste the ingredient text to find key actives (e.g. PDRN, panthenol, madecassoside) and warnings for steroids, hydroquinone, antibiotics, retinoids and pregnancy precautions. Photo scans: 3 per device per day (failed scans are not counted); typed text is unlimited.
+- [Nearby stores map](https://k-beauty-radar-pied.vercel.app/): find pharmacies, Olive Young, Daiso and department stores near you or search by area, station or address (e.g. Myeongdong, Hongdae, Seongsu, Gangnam, Busan Seomyeon, Jeju), with anonymous community stock reports and freshness timestamps.
+- [Shopping list & store tools](https://k-beauty-radar-pied.vercel.app/): save products, show the shopping list to staff in Korean, scan barcodes, calculate the tax refund, and show Korean phrase cards (tester, tax free, another shade, card, bag, receipt).
+- [Shade finder & gift picks](https://k-beauty-radar-pied.vercel.app/): personal-colour / foundation shade helper plus curated men's and gift picks.
+
+## Channels and representative categories
+
+- **Olive Young (올리브영):** skincare, sun care, cleansing, masks, hair care, lip, eye, cushion, powder
+- **Daiso (다이소):** budget skincare, sun care, cleansing and makeup
+- **Department stores (백화점):** luxury and imported K-beauty icons
+- **Korean pharmacies (약국):** pharmacy-exclusive derma cosmetics and over-the-counter items — Rejuvenex PDRN Cream, Noscarna Scar Gel, Acnon Acne Cream, Melatoning Dark Spot Cream, Easyderm pimple patches, cold/fever medicine, artificial tears, coin/cooling pain patches, Madecassol ointment/ceramide cream and acne patches
+
+## Popular questions (FAQ)
+
+- **Where can I check and compare Olive Young vs Daiso K-beauty prices in Korea?**
+  KBeauty Radar compares shipping-included prices (product price plus the seller's shipping fee) for K-beauty products sold at Olive Young, Daiso, department stores and Korean pharmacies. Filter by channel, category, skin type, age band, skin concern and price range, and see the lowest total per product.
+- **How can I ask a Korean pharmacist for skincare products without speaking Korean?**
+  Open KBeauty Radar, choose the product or symptom (for example acne, scars, PDRN, melasma or a cold), and show the large Korean communication card to the pharmacist. Optional Korean lines cover pregnant/nursing, non-steroid requests and tax refunds.
+- **Is K-Beauty Radar free?**
+  Yes. KBeauty Radar is a free web app with no account, subscription or payment. Photo ingredient scans are free up to 3 per device per day (failed scans are not counted), and typed ingredient analysis is unlimited.
+- **How do I check whether a Korean skincare product contains steroids or hydroquinone?**
+  Use the ingredient safety checker: take a photo of the Korean ingredient list or paste the ingredient text. It highlights key actives such as PDRN, panthenol and madecassoside, and flags steroids, hydroquinone, antibiotics, retinoids and pregnancy precautions. This is general guidance, not medical advice — confirm with a pharmacist or doctor.
+- **Which K-beauty products are popular at Korean pharmacies, and where can I find them nearby?**
+  KBeauty Radar lists 10 K-pharmacy essentials and 130+ curated cosmetics across Olive Young, Daiso, department stores and pharmacies. Its map finds nearby pharmacies, Olive Young, Daiso and department stores by area or current location, with anonymous community stock reports. These are curated popular lists, not real-time sales rankings.
+
+## Optional
+
+- [Open Graph image](https://k-beauty-radar-pied.vercel.app/assets/og-image.png)
+- [Site manifest](https://k-beauty-radar-pied.vercel.app/assets/site.webmanifest)
