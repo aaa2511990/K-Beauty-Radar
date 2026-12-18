@@ -37,6 +37,8 @@
 
 ```
 index.html            # 마크업만 (head 메타·OG, 5개 탭, 모달). CSS/JS는 아래 파일을 불러온다
+llms.txt              # 무료 AEO: AI 검색·LLM용 서비스 요약(llmstxt.org 형식). 루트 정적 서빙(2026-12-18)
+robots.txt            # 검색·AI 크롤러 허용(/api/만 차단) + llms.txt 안내
 css/app.css           # 전체 스타일 (:root 변수, 라이트/다크, 모바일 우선)
 css/v14-department.css # v14 백화점 탭: 가이드 탭 5개 가로 스크롤 · 백화점 배지 색. app.css 뒤에 로드
 js/                   # 화면 코드. 번들러 없이 일반 <script>로 로드한다
@@ -98,6 +100,13 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 - 새로고침 후 언어·찜·탭 선택이 유지되는가
 
 ### 변경 기록 (최신순)
+
+> **🔎 무료 AEO — llms.txt · FAQ/WebApplication 구조화 데이터 (2026-12-18, v31)**
+> - **루트 `llms.txt`** (llmstxt.org 형식): H1 `KBeauty Radar` · blockquote 요약 · 핵심 사실(100% 무료·로그인/결제 없음·7개 국어·130+ 품목·가격 기준일 2026-12-17·순위는 실시간 판매순위 아님·의료 조언 아님) · Key URLs · 기능(배송비 포함 최저가 비교·약사 소통 카드·성분 안전 체크·주변 매장 지도·쇼핑 리스트/매장 도구·셰이드/선물 픽) · 판매처 4곳과 대표 카테고리 · 자주 묻는 질문 5개 · Optional(og-image·manifest)
+> - **루트 `robots.txt` 신설**: `User-agent: *` 허용, `/api/`만 차단. GPTBot·OAI-SearchBot·ChatGPT-User·ClaudeBot·Claude-SearchBot·Claude-User·PerplexityBot·Perplexity-User·Google-Extended·Applebot-Extended·CCBot·Amazonbot·cohere-ai·DuckAssistBot·MistralAI-User 허용, llms.txt 위치 안내
+> - **`index.html` head에 JSON-LD**(`<script type="application/ld+json">`, `@graph`): `WebApplication`(무료 offers 0 KRW·`isAccessibleForFree`·7개 언어 `inLanguage`·featureList·TravelApplication) + `FAQPage`(영어 질문 5개: 올영·다이소 가격 비교 / 한국어 없이 약사에게 묻기 / 무료 여부 / 스테로이드·히드로퀴논 성분 확인 / 약국 인기템과 주변 매장). 기존 `structure.test.js`의 인라인 `<script>` 검사(`<script>` 태그만 검사)는 통과
+> - **서빙**: `vercel.json` headers에 `/llms.txt`·`/robots.txt` → `Content-Type: text/plain; charset=utf-8` 명시(기존 `/(.*)` 보안 헤더·함수 설정 유지). 로컬 `scripts/dev-server.js` TYPES에 `.txt` 추가 → 로컬에서도 200 `text/plain; charset=utf-8` 확인. 라이브는 머지·배포 후 확인 필요(현재 `/llms.txt`·`/robots.txt` 404)
+> - **테스트**: `test/aeo.test.js` 7개 추가(llms.txt 형식·사실·링크, robots 그룹별 허용/차단, JSON-LD WebApplication·FAQPage 스키마, vercel 헤더, dev 서버 .txt) → 242개 전부 통과. **머지·배포는 대표 승인 후**(PR만 생성)
 
 > **💊 약국 전용 더마 신상 4종 (2026-12-17, v30)** — 사용자 요청: "약국템 중 새로 나온 인기 신상이 있으면 추가"
 > - **`data/weekly-hot.json` `beauty[]`의 `channel: "pharmacy"`에 4종 추가**(7종 → 11종, `cos_avene-cicalfate-cream` 앞에 배치). 모두 **화장품(cosmetic)**이라 `beauty[]`에 들어간다 — 일반의약품은 `beauty[]`에서 버려지므로(테스트 `drug must be dropped from beauty`) 여기 넣을 수 없다
