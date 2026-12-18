@@ -336,7 +336,7 @@ function boxCtx(query, weekly) {
     productRequestCheck: ctx.productRequestCheck,
     todayISO: () => "2026-12-17",
     t: () => labels,
-    fetch: async (url, init) => { calls.push({ url, init }); return { ok: true, status: 201 }; },
+    fetch: async (url, init) => { calls.push({ url, init }); return { ok: true, status: 201, json: async () => ({ ok: true, stored: true }) }; },
     console
   };
   vm.runInNewContext(requestCode, c);
@@ -410,4 +410,23 @@ test("화면 동작: 서버가 429면 횟수 문구, 실패면 다시 시도 문
   assert.equal(broken.dom.els.get("req-msg").textContent, "보내지 못했어요");
   assert.equal(broken.dom.els.get("req-text").value, "듣보잡", "실패하면 입력을 지우지 않는다");
   assert.equal(broken.dom.els.get("req-send").disabled, false, "다시 보낼 수 있다");
+});
+
+test("화면 동작: 201 · stored:true일 때만 접수 — 202 stored:false·본문 깨짐은 입력·횟수를 그대로 두고 실패 문구", async () => {
+  const cases = [
+    ["202 stored:false(저장소 미설정)", { ok: true, status: 202, json: async () => ({ ok: true, stored: false }) }],
+    ["201인데 stored 없음", { ok: true, status: 201, json: async () => ({ ok: true }) }],
+    ["201인데 JSON 아님", { ok: true, status: 201, json: async () => { throw new Error("bad json"); } }],
+    ["200", { ok: true, status: 200, json: async () => ({ ok: true, stored: true }) }]
+  ];
+  for (const [why, reply] of cases) {
+    const b = boxCtx("듣보잡");
+    b.c.fetch = async () => reply;
+    b.dom.els.get("req-text").value = "듣보잡";
+    await b.c.submitProductRequest({ preventDefault() {} });
+    assert.equal(b.dom.els.get("req-msg").textContent, "보내지 못했어요", why);
+    assert.equal(b.dom.els.get("req-text").value, "듣보잡", why + ": 입력을 지우지 않는다");
+    assert.equal(b.store.has("kbr_req_day"), false, why + ": 하루 횟수를 차감하지 않는다");
+    assert.equal(b.dom.els.get("req-send").disabled, false, why);
+  }
 });
