@@ -82,7 +82,9 @@ async function submitProductRequest(e) {
       body: JSON.stringify({ text: chk.text, lang: state.lang || "en" })
     });
     if (res.status === 429) return reqMsg(d.reqLimited, "warn");
-    if (!res.ok) throw new Error(String(res.status));
+    // 실제로 저장된 경우(201 · stored:true)만 접수로 본다. 202 stored:false(저장소 미설정)·오류는 입력을 남기고 실패 문구
+    const body = res.status === 201 ? await res.json().catch(() => null) : null;
+    if (!body || body.stored !== true) throw new Error(String(res.status));
     reqDayBump();
     input.value = "";
     reqMsg(d.reqThanks, "on");

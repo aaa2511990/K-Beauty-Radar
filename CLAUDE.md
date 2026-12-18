@@ -115,6 +115,7 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 > - **입력**: 제품 이름 한 줄(1~100자, `maxlength="100"`) + 지금 화면 언어. 링크(`http://`·`www.`·`.com`·`.co.kr`·메일 주소)는 앱(`productRequestCheck`)과 서버(`lib/product-request.js`)가 같은 정규식으로 막는다. **이메일·연락처·피부 고민은 받지 않는다**
 > - **API** `POST /api/request-product { text, lang }`: 검증 → IP를 소금(`PRODUCT_REQUEST_IP_SALT`, 기본값 있음)과 섞어 SHA-256 해시 → Supabase `product_requests`에 INSERT → kbr_events에 `product_request_submit`. 분당 5건(서버 메모리) + 24시간 5건(DB 트리거 `PT429`) + 이 기기 하루 3건(`localStorage["kbr_req_day"]`). Supabase 미설정이면 202 `stored:false`(로컬), 연결 실패면 503
 > - **DB**: `supabase/migration_v6_product_requests.sql` — `product_requests(id, query_text, lang, ip_hash, created_at)`, RLS 켜고 **익명 INSERT만**(SELECT·UPDATE·DELETE 정책 없음, 컬럼 단위 grant). 요청 내용 확인은 Supabase Dashboard → Table editor(소유자만). kbr_events 이름 제한에 `product_request_submit` 추가
+> - **접수 판정(2026-12-18 수정)**: 화면은 `201 · stored:true`일 때만 "감사" 표시·입력 지움·하루 횟수 차감. `202 stored:false`(저장소 미설정)·본문 이상·오류는 입력을 남기고 `reqFail`(Dot 검수 지적)
 > - 문구 `UI_V29`(7개 국어: 안내·입력 힌트·보내기·빈 값·100자 초과·링크·하루 제한·감사·실패). 테스트 `test/product-request.test.js`(앱=서버 검증 대조, 가짜 DOM으로 노출·전송·한도, API 응답 429/400/503/202, 마이그레이션 검사). 233개 전부 통과
 
 > **📊 Vercel Analytics · 레딧 유입 추적 (2026-12-13, v25)**
