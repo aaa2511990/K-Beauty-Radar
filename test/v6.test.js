@@ -87,6 +87,7 @@ test("events drop off automatically as dates pass and upcoming becomes active", 
   assert.ok(!after.active.some(e => e.id === "oy-coupon-16000"), "ended event still active");
   const awardsDay = ctx.splitEvents(ev.events, "2026-12-18");
   assert.ok(awardsDay.active.some(e => e.id === "oy-awards-week-2026"), "awards week not active on start day");
+  assert.equal(awardsDay.active[0].id, "oy-awards-week-2026", "start day: the new event leads the sale bar, ahead of 'ends today'");
   assert.equal(awardsDay.upcoming.length, 0);
   const yearEnd = ctx.splitEvents(ev.events, "2027-01-01");
   assert.deepEqual(plain(yearEnd.active.map(e => e.id)), ["daiso-beauty-flat-price"], "only the ongoing Daiso event survives");
@@ -228,4 +229,14 @@ test("todayISO uses the local calendar date, not UTC", () => {
   assert.equal(ctx.todayISO(new Date(2026, 11, 12, 0, 30)), "2026-12-12");
   assert.equal(ctx.todayISO(new Date(2026, 0, 5, 23, 59)), "2026-01-05");
   assert.equal(ctx.todayISO(new Date(2026, 11, 31, 23, 59)), "2026-12-31");
+});
+
+test("sale bar: an event starting today goes first, otherwise soonest-ending first", () => {
+  const evs = [
+    { id: "a", start: "2026-12-14", end: "2026-12-18" },
+    { id: "b", start: "2026-12-18", end: "2026-12-24" },
+    { id: "c", always: true, start: null, end: null },
+  ];
+  assert.deepEqual(plain(ctx.splitEvents(evs, "2026-12-18").active.map(e => e.id)), ["b", "a", "c"]);
+  assert.deepEqual(plain(ctx.splitEvents(evs, "2026-12-19").active.map(e => e.id)), ["b", "c"]);
 });
