@@ -1,8 +1,10 @@
+import { timingSafeEqual, createHash } from "node:crypto";
 import { sendJson, readBody, methodGuard, makeRateLimiter, clientIp } from "../lib/http.js";
 
 // v25: 유입·행동 카운트 (Vercel Hobby에는 Custom Events가 없어서 이 경로로 센다)
 //  - POST /api/event  { name, ref?, path? }  → Supabase kbr_events에 한 줄 INSERT (없으면 Vercel 로그에만)
 //  - GET  /api/event?summary=1&days=7        → 집계(이벤트·유입 출처·날짜별 건수). kbr_event_counts 뷰를 읽는다
+//    v32: 집계는 `Authorization: Bearer <EVENT_SUMMARY_KEY>`가 맞을 때만. 키가 없거나 틀리거나 서버에 키가 설정되지 않았으면 401
 // 개인정보는 받지 않는다: 이벤트 이름 · 유입 출처(ref) · 경로 · 시각만. 쿠키·IP 저장 없음.
 const EVENTS = new Set(["referral_visit", "share_saved_list", "create_shopping_list", "pharmacist_card_open", "nearby_store", "outbound_click"]);
 const allow = makeRateLimiter({ limit: 60, windowMs: 60 * 1000 });
@@ -54,8 +56,23 @@ async function readSummary(days) {
   try { return await r.json(); } catch (_) { return null; }
 }
 
+/** 집계 열람 키 확인(환경변수 EVENT_SUMMARY_KEY). 서버에 키가 없으면 항상 거부한다(fail-closed). */
+export function summaryAuthorized(req, envKey = process.env.EVENT_SUMMARY_KEY || "") {
+  if (!envKey) return false;
+  const h = String((req.headers && (req.headers.authorization || req.headers.Authorization)) || "");
+  const m = /^Bearer\s+(.+)$/i.exec(h.trim());
+  if (!m) return false;
+  const a = createHash("sha256").update(m[1]).digest();
+  const b = createHash("sha256").update(envKey).digest();
+  return timingSafeEqual(a, b);
+}
+
 export default async function handler(req, res) {
   if (req.method === "GET") {
+    if (!summaryAuthorized(req)) {
+      res.setHeader("WWW-Authenticate", "Bearer");
+      return sendJson(res, 401, { ok: false, error: "unauthorized" });
+    }
     const q = req.query || {};
     const days = Math.min(Math.max(parseInt(String(q.days || "7"), 10) || 7, 1), 30);
     const rows = await readSummary(days);

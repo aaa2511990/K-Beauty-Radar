@@ -101,6 +101,11 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 
 ### 변경 기록 (최신순)
 
+> **🔒 집계 API 인증 · 총액 비교 문구 (2026-12-19, v32)** — Duet 12/20 P0 지시
+> - `GET /api/event?summary=1`은 `Authorization: Bearer <EVENT_SUMMARY_KEY>`(Vercel 환경변수)가 맞을 때만 응답. 키 없음·틀림·**서버에 키 미설정**이면 401(fail-closed). 키는 저장소·방에 적지 않는다. 주의: `kbr_event_counts` 뷰는 아직 anon SELECT가 열려 있어 Supabase REST로는 직접 읽힌다 — 완전히 막으려면 뷰 grant 회수 + 서버 전용 키가 필요(미적용)
+> - `llms.txt`·FAQ JSON-LD: "모든 품목 최저 총액" → **복수 판매처에서 파는 품목만 배송비 포함 총액 비교, 단일 판매처는 그 가격만**. 가격 기준일(2026-12-17)은 재확인 전이라 그대로 둠
+> - 테스트 `test/analytics.test.js`(401·Bearer 검사·문구)
+
 > **🔎 무료 AEO — llms.txt · FAQ/WebApplication 구조화 데이터 (2026-12-18, v31)**
 > - **루트 `llms.txt`** (llmstxt.org 형식): H1 `KBeauty Radar` · blockquote 요약 · 핵심 사실(100% 무료·로그인/결제 없음·7개 국어·130+ 품목·가격 기준일 2026-12-17·순위는 실시간 판매순위 아님·의료 조언 아님) · Key URLs · 기능(배송비 포함 최저가 비교·약사 소통 카드·성분 안전 체크·주변 매장 지도·쇼핑 리스트/매장 도구·셰이드/선물 픽) · 판매처 4곳과 대표 카테고리 · 자주 묻는 질문 5개 · Optional(og-image·manifest)
 > - **루트 `robots.txt` 신설**: `User-agent: *` 허용, `/api/`만 차단. GPTBot·OAI-SearchBot·ChatGPT-User·ClaudeBot·Claude-SearchBot·Claude-User·PerplexityBot·Perplexity-User·Google-Extended·Applebot-Extended·CCBot·Amazonbot·cohere-ai·DuckAssistBot·MistralAI-User 허용, llms.txt 위치 안내
