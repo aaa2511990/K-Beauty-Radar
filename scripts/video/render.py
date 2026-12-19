@@ -37,9 +37,9 @@ for i,lines in enumerate([('Same product.','Different total?'),('First check: is
 # Run here with Pillow, DejaVu Sans Bold and FFmpeg. s0 and s1 are the original stills.
 import subprocess
 with subprocess.Popen([
- 'ffmpeg','-v','error','-n','-f','image2pipe','-framerate','24','-i','-',
- '-c:v','libx264','-threads','4','-preset','veryfast','-pix_fmt','yuv420p',
- '-movflags','+faststart','EP03-v2.mp4'
+ 'ffmpeg','-v','error','-n','-threads','1','-f','image2pipe','-framerate','24','-i','-',
+ '-c:v','libx264','-threads','1','-preset','ultrafast','-tune','zerolatency','-pix_fmt','yuv420p',
+ '-movflags','+faststart','EP03-revised.mp4'
 ],stdin=subprocess.PIPE) as encoder:
  from pathlib import Path
  for index,seconds in enumerate([2,3,3,3,4]):
