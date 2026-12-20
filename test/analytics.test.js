@@ -130,6 +130,20 @@ test("v32 api/event 집계: 서버 키가 없으면 항상 거부, 맞는 Bearer
   }
 });
 
+test("v33 집계 뷰 잠금: anon 조회 회수 + 키 해시 확인 RPC로만 읽는다", () => {
+  const sql = fs.readFileSync(new URL("../supabase/migration_v7_event_counts_lock.sql", import.meta.url), "utf8");
+  assert.match(sql, /revoke all on public\.kbr_event_counts from anon, authenticated, public;/);
+  assert.match(sql, /security definer/);
+  assert.match(sql, /set search_path = public, kbr_private, pg_temp/);
+  assert.match(sql, /raise exception 'unauthorized'/);
+  assert.match(sql, /revoke all on kbr_private\.summary_key from public, anon, authenticated;/);
+  assert.ok(!/grant select on public\.kbr_event_counts/i.test(sql));
+  const api = fs.readFileSync(new URL("../api/event.js", import.meta.url), "utf8");
+  assert.match(api, /rpc\/kbr_event_summary/);
+  assert.ok(!/kbr_event_counts\?/.test(api), "뷰를 REST로 직접 읽지 않는다");
+  assert.ok(!/SERVICE_ROLE/i.test(api), "service_role 키를 쓰지 않는다");
+});
+
 test("v32 llms.txt·FAQ: 배송비 포함 총액 비교는 복수 판매처 품목만이라고 밝힌다", () => {
   const llms = fs.readFileSync(new URL("../llms.txt", import.meta.url), "utf8");
   assert.ok(!/each product shows store offers/i.test(llms));
