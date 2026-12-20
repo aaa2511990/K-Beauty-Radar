@@ -1597,3 +1597,19 @@ body.sheet-lock { overflow: hidden; }
 .req-msg.on { color: var(--brand); }
 .req-msg.warn { color: var(--accent); }
 @media (max-width: 360px) { .req-send { padding: 0 12px; } }
+
+/* v33 0원 스캔 1단계: 스캔 탭 바코드 버튼 · 후보별 대체품 · 이름으로 고르기/직접 입력 폴백 */
+.scan-bc-btn { width: 100%; min-height: 48px; margin: 8px 0 4px; font-weight: 700; }
+.ocr-dupe {
+  display: flex; align-items: center; min-height: 44px; width: 100%; margin-top: 4px; padding: 8px 12px; text-align: left;
+  border: 1px dashed var(--line); border-radius: 10px; background: transparent; color: var(--ink);
+  font: inherit; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; cursor: pointer;
+}
+.ocr-dupe strong { color: var(--brand); }
+.scan-fallback { background: var(--surface-2); border-radius: 12px; padding: 12px; margin: 0 0 12px; }
+.scan-fallback .result-h { margin-top: 0; }
+.scan-fallback > .btn { width: 100%; margin-top: 8px; min-height: 44px; }
+.scan-fallback .bc-link-list li > span { flex: 1 1 auto; min-width: 0; }
+.scan-fallback .bc-link-list .btn { width: auto; margin-top: 0; flex-shrink: 0; }
+.scan-ocr-note { margin: 2px 0 8px; font-size: 12px; }
+.scan-read-h { margin-top: 12px; }

@@ -873,3 +873,43 @@ function sortPicksByReviews(list, findFn) {
   return (list || []).map((p, i) => ({ p, i, k: pickReviewKey(p, findFn) }))
     .sort((a, b) => (b.k - a.k) || (a.i - b.i)).map(x => x.p);
 }
+
+// ---- v33: 0원 스캔 1단계 — 사진(무료 OCR) 후보 → 대체품 · 이름으로 고르기 ----
+/** 1단계는 사진을 서버(AI)로 보내지 않는다. 키가 있어도·설정 확인 중이어도 기기 OCR만 쓴다.
+ *  나중에 AI를 켤 때만 true로 바꾼다(모델 교체와 같은 PR, CLAUDE.md 2장) */
+const SCAN_PHOTO_AI = false;
+/** 사진을 어디서 읽을지: "ai"는 AI 허용 + 서버가 AI 모드로 확인됐을 때만. 그 밖(null·checking·free)은 모두 "device" */
+function photoScanRoute(mode, aiAllowed) {
+  return aiAllowed === true && mode === "ai" ? "ai" : "device";
+}
+/** 스캔용 대체품: dupeOf와 달리 같은 카테고리 + 같은 제형인 화장품만. 없으면 null(숨김) */
+function strictDupeOf(item, list) {
+  if (!item || !Array.isArray(list)) return null;
+  const forms = new Set(dupeForms(item));
+  if (!forms.size) return null;
+  const pool = list.filter(c => c && c.id !== item.id && c.category === item.category &&
+    dupeForms(c).some(f => forms.has(f)));
+  return pool.length ? dupeOf(item, [item, ...pool]) : null;
+}
+/** OCR 후보(matchProductsFromText 결과) 최대 3개. 대체품은 여기서 붙이지 않는다 —
+ *  사용자가 후보를 눌러 확정한 뒤에만 confirmedDupe()로 찾는다(다른 상품의 대체품으로 오인 방지) */
+function scanCandidates(matches, max = 3) {
+  return (Array.isArray(matches) ? matches : []).slice(0, max)
+    .filter(m => m && m.id).map(m => ({ id: m.id, kind: m.kind }));
+}
+/** 확정된 후보의 대체품: 화장품만, 다른 후보와 겹치지 않게, 같은 카테고리·제형만 */
+function confirmedDupe(id, kind, beauty, shownIds) {
+  if (kind !== "beauty") return null;
+  const list = Array.isArray(beauty) ? beauty : [];
+  const item = list.find(b => b && b.id === id);
+  const shown = new Set(shownIds || []);
+  return item ? strictDupeOf(item, list.filter(b => b && (b.id === id || !shown.has(b.id)))) : null;
+}
+/** 이름으로 고르기: 화면 언어 이름·영문·한국어·브랜드에 검색어가 들어 있는 상품(최대 max개) */
+function searchByName(all, q, lang, max = 6) {
+  const needle = String(q == null ? "" : q).trim().toLowerCase();
+  if (!needle) return [];
+  return (Array.isArray(all) ? all : []).filter(it => it && it.id && [
+    it.title && (it.title[lang] || ""), it.title && it.title.en, it.krName, it.brand
+  ].filter(Boolean).join(" ").toLowerCase().includes(needle)).slice(0, max);
+}

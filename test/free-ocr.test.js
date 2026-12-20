@@ -42,7 +42,8 @@ test("키가 없으면 /api/scan은 Anthropic을 부르지 않고 503 no_key", a
 // ---------- 화면: 모드 판단 · 폴백 ----------
 test("키 유무에 따라 AI 스캔 ↔ 무료 OCR, AI가 no_key·503·upstream이면 무료 OCR로 다시 읽는다", () => {
   assert.match(fnBody("renderQuota"), /cfg\.scanAi === false \? "free" : "ai"/);
-  assert.match(fnBody("scanLabel"), /if \(scanMode === "free"\) return freeOcrScan\(file\)/);
+  // v33: 1단계는 키가 있어도 사진은 기기 OCR(photoScanRoute). AI 경로 코드는 나중을 위해 남겨 둔다
+  assert.match(fnBody("scanLabel"), /if \(photoScanRoute\(scanMode, SCAN_PHOTO_AI\) !== "ai"\) return freeOcrScan\(file\)/);
   assert.match(fnBody("scanLabel"), /shouldUseFreeOcr\(resp\.status, resp\.data\)/);
   const should = fnBody("shouldUseFreeOcr");
   assert.match(should, /code === "no_key"/);

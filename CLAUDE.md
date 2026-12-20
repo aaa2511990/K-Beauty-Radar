@@ -101,6 +101,16 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 
 ### 변경 기록 (최신순)
 
+> **📷 0원 스캔 1단계 (2026-12-20, v33)** — 대표 승인(12/20 20:30 취합): 바코드 → 기기 무료 OCR → 후보 최대 3개 → `/api/analyze` → 대체품. PR까지만(머지·배포 금지)
+> - 성분 탭 업로드 칸 아래 `▥ 바코드로 찾기`(`#btn-scan-bc` → 기존 v13 `openBarcode`, 48px 엄지존). 홈 검색창 안 바코드 아이콘은 그대로
+> - **사진은 항상 기기 OCR**(Dot 검수 12/20): `SCAN_PHOTO_AI = false` + `photoScanRoute(mode, aiAllowed)`(05-pure.js) — 설정 확인 전·중이거나 서버에 AI 키가 있어도 사진을 `/api/scan`으로 보내지 않는다. 서버에는 읽은 글자만 `/api/analyze`로. AI를 켤 때 이 상수를 모델 교체와 같은 PR에서 바꾼다
+> - **대체품은 확정 뒤에만**: 후보 목록(`scanCandidates`, 최대 3개)에는 대체품을 붙이지 않는다. 후보를 눌러 상품을 확정하면 그 행 아래에만 `🔁 비슷한 대체품 · 같은 종류 · 성분 비슷`(`confirmedDupe` → `strictDupeOf`: 같은 카테고리 **그리고** 같은 제형인 화장품만, 다른 후보와 겹치지 않게). 맞는 게 없으면 숨김. 약국템은 대체품 없음
+> - **분석 실패 ≠ 주의 없음**: OCR은 됐는데 `/api/analyze`가 실패하면 `✅ 주의 없음` 대신 `⚠️ scanAnalyzeFail`(주의 성분이 없다는 뜻이 아님 · 다시 분석/약사 확인). 글자 자체를 못 읽은 경우는 기존 `ocrFail` + 폴백 상자
+> - 이름 입력칸 `#scan-name-q`에 `<label class="sr-only">` + `aria-label`(`scanNameLabel`)
+> - 후보 0건·글자 못 읽음·OCR 로드 실패·AI 실패 시 폴백 상자(`scanFallbackHtml`): ① 이름으로 고르기(`searchByName`, 바코드 연결 검색도 같은 함수로 바꿈) ② 성분 직접 입력. 예전처럼 입력칸에 바로 포커스를 옮기지 않는다
+> - OCR 분석 결과 위에 `🔤 라벨에서 읽은 성분 · 확인 필요`(`UI_V33.scanReadHead`). 문구 `UI_V33` 7개 국어. 테스트 `test/scan-flow.test.js` — 253개 전부 통과. 360px·다크·Android Chrome·iPhone Safari 실기기 확인은 아직
+> - **이번 PR에 넣지 않은 것**: 하단 4탭 개편(`특가·1+1 | 베스트 | 약국 | 성분`)은 4장 디자인 원칙 1(5탭 유지)과 충돌해 대표 확인 후 별도 PR. 보미 SVG·`현장 확인 날짜 · 채널` 배지·`1+1` 원문 확인 배지·민트 포인트 색도 별도 PR
+
 > **🔒 집계 API 인증 · 총액 비교 문구 (2026-12-19, v32)** — Duet 12/20 P0 지시
 > - `GET /api/event?summary=1`은 `Authorization: Bearer <EVENT_SUMMARY_KEY>`(Vercel 환경변수)가 맞을 때만 응답. 키 없음·틀림·**서버에 키 미설정**이면 401(fail-closed). 키는 저장소·방에 적지 않는다. 주의: `kbr_event_counts` 뷰는 아직 anon SELECT가 열려 있어 Supabase REST로는 직접 읽힌다 — 완전히 막으려면 뷰 grant 회수 + 서버 전용 키가 필요(미적용)
 > - `llms.txt`·FAQ JSON-LD: "모든 품목 최저 총액" → **복수 판매처에서 파는 품목만 배송비 포함 총액 비교, 단일 판매처는 그 가격만**. 가격 기준일(2026-12-17)은 재확인 전이라 그대로 둠
