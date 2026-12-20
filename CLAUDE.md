@@ -128,6 +128,10 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 > - 배너(`splitEvents`, 05-pure.js): 진행 중 행사 중 **오늘 시작한 행사를 맨 앞**, 나머지는 예전대로 마감 임박 순. 12/18에 "남성 케어 Ends today"가 Awards Week(12/18~24)를 가리던 문제. 다음 날부터는 다시 마감 임박 순
 > - 💊 약국 탭 제목이 "K-Pharmacy & Olive Young Top 10"이었으나 목록은 약국템 10종뿐 → 7개 국어에서 올리브영 표기를 뺐다(`top10Title`, `index.html` 기본값). 테스트 `test/v6.test.js`
 
+> **🔒 이벤트 집계 뷰 잠금 (2026-12-20, v33)** — 공개 anon 키로 `/rest/v1/kbr_event_counts`가 200으로 읽히던 구멍(2026-12-20 재현)
+> - `supabase/migration_v7_event_counts_lock.sql`: 뷰의 anon·authenticated 권한 회수 + `kbr_event_summary(p_key, p_since)` RPC(security definer). `p_key`의 SHA-256이 `kbr_private.summary_key`(anon 접근 불가)와 같을 때만 행을 준다. service_role 키는 여전히 서버에 넣지 않는다
+> - `/api/event?summary=1`은 Bearer 확인(v32) 뒤 같은 `EVENT_SUMMARY_KEY`로 RPC를 부른다. **소유자가 SQL Editor에서 이 파일 실행 + 키 해시 1줄 등록을 해야 완료**(파일 머리 주석). 실행 전·후 어느 순서로 배포돼도 집계는 열리지 않는다(fail-closed)
+
 > **📝 비공개 제품 요청함 (2026-12-17, v29)** — 사용자 승인(2026-12-17): "검색 결과 0건일 때만" 보이는 1줄 요청. 공개 게시판 없음
 > - **노출 조건**: 검색어가 있고 **약국·화장품 모두 0건**일 때만 `#request-box`가 열린다(순수 함수 `requestBoxVisible`, `05-pure.js`). `renderItems`·`renderBeauty` 끝에서 `renderRequestBox()`가 다시 계산하므로 검색·필터를 바꾸면 바로 사라진다. 셰이드·픽 화면에서는 숨긴다. 카드 목록이 빈 화면 안내 문구는 그대로 둔다
 > - **입력**: 제품 이름 한 줄(1~100자, `maxlength="100"`) + 지금 화면 언어. 링크(`http://`·`www.`·`.com`·`.co.kr`·메일 주소)는 앱(`productRequestCheck`)과 서버(`lib/product-request.js`)가 같은 정규식으로 막는다. **이메일·연락처·피부 고민은 받지 않는다**
