@@ -98,7 +98,7 @@ test("화면: 스캔 탭 바코드 버튼, 실패·0건 폴백, 라벨에서 읽
 test("UI_V33 문구는 7개 국어 모두 채워져 있고 '정품'·'성분 OK' 같은 단정 표현이 없다", () => {
   const block = script.slice(script.indexOf("const UI_V33"), script.indexOf("UI_V33[code]"));
   const UI_V33 = vm.runInNewContext("(" + block.slice(block.indexOf("{")).replace(/;\s*for[\s\S]*$/, "").trim().replace(/;$/, "") + ")");
-  const keys = ["scanBc", "scanDupe", "scanNoMatch", "scanNamePh", "scanTypeBtn", "scanReadHead", "scanAnalyzeFail", "scanNameLabel", "scanDupeAfter"];
+  const keys = ["scanOcrNote", "scanBc", "scanDupe", "scanNoMatch", "scanNamePh", "scanTypeBtn", "scanReadHead", "scanAnalyzeFail", "scanNameLabel", "scanDupeAfter"];
   for (const code of ["en", "ja", "zh-CN", "zh-TW", "vi", "th", "ko"]) {
     for (const k of keys) assert.ok(typeof UI_V33[code][k] === "string" && UI_V33[code][k].trim(), `${code}.${k}`);
   }

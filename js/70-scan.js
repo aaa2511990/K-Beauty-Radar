@@ -265,7 +265,7 @@ function wireOcrHits(root, matches) {
       if (dupe) {
         const lang = state.lang || "en";
         const dn = (dupe.title && (dupe.title[lang] || dupe.title.en)) || dupe.krName;
-        li.insertAdjacentHTML("beforeend", `<button class="ocr-dupe" type="button" data-ocr-open="${esc(dupe.id)}">🔁 ${esc(t().scanDupe)} · ${esc(t().scanDupeAfter)}: <strong>${esc(dn)}</strong> ›</button>`);
+        li.insertAdjacentHTML("beforeend", `<button class="ocr-dupe" type="button" data-ocr-open="${esc(dupe.id)}"><span>🔁 ${esc(t().scanDupe)} · ${esc(t().scanDupeAfter)}: <strong>${esc(dn)}</strong> ›</span></button>`);
         li.querySelector(".ocr-dupe").onclick = () => openCardModal(dupe.id);
       }
     }
@@ -350,6 +350,7 @@ async function freeOcrScan(file) {
   out.innerHTML = `<div class="ocr-note">ℹ️ ${esc(d.ocrNote)}</div>` + ocrMatchesHtml(matches) +
     (matches.length ? "" : scanFallbackHtml()) +
     `<div class="result-h scan-read-h">🔤 ${esc(d.scanReadHead)}</div>` +
+    `<p class="b-sub scan-ocr-note">${esc(d.scanOcrNote)}</p>` +
     renderReport(Object.assign({ warnings: [], actives: [], ingredients: [] }, report || { analyzeFailed: true }, { rawKo: clean }));
   wireOcrHits(out, matches);
   if (!matches.length) wireScanFallback(out);
