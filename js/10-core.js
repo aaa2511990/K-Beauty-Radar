@@ -108,6 +108,7 @@ function applyTranslations() {
   document.getElementById("ui-scan-title").textContent = d.scanTitle;
   document.getElementById("ui-scan-desc").textContent = d.scanDesc;
   document.getElementById("ui-upload-hint").textContent = d.uploadHint;
+  document.getElementById("ui-scan-bc").textContent = d.scanBc;
   document.getElementById("btn-analyze-ing").textContent = d.analyzeBtn;
   document.getElementById("ui-saved-title").textContent = d.savedTitle;
   document.getElementById("ui-saved-desc").textContent = d.savedDesc;

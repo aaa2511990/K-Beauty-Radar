@@ -45,6 +45,7 @@ document.querySelectorAll("#filter-sheet .fdrop > summary").forEach(sm => sm.add
   sync();
 })();
 document.getElementById("btn-bc-inline").onclick = openBarcode;
+document.getElementById("btn-scan-bc").onclick = () => { track("scan", "barcode_open"); openBarcode(); };
 document.getElementById("price-intel").onclick = () => {
   goTab("price");
   const h = document.getElementById("ui-price-title");

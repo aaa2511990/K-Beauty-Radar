@@ -192,7 +192,7 @@ async function scanLabel(file) {
     // 실패(unreadable/upstream/네트워크)는 차감하지 않는다. 폴백: 직접 입력 경로로 안내
     track("scan", "fail");
     setStatus(status, errorMessage(resp.status, resp.data), true);
-    document.getElementById("ing-input").focus();
+    showScanFallback(out);
   }
   renderQuota();
 }
@@ -231,20 +231,63 @@ async function ocrText(dataUrl) {
     worker.terminate();
   }
 }
+function ocrItem(id, kind) {
+  return kind === "item" ? ITEMS.find(x => x.id === id) : findBeauty(id);
+}
 function ocrMatchesHtml(matches) {
   const d = t();
   const lang = state.lang || "en";
   if (!matches.length) return "";
-  const rows = matches.map(m => {
-    const it = m.kind === "beauty" ? findBeauty(m.id) : ITEMS.find(x => x.id === m.id);
+  const beauty = WEEKLY.status === "ok" ? WEEKLY.data.beauty : [];
+  const rows = scanCandidates(matches, beauty).map(m => {
+    const it = ocrItem(m.id, m.kind);
     if (!it) return "";
     const name = (it.title && (it.title[lang] || it.title.en)) || it.krName;
+    const dupe = m.dupeId ? findBeauty(m.dupeId) : null;
+    const dupeName = dupe ? ((dupe.title && (dupe.title[lang] || dupe.title.en)) || dupe.krName) : "";
     return `<li><button class="ocr-hit" type="button" data-ocr-open="${esc(m.id)}">
       ${productThumbHtml(m.kind === "beauty" ? it : { ...it, kind: "item" }, 44)}
       <span class="ocr-hit-text"><span class="ocr-hit-name">${esc(name)}</span>${it.krName && it.krName !== name ? `<span class="ocr-hit-kr" lang="ko">${esc(it.krName)}</span>` : ""}</span>
-      <span class="ocr-hit-go">${esc(d.ocrOpen)} ›</span></button></li>`;
+      <span class="ocr-hit-go">${esc(d.ocrOpen)} ›</span></button>${dupe ? `
+      <button class="ocr-dupe" type="button" data-ocr-open="${esc(dupe.id)}">🔁 ${esc(d.scanDupe)}: <strong>${esc(dupeName)}</strong> ›</button>` : ""}</li>`;
   }).join("");
   return `<div class="result-h">${esc(d.ocrMatchHead)}</div><ul class="ocr-hits">${rows}</ul>`;
+}
+// v33: 후보가 없거나 글자를 못 읽었을 때 — ① 이름으로 고르기 ② 직접 입력. 바코드는 스캔 탭 버튼으로 언제든
+function scanFallbackHtml() {
+  const d = t();
+  return `<div class="scan-fallback" id="scan-fallback">
+    <div class="result-h">${esc(d.scanNoMatch)}</div>
+    <input class="search-input" id="scan-name-q" placeholder="${esc(d.scanNamePh)}" autocomplete="off" maxlength="60">
+    <ul class="bc-link-list" id="scan-name-list"></ul>
+    <button class="btn btn-ghost" id="btn-scan-type" type="button">⌨️ ${esc(d.scanTypeBtn)}</button>
+  </div>`;
+}
+function wireScanFallback(root) {
+  const input = root.querySelector("#scan-name-q");
+  const list = root.querySelector("#scan-name-list");
+  const typeBtn = root.querySelector("#btn-scan-type");
+  if (!input || !list) return;
+  const d = t();
+  const lang = state.lang || "en";
+  input.oninput = () => {
+    const q = input.value.trim();
+    if (!q) { list.innerHTML = ""; return; }
+    const rows = searchByName(storeAllItems(), q, lang, 6);
+    list.innerHTML = rows.length ? rows.map(it => `<li><span>${esc(itemName(it, lang))}${it.krName && it.krName !== itemName(it, lang) ? `<span class="b-sub" lang="ko"> · ${esc(it.krName)}</span>` : ""}</span>
+        <button class="btn btn-primary" type="button" data-ocr-open="${esc(it.id)}">${esc(d.ocrOpen)}</button></li>`).join("")
+      : `<li class="b-sub">${esc(d.bcNoResult)}</li>`;
+    list.querySelectorAll("[data-ocr-open]").forEach(b => b.onclick = () => { track("scan", "name_pick"); openCardModal(b.dataset.ocrOpen); });
+  };
+  if (typeBtn) typeBtn.onclick = () => {
+    const box = document.getElementById("ing-input");
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+    box.focus();
+  };
+}
+function showScanFallback(out) {
+  out.insertAdjacentHTML("beforeend", scanFallbackHtml());
+  wireScanFallback(out);
 }
 async function freeOcrScan(file) {
   const d = t();
@@ -261,7 +304,7 @@ async function freeOcrScan(file) {
     if (seq !== scanSeq) return;
     track("scan", "ocr_fail");
     setStatus(status, err && err.message === "decode" ? d.readFail : d.ocrLoadFail, true);
-    document.getElementById("ing-input").focus();
+    showScanFallback(out);
     return;
   }
   if (seq !== scanSeq) return;
@@ -269,7 +312,7 @@ async function freeOcrScan(file) {
   if (ocrNorm(clean).length < 4) {
     track("scan", "ocr_fail");
     setStatus(status, d.ocrFail, true);
-    document.getElementById("ing-input").focus();
+    showScanFallback(out);
     return;
   }
   const matches = matchProductsFromText(clean, WEEKLY.status === "ok" ? WEEKLY.data.beauty : [], ITEMS);
@@ -285,6 +328,9 @@ async function freeOcrScan(file) {
   track("scan", "ocr_ok");
   setStatus(status, "", false);
   out.innerHTML = `<div class="ocr-note">ℹ️ ${esc(d.ocrNote)}</div>` + ocrMatchesHtml(matches) +
+    (matches.length ? "" : scanFallbackHtml()) +
+    `<div class="result-h scan-read-h">🔤 ${esc(d.scanReadHead)}</div>` +
     renderReport(Object.assign({ warnings: [], actives: [], ingredients: [] }, report || {}, { rawKo: clean }));
-  out.querySelectorAll("[data-ocr-open]").forEach(b => b.onclick = () => openCardModal(b.dataset.ocrOpen));
+  out.querySelectorAll(".ocr-hits [data-ocr-open]").forEach(b => b.onclick = () => openCardModal(b.dataset.ocrOpen));
+  if (!matches.length) wireScanFallback(out);
 }

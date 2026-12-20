@@ -805,3 +805,15 @@ const UI_V29 = {
   "ko": { "reqTitle": "찾는 제품이 없나요? 제품 이름만 한 줄로 알려주세요 · 로그인 없이 · 요청은 공개되지 않아요", "reqPh": "제품명만 적어주세요", "reqSend": "보내기", "reqEmpty": "제품 이름을 입력해 주세요.", "reqTooLong": "100자까지 입력할 수 있어요.", "reqLink": "링크는 보낼 수 없어요. 제품 이름만 입력해 주세요.", "reqLimited": "오늘은 여기까지예요. 내일 다시 보낼 수 있어요.", "reqThanks": "고마워요! 이 제품을 추가할지 살펴볼게요.", "reqFail": "보내지 못했어요. 잠시 뒤 다시 시도해 주세요." }
 };
 for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V29[code] || UI_V29.en);
+
+// v33: 0원 스캔 1단계 — 스캔 탭 바코드 버튼 · 후보별 대체품 · 후보 없음 폴백 · "라벨에서 읽은 성분 · 확인 필요"
+const UI_V33 = {
+  "en": { "scanBc": "Scan a barcode instead", "scanDupe": "Similar alternative", "scanNoMatch": "No product matched. Pick it by name, or type the ingredients.", "scanNamePh": "Product or brand name (e.g. Torriden, 토리든)", "scanTypeBtn": "Type ingredients myself", "scanReadHead": "Ingredients read from the label · please double-check" },
+  "ja": { "scanBc": "バーコードで探す", "scanDupe": "似た代わりの商品", "scanNoMatch": "一致する商品がありませんでした。名前で選ぶか、成分を入力してください。", "scanNamePh": "商品名・ブランド名（例: Torriden、토리든）", "scanTypeBtn": "成分を自分で入力する", "scanReadHead": "ラベルから読み取った成分 · 要確認" },
+  "zh-CN": { "scanBc": "改用条形码查找", "scanDupe": "相似替代品", "scanNoMatch": "没有匹配的商品。请按名称选择，或手动输入成分。", "scanNamePh": "商品或品牌名（如 Torriden、토리든）", "scanTypeBtn": "自己输入成分", "scanReadHead": "从标签读出的成分 · 请再确认" },
+  "zh-TW": { "scanBc": "改用條碼查找", "scanDupe": "相似替代品", "scanNoMatch": "沒有符合的商品。請依名稱選擇，或手動輸入成分。", "scanNamePh": "商品或品牌名（如 Torriden、토리든）", "scanTypeBtn": "自己輸入成分", "scanReadHead": "從標籤讀出的成分 · 請再確認" },
+  "vi": { "scanBc": "Quét mã vạch thay thế", "scanDupe": "Sản phẩm thay thế tương tự", "scanNoMatch": "Không tìm thấy sản phẩm khớp. Hãy chọn theo tên hoặc tự nhập thành phần.", "scanNamePh": "Tên sản phẩm hoặc thương hiệu (vd: Torriden, 토리든)", "scanTypeBtn": "Tự nhập thành phần", "scanReadHead": "Thành phần đọc từ nhãn · cần kiểm tra lại" },
+  "th": { "scanBc": "สแกนบาร์โค้ดแทน", "scanDupe": "สินค้าทดแทนที่คล้ายกัน", "scanNoMatch": "ไม่พบสินค้าที่ตรงกัน เลือกจากชื่อ หรือพิมพ์ส่วนผสมเอง", "scanNamePh": "ชื่อสินค้าหรือแบรนด์ (เช่น Torriden, 토리든)", "scanTypeBtn": "พิมพ์ส่วนผสมเอง", "scanReadHead": "ส่วนผสมที่อ่านจากฉลาก · โปรดตรวจสอบอีกครั้ง" },
+  "ko": { "scanBc": "바코드로 찾기", "scanDupe": "비슷한 대체품", "scanNoMatch": "맞는 상품을 찾지 못했어요. 이름으로 고르거나 성분을 직접 입력해 주세요.", "scanNamePh": "상품명·브랜드 (예: 토리든, Torriden)", "scanTypeBtn": "성분 직접 입력", "scanReadHead": "라벨에서 읽은 성분 · 확인 필요" }
+};
+for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V33[code] || UI_V33.en);

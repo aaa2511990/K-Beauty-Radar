@@ -161,7 +161,7 @@ function bcShowLink(code) {
   const draw = () => {
     const q = input.value.trim().toLowerCase();
     if (!q) { list.innerHTML = ""; return; }
-    const rows = storeAllItems().filter(it => [itemName(it, lang), it.title && it.title.en, it.krName, it.brand].join(" ").toLowerCase().includes(q)).slice(0, 6);
+    const rows = searchByName(storeAllItems(), q, lang, 6);
     list.innerHTML = rows.length ? rows.map(it => `<li><span>${esc(itemName(it, lang))}${it.krName && it.krName !== itemName(it, lang) ? `<span class="b-sub" lang="ko"> · ${esc(it.krName)}</span>` : ""}</span>
         <button class="btn btn-primary" type="button" data-bc-link="${esc(it.id)}">${esc(d.bcLinkBtn)}</button></li>`).join("")
       : `<li class="b-sub">${esc(d.bcNoResult)}</li>`;

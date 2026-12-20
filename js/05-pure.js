@@ -873,3 +873,30 @@ function sortPicksByReviews(list, findFn) {
   return (list || []).map((p, i) => ({ p, i, k: pickReviewKey(p, findFn) }))
     .sort((a, b) => (b.k - a.k) || (a.i - b.i)).map(x => x.p);
 }
+
+// ---- v33: 0원 스캔 1단계 — 사진(무료 OCR) 후보 → 대체품 · 이름으로 고르기 ----
+/** OCR 후보(matchProductsFromText 결과)에 대체품을 붙인다. 화장품만 dupeOf로 찾고(약국템은 대체품 없음),
+ *  후보끼리는 서로의 대체품으로 내지 않는다(이미 화면에 있으니까). 반환: [{ id, kind, dupeId }] 최대 3개 */
+function scanCandidates(matches, beauty, max = 3) {
+  const list = Array.isArray(beauty) ? beauty : [];
+  const rows = (Array.isArray(matches) ? matches : []).slice(0, max);
+  const shown = new Set(rows.map(m => m && m.id));
+  return rows.filter(m => m && m.id).map(m => {
+    let dupeId = null;
+    if (m.kind === "beauty") {
+      const item = list.find(b => b && b.id === m.id);
+      const pool = list.filter(b => b && !shown.has(b.id));
+      const dupe = item ? dupeOf(item, [item, ...pool]) : null;
+      dupeId = dupe ? dupe.id : null;
+    }
+    return { id: m.id, kind: m.kind, dupeId };
+  });
+}
+/** 이름으로 고르기: 화면 언어 이름·영문·한국어·브랜드에 검색어가 들어 있는 상품(최대 max개) */
+function searchByName(all, q, lang, max = 6) {
+  const needle = String(q == null ? "" : q).trim().toLowerCase();
+  if (!needle) return [];
+  return (Array.isArray(all) ? all : []).filter(it => it && it.id && [
+    it.title && (it.title[lang] || ""), it.title && it.title.en, it.krName, it.brand
+  ].filter(Boolean).join(" ").toLowerCase().includes(needle)).slice(0, max);
+}
