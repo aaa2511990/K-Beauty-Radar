@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
 import { html, script, scriptFiles } from "./_app.js";
-import handler from "../api/event.js";
+import handler, { summaryAuthorized } from "../api/event.js";
 
 const analyticsCode = fs.readFileSync(new URL("../js/00-analytics.js", import.meta.url), "utf8");
 
@@ -101,11 +101,41 @@ test("api/event: 허용한 이벤트만 202로 받고, 그 밖은 400 · GET 집
   await handler({ method: "POST", headers: {}, body: { name: "hack" } }, bad);
   assert.equal(bad.statusCode, 400);
 
+  // v32: 키 없는 집계 요청은 401
   const get = resStub();
-  await handler({ method: "GET", headers: {}, query: {} }, get);
-  assert.equal(get.statusCode, 200);
-  assert.equal(get.body.ok, false);
-  assert.match(get.body.hint, /migration_v4_events\.sql/);
+  await handler({ method: "GET", headers: {}, query: { summary: "1" } }, get);
+  assert.equal(get.statusCode, 401);
+  assert.equal(get.body.error, "unauthorized");
+  assert.ok(!("rows" in get.body) && !("totals" in get.body));
+});
+
+test("v32 api/event 집계: 서버 키가 없으면 항상 거부, 맞는 Bearer만 통과", async () => {
+  assert.equal(summaryAuthorized({ headers: {} }, ""), false);
+  assert.equal(summaryAuthorized({ headers: { authorization: "Bearer x" } }, ""), false, "키 미설정 = 거부");
+  assert.equal(summaryAuthorized({ headers: { authorization: "Bearer wrong" } }, "test-key"), false);
+  assert.equal(summaryAuthorized({ headers: { authorization: "test-key" } }, "test-key"), false, "Bearer 형식만");
+  assert.equal(summaryAuthorized({ headers: { authorization: "Bearer test-key" } }, "test-key"), true);
+  const prev = process.env.EVENT_SUMMARY_KEY;
+  process.env.EVENT_SUMMARY_KEY = "test-key";
+  try {
+    const bad = resStub();
+    await handler({ method: "GET", headers: { authorization: "Bearer nope" }, query: { summary: "1" } }, bad);
+    assert.equal(bad.statusCode, 401);
+    const ok = resStub();
+    await handler({ method: "GET", headers: { authorization: "Bearer test-key" }, query: { summary: "1" } }, ok);
+    assert.equal(ok.statusCode, 200);   // Supabase 미설정이라 ok:false 안내
+    assert.match(ok.body.hint, /migration_v4_events\.sql/);
+  } finally {
+    if (prev === undefined) delete process.env.EVENT_SUMMARY_KEY; else process.env.EVENT_SUMMARY_KEY = prev;
+  }
+});
+
+test("v32 llms.txt·FAQ: 배송비 포함 총액 비교는 복수 판매처 품목만이라고 밝힌다", () => {
+  const llms = fs.readFileSync(new URL("../llms.txt", import.meta.url), "utf8");
+  assert.ok(!/each product shows store offers/i.test(llms));
+  assert.ok(!/lowest total per product/i.test(llms + html));
+  assert.match(llms, /Only products sold by two or more stores are compared on total price incl\. shipping/);
+  assert.match(html, /Only products sold by two or more stores are compared on total price incl\. shipping/);
 });
 
 test("v28 전환 3종: 약사 카드 열기·근처 매장·판매처/제휴 클릭을 보내고, 서버·DB 허용 목록이 같다", async () => {
