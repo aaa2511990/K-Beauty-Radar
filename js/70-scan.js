@@ -43,7 +43,10 @@ function renderReport(result) {
         <div style="font-size:13px; margin-top:4px; font-weight:700;">👩‍⚕️ ${esc(d.askPharm)}</div>
       </div>`);
   }
-  if (!warnings.length) {
+  if (result.analyzeFailed) {
+    // v33: 사전 분석이 안 됐으면 '주의 없음'으로 보이면 안 된다
+    parts.push(`<div class="ing-result-item caution"><span class="level-badge">⚠️ ${esc(d.levelCaution)}</span> ${esc(d.scanAnalyzeFail)}</div>`);
+  } else if (!warnings.length) {
     parts.push(`<div class="ing-result-item">✅ ${esc(d.noFlags)}</div>`);
   }
   if (actives.length) {
@@ -148,7 +151,7 @@ function renderQuota() {
     scanMode = "checking";
     getConfig().then(cfg => { scanMode = cfg && cfg.scanAi === false ? "free" : "ai"; renderQuota(); });
   }
-  if (scanMode === "free") {
+  if (scanMode === "free" || !SCAN_PHOTO_AI) {
     document.getElementById("upload-box").classList.remove("hidden");
     document.getElementById("quota-out").classList.add("hidden");
     document.getElementById("quota-left").textContent = d.ocrFreeMode;
@@ -165,7 +168,8 @@ let scanSeq = 0;
 async function scanLabel(file) {
   const status = document.getElementById("scan-status");
   const out = document.getElementById("scan-results");
-  if (scanMode === "free") return freeOcrScan(file);
+  // v33: 1단계는 사진을 서버로 보내지 않는다 — 설정 확인 전·중이어도 기기 OCR
+  if (photoScanRoute(scanMode, SCAN_PHOTO_AI) !== "ai") return freeOcrScan(file);
   if (scansLeft() === 0) { renderQuota(); return; }
   const seq = ++scanSeq;
   out.innerHTML = "";
@@ -238,27 +242,43 @@ function ocrMatchesHtml(matches) {
   const d = t();
   const lang = state.lang || "en";
   if (!matches.length) return "";
-  const beauty = WEEKLY.status === "ok" ? WEEKLY.data.beauty : [];
-  const rows = scanCandidates(matches, beauty).map(m => {
+  const rows = scanCandidates(matches).map(m => {
     const it = ocrItem(m.id, m.kind);
     if (!it) return "";
     const name = (it.title && (it.title[lang] || it.title.en)) || it.krName;
-    const dupe = m.dupeId ? findBeauty(m.dupeId) : null;
-    const dupeName = dupe ? ((dupe.title && (dupe.title[lang] || dupe.title.en)) || dupe.krName) : "";
-    return `<li><button class="ocr-hit" type="button" data-ocr-open="${esc(m.id)}">
+    return `<li data-ocr-row="${esc(m.id)}"><button class="ocr-hit" type="button" data-ocr-open="${esc(m.id)}" data-ocr-kind="${esc(m.kind)}">
       ${productThumbHtml(m.kind === "beauty" ? it : { ...it, kind: "item" }, 44)}
       <span class="ocr-hit-text"><span class="ocr-hit-name">${esc(name)}</span>${it.krName && it.krName !== name ? `<span class="ocr-hit-kr" lang="ko">${esc(it.krName)}</span>` : ""}</span>
-      <span class="ocr-hit-go">${esc(d.ocrOpen)} ›</span></button>${dupe ? `
-      <button class="ocr-dupe" type="button" data-ocr-open="${esc(dupe.id)}">🔁 ${esc(d.scanDupe)}: <strong>${esc(dupeName)}</strong> ›</button>` : ""}</li>`;
+      <span class="ocr-hit-go">${esc(d.ocrOpen)} ›</span></button></li>`;
   }).join("");
   return `<div class="result-h">${esc(d.ocrMatchHead)}</div><ul class="ocr-hits">${rows}</ul>`;
+}
+// v33: 후보를 누르면(=이 상품이 맞다고 확정) 그 아래에만 같은 종류의 대체품을 보여 준다. 없으면 아무것도 안 붙인다
+function wireOcrHits(root, matches) {
+  const shown = scanCandidates(matches).map(m => m.id);
+  root.querySelectorAll(".ocr-hit[data-ocr-open]").forEach(b => b.onclick = () => {
+    const id = b.dataset.ocrOpen;
+    const li = b.closest("li");
+    if (li && !li.querySelector(".ocr-dupe")) {
+      const beauty = WEEKLY.status === "ok" ? WEEKLY.data.beauty : [];
+      const dupe = confirmedDupe(id, b.dataset.ocrKind, beauty, shown);
+      if (dupe) {
+        const lang = state.lang || "en";
+        const dn = (dupe.title && (dupe.title[lang] || dupe.title.en)) || dupe.krName;
+        li.insertAdjacentHTML("beforeend", `<button class="ocr-dupe" type="button" data-ocr-open="${esc(dupe.id)}">🔁 ${esc(t().scanDupe)} · ${esc(t().scanDupeAfter)}: <strong>${esc(dn)}</strong> ›</button>`);
+        li.querySelector(".ocr-dupe").onclick = () => openCardModal(dupe.id);
+      }
+    }
+    openCardModal(id);
+  });
 }
 // v33: 후보가 없거나 글자를 못 읽었을 때 — ① 이름으로 고르기 ② 직접 입력. 바코드는 스캔 탭 버튼으로 언제든
 function scanFallbackHtml() {
   const d = t();
   return `<div class="scan-fallback" id="scan-fallback">
     <div class="result-h">${esc(d.scanNoMatch)}</div>
-    <input class="search-input" id="scan-name-q" placeholder="${esc(d.scanNamePh)}" autocomplete="off" maxlength="60">
+    <label class="sr-only" for="scan-name-q">${esc(d.scanNameLabel)}</label>
+    <input class="search-input" id="scan-name-q" aria-label="${esc(d.scanNameLabel)}" placeholder="${esc(d.scanNamePh)}" autocomplete="off" maxlength="60">
     <ul class="bc-link-list" id="scan-name-list"></ul>
     <button class="btn btn-ghost" id="btn-scan-type" type="button">⌨️ ${esc(d.scanTypeBtn)}</button>
   </div>`;
@@ -330,7 +350,7 @@ async function freeOcrScan(file) {
   out.innerHTML = `<div class="ocr-note">ℹ️ ${esc(d.ocrNote)}</div>` + ocrMatchesHtml(matches) +
     (matches.length ? "" : scanFallbackHtml()) +
     `<div class="result-h scan-read-h">🔤 ${esc(d.scanReadHead)}</div>` +
-    renderReport(Object.assign({ warnings: [], actives: [], ingredients: [] }, report || {}, { rawKo: clean }));
-  out.querySelectorAll(".ocr-hits [data-ocr-open]").forEach(b => b.onclick = () => openCardModal(b.dataset.ocrOpen));
+    renderReport(Object.assign({ warnings: [], actives: [], ingredients: [] }, report || { analyzeFailed: true }, { rawKo: clean }));
+  wireOcrHits(out, matches);
   if (!matches.length) wireScanFallback(out);
 }
