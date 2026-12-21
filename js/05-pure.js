@@ -127,6 +127,16 @@ function offerTrust(o) {
   return o.seller === "brand" || o.seller === "rocket" ? "official" : "check";
 }
 
+// 판매처 미확인 가격은 목록·구매 추천에도 쓰지 않는다. 비교는 같은 날 확인한 총액만.
+function displayOffers(raw) {
+  const offers = (Array.isArray(raw) ? raw : []).map(sanitizeOffer)
+    .filter(o => o && offerTrust(o) === "official");
+  if (offers.length < 2) return offers;
+  const latest = offers.map(o => o.checkedAt).sort().pop();
+  const current = offers.filter(o => o.checkedAt === latest && o.shipping !== null);
+  return [...new Map(current.map(o => [o.store, o])).values()];
+}
+
 function sanitizeBeauty(b, tagDict) {
   if (!b || typeof b !== "object" || typeof b.id !== "string" || !/^cos_[a-z0-9-]+$/.test(b.id)) return null;
   if (!BEAUTY_LEGAL.includes(b.legalType)) return null;
@@ -154,7 +164,7 @@ function sanitizeBeauty(b, tagDict) {
     ing: b.ing.filter(x => typeof x === "string").slice(0, 3),
     tags: (Array.isArray(b.tags) ? b.tags : []).filter(k => tagDict && isLangMap(tagDict[k])).slice(0, 3),
     // 동일 버전·용량·구성의 판매처 상세 2곳과 배송비 확인 전까지 온라인 가격을 비교·매장가에서 제외.
-    offers: b.id === "cos_anua-heartleaf-77-toner" ? [] : (Array.isArray(b.offers) ? b.offers : []).map(sanitizeOffer).filter(Boolean),
+    offers: b.id === "cos_anua-heartleaf-77-toner" ? [] : displayOffers(b.offers),
     // v16: 쿠팡 파트너스 등 상품 단위 제휴 링크. 실제 판매가를 확인하지 못한 상품은 링크만 두고 가격은 넣지 않는다.
     affiliateUrl: sanitizeAffiliate(b.affiliateUrl),
     title: b.title, desc: b.desc, note: b.note,

@@ -41,6 +41,7 @@ function trustBadgeHtml(o) {
 }
 
 function offerRowHtml(item, r) {
+  if (item.offers.length < 2) r = { ...r, best: false };
   const d = t();
   const ship = shipTextOf(d, r);
   const freeOver = r.shipping > 0 && r.freeOver ? ` · ${d.freeOverTxt.replace("{won}", won(r.freeOver))}` : "";
@@ -319,7 +320,7 @@ function renderBeautyActions(item) {
     const best = cmp.rows.find(r => r.best);
     const head = cmp.min !== null && best
       ? `<div class="price-hero">
-          <span class="ph-label">${esc(d.lowestInc)} · ${esc(d.store[best.store])}</span>
+          <span class="ph-label">${esc(cmp.rows.length >= 2 ? d.lowestInc : d.inclShip)} · ${esc(d.store[best.store])}</span>
           <span class="ph-total">${esc(won(cmp.min))}</span>
           <span class="ph-sub">${esc(d.itemOnly.replace("{p}", won(best.productPrice)))} + ${esc(shipTextOf(d, best))}</span>
         </div>`
@@ -348,7 +349,7 @@ function renderBeautyActions(item) {
     price.push(`<button class="btn btn-ghost" type="button" id="btn-compare" aria-expanded="${open}">${esc(open ? d.compareClose : d.compareOpen)}</button>`);
     if (open) {
       price.push(`<ol class="offers">${cmp.rows.map(r => offerRowHtml(item, r)).join("")}</ol>`);
-      if (cmp.min !== null) price.push(`<div class="b-sub">ⓘ ${esc(d.bestHint)}</div>`);
+      if (cmp.rows.length >= 2 && cmp.min !== null) price.push(`<div class="b-sub">ⓘ ${esc(d.bestHint)}</div>`);
       price.push(`<div class="b-sub">${esc(d.priceNote.replace("{date}", dates[dates.length - 1]))}</div>`);
     }
     if (item.offers.some(o => affiliateOf(item, o))) price.push(`<div class="aff-label">ⓘ ${esc(d.affLabel)}</div>`);
@@ -498,7 +499,7 @@ function renderBeautyQuick(item, beauty) {
   const d = t();
   const q = quickPriceOf(item);
   const label = !q ? "" : q.fixed ? d.fixedPrice.replace("{won}", won(q.won))
-    : q.total ? `${d.lowestInc} · ${d.store[q.store]}` : d.storePriceLabel;
+    : q.total ? `${item.offers.length >= 2 ? d.lowestInc : d.inclShip} · ${d.store[q.store]}` : d.storePriceLabel;
   const price = !q
     ? `<div class="mq-price pending">${esc(d.qPriceNone)}</div>`
     : `<div class="mq-price"><strong>${esc(q.fixed ? label : won(q.won))}</strong>${q.fixed ? "" : `<small>${esc(label)}</small>`}${q.date ? `<small class="mq-date">${esc(d.checkedOn.replace("{date}", q.date))}</small>` : ""}</div>`;

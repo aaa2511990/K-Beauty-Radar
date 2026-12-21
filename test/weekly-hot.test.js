@@ -466,3 +466,14 @@ test("아누아 77 토너는 용량 대조 전까지 비교가와 매장가에�
   assert.equal(ctx.priceOf(item), null);
   assert.equal(ctx.storePriceOf(item), null);
 });
+
+test("미확인 판매처·다른 확인일·미상 배송비는 최저가 비교에서 제외", () => {
+  const first = data.beauty[0];
+  const base = first.offers[0];
+  const stores = extra => Array.from(ctx.sanitizeWeekly({ ...data, beauty: [
+    { ...first, offers: [base, { ...base, store: "naver", seller: "brand", ...extra }] }
+  ] }, ITEM_IDS).beauty[0].offers, o => o.store);
+  assert.deepEqual(stores({}), ["oliveyoung", "naver"]);
+  for (const extra of [{ seller: "open" }, { shipping: null }, { checkedAt: "2025-01-01" }, { store: "oliveyoung" }])
+    assert.deepEqual(stores(extra), ["oliveyoung"]);
+});

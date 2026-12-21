@@ -57,7 +57,7 @@ test("첫 화면에 최저가 비교 입구(배너 + 필터 칩 + 카드 힌트)
 test("가격 줄은 ‘배송비 포함’ 라벨 + 총액 + 상품가/배송비 분리 표기를 쓴다", () => {
   assert.match(script, /<span class="b-label">\$\{esc\(d\.inclShip\)\}<\/span>/);
   assert.match(script, /<div class="offer-inc"><span class="oi-label">\$\{esc\(d\.inclShip\)\}<\/span>/);
-  assert.match(script, /<span class="ph-label">\$\{esc\(d\.lowestInc\)\}/);
+  assert.match(script, /<span class="ph-label">\$\{esc\(cmp\.rows\.length >= 2 \? d\.lowestInc : d\.inclShip\)\}/);
   // 상품가와 배송비를 따로 적는 줄은 그대로 남는다
   assert.match(script, /d\.itemOnly\.replace\("\{p\}", won\(r\.productPrice\)\)/);
 });

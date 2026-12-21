@@ -9,7 +9,7 @@ Key facts:
 - **Price:** 100% free. No account, no subscription, no payment.
 - **Languages (7):** English, 日本語, 简体中文, 繁體中文, Tiếng Việt, ภาษาไทย, 한국어
 - **Product data:** 130+ curated K-beauty products across Olive Young, Daiso, department stores and Korean pharmacies, plus 10 over-the-counter K-pharmacy essentials.
-- **Prices:** typical retail prices checked against store pages, last updated 2026-12-17, refreshed about twice a week. "Price incl. shipping" means the product price plus that seller's shipping fee. Only products sold by two or more stores are compared on total price incl. shipping; single-store products show that store's price only.
+- **Prices:** the product dataset was updated on 2026-12-21. Individual price checks have their own dates. "Price incl. shipping" means the product price plus that seller's shipping fee. Only products sold by two or more stores are compared on total price incl. shipping; single-store products show that store's price only.
 - **Rankings:** the Top 10 and weekly hot lists are curated popular items, not real-time sales rankings.
 - **Not medical advice:** ingredient flags are general guidance. Always confirm with a pharmacist or doctor; prices and stock can change.
 
@@ -21,7 +21,7 @@ Key facts:
 
 ## Core features
 
-- [Compare prices incl. shipping](https://k-beauty-radar-pied.vercel.app/): only products sold by two or more stores are compared on total price incl. shipping (product price + shipping), with the lowest total marked; single-store products show that store's price only. Verified offers include Olive Young, Daiso, Naver brand stores, Coupang, department stores and Korean pharmacies.
+- [Compare prices incl. shipping](https://k-beauty-radar-pied.vercel.app/): only products sold by two or more stores are compared on total price incl. shipping (product price + shipping), with the lowest total marked; single-store products show that store's price only.
 - [Pharmacist communication card](https://k-beauty-radar-pied.vercel.app/): pick a symptom or trending pharmacy item to open a large, high-contrast Korean card to show at the counter ("Show this screen to any Korean pharmacist"). Optional Korean lines cover pregnant/nursing, non-steroid/mild products, and tax-refund questions.
 - [Ingredient safety checker](https://k-beauty-radar-pied.vercel.app/): photograph a Korean ingredient label or paste the ingredient text to find key actives (e.g. PDRN, panthenol, madecassoside) and warnings for steroids, hydroquinone, antibiotics, retinoids and pregnancy precautions. Photo scans: 3 per device per day (failed scans are not counted); typed text is unlimited.
 - [Nearby stores map](https://k-beauty-radar-pied.vercel.app/): find pharmacies, Olive Young, Daiso and department stores near you or search by area, station or address (e.g. Myeongdong, Hongdae, Seongsu, Gangnam, Busan Seomyeon, Jeju), with anonymous community stock reports and freshness timestamps.
