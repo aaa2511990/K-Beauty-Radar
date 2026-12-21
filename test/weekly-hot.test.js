@@ -459,3 +459,10 @@ test("department tab is wired: segment, labels in 7 languages, channel badge and
   assert.match(css, /#guide-seg \.seg-btn \{[^}]*white-space: nowrap/);
   assert.match(css, /\.type-badge\.department/);
 });
+
+test("아누아 77 토너는 용량 대조 전까지 비교가와 매장가에서 제외한다", () => {
+  const item = ctx.sanitizeWeekly(data, ITEM_IDS).beauty.find(b => b.id === "cos_anua-heartleaf-77-toner");
+  assert.equal(item.offers.length, 0);
+  assert.equal(ctx.priceOf(item), null);
+  assert.equal(ctx.storePriceOf(item), null);
+});
