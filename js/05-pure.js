@@ -153,7 +153,8 @@ function sanitizeBeauty(b, tagDict) {
     cons: isLangMap(b.cons) ? b.cons : null,
     ing: b.ing.filter(x => typeof x === "string").slice(0, 3),
     tags: (Array.isArray(b.tags) ? b.tags : []).filter(k => tagDict && isLangMap(tagDict[k])).slice(0, 3),
-    offers: (Array.isArray(b.offers) ? b.offers : []).map(sanitizeOffer).filter(Boolean),
+    // 동일 버전·용량·구성의 판매처 상세 2곳과 배송비 확인 전까지 온라인 가격을 비교·매장가에서 제외.
+    offers: b.id === "cos_anua-heartleaf-77-toner" ? [] : (Array.isArray(b.offers) ? b.offers : []).map(sanitizeOffer).filter(Boolean),
     // v16: 쿠팡 파트너스 등 상품 단위 제휴 링크. 실제 판매가를 확인하지 못한 상품은 링크만 두고 가격은 넣지 않는다.
     affiliateUrl: sanitizeAffiliate(b.affiliateUrl),
     title: b.title, desc: b.desc, note: b.note,

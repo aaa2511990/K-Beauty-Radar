@@ -22,30 +22,30 @@ const ITEMS = [
     cat: "acne",
     hot: true,
     price: "₩12,000~15,000",
-    // 출처: 동국제약 노스카나겔 — 의약품안전나라 일반의약품(헤파린나트륨·알란토인·덱스판테놀)
+    // 출처: 동아제약 노스카나겔 https://www.dapharm.com/ko/brand/product/NOA
     legalType: "drug",
     affiliateUrl: null,
-    krName: "노스카나겔 (흉터 연고)",
-    krSpeech: "여드름 흉터나 색소침착에 바르는 '노스카나겔' 하나 주세요.",
+    krName: "노스카나겔",
+    krSpeech: "이 제품이 있나요? 사용법과 주의사항을 알려 주세요.",
     ing: ["Heparin", "Allantoin", "Dexpanthenol"],
-    title: { en: "Noscarna Scar Gel", ja: "ノスカーナゲル (傷跡・ニキビ跡)", "zh-CN": "Noscarna 祛疤淡印凝胶", "zh-TW": "Noscarna 淡疤凝膠", vi: "Gel trị sẹo Noscarna", th: "เจลลดรอยแผลเป็น Noscarna", ko: "노스카나겔" },
-    desc: { en: "#1 Korean pharmacy gel for dark acne marks, red scars, and keloid softening.", ja: "ニキビ跡・色素沈着・傷跡ケアの定番薬局ジェル。", "zh-CN": "韩国药店销量第一的痘印淡疤凝胶。", "zh-TW": "韓國藥局銷量第一的痘疤淡印凝膠。", vi: "Gel trị thâm mụn và sẹo số 1 tại nhà thuốc Hàn.", th: "เจลลดรอยดำสิวและแผลเป็นอันดับ 1 ในเกาหลี", ko: "여드름 흉터·색소침착 완화 대표 연고." },
-    note: { en: "Use only AFTER the wound has closed (not on open bleeding pimples).", ja: "傷口が閉じてから使用してください（開いた傷にはNG）。", "zh-CN": "仅限伤口愈合后使用，勿涂在破口痘痘上。", "zh-TW": "僅限傷口癒合後使用，勿塗於開放傷口。", vi: "Chỉ dùng khi vết thương đã khép miệng.", th: "ใช้เฉพาะหลังแผลปิดสนิทแล้วเท่านั้น", ko: "상처가 아문 뒤 흉터 부위에만 사용." }
+    title: {"en": "Noscarna Gel", "ja": "Noscarna Gel", "zh-CN": "Noscarna Gel", "zh-TW": "Noscarna Gel", "vi": "Noscarna Gel", "th": "Noscarna Gel", "ko": "노스카나겔"},
+    desc: {"en": "For acne scars after wounds have healed.", "ja": "傷が治った後のニキビ跡に。", "zh-CN": "用于伤口愈合后的痤疮瘢痕。", "zh-TW": "用於傷口癒合後的痤瘡疤痕。", "vi": "Dùng cho sẹo mụn sau khi vết thương đã lành.", "th": "สำหรับแผลเป็นจากสิวหลังแผลหายแล้ว", "ko": "상처가 아문 뒤 여드름 흉터 치료에 사용합니다."},
+    note: {"en": "Do you have this product? Please explain how to use it and what precautions to take.", "ja": "この商品はありますか？使い方と注意点を教えてください。", "zh-CN": "有这款产品吗？请告诉我用法和注意事项。", "zh-TW": "有這款產品嗎？請告訴我用法和注意事項。", "vi": "Có sản phẩm này không? Xin hướng dẫn cách dùng và những điều cần lưu ý.", "th": "มีผลิตภัณฑ์นี้ไหมคะ ขอทราบวิธีใช้และข้อควรระวังด้วยค่ะ", "ko": "이 제품이 있나요? 사용법과 주의사항을 알려 주세요."}
   },
   {
     id: "acnon",
     cat: "acne",
     hot: true,
     price: "₩10,000~13,000",
-    // 출처: 애크논크림 — 의약품안전나라 일반의약품(이부프로펜피코놀)
+    // 출처: 동아제약 애크논크림 https://www.dapharm.com/ko/brand/product/ACE
     legalType: "drug",
     affiliateUrl: null,
-    krName: "애크논 크림 (화농성 여드름)",
-    krSpeech: "붉고 아픈 화농성 여드름에 바르는 '애크논 크림' 있나요?",
+    krName: "애크논크림",
+    krSpeech: "이 제품이 있나요? 사용법과 주의사항을 알려 주세요.",
     ing: ["Ibuprofen Piconol", "Isopropylmethylphenol"],
-    title: { en: "Acnon Acne Cream", ja: "アクノン クリーム (赤ニキビ)", "zh-CN": "Acnon 祛痘消炎膏", "zh-TW": "Acnon 抗痘消炎乳膏", vi: "Kem trị mụn viêm Acnon", th: "ครีมแต้มสิวอักเสบ Acnon", ko: "애크논 크림" },
-    desc: { en: "Fast-acting anti-inflammatory spot cream for red, painful, pus-filled pimples.", ja: "赤く腫れた炎症ニキビに効く定番スポットクリーム。", "zh-CN": "针对红肿发炎痘痘的消炎点涂膏。", "zh-TW": "針對紅腫發炎痘痘的消炎點塗乳膏。", vi: "Kem chấm mụn sưng đỏ giảm viêm nhanh.", th: "ครีมแต้มสิวอักเสบหัวหนอง ลดบวมแดง", ko: "붉고 아픈 화농성 여드름 진정 연고." },
-    note: { en: "Spot-apply 2–3 times daily after cleansing. Non-antibiotic & non-steroid.", ja: "洗顔後、1日2〜3回患部に点塗り。非ステロイド。", "zh-CN": "洁面后每日点涂2~3次，不含激素。", "zh-TW": "洗臉後每日點塗2~3次，不含類固醇。", vi: "Chấm lên nốt mụn 2-3 lần/ngày. Không corticoid.", th: "แต้มเฉพาะจุดวันละ 2-3 ครั้ง ไม่มีสเตียรอยด์", ko: "세안 후 환부에 소량 도포. 비스테로이드." }
+    title: {"en": "Acnon Cream", "ja": "Acnon Cream", "zh-CN": "Acnon Cream", "zh-TW": "Acnon Cream", "vi": "Acnon Cream", "th": "Acnon Cream", "ko": "애크논크림"},
+    desc: {"en": "For acne and pimples.", "ja": "ニキビ・吹き出物に。", "zh-CN": "用于痤疮、粉刺。", "zh-TW": "用於痤瘡、粉刺。", "vi": "Dùng cho mụn trứng cá.", "th": "สำหรับรักษาสิว", "ko": "여드름·뾰루지 치료에 사용합니다."},
+    note: {"en": "Do you have this product? Please explain how to use it and what precautions to take.", "ja": "この商品はありますか？使い方と注意点を教えてください。", "zh-CN": "有这款产品吗？请告诉我用法和注意事项。", "zh-TW": "有這款產品嗎？請告訴我用法和注意事項。", "vi": "Có sản phẩm này không? Xin hướng dẫn cách dùng và những điều cần lưu ý.", "th": "มีผลิตภัณฑ์นี้ไหมคะ ขอทราบวิธีใช้และข้อควรระวังด้วยค่ะ", "ko": "이 제품이 있나요? 사용법과 주의사항을 알려 주세요."}
   },
   {
     id: "melatoning",
