@@ -473,7 +473,20 @@ test("미확인 판매처·다른 확인일·미상 배송비는 최저가 비�
   const stores = extra => Array.from(ctx.sanitizeWeekly({ ...data, beauty: [
     { ...first, offers: [base, { ...base, store: "naver", seller: "brand", ...extra }] }
   ] }, ITEM_IDS).beauty[0].offers, o => o.store);
-  assert.deepEqual(stores({}), ["oliveyoung", "naver"]);
+  assert.deepEqual(stores({}), ["oliveyoung"]);
   for (const extra of [{ seller: "open" }, { shipping: null }, { checkedAt: "2025-01-01" }, { store: "oliveyoung" }])
     assert.deepEqual(stores(extra), ["oliveyoung"]);
 });
+
+for (const [label, a, b] of [
+  ["같은 과거 확인일", { checkedAt: "2025-01-01" }, { checkedAt: "2025-01-01" }],
+  ["다른 구성", { pack: "50mL" }, { pack: "50mL x 2" }]
+]) {
+  test(label + "인 두 판매처는 비교하지 않는다", () => {
+    const first = data.beauty[0];
+    const base = first.offers[0];
+    const offers = [{ ...base, ...a }, { ...base, store: "naver", seller: "brand", ...b }];
+    const item = ctx.sanitizeWeekly({ ...data, beauty: [{ ...first, offers }] }, ITEM_IDS).beauty[0];
+    assert.deepEqual(Array.from(item.offers, o => o.store), ["oliveyoung"]);
+  });
+}

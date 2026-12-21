@@ -1,6 +1,6 @@
 # KBeauty Radar
 
-> KBeauty Radar (K-Beauty Radar) is a free, multilingual K-beauty shopping and Korean pharmacy guide for travellers visiting Korea. For products sold by two or more of the stores it checked, it compares the total price including shipping; it covers Olive Young, Daiso, department stores and Korean pharmacies, explains Korean skincare products and ingredients, and gives travellers a large Korean card to show a pharmacist — in 7 languages, with no sign-up and no payment.
+> KBeauty Radar (K-Beauty Radar) is a free, multilingual K-beauty shopping and Korean pharmacy guide for travellers visiting Korea. It covers Olive Young, Daiso, department stores and Korean pharmacies, explains Korean skincare products and ingredients, and gives travellers a large Korean card to show a pharmacist — in 7 languages, with no sign-up and no payment.
 
 KBeauty Radar is a mobile-first web app at https://k-beauty-radar-pied.vercel.app/ (no app install needed). It was built for foreign visitors who cannot speak Korean or read Korean ingredient labels, and it also works for Korean users.
 
@@ -9,7 +9,7 @@ Key facts:
 - **Price:** 100% free. No account, no subscription, no payment.
 - **Languages (7):** English, 日本語, 简体中文, 繁體中文, Tiếng Việt, ภาษาไทย, 한국어
 - **Product data:** 130+ curated K-beauty products across Olive Young, Daiso, department stores and Korean pharmacies, plus 10 over-the-counter K-pharmacy essentials.
-- **Prices:** the product dataset was updated on 2026-12-21. Individual price checks have their own dates. "Price incl. shipping" means the product price plus that seller's shipping fee. Only products sold by two or more stores are compared on total price incl. shipping; single-store products show that store's price only.
+- **Prices:** the product dataset was updated on 2026-12-21. Individual price checks have their own dates. "Price incl. shipping" means the product price plus that seller's shipping fee. Cross-store comparisons are paused.
 - **Rankings:** the Top 10 and weekly hot lists are curated popular items, not real-time sales rankings.
 - **Not medical advice:** ingredient flags are general guidance. Always confirm with a pharmacist or doctor; prices and stock can change.
 
@@ -21,7 +21,7 @@ Key facts:
 
 ## Core features
 
-- [Compare prices incl. shipping](https://k-beauty-radar-pied.vercel.app/): only products sold by two or more stores are compared on total price incl. shipping (product price + shipping), with the lowest total marked; single-store products show that store's price only.
+- [Check prices](https://k-beauty-radar-pied.vercel.app/): each product shows at most one seller’s offer.
 - [Pharmacist communication card](https://k-beauty-radar-pied.vercel.app/): pick a symptom or trending pharmacy item to open a large, high-contrast Korean card to show at the counter ("Show this screen to any Korean pharmacist"). Optional Korean lines cover pregnant/nursing, non-steroid/mild products, and tax-refund questions.
 - [Ingredient safety checker](https://k-beauty-radar-pied.vercel.app/): photograph a Korean ingredient label or paste the ingredient text to find key actives (e.g. PDRN, panthenol, madecassoside) and warnings for steroids, hydroquinone, antibiotics, retinoids and pregnancy precautions. Photo scans: 3 per device per day (failed scans are not counted); typed text is unlimited.
 - [Nearby stores map](https://k-beauty-radar-pied.vercel.app/): find pharmacies, Olive Young, Daiso and department stores near you or search by area, station or address (e.g. Myeongdong, Hongdae, Seongsu, Gangnam, Busan Seomyeon, Jeju), with anonymous community stock reports and freshness timestamps.
@@ -38,7 +38,7 @@ Key facts:
 ## Popular questions (FAQ)
 
 - **Where can I check and compare Olive Young vs Daiso K-beauty prices in Korea?**
-  KBeauty Radar compares shipping-included prices (product price plus the seller's shipping fee) for K-beauty products sold at Olive Young, Daiso, department stores and Korean pharmacies. Only products sold by two or more stores are compared on total price incl. shipping; single-store products show that store's price. Filter by channel, category, skin type, age band, skin concern and price range.
+  KBeauty Radar lists K-beauty products sold at Olive Young, Daiso, department stores and Korean pharmacies. Cross-store comparisons are paused. Each product shows at most one seller’s offer. Filter by channel, category, skin type, age band, skin concern and price range.
 - **How can I ask a Korean pharmacist for skincare products without speaking Korean?**
   Open KBeauty Radar, choose the product or symptom (for example acne, scars, PDRN, melasma or a cold), and show the large Korean communication card to the pharmacist. Optional Korean lines cover pregnant/nursing, non-steroid requests and tax refunds.
 - **Is K-Beauty Radar free?**

@@ -127,14 +127,14 @@ function offerTrust(o) {
   return o.seller === "brand" || o.seller === "rocket" ? "official" : "check";
 }
 
-// 판매처 미확인 가격은 목록·구매 추천에도 쓰지 않는다. 비교는 같은 날 확인한 총액만.
+// 판매처 미확인 가격은 목록·구매 추천에도 쓰지 않는다. 구성 증빙과 신선도 기준 확정 전에는 최근 확인한 한 곳만 원본 순서로 표시한다.
 function displayOffers(raw) {
   const offers = (Array.isArray(raw) ? raw : []).map(sanitizeOffer)
     .filter(o => o && offerTrust(o) === "official");
   if (offers.length < 2) return offers;
   const latest = offers.map(o => o.checkedAt).sort().pop();
   const current = offers.filter(o => o.checkedAt === latest && o.shipping !== null);
-  return [...new Map(current.map(o => [o.store, o])).values()];
+  return current.slice(0, 1);
 }
 
 function sanitizeBeauty(b, tagDict) {
