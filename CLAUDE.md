@@ -101,6 +101,11 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 
 ### 변경 기록 (최신순)
 
+> **📱 아이폰 사파리·인앱 P1 2건 (2026-12-21, v33-ios)** — 대표 승인(Pickle 전달 2026-12-21), PR #A·`pilot/usage7`과 분리
+> - **입력칸 자동 확대 방지**: iOS는 16px 미만 입력칸을 누르면 화면을 확대한다. `css/app.css` 끝에 `@media (max-width: 719px), (pointer: coarse)`에서 `input`(체크박스·라디오·range·file 제외)·`select`·`textarea`를 `16px !important`로. 데스크톱 넓은 화면은 그대로
+> - **쇼핑 리스트 복사 폴백**: `shareStaffList`(45)가 Clipboard API 실패 시 조용히 끝나던 것을 공용 `copyText()`(40, 숨은 textarea + `execCommand`)로 한 번 더 복사, 그래도 안 되면 `listCopyFail`(7개 국어, 화면 캡처 안내). 공유 시트가 AbortError 외 오류로 실패해도 복사로 넘어간다. `shareItem`도 같은 `copyText()`를 쓴다(동작 동일)
+> - `100dvh` 대체·상단/좌우 safe-area(P2)는 후순위로 남김. 테스트 `test/ios-safari.test.js`
+
 > **📷 0원 스캔 1단계 (2026-12-20, v33)** — 대표 승인(12/20 20:30 취합): 바코드 → 기기 무료 OCR → 후보 최대 3개 → `/api/analyze` → 대체품. PR까지만(머지·배포 금지)
 > - 성분 탭 업로드 칸 아래 `▥ 바코드로 찾기`(`#btn-scan-bc` → 기존 v13 `openBarcode`, 48px 엄지존). 홈 검색창 안 바코드 아이콘은 그대로
 > - **사진은 항상 기기 OCR**(Dot 검수 12/20): `SCAN_PHOTO_AI = false` + `photoScanRoute(mode, aiAllowed)`(05-pure.js) — 설정 확인 전·중이거나 서버에 AI 키가 있어도 사진을 `/api/scan`으로 보내지 않는다. 서버에는 읽은 글자만 `/api/analyze`로. AI를 켤 때 이 상수를 모델 교체와 같은 PR에서 바꾼다
