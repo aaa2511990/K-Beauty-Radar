@@ -111,6 +111,12 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 > - OCR 분석 결과 위에 `🔤 라벨에서 읽은 성분 · 확인 필요`(`UI_V33.scanReadHead`). 문구 `UI_V33` 7개 국어. 테스트 `test/scan-flow.test.js` — 253개 전부 통과. 360px·다크·Android Chrome·iPhone Safari 실기기 확인은 아직
 > - **이번 PR에 넣지 않은 것**: 하단 4탭 개편(`특가·1+1 | 베스트 | 약국 | 성분`)은 4장 디자인 원칙 1(5탭 유지)과 충돌해 대표 확인 후 별도 PR. 보미 SVG·`현장 확인 날짜 · 채널` 배지·`1+1` 원문 확인 배지·민트 포인트 색도 별도 PR
 
+> **🩹 아누아 토너 가격 보류 · 약국 카드 2종 정정 (2026-12-21, v33)** — PR #30(`a818f55`), 파일럿 7종은 포함하지 않음
+> - **아누아 어성초 77 토너**(`cos_anua-heartleaf-77-toner`): 같은 버전·용량·구성인 판매처 상세 2곳과 배송비를 확인하기 전까지 `sanitizeBeauty`(05-pure.js)가 `offers`를 빈 배열로 만든다 → 최저가 비교·매장가(`priceOf`·`storePriceOf` = null)에 나오지 않는다. `data/weekly-hot.json`의 원래 값은 지우지 않았다. 확인이 끝나면 이 예외 한 줄을 지운다
+> - **노스카나겔·애크논크림**(`js/02-items.js`): `krName`을 제품명만 남기고, `krSpeech`·`note`(7개 국어)를 효능을 단정하지 않는 "이 제품이 있나요? 사용법과 주의사항을 알려 주세요"로 바꿨다. `title`은 공식 영문 표기(Noscarna Gel · Acnon Cream), `desc`는 짧은 용도 설명으로 줄였다
+> - **출처 주석**: 노스카나겔의 제조사를 동국제약 → **동아제약**으로 바로잡고, 두 제품 모두 동아제약 공식 페이지(`dapharm.com/ko/brand/product/NOA`·`ACE`)를 출처로 달았다
+> - 테스트 `test/weekly-hot.test.js`에 아누아 제외 검사 1개 추가. 전체 254개 통과(피클 확인)
+
 > **🔒 집계 API 인증 · 총액 비교 문구 (2026-12-19, v32)** — Duet 12/20 P0 지시
 > - `GET /api/event?summary=1`은 `Authorization: Bearer <EVENT_SUMMARY_KEY>`(Vercel 환경변수)가 맞을 때만 응답. 키 없음·틀림·**서버에 키 미설정**이면 401(fail-closed). 키는 저장소·방에 적지 않는다. 주의: `kbr_event_counts` 뷰는 아직 anon SELECT가 열려 있어 Supabase REST로는 직접 읽힌다 — 완전히 막으려면 뷰 grant 회수 + 서버 전용 키가 필요(미적용)
 > - `llms.txt`·FAQ JSON-LD: "모든 품목 최저 총액" → **복수 판매처에서 파는 품목만 배송비 포함 총액 비교, 단일 판매처는 그 가격만**. 가격 기준일(2026-12-17)은 재확인 전이라 그대로 둠
