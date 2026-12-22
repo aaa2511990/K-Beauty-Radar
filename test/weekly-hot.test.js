@@ -490,3 +490,12 @@ for (const [label, a, b] of [
     assert.deepEqual(Array.from(item.offers, o => o.store), ["oliveyoung"]);
   });
 }
+
+test("비교 보류 중 공개 제목과 판매처 버튼은 가격 확인으로 안내", () => {
+  for (const prefix of ['<title>', '<meta property="og:title"', '<meta name="twitter:title"', '<meta property="og:image:alt"']) {
+    const line = html.split("\n").find(s => s.trim().startsWith(prefix));
+    assert.match(line, /가격 확인/);
+    assert.doesNotMatch(line, /최저가/);
+  }
+  assert.match(script, /"compareOpen": "판매가·배송비 보기"/);
+});
