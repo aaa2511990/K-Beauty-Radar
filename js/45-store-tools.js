@@ -244,14 +244,13 @@ async function shareStaffList() {
     return "• " + (item.krName || name) + (!isKo(lang) && name !== item.krName ? ` (${name})` : "");
   });
   const text = ["이 상품들을 찾고 있어요. 어디에 있나요?", ...lines, "", "KBeauty Radar · " + location.origin].join("\n");
-  try {
-    if (navigator.share) { await navigator.share({ title: "KBeauty Radar", text }); return markSavedListShared(); }
-    await navigator.clipboard.writeText(text);
-    toast(d.listCopied);
-  } catch (e) {
-    if (e && e.name === "AbortError") return;   // 사용자가 공유 창을 닫음
-    try { await navigator.clipboard.writeText(text); toast(d.listCopied); } catch (e2) { return; }  // 복사도 안 되면 조용히
+  if (navigator.share) {
+    try { await navigator.share({ title: "KBeauty Radar", text }); return markSavedListShared(); }
+    catch (e) { if (e && e.name === "AbortError") return; }   // 사용자가 공유 창을 닫음
   }
+  // 공유 시트가 없거나 실패 → 복사(Clipboard API, 막히면 execCommand 폴백). 둘 다 안 되면 캡처 안내
+  if (!(await copyText(text))) return toast(d.listCopyFail);
+  toast(d.listCopied);
   markSavedListShared();
 }
 

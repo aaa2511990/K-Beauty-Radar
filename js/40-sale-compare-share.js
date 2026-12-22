@@ -216,21 +216,28 @@ async function shareItem(id) {
     catch (e) { if (e && e.name === "AbortError") return; }
   }
   const full = `${text}\n${url}`;
+  toast((await copyText(full)) ? d.copied : d.copyFail);
+}
+
+/** 클립보드 복사. Clipboard API가 막히면(iOS 인앱·http 등) 숨은 textarea + execCommand로 한 번 더. 성공 여부를 돌려준다. */
+async function copyText(text) {
   try {
-    await navigator.clipboard.writeText(full);
-    toast(d.copied);
+    await navigator.clipboard.writeText(text);
+    return true;
   } catch (_) {
     const ta = document.createElement("textarea");
-    ta.value = full;
+    ta.value = text;
     ta.setAttribute("readonly", "");
     ta.style.position = "fixed";
     ta.style.opacity = "0";
+    ta.style.fontSize = "16px";   // iOS가 포커스 때 확대하지 않게
     document.body.appendChild(ta);
     ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (_) {}
     let ok = false;
     try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
     ta.remove();
-    toast(ok ? d.copied : d.copyFail);
+    return ok;
   }
 }
 

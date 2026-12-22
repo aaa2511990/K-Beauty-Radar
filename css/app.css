@@ -1613,3 +1613,10 @@ body.sheet-lock { overflow: hidden; }
 .scan-fallback .bc-link-list .btn { width: auto; margin-top: 0; flex-shrink: 0; }
 .scan-ocr-note { margin: 2px 0 8px; font-size: 12px; }
 .scan-read-h { margin-top: 12px; }
+
+/* v33 iOS 사파리·인앱: 16px 미만 입력칸은 누를 때 화면이 자동 확대된다 → 모바일(좁은 화면·터치)에서만 16px로 */
+@media (max-width: 719px), (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  select,
+  textarea { font-size: 16px !important; }
+}
