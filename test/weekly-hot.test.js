@@ -497,5 +497,19 @@ test("비교 보류 중 공개 제목과 판매처 버튼은 가격 확인으로
     assert.match(line, /가격 확인/);
     assert.doesNotMatch(line, /최저가/);
   }
-  assert.match(script, /"compareOpen": "판매가·배송비 보기"/);
+  const expected = {
+    "en": "View price and shipping costs",
+    "ja": "販売価格・送料を見る",
+    "zh-CN": "查看售价和运费",
+    "zh-TW": "查看售價與運費",
+    "vi": "Xem giá bán và phí vận chuyển",
+    "th": "ดูราคาขายและค่าจัดส่ง",
+    "ko": "판매가·배송비 보기"
+  };
+  const labels = vm.runInNewContext(script.slice(script.indexOf("const UI_BEAUTY ="), script.indexOf("\n};", script.indexOf("const UI_BEAUTY =")) + 3) + "\nUI_BEAUTY");
+  for (const lang of LANG_CODES) {
+    assert.ok(expected[lang], lang);
+    assert.equal(labels[lang].compareOpen, expected[lang], lang);
+  }
+  assert.match(script, /id="btn-compare".*open \? d.compareClose : d.compareOpen/);
 });
