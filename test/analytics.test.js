@@ -144,12 +144,13 @@ test("v33 집계 뷰 잠금: anon 조회 회수 + 키 해시 확인 RPC로만 �
   assert.ok(!/SERVICE_ROLE/i.test(api), "service_role 키를 쓰지 않는다");
 });
 
-test("v32 llms.txt·FAQ: 배송비 포함 총액 비교는 복수 판매처 품목만이라고 밝힌다", () => {
+test("v32 llms.txt·FAQ: 가격 비교 보류 및 개별 확인일을 밝힌다", () => {
   const llms = fs.readFileSync(new URL("../llms.txt", import.meta.url), "utf8");
   assert.ok(!/each product shows store offers/i.test(llms));
   assert.ok(!/lowest total per product/i.test(llms + html));
-  assert.match(llms, /Only products sold by two or more stores are compared on total price incl\. shipping/);
-  assert.match(html, /Only products sold by two or more stores are compared on total price incl\. shipping/);
+  assert.match(llms, /Cross-store comparisons are paused/);
+  for (const source of [html, llms]) assert.match(source, /Individual price checks have their own dates/);
+  assert.match(html, /Cross-store comparisons are paused/);
 });
 
 test("v28 전환 3종: 약사 카드 열기·근처 매장·판매처/제휴 클릭을 보내고, 서버·DB 허용 목록이 같다", async () => {

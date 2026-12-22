@@ -466,3 +466,50 @@ test("아누아 77 토너는 용량 대조 전까지 비교가와 매장가에�
   assert.equal(ctx.priceOf(item), null);
   assert.equal(ctx.storePriceOf(item), null);
 });
+
+test("미확인 판매처·다른 확인일·미상 배송비는 최저가 비교에서 제외", () => {
+  const first = data.beauty[0];
+  const base = first.offers[0];
+  const stores = extra => Array.from(ctx.sanitizeWeekly({ ...data, beauty: [
+    { ...first, offers: [base, { ...base, store: "naver", seller: "brand", ...extra }] }
+  ] }, ITEM_IDS).beauty[0].offers, o => o.store);
+  assert.deepEqual(stores({}), ["oliveyoung"]);
+  for (const extra of [{ seller: "open" }, { shipping: null }, { checkedAt: "2025-01-01" }, { store: "oliveyoung" }])
+    assert.deepEqual(stores(extra), ["oliveyoung"]);
+});
+
+for (const [label, a, b] of [
+  ["같은 과거 확인일", { checkedAt: "2025-01-01" }, { checkedAt: "2025-01-01" }],
+  ["다른 구성", { pack: "50mL" }, { pack: "50mL x 2" }]
+]) {
+  test(label + "인 두 판매처는 비교하지 않는다", () => {
+    const first = data.beauty[0];
+    const base = first.offers[0];
+    const offers = [{ ...base, ...a }, { ...base, store: "naver", seller: "brand", ...b }];
+    const item = ctx.sanitizeWeekly({ ...data, beauty: [{ ...first, offers }] }, ITEM_IDS).beauty[0];
+    assert.deepEqual(Array.from(item.offers, o => o.store), ["oliveyoung"]);
+  });
+}
+
+test("비교 보류 중 공개 제목과 판매처 버튼은 가격 확인으로 안내", () => {
+  for (const prefix of ['<title>', '<meta property="og:title"', '<meta name="twitter:title"', '<meta property="og:image:alt"']) {
+    const line = html.split("\n").find(s => s.trim().startsWith(prefix));
+    assert.match(line, /가격 확인/);
+    assert.doesNotMatch(line, /최저가/);
+  }
+  const expected = {
+    "en": "View price and shipping costs",
+    "ja": "販売価格・送料を見る",
+    "zh-CN": "查看售价和运费",
+    "zh-TW": "查看售價與運費",
+    "vi": "Xem giá bán và phí vận chuyển",
+    "th": "ดูราคาขายและค่าจัดส่ง",
+    "ko": "판매가·배송비 보기"
+  };
+  const labels = vm.runInNewContext(script.slice(script.indexOf("const UI_BEAUTY ="), script.indexOf("\n};", script.indexOf("const UI_BEAUTY =")) + 3) + "\nUI_BEAUTY");
+  for (const lang of LANG_CODES) {
+    assert.ok(expected[lang], lang);
+    assert.equal(labels[lang].compareOpen, expected[lang], lang);
+  }
+  assert.match(script, /id="btn-compare".*open \? d.compareClose : d.compareOpen/);
+});
