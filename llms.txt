@@ -9,7 +9,7 @@ Key facts:
 - **Price:** 100% free. No account, no subscription, no payment.
 - **Languages (7):** English, 日本語, 简体中文, 繁體中文, Tiếng Việt, ภาษาไทย, 한국어
 - **Product data:** 130+ curated K-beauty products across Olive Young, Daiso, department stores and Korean pharmacies, plus 10 over-the-counter K-pharmacy essentials.
-- **Prices:** the product dataset was updated on 2026-12-21. Individual price checks have their own dates. "Price incl. shipping" means the product price plus that seller's shipping fee. Cross-store comparisons are paused.
+- **Prices:** the product dataset was updated on 2026-12-24. Individual price checks have their own dates. "Price incl. shipping" means the product price plus that seller's shipping fee. Cross-store comparisons are paused.
 - **Rankings:** the Top 10 and weekly hot lists are curated popular items, not real-time sales rankings.
 - **Not medical advice:** ingredient flags are general guidance. Always confirm with a pharmacist or doctor; prices and stock can change.
 
