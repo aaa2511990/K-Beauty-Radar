@@ -6,22 +6,22 @@ const ITEMS = [
     id: "rejuvenex",
     cat: "skin",
     hot: true,
-    price: "₩45,000~55,000",
-    // 출처: 리쥬비넥스 크림 제품 표시사항(화장품 표기). 판정 재확인·제휴처 확정 전까지 링크 없음
-    legalType: "cosmetic",
+    price: null,
+    // 파마리서치 일반의약품 안내 https://pharmaresearch.com/sub/press/view.html?idx=374
+    legalType: "drug",
     affiliateUrl: null,
     krName: "리쥬비넥스 크림 (PDRN)",
-    krSpeech: "안녕하세요, 요즘 인기 많은 피부 재생 크림 '리쥬비넥스 크림(PDRN)' 있나요?",
-    ing: ["PDRN 0.08%", "Skin Repair", "No Steroid"],
+    krSpeech: "리쥬비넥스크림에 대해 상담받고 싶습니다.",
+    ing: ["PDRN", "Lanolin", "Cetostearyl Alcohol"],
     title: { en: "Rejuvenex PDRN Cream", ja: "リジュビネックス クリーム", "zh-CN": "丽珠兰同源 PDRN 修复霜", "zh-TW": "麗珠蘭同源 PDRN 修護霜", vi: "Kem phục hồi PDRN Rejuvenex", th: "ครีมฟื้นฟูผิว PDRN Rejuvenex", ko: "리쥬비넥스 PDRN 크림" },
-    desc: { en: "Viral Korean pharmacy salmon-DNA (PDRN) cream for barrier repair & post-laser care.", ja: "韓国薬局で大人気のPDRN再生クリーム。施術後や肌バリアケアに。", "zh-CN": "韩国药店爆款三文鱼PDRN修复霜，适合术后及屏障修护。", "zh-TW": "韓國藥局爆款鮭魚PDRN修護霜，適合醫美術後修護。", vi: "Kem PDRN phục hồi hàng rào da cực hot tại nhà thuốc Hàn.", th: "ครีม PDRN ฟื้นฟูผิวตัวดังในร้านขายยาเกาหลี", ko: "피부 재생·장벽 회복으로 유명한 약국 전용 PDRN 크림." },
-    note: { en: "Often sold out in Myeongdong. Apply a thin layer at night; pharmacy-only OTC item.", ja: "明洞では品切れが多め。夜に薄く塗布します。", "zh-CN": "明洞经常断货，建议夜间薄涂。", "zh-TW": "明洞經常缺貨，建議夜間薄擦。", vi: "Thường cháy hàng ở Myeongdong. Bôi mỏng buổi tối.", th: "มักหมดไวในย่านเมียงดง ทาบางๆ ตอนกลางคืน", ko: "명동 등 관광지 품절 잦음. 밤에 얇게 도포." }
+    desc: {"en": "OTC medicine", "ja": "一般用医薬品", "zh-CN": "非处方药", "zh-TW": "非處方藥", "vi": "Thuốc không kê đơn", "th": "ยาที่ไม่ต้องใช้ใบสั่งแพทย์", "ko": "일반의약품"},
+    note: {"en": "Ask a pharmacist before use.", "ja": "使用前に薬剤師にご相談ください。", "zh-CN": "使用前请咨询药师。", "zh-TW": "使用前請諮詢藥師。", "vi": "Hỏi dược sĩ trước khi dùng.", "th": "ปรึกษาเภสัชกรก่อนใช้", "ko": "사용 전 약사와 상담하세요."}
   },
   {
     id: "noscarna",
     cat: "acne",
     hot: true,
-    price: "₩12,000~15,000",
+    price: null,
     // 출처: 동아제약 노스카나겔 https://www.dapharm.com/ko/brand/product/NOA
     legalType: "drug",
     affiliateUrl: null,
@@ -36,7 +36,7 @@ const ITEMS = [
     id: "acnon",
     cat: "acne",
     hot: true,
-    price: "₩10,000~13,000",
+    price: null,
     // 출처: 동아제약 애크논크림 https://www.dapharm.com/ko/brand/product/ACE
     legalType: "drug",
     affiliateUrl: null,
@@ -51,7 +51,7 @@ const ITEMS = [
     id: "melatoning",
     cat: "skin",
     hot: false,
-    price: "₩18,000~22,000",
+    price: null,
     // 출처: 멜라토닝크림 — 의약품안전나라 일반의약품(히드로퀴논 2%)
     legalType: "drug",
     affiliateUrl: null,
@@ -81,7 +81,7 @@ const ITEMS = [
     id: "cold",
     cat: "care",
     hot: false,
-    price: "₩3,500~6,000",
+    price: null,
     // 출처: 종합감기약(아세트아미노펜 등) — 의약품안전나라 일반의약품
     legalType: "drug",
     affiliateUrl: null,
@@ -96,7 +96,7 @@ const ITEMS = [
     id: "eyedrop",
     cat: "care",
     hot: false,
-    price: "₩3,000~15,000",
+    price: null,
     // 출처: 점안액(인공눈물·프렌즈아이드롭 등) — 의약품안전나라 일반의약품(점안제). 이슈 #1 확정: 의약품 → 링크 금지
     legalType: "drug",
     affiliateUrl: null,
@@ -111,7 +111,7 @@ const ITEMS = [
     id: "coolpatch",
     cat: "care",
     hot: false,
-    price: "₩3,000~10,000",
+    price: null,
     // 출처: 동전파스·쿨파스(살리실산메틸·l-멘톨 등 첩부제) — 의약품안전나라상 다수 제품이 일반의약품(일부 의약외품).
     // 이슈 #1 "확인 후 결정" → 제품별 확인 전까지 보수적으로 drug, 링크 없음
     legalType: "drug",
@@ -127,7 +127,7 @@ const ITEMS = [
     id: "madecassol",
     cat: "skin",
     hot: false,
-    price: "₩5,000~20,000",
+    price: null,
     // 출처: 마데카솔 연고(센텔라아시아티카정량추출물, 케어 제품은 네오마이신황산염 추가) — 의약품안전나라 일반의약품.
     // 세라마이드 크림은 화장품이지만 한 카드로 묶으므로 이슈 #1 확정대로 drug, 링크 없음
     legalType: "drug",

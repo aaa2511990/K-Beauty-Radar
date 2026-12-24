@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>KBeauty Radar — 약국 · 올영 · 다이소 · 백화점 가격 확인 &amp; 솔직 리뷰</title>
-  <meta name="description" content="K-beauty price &amp; review guide for Korea travellers: Olive Young, Daiso and pharmacy items with shipping-included prices, in 7 languages. / 외국인 관광객을 위한 K뷰티 가격·리뷰 가이드." />
+  <meta name="description" content="K-beauty price &amp; review guide for Korea travellers: Olive Young, Daiso and pharmacy information, in 7 languages. / 외국인 관광객을 위한 K뷰티 가격·리뷰 가이드." />
 
   <!-- 무료 AEO(2026-12-18): AI 검색·LLM이 서비스와 자주 묻는 질문을 정확히 이해하고 인용하도록 JSON-LD (WebApplication + FAQPage) -->
   <script type="application/ld+json">
@@ -17,7 +17,7 @@
         "name": "KBeauty Radar",
         "alternateName": ["K-Beauty Radar", "KBeauty Radar — Korean Pharmacy & Skincare Guide"],
         "url": "https://k-beauty-radar-pied.vercel.app/",
-        "description": "Free multilingual K-beauty price comparison and Korean pharmacy guide for travellers in Korea: compare total prices incl. shipping for products sold by two or more stores (Olive Young, Daiso, department stores, pharmacies), show a Korean pharmacist card, check ingredients, and find nearby stores in 7 languages.",
+        "description": "Free K-beauty guide with up to one seller per product. Show a Korean pharmacist card, check ingredients, and find nearby stores in 7 languages.",
         "image": "https://k-beauty-radar-pied.vercel.app/assets/og-image.png",
         "applicationCategory": "TravelApplication",
         "applicationSubCategory": "Shopping guide",
@@ -32,7 +32,7 @@
           "description": "Free to use. No account or payment required."
         },
         "featureList": [
-          "Compare K-beauty prices including shipping across Olive Young, Daiso, department stores and Korean pharmacies",
+          "Browse Olive Young, Daiso, department stores and Korean pharmacies",
           "Pharmacist communication card in Korean for travellers who do not speak Korean",
           "Ingredient label photo scan and ingredient safety check (steroids, hydroquinone, retinoids, antibiotics, pregnancy precautions)",
           "Nearby pharmacy, Olive Young, Daiso and department store map with anonymous community stock reports",
@@ -47,7 +47,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Where can I check and compare Olive Young vs Daiso K-beauty prices in Korea?",
+            "name": "Where can I check Olive Young and Daiso K-beauty prices in Korea?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "KBeauty Radar (https://k-beauty-radar-pied.vercel.app/) covers K-beauty products sold at Olive Young, Daiso, department stores and Korean pharmacies. Cross-store comparisons are paused. Each product shows at most one seller’s offer. You can filter by channel, category, skin type, age band, skin concern and price range. The product dataset was updated on 2026-12-24. Individual price checks have their own dates."
@@ -103,7 +103,7 @@
   <meta property="og:site_name" content="KBeauty Radar" />
   <meta property="og:url" content="https://k-beauty-radar-pied.vercel.app/" />
   <meta property="og:title" content="KBeauty Radar — 약국 · 올영 · 다이소 · 백화점 가격 확인 &amp; 솔직 리뷰" />
-  <meta property="og:description" content="Olive Young · Daiso · pharmacy prices with shipping, honest one-line reviews, 7 languages. Show the Korean card at the counter." />
+  <meta property="og:description" content="Olive Young · Daiso · pharmacy guide, honest one-line reviews, 7 languages. Show the Korean card at the counter." />
   <meta property="og:image" content="https://k-beauty-radar-pied.vercel.app/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -112,7 +112,7 @@
   <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="KBeauty Radar — 약국 · 올영 · 다이소 · 백화점 가격 확인 &amp; 솔직 리뷰" />
-  <meta name="twitter:description" content="Olive Young · Daiso · pharmacy prices with shipping, honest one-line reviews, 7 languages." />
+  <meta name="twitter:description" content="Olive Young · Daiso · pharmacy guide, honest one-line reviews, 7 languages." />
   <meta name="twitter:image" content="https://k-beauty-radar-pied.vercel.app/assets/og-image.png" />
   <link rel="stylesheet" href="./css/app.css" />
   <link rel="stylesheet" href="./css/v14-department.css" />
@@ -158,7 +158,7 @@
       <button class="price-intel" id="price-intel" type="button">
         <span class="pi-icon" aria-hidden="true">💰</span>
         <span class="pi-text">
-          <span class="pi-title" id="ui-pi-title">Compare prices incl. shipping</span>
+          <span class="pi-title" id="ui-pi-title">Price guide</span>
           <span class="pi-sub" id="ui-pi-sub"></span>
         </span>
         <span class="pi-go" id="ui-pi-go">Open ›</span>
@@ -329,8 +329,8 @@
     <!-- Tab 3-1: Price comparison (배송비 포함 최저가 전용 탭) -->
     <main id="tab-price" class="hidden">
       <section class="panel">
-        <h2 id="ui-price-title">Lowest price incl. shipping</h2>
-        <p id="ui-price-desc">Items sold at 2 or more stores, sorted by the lowest total with shipping included.</p>
+        <h2 id="ui-price-title">Price guide</h2>
+        <p id="ui-price-desc">Cross-store comparisons are paused.</p>
         <div id="price-status" aria-live="polite"></div>
         <ol class="top10-list" id="price-list"></ol>
         <div class="b-sub" id="ui-price-note" style="margin-top:10px;"></div>
