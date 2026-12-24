@@ -155,36 +155,154 @@ test("금지 문구 0건 · 허위 리뷰/평점 JSON-LD 없음 · 의약품 가
   assert.match(text["korea-pharmacy-guide"], /이 제품이 있나요\? 사용법과 주의사항을 알려 주세요\./, "약사 문의 카드 한국어 문구 유지");
 });
 
-test("표시한 가격·평점은 data/weekly-hot.json에서 확인된 값만 사용한다", () => {
-  const label = { oliveyoung: "Olive Young", daiso: "Daiso", glowpick: "Glowpick" };
-  const prices = new Set(), ratings = new Set();
-  for (const b of data.beauty) {
-    if (b.fixedPrice) prices.add(b.fixedPrice);
-    for (const o of b.offers || []) if (o.store === "oliveyoung" && o.checkedAt === TODAY) prices.add(o.productPrice);
-    if (b.rating && label[b.rating.src]) ratings.add(`${b.rating.score}|${b.rating.reviews}|${label[b.rating.src]}`);
-  }
-  for (const slug of ["olive-young-best-sellers", "daiso-beauty-picks", "korean-sunscreen-guide"]) {
-    const html = pages[slug];
-    const lines = [...html.matchAll(/<p class="price-line">([\s\S]*?)<\/p>/g)].map((m) => decode(m[1].replace(/<[^>]+>/g, " ")));
-    assert.ok(lines.length >= 9, `${slug}: 가격 줄이 아이템 수만큼 있다 (${lines.length})`);
-    for (const line of lines) {
-      const m = line.match(/(?:Olive Young: ₩([\d,]+)|Daiso fixed price: ₩([\d,]+))/);
-      assert.ok(m, `${slug}: 가격 줄 형식 — ${line.slice(0, 60)}`);
-      const amount = Number((m[1] || m[2]).replace(/,/g, ""));
-      assert.ok(prices.has(amount), `${slug}: 확인되지 않은 가격 ₩${amount}`);
-      if (slug === "olive-young-best-sellers") assert.match(line, /Olive Young: ₩/, "Olive Young 페이지만 올리브영 가격");
-      if (slug === "daiso-beauty-picks") assert.match(line, /Daiso fixed price: ₩/, "Daiso 페이지는 다이소 정가만");
-      assert.match(line, new RegExp(TODAY), `${slug}: 가격 확인일 ${TODAY}`);
-    }
-    const shown = [...html.matchAll(/Rating (\d\.\d)\/5 \(([\d,]+) reviews, (Olive Young|Glowpick|Daiso)\)/g)];
-    assert.ok(shown.length >= 9, `${slug}: 평점 줄이 아이템 수만큼 있다 (${shown.length})`);
-    for (const m of shown) {
-      const key = `${m[1]}|${Number(m[2].replace(/,/g, ""))}|${m[3]}`;
-      assert.ok(ratings.has(key), `${slug}: 데이터에 없는 평점 ${key}`);
+const SOURCE_LABEL = { oliveyoung: "Olive Young", daiso: "Daiso", glowpick: "Glowpick" };
+const DATA_BY_ID = new Map(data.beauty.map((b) => [b.id, b]));
+const goodsNoOf = (url) => {
+  const m = String(url).match(/[?&]goodsNo=([A-Za-z0-9]+)/);
+  return m ? m[1] : null;
+};
+const stripTags = (s) => decode(String(s).replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+const attr = (attrs, name) => {
+  const m = attrs.match(new RegExp(`\\b${name}="([^"]*)"`));
+  return m ? decode(m[1]) : null;
+};
+
+function pageCards(slug) {
+  return [...pages[slug].matchAll(/<article class="card"([^>]*)>([\s\S]*?)<\/article>/g)].map((m) => {
+    const body = m[2];
+    const priceMatch = body.match(/<p class="price-line"([^>]*)>([\s\S]*?)<\/p>/);
+    assert.ok(priceMatch, `${slug}: 카드에 price-line이 있어야 한다`);
+    const priceAttrs = priceMatch[1];
+    const priceInner = priceMatch[2];
+    const smallMatch = priceInner.match(/<small>([\s\S]*?)<\/small>/);
+    return {
+      itemId: attr(m[1], "data-item"),
+      h3: stripTags((body.match(/<h3[^>]*>([\s\S]*?)<\/h3>/) || [])[1] || ""),
+      sub: stripTags((body.match(/<p class="sub">([\s\S]*?)<\/p>/) || [])[1] || ""),
+      line: stripTags(priceInner),
+      small: smallMatch ? stripTags(smallMatch[1]) : "",
+      sku: attr(priceAttrs, "data-sku"),
+      seller: attr(priceAttrs, "data-seller"),
+      price: attr(priceAttrs, "data-price"),
+      shipping: attr(priceAttrs, "data-shipping"),
+      freeOver: attr(priceAttrs, "data-free-over"),
+      pack: attr(priceAttrs, "data-pack"),
+      checked: attr(priceAttrs, "data-checked"),
+      priceStatus: attr(priceAttrs, "data-price-status"),
+    };
+  });
+}
+
+test("가격·평점은 카드마다 같은 행(SKU·제품명·판매처·가격·배송·팩·확인일·평점)과 일치한다", () => {
+  const targets = { "olive-young-best-sellers": 10, "daiso-beauty-picks": 10, "korean-sunscreen-guide": 9 };
+  const norm = (s) => s.toLowerCase().replace(/×/g, "x").replace(/\s+/g, " ");
+  for (const [slug, count] of Object.entries(targets)) {
+    const cards = pageCards(slug);
+    assert.equal(cards.length, count, `${slug}: 카드 수`);
+    const seenItems = new Set(), seenSkus = new Set();
+    for (const c of cards) {
+      assert.ok(c.itemId && DATA_BY_ID.has(c.itemId), `${slug}: data-item이 weekly-hot.json에 있어야 한다 (${c.itemId})`);
+      assert.ok(!seenItems.has(c.itemId), `${slug}: 같은 item이 두 번 나오면 안 된다 (${c.itemId})`);
+      seenItems.add(c.itemId);
+      const item = DATA_BY_ID.get(c.itemId);
+
+      // 제품명 — 카드 h3가 같은 행의 브랜드·제품명과 일치
+      const rest = item.title.en.startsWith(item.brand) ? item.title.en.slice(item.brand.length).trim() : item.title.en;
+      const sameName = (a, b) => norm(a).replace(/\s*([+()])\s*/g, " $1 ") === norm(b).replace(/\s*([+()])\s*/g, " $1 ");
+      assert.ok(norm(c.h3).includes(norm(item.brand)), `${slug}: ${c.itemId} h3에 브랜드(${item.brand})`);
+      assert.ok(norm(c.h3).includes(norm(rest)) || sameName(c.h3, `${item.brand} ${rest}`), `${slug}: ${c.itemId} h3에 제품명(${rest})`);
+
+      // 평점 — 같은 행의 rating
+      const rm = c.sub.match(/Rating (\d\.\d)\/5 \(([\d,]+) reviews, (Olive Young|Glowpick|Daiso)\)/);
+      assert.ok(rm, `${slug}: ${c.itemId} 평점 줄 형식 — ${c.sub}`);
+      assert.ok(item.rating, `${slug}: ${c.itemId} 데이터에 평점이 있어야 한다`);
+      assert.equal(rm[1], Number(item.rating.score).toFixed(1), `${slug}: ${c.itemId} 평점`);
+      assert.equal(Number(rm[2].replace(/,/g, "")), item.rating.reviews, `${slug}: ${c.itemId} 리뷰 수`);
+      assert.equal(rm[3], SOURCE_LABEL[item.rating.src], `${slug}: ${c.itemId} 평점 출처`);
+
+      // 확인일·팩
+      assert.equal(c.checked, TODAY, `${slug}: ${c.itemId} data-checked`);
+      assert.match(c.small, new RegExp(`Checked ${TODAY}`), `${slug}: ${c.itemId} 확인일 표시`);
+      assert.ok(c.pack, `${slug}: ${c.itemId} data-pack`);
+      assert.match(c.small, /Pack:/, `${slug}: ${c.itemId} Pack 표시 — ${c.small}`);
+      if (!["not-listed", "not-confirmed"].includes(c.pack)) {
+        const hay = [item.title?.en, item.desc?.en, item.note?.en].filter(Boolean).map(norm).join(" | ");
+        assert.ok(hay.includes(norm(c.pack)), `${slug}: ${c.itemId} 팩(${c.pack})이 데이터에 있어야 한다`);
+      }
+
+      if (c.seller === "oliveyoung") {
+        assert.ok(c.sku && !seenSkus.has(c.sku), `${slug}: SKU 중복이거나 비었다 (${c.sku})`);
+        seenSkus.add(c.sku);
+        const offers = (item.offers || []).filter((o) => o.store === "oliveyoung" && o.checkedAt === TODAY && goodsNoOf(o.url) === c.sku);
+        assert.equal(offers.length, 1, `${slug}: ${c.itemId} SKU ${c.sku}가 같은 행에 있어야 한다`);
+        const o = offers[0];
+        if (c.priceStatus === "check-store") {
+          // 조선미녀 단품 SKU(A000000188610): 용량·팩이 확인되지 않았으므로 ₩15,000을 표시하지 않고 확인 안내로 대체
+          assert.equal(c.itemId, "cos_beautyofjoseon-rice-sunscreen", `${slug}: 확인 안내는 미확정 단일 SKU에만`);
+          assert.equal(c.sku, "A000000188610", `${slug}: 미확정 단품 SKU`);
+          assert.equal(c.price, ""); assert.equal(c.shipping, ""); assert.equal(c.freeOver, ""); assert.equal(c.pack, "not-confirmed");
+          assert.match(c.line, /Check current pack\/price on official store/, `${slug}: 확인 안내 문구`);
+          assert.doesNotMatch(c.line, /Olive Young:\s*₩/, `${slug}: 미확정 가격을 표시하지 않는다`);
+          assert.doesNotMatch(c.line, /₩15,000/, `${slug}: 단품 ₩15,000을 표시하지 않는다`);
+          if (/₩24,000/.test(c.line)) {
+            assert.match(c.line, /50mL×2/, `${slug}: 24,000은 50mL×2 팩에만`);
+            assert.match(c.line, /A000000188876/, `${slug}: 24,000은 2팩 SKU에만`);
+            assert.match(c.line, /not the same pack/i, `${slug}: 같은 SKU 아님 표시`);
+          }
+        } else {
+          assert.equal(c.price, String(o.productPrice), `${slug}: ${c.itemId} 가격`);
+          assert.equal(c.shipping, String(o.shipping), `${slug}: ${c.itemId} 배송비`);
+          assert.equal(c.freeOver, String(o.freeOver ?? ""), `${slug}: ${c.itemId} 무료배송 기준`);
+          assert.match(c.small, new RegExp(`SKU ${c.sku}`), `${slug}: ${c.itemId} SKU 표시`);
+          assert.match(c.line, new RegExp(`Olive Young: ₩${o.productPrice.toLocaleString("en-US")}`), `${slug}: ${c.itemId} 가격 표시`);
+          const amounts = [...c.line.matchAll(/₩([\d,]+)/g)].map((m) => Number(m[1].replace(/,/g, "")));
+          const expected = o.shipping === 0 ? [o.productPrice] : [o.productPrice, o.shipping, o.freeOver];
+          assert.deepEqual(amounts, expected, `${slug}: ${c.itemId} 금액은 같은 행의 가격·배송비·무료 기준뿐이어야 한다`);
+          if (o.shipping === 0) assert.match(c.line, /free shipping/, `${slug}: ${c.itemId} 무료배송 표기`);
+          else assert.match(c.line, new RegExp(`\\+ ₩${o.shipping.toLocaleString("en-US")} shipping \\(free over ₩${o.freeOver.toLocaleString("en-US")}\\)`), `${slug}: ${c.itemId} 배송비 문구`);
+        }
+      } else if (c.seller === "daiso") {
+        assert.equal(c.sku, "daiso-fixed");
+        assert.equal(item.channel, "daiso", `${slug}: ${c.itemId} 다이소 채널`);
+        assert.ok(Number.isInteger(item.fixedPrice), `${slug}: ${c.itemId} fixedPrice`);
+        assert.equal(c.price, String(item.fixedPrice), `${slug}: ${c.itemId} 다이소 가격`);
+        assert.match(c.small, /SKU not in dataset \(Daiso listing\)/, `${slug}: ${c.itemId} 다이소 SKU 안내`);
+        assert.match(c.line, new RegExp(`Daiso dataset price: ₩${item.fixedPrice.toLocaleString("en-US")} — confirm in-store`), `${slug}: ${c.itemId} 다이소 가격 문구`);
+        const amounts = [...c.line.matchAll(/₩([\d,]+)/g)].map((m) => Number(m[1].replace(/,/g, "")));
+        assert.deepEqual(amounts, [item.fixedPrice], `${slug}: ${c.itemId} 다이소 금액은 같은 행의 정가뿐이어야 한다`);
+      } else {
+        assert.fail(`${slug}: 알 수 없는 판매처 ${c.seller}`);
+      }
     }
   }
   for (const slug of PHARMACY_SLUGS) {
     assert.equal((pages[slug].match(/Rating \d\.\d\/5/g) || []).length, 0, `${slug}: 약국 페이지에 평점 없음`);
+  }
+});
+
+test("PR #39 검수 지적 반영: 약국 단정 문구 삭제·다이소 동일가·근거 없는 판매량 문구 제거", () => {
+  const pharmacy = PHARMACY_SLUGS.map((s) => pages[s] + " " + text[s]).join("\n");
+  const pharmacyBanned = [
+    /\bnight only\b/i, /\bonly at night\b/i, /\bat night on spots\b/i,
+    /SPF\s*50\+/i, /sunscreen required/i,
+    /hydrocolloid\s+100%/i, /100%\s+hydrocolloid/i, /42\s*[–-]\s*84/,
+    /Easyderm/i, /이지덤/, /Madecassol/i, /마데카솔/, /neomycin/i, /네오마이신/, /Ceramide Cream/i,
+  ];
+  for (const re of pharmacyBanned) assert.doesNotMatch(pharmacy, re, `약국 2페이지: 지적 문구 ${re}`);
+  for (const slug of PHARMACY_SLUGS) {
+    assert.match(text[slug], /Ask a pharmacist about timing and sun protection/i, `${slug}: 약사 문의로 대체`);
+    assert.match(text[slug], /ask a pharmacist which hydrocolloid patch fits your skin/i, `${slug}: 일반 패치 안내`);
+  }
+
+  const daiso = pages["daiso-beauty-picks"] + " " + text["daiso-beauty-picks"];
+  for (const re of [/same at every/i, /every store/i, /fixed price/i, /price on the shelf is the price you pay/i,
+    /million units/i, /over [\d,]+ (?:reviews|units)/i, /gathered reviews quickly/i]) {
+    assert.doesNotMatch(daiso, re, `다이소 페이지: 지적 문구 ${re}`);
+  }
+  assert.match(text["daiso-beauty-picks"], /Prices shown from dataset; confirm in-store/i, "다이소 페이지: 중립 가격 안내");
+  for (const slug of SLUGS) {
+    assert.doesNotMatch(pages[slug], /same at every store/i, `${slug}: 모든 점포 동일가 문구 없음`);
+    assert.doesNotMatch(pages[slug], /25 million bottles/i, `${slug}: 근거 없는 판매량`);
   }
 });
 
