@@ -58,6 +58,7 @@ function comparableCount() {
 function renderPriceIntel() {
   const d = t();
   const n = comparableCount();
+  document.querySelector('.nav-btn[data-tab="price"]').classList.toggle("hidden", n === 0);
   const el = document.getElementById("price-intel");
   if (!el) return;
   document.getElementById("ui-pi-title").textContent = d.piTitle;

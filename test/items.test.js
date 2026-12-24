@@ -32,7 +32,7 @@ const UI = extract("UI");
 const EXTRA = ["UI_SCAN", "UI_MAP", "UI_V2", "UI_BEAUTY", "UI_MAP_TYPES", "UI_MAP_NATIONAL"].map(extract);
 
 const TOP10 = ["rejuvenex", "noscarna", "acnon", "melatoning", "easyderm", "cold", "eyedrop", "coolpatch", "madecassol", "oypatch"];
-const DRUG = ["acnon", "melatoning", "cold", "eyedrop", "madecassol"]; // 이슈 #1에서 "의약품 → 링크 금지"로 확정된 것
+const DRUG = ["rejuvenex", "noscarna", "coolpatch", "acnon", "melatoning", "cold", "eyedrop", "madecassol"]; // 이슈 #1에서 "의약품 → 링크 금지"로 확정된 것
 
 test("ITEMS is the confirmed TOP 10 in order", () => {
   assert.deepEqual([...ITEMS.map(i => i.id)], TOP10);
@@ -43,7 +43,9 @@ test("every item is filled in all 7 languages and has required fields", () => {
     for (const f of ["title", "desc", "note"]) {
       for (const l of LANG_CODES) assert.ok(item[f][l] && item[f][l].trim(), `${item.id}.${f}.${l}`);
     }
-    for (const f of ["krName", "krSpeech", "price"]) assert.ok(item[f], `${item.id}.${f}`);
+    if (item.legalType === "drug") assert.equal(item.price, null);
+    else assert.ok(item.price);
+    for (const f of ["krName", "krSpeech"]) assert.ok(item[f], `${item.id}.${f}`);
     assert.ok(["skin", "acne", "care"].includes(item.cat), `${item.id}.cat`);
     assert.ok(Array.isArray(item.ing) && item.ing.length >= 2 && item.ing.length <= 3, `${item.id}.ing`);
     assert.ok(["drug", "quasi-drug", "cosmetic", "device"].includes(item.legalType), `${item.id}.legalType`);

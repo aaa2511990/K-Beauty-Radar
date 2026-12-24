@@ -279,7 +279,7 @@ function renderItems() {
             <h3 class="card-title">${item.title[lang] || item.title.en}</h3>
             <div class="card-kr">${item.krName}</div>
           </div>
-          <div class="price-badge">${item.price}</div>
+          ${item.price ? `<div class="price-badge">${esc(item.price)}</div>` : ""}
         </div>
         <p class="card-desc">${item.desc[lang] || item.desc.en}</p>
         <div class="ing-row">${item.ing.map(x => `<span class="ing-pill">${x}</span>`).join("")}</div>

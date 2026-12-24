@@ -69,7 +69,7 @@ test("UI_PRICE: 7개 국어에 같은 키가 있고 {n}·{s} 자리표시자를 
     assert.ok(P[l], `${l} missing`);
     assert.deepEqual(Object.keys(P[l]).sort(), keys.slice().sort(), `${l} keys`);
     for (const k of keys) assert.ok(typeof P[l][k] === "string" && P[l][k].trim(), `${l}.${k}`);
-    assert.match(P[l].piSub, /\{n\}/, `${l}.piSub`);
+    assert.equal(P[l].piSub, P[l].priceTabDesc, `${l}.piSub`);
     assert.match(P[l].cmpChip, /\{s\}/, `${l}.cmpChip`);
     assert.match(P[l].cmpChip, /\{n\}/, `${l}.cmpChip`);
     assert.ok(P[l].inclShip.length <= 24, `${l}.inclShip too long for the price row`);
