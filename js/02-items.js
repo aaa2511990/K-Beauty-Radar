@@ -13,7 +13,7 @@ const ITEMS = [
     krName: "리쥬비넥스 크림 (PDRN)",
     krSpeech: "리쥬비넥스크림에 대해 상담받고 싶습니다.",
     ing: ["PDRN", "Lanolin", "Cetostearyl Alcohol"],
-    title: { en: "Rejuvenex PDRN Cream", ja: "リジュビネックス クリーム", "zh-CN": "丽珠兰同源 PDRN 修复霜", "zh-TW": "麗珠蘭同源 PDRN 修護霜", vi: "Kem phục hồi PDRN Rejuvenex", th: "ครีมฟื้นฟูผิว PDRN Rejuvenex", ko: "리쥬비넥스 PDRN 크림" },
+    title: { en: "Rejuvenex PDRN Cream", ja: "リジュビネックス クリーム", "zh-CN": "리쥬비넥스크림", "zh-TW": "리쥬비넥스크림", vi: "리쥬비넥스크림", th: "리쥬비넥스크림", ko: "리쥬비넥스 PDRN 크림" },
     desc: {"en": "OTC medicine", "ja": "一般用医薬品", "zh-CN": "非处方药", "zh-TW": "非處方藥", "vi": "Thuốc không kê đơn", "th": "ยาที่ไม่ต้องใช้ใบสั่งแพทย์", "ko": "일반의약품"},
     note: {"en": "Ask a pharmacist before use.", "ja": "使用前に薬剤師にご相談ください。", "zh-CN": "使用前请咨询药师。", "zh-TW": "使用前請諮詢藥師。", "vi": "Hỏi dược sĩ trước khi dùng.", "th": "ปรึกษาเภสัชกรก่อนใช้", "ko": "사용 전 약사와 상담하세요."}
   },

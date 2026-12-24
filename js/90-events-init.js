@@ -96,6 +96,7 @@ document.getElementById("label-file").onchange = (e) => {
 };
 
 function goTab(tab) {
+  if (tab === "price" && !comparableCount()) tab = "home";
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   document.getElementById("tab-home").classList.toggle("hidden", tab !== "home");
   document.getElementById("tab-scan").classList.toggle("hidden", tab !== "scan");

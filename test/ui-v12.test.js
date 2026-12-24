@@ -115,9 +115,10 @@ test("v12 문구는 7개 국어 모두 있다", () => {
   assert.ok(s >= 0);
   const e = script.indexOf("\n};", s);
   const obj = vm.runInNewContext(`(${script.slice(script.indexOf("{", s), e + 2)})`);
-  const keys = ["savedTitle", "savedDesc", "saveBtn", "storePriceLabel", "storePriceNote", "onlineLow", "saveUpTo", "priceTabDesc"];
+  const keys = ["savedTitle", "savedDesc", "saveBtn", "storePriceLabel", "storePriceNote", "onlineLow", "saveUpTo"];
   for (const lang of LANG_CODES) {
     assert.ok(obj[lang], `${lang} 없음`);
+    assert.equal(Object.hasOwn(obj[lang], "priceTabDesc"), false, "UI_PRICE의 비교 중단 안내를 유지");
     for (const k of keys) assert.ok(typeof obj[lang][k] === "string" && obj[lang][k].trim(), `${lang}.${k}`);
     assert.match(obj[lang].onlineLow, /\{won\}/, `${lang}.onlineLow에 {won}`);
     assert.match(obj[lang].saveUpTo, /\{won\}/, `${lang}.saveUpTo에 {won}`);
