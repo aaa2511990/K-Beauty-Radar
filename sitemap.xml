@@ -7,6 +7,36 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://k-beauty-radar-pied.vercel.app/en/korea-pharmacy-guide/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://k-beauty-radar-pied.vercel.app/en/olive-young-best-sellers/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://k-beauty-radar-pied.vercel.app/en/daiso-beauty-picks/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://k-beauty-radar-pied.vercel.app/en/korea-pharmacy-acne-care/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://k-beauty-radar-pied.vercel.app/en/korean-sunscreen-guide/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://k-beauty-radar-pied.vercel.app/llms.txt</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
