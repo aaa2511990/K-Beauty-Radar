@@ -157,6 +157,15 @@ test("금지 문구 0건 · 허위 리뷰/평점 JSON-LD 없음 · 의약품 가
 
 const SOURCE_LABEL = { oliveyoung: "Olive Young", daiso: "Daiso", glowpick: "Glowpick" };
 const DATA_BY_ID = new Map(data.beauty.map((b) => [b.id, b]));
+// 아누아 국내 350mL(올리브영 A000000252696): #34 가격 보류 SKU.
+// 확인된 국내 공식명만 쓰고 가격·배송비는 표시하지 않는다.
+const HELD_SKU = "A000000252696";
+const OFFICIAL_NAME_EN = {
+  "cos_anua-heartleaf-77-toner": "Heartleaf 77 Hyaluronic Acid Soothing Toner, 350mL",
+};
+const OFFICIAL_NAME_KO = {
+  "cos_anua-heartleaf-77-toner": "어성초 77 히알루론산 수분 진정 토너 350mL",
+};
 const goodsNoOf = (url) => {
   const m = String(url).match(/[?&]goodsNo=([A-Za-z0-9]+)/);
   return m ? m[1] : null;
@@ -210,7 +219,11 @@ test("가격·평점은 카드마다 같은 행(SKU·제품명·판매처·가�
       const rest = item.title.en.startsWith(item.brand) ? item.title.en.slice(item.brand.length).trim() : item.title.en;
       const sameName = (a, b) => norm(a).replace(/\s*([+()])\s*/g, " $1 ") === norm(b).replace(/\s*([+()])\s*/g, " $1 ");
       assert.ok(norm(c.h3).includes(norm(item.brand)), `${slug}: ${c.itemId} h3에 브랜드(${item.brand})`);
-      assert.ok(norm(c.h3).includes(norm(rest)) || sameName(c.h3, `${item.brand} ${rest}`), `${slug}: ${c.itemId} h3에 제품명(${rest})`);
+      if (OFFICIAL_NAME_EN[c.itemId]) {
+        assert.ok(norm(c.h3).includes(norm(OFFICIAL_NAME_EN[c.itemId])), `${slug}: ${c.itemId} h3에 국내 공식명(${OFFICIAL_NAME_EN[c.itemId]})`);
+      } else {
+        assert.ok(norm(c.h3).includes(norm(rest)) || sameName(c.h3, `${item.brand} ${rest}`), `${slug}: ${c.itemId} h3에 제품명(${rest})`);
+      }
 
       // 평점 — 같은 행의 rating
       const rm = c.sub.match(/Rating (\d\.\d)\/5 \(([\d,]+) reviews, (Olive Young|Glowpick|Daiso)\)/);
@@ -226,7 +239,7 @@ test("가격·평점은 카드마다 같은 행(SKU·제품명·판매처·가�
       assert.ok(c.pack, `${slug}: ${c.itemId} data-pack`);
       assert.match(c.small, /Pack:/, `${slug}: ${c.itemId} Pack 표시 — ${c.small}`);
       if (!["not-listed", "not-confirmed"].includes(c.pack)) {
-        const hay = [item.title?.en, item.desc?.en, item.note?.en].filter(Boolean).map(norm).join(" | ");
+        const hay = [item.title?.en, item.desc?.en, item.note?.en, OFFICIAL_NAME_EN[c.itemId], OFFICIAL_NAME_KO[c.itemId]].filter(Boolean).map(norm).join(" | ");
         assert.ok(hay.includes(norm(c.pack)), `${slug}: ${c.itemId} 팩(${c.pack})이 데이터에 있어야 한다`);
       }
 
@@ -249,6 +262,22 @@ test("가격·평점은 카드마다 같은 행(SKU·제품명·판매처·가�
             assert.match(c.line, /A000000188876/, `${slug}: 24,000은 2팩 SKU에만`);
             assert.match(c.line, /not the same pack/i, `${slug}: 같은 SKU 아님 표시`);
           }
+        } else if (c.priceStatus === "price-hold") {
+          // 아누아 국내 350mL(A000000252696): #34 가격 보류 정책. 가격·배송비를 표시하지 않고 공식명·중립 안내만 둔다.
+          assert.equal(c.itemId, "cos_anua-heartleaf-77-toner", `${slug}: 가격 보류는 아누아 보류 SKU에만`);
+          assert.equal(c.sku, HELD_SKU, `${slug}: 아누아 국내 350mL SKU`);
+          assert.equal(c.price, "", `${slug}: 보류 SKU data-price는 비어야 한다`);
+          assert.equal(c.shipping, "", `${slug}: 보류 SKU data-shipping은 비어야 한다`);
+          assert.equal(c.freeOver, "", `${slug}: 보류 SKU data-free-over는 비어야 한다`);
+          assert.equal(c.pack, "350mL", `${slug}: 확인된 용량 350mL`);
+          assert.match(c.line, /Check current price on official store/, `${slug}: 보류 SKU 중립 가격 안내`);
+          assert.doesNotMatch(c.line, /Olive Young:\s*₩/, `${slug}: 보류 SKU 가격을 표시하지 않는다`);
+          assert.doesNotMatch(c.line, /₩\s*[\d,]+/, `${slug}: 보류 SKU 금액 비노출`);
+          assert.doesNotMatch(c.line, /22800|22,800/, `${slug}: 보류 SKU 가격(22,800) 비노출`);
+          assert.doesNotMatch(c.line, /free\s+shipping/i, `${slug}: 보류 SKU 무료배송 표기 없음`);
+          assert.ok(c.line.includes(OFFICIAL_NAME_EN[c.itemId]), `${slug}: 보류 SKU 국내 350mL 공식 영문명`);
+          assert.ok(c.line.includes(OFFICIAL_NAME_KO[c.itemId]), `${slug}: 보류 SKU 국내 350mL 공식 국문명`);
+          assert.match(c.small, new RegExp(`SKU ${HELD_SKU}`), `${slug}: 보류 SKU 표시`);
         } else {
           assert.equal(c.price, String(o.productPrice), `${slug}: ${c.itemId} 가격`);
           assert.equal(c.shipping, String(o.shipping), `${slug}: ${c.itemId} 배송비`);
@@ -278,6 +307,40 @@ test("가격·평점은 카드마다 같은 행(SKU·제품명·판매처·가�
   for (const slug of PHARMACY_SLUGS) {
     assert.equal((pages[slug].match(/Rating \d\.\d\/5/g) || []).length, 0, `${slug}: 약국 페이지에 평점 없음`);
   }
+});
+
+test("PR #39 재검수: 보류 SKU A000000252696(아누아) 가격·무료배송을 행 단위로 거부한다", () => {
+  const heldPrice = /₩\s*22,800|22,800|22800/;
+  const heldFree = /free\s+shipping/i;
+  for (const slug of SLUGS) {
+    const html = pages[slug];
+    // 보류 SKU가 있는 price-line은 속성부터 가격·배송비가 비어 있어야 한다
+    for (const m of html.matchAll(/<p class="price-line"([^>]*)>([\s\S]*?)<\/p>/g)) {
+      if (attr(m[1], "data-sku") !== HELD_SKU) continue;
+      assert.equal(slug, "olive-young-best-sellers", "보류 SKU price-line은 올영 페이지에만");
+      assert.equal(attr(m[1], "data-price"), "", `${slug}: data-price는 비어야 한다`);
+      assert.equal(attr(m[1], "data-shipping"), "", `${slug}: data-shipping은 비어야 한다`);
+      assert.equal(attr(m[1], "data-free-over"), "", `${slug}: data-free-over는 비어야 한다`);
+      assert.equal(attr(m[1], "data-price-status"), "price-hold", `${slug}: 가격 보류 상태 표시`);
+      const line = stripTags(m[2]);
+      assert.doesNotMatch(line, /₩/, `${slug}: 보류 SKU 본문에 금액 없음`);
+      assert.doesNotMatch(line, heldFree, `${slug}: 보류 SKU 무료배송 문구 없음`);
+      assert.match(line, /Check current price on official store/i, `${slug}: 보류 SKU 중립 안내`);
+      assert.ok(line.includes(OFFICIAL_NAME_EN["cos_anua-heartleaf-77-toner"]), `${slug}: 보류 SKU 공식 영문명`);
+      assert.ok(line.includes(OFFICIAL_NAME_KO["cos_anua-heartleaf-77-toner"]), `${slug}: 보류 SKU 공식 국문명`);
+    }
+    // 페이지 어디에도(속성·본문) 보류 SKU의 가격과 무료배송 표기가 없다
+    assert.doesNotMatch(html, new RegExp(`data-sku="${HELD_SKU}"[^>]*data-price="(?!")`), `${slug}: 보류 SKU data-price 값`);
+    assert.doesNotMatch(html, new RegExp(`data-sku="${HELD_SKU}"[^>]*data-shipping="(?!")`), `${slug}: 보류 SKU data-shipping 값`);
+    assert.doesNotMatch(html + " " + text[slug], heldPrice, `${slug}: 보류 SKU 가격 22,800 비노출`);
+    assert.doesNotMatch(text[slug], /A000000252696[\s\S]{0,240}free\s+shipping/i, `${slug}: 보류 SKU 무료배송 표기 없음`);
+  }
+  // 보류 SKU 카드가 실제로 1장 있고 상태가 price-hold다(빈 통과 방지)
+  const heldCards = pageCards("olive-young-best-sellers").filter((c) => c.sku === HELD_SKU);
+  assert.equal(heldCards.length, 1, "아누아 보류 SKU 카드 1장");
+  assert.equal(heldCards[0].itemId, "cos_anua-heartleaf-77-toner");
+  assert.equal(heldCards[0].priceStatus, "price-hold");
+  assert.equal(heldCards[0].price, "");
 });
 
 test("PR #39 검수 지적 반영: 약국 단정 문구 삭제·다이소 동일가·근거 없는 판매량 문구 제거", () => {
