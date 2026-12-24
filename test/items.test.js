@@ -38,6 +38,14 @@ test("ITEMS is the confirmed TOP 10 in order", () => {
   assert.deepEqual([...ITEMS.map(i => i.id)], TOP10);
 });
 
+test("pharmacy acne patch card (#10 oypatch) uses neutral wording without store names", () => {
+  const item = ITEMS.find(i => i.id === "oypatch");
+  const text = [item.krName, item.krSpeech, ...Object.values(item.title), ...Object.values(item.desc), ...Object.values(item.note)].join(" ");
+  assert.doesNotMatch(text, /올리브영|Olive Young|オリーブヤング/i);
+  assert.equal(item.title.en, "Acne Patch (Hydrocolloid · Micro-dot)");
+  assert.equal(item.krName, "여드름 패치 (하이드로콜로이드 · 돌기형)");
+});
+
 test("every item is filled in all 7 languages and has required fields", () => {
   for (const item of ITEMS) {
     for (const f of ["title", "desc", "note"]) {
@@ -55,6 +63,16 @@ test("every item is filled in all 7 languages and has required fields", () => {
 test("drug items never carry an affiliate URL", () => {
   for (const id of DRUG) assert.equal(ITEMS.find(i => i.id === id).legalType, "drug", id);
   for (const item of ITEMS.filter(i => i.legalType === "drug")) assert.equal(item.affiliateUrl, null, item.id);
+});
+
+test("mixed medicine+cosmetic card (madecassol) has its own 7-language notice instead of the drug-only line", () => {
+  const mixed = ITEMS.filter(i => i.mixedLegal);
+  assert.deepEqual([...mixed.map(i => i.id)], ["madecassol"], "의약품+화장품 혼재 카드는 마데카솔뿐");
+  assert.equal(mixed[0].legalType, "drug");
+  const V2 = extract("UI_V2");
+  assert.match(V2.ko.drugOnlyMixed, /^의약품 항목은 약국 현장에서만 구매할 수 있어요\. 세라마이드 크림\(화장품\) 등 일반 스킨케어와 구분해 약사에게 확인하세요\.$/);
+  for (const l of LANG_CODES) assert.ok(V2[l].drugOnlyMixed && V2[l].drugOnlyMixed.trim(), `UI_V2.${l}.drugOnlyMixed`);
+  assert.match(script, /item\.mixedLegal \? d\.drugOnlyMixed : d\.drugOnly/, "모달 안내 문구가 혼재 카드에서 분기한다");
 });
 
 test("affiliateOf() ignores links on drug items even if data is wrong", () => {

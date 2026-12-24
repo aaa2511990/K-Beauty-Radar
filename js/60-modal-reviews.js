@@ -7,7 +7,7 @@ function renderModalActions(item) {
   const parts = [saveBtnHtml(item.id, "btn btn-ghost save-wide"), `<button class="btn btn-ghost" type="button" data-find-pharm="1">${esc(d.locate)}</button>`];
   const aff = affiliateOf(item);
   if (item.legalType === "drug") {
-    parts.push(`<div class="drug-note">💊 ${esc(d.drugOnly)}</div>`);
+    parts.push(`<div class="drug-note">💊 ${esc(item.mixedLegal ? d.drugOnlyMixed : d.drugOnly)}</div>`);
   } else if (aff) {
     parts.push(`<div class="aff-box">
       <a class="btn btn-ghost" href="${esc(aff)}" target="_blank" rel="sponsored noopener noreferrer" data-aff="${esc(item.id)}">${esc(d.affBtn)}</a>

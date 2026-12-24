@@ -131,6 +131,7 @@ const ITEMS = [
     // 출처: 마데카솔 연고(센텔라아시아티카정량추출물, 케어 제품은 네오마이신황산염 추가) — 의약품안전나라 일반의약품.
     // 세라마이드 크림은 화장품이지만 한 카드로 묶으므로 이슈 #1 확정대로 drug, 링크 없음
     legalType: "drug",
+    mixedLegal: true, // 의약품(마데카솔 연고)과 화장품(세라마이드 크림)이 한 카드에 섞여 있어 안내 문구를 구분한다
     affiliateUrl: null,
     krName: "마데카솔 / 세라마이드 크림",
     krSpeech: "상처가 났는데 흉터 안 남게 바르는 마데카솔 같은 연고 있을까요?",
@@ -148,11 +149,11 @@ const ITEMS = [
     // 이슈 #1 "확인 후 결정" → 개별 제품 확인 전까지 링크 없음
     legalType: "device",
     affiliateUrl: null,
-    krName: "올리브영 여드름 패치",
-    krSpeech: "올리브영에서 파는 여드름 패치 같은 거 약국에도 있나요?",
+    krName: "여드름 패치 (하이드로콜로이드 · 돌기형)",
+    krSpeech: "하이드로콜로이드나 돌기형 여드름 패치 같은 거 약국에도 있나요?",
     ing: ["Hydrocolloid", "Micro-dot (some)"],
-    title: { en: "Olive Young–style Acne Patches", ja: "オリーブヤング系ニキビパッチ", "zh-CN": "Olive Young 同款痘痘贴", "zh-TW": "Olive Young 同款痘痘貼", vi: "Miếng dán mụn kiểu Olive Young", th: "แผ่นแปะสิวแบบ Olive Young", ko: "올리브영 여드름 패치" },
-    desc: { en: "Trendy printed and micro-dot acne patches from Olive Young — ask if the pharmacy carries similar ones.", ja: "オリーブヤングで人気の柄付き・マイクロドットのニキビパッチ。薬局に似たものがあるか聞いてみましょう。", "zh-CN": "Olive Young 热卖的印花款、微针点款痘痘贴，可以问问药店有没有类似的。", "zh-TW": "Olive Young 熱賣的印花款、微針點款痘痘貼，可以問問藥局有沒有類似的。", vi: "Miếng dán mụn in hình và dạng vi điểm đang hot ở Olive Young — hỏi xem nhà thuốc có loại tương tự không.", th: "แผ่นแปะสิวลายน่ารักและแบบไมโครดอทที่ฮิตใน Olive Young ลองถามว่าร้านขายยามีแบบคล้ายกันไหม", ko: "올리브영에서 인기인 캐릭터·마이크로 돌기 여드름 패치. 약국에도 비슷한 제품이 있는지 물어보세요." },
+    title: { en: "Acne Patch (Hydrocolloid · Micro-dot)", ja: "ニキビパッチ（ハイドロコロイド・マイクロドット）", "zh-CN": "痘痘贴（水胶体 · 微针点型）", "zh-TW": "痘痘貼（水膠體 · 微針點型）", vi: "Miếng dán mụn (Hydrocolloid · vi điểm)", th: "แผ่นแปะสิว (ไฮโดรคอลลอยด์ · ไมโครดอท)", ko: "여드름 패치 (하이드로콜로이드 · 돌기형)" },
+    desc: { en: "Ask a pharmacist if they carry similar hydrocolloid or micro-dot patches — availability varies by pharmacy.", ja: "ハイドロコロイドやマイクロドットのニキビパッチがあるか薬剤師に聞いてみましょう。取り扱いは薬局によって異なります。", "zh-CN": "可以问问药师有没有水胶体或微针点型痘痘贴——各药店备货情况不同。", "zh-TW": "可以問問藥師有沒有水膠體或微針點型痘痘貼——各藥局備貨情況不同。", vi: "Hãy hỏi dược sĩ xem nhà thuốc có miếng dán mụn hydrocolloid hoặc dạng vi điểm tương tự không — tùy nhà thuốc mà có sẵn hay không.", th: "ลองถามเภสัชกรว่ามีแผ่นแปะสิวแบบไฮโดรคอลลอยด์หรือแบบไมโครดอทไหม — แต่ละร้านขายยามีสินค้าไม่เหมือนกัน", ko: "하이드로콜로이드·돌기형 여드름 패치가 있는지 약사에게 물어보세요. 약국마다 구비 제품이 달라요." },
     note: { en: "Types vary by product. For very red or pus-filled pimples, ask the pharmacist which patch fits.", ja: "製品によって種類が異なります。赤く腫れた・膿んだニキビには、どのパッチが合うか薬剤師に確認を。", "zh-CN": "不同产品类型各异。红肿或化脓的痘痘适合哪种贴，请咨询药师。", "zh-TW": "不同產品類型各異。紅腫或化膿的痘痘適合哪種貼，請諮詢藥師。", vi: "Mỗi sản phẩm một loại khác nhau. Với mụn sưng đỏ hoặc có mủ, hãy hỏi dược sĩ loại miếng dán phù hợp.", th: "แต่ละผลิตภัณฑ์ต่างกัน หากสิวอักเสบแดงหรือเป็นหนอง ให้ถามเภสัชกรว่าแผ่นแบบไหนเหมาะ", ko: "제품마다 종류가 달라요. 붉게 곪은 여드름이라면 어떤 패치가 맞는지 약사에게 물어보세요." }
   }
 ];
