@@ -18,3 +18,19 @@ test("보류, 출처 누락, 잘못된 날짜, 중복 및 미분류 차단", () 
   assert.throws(() => reviewPharmacy([row, row]));
   assert.throws(() => reviewPharmacy([{ ...row, legalType: "unknown" }]));
 });
+
+test("6개 부모 아래 11개 검수 행을 한 번에 받아 모두 비공개로 유지", () => {
+  const groups = ["easyderm", "easyderm", "cold", "cold", "eyedrop", "eyedrop",
+    "coolpatch", "coolpatch", "madecassol", "madecassol", "oypatch"];
+  const input = groups.map((parentId, i) => ({ parentId, id: parentId + "-" + i, legalType: "drug" }));
+  const result = reviewPharmacy(input);
+  assert.deepEqual(result.map(r => r.parentId), groups);
+  assert.ok(result.every(r => r.published === false));
+  assert.throws(() => reviewPharmacy([{ ...row, parentId: "rejuvenex" }]));
+});
+
+test("출처에서 ChatGPT 유입값만 제거하고 식별자와 앵커는 유지", () => {
+  const source = "https://example.org/item?utm_source=chatgpt.com&id=001&utm_source=other#info";
+  const [item] = reviewPharmacy([{ ...row, fields: { name: { ...field, source } } }]);
+  assert.equal(item.candidates.name.source, "https://example.org/item?id=001&utm_source=other#info");
+});
