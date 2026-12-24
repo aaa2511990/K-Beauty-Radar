@@ -52,7 +52,10 @@ http.createServer(async (req, res) => {
     try { return await handler(req, res); }
     catch (e) { console.error(e); res.statusCode = 500; return res.end("{}"); }
   }
-  const rel = url.pathname === "/" ? "index.html" : decodeURIComponent(url.pathname.slice(1));
+  let rel = url.pathname === "/" ? "index.html" : decodeURIComponent(url.pathname.slice(1));
+  // 정적 가이드 페이지(/en/.../)는 폴더의 index.html을 서빙한다 (Vercel과 같은 동작)
+  if (rel.endsWith("/")) rel += "index.html";
+  else if (fs.existsSync(path.join(root, rel)) && fs.statSync(path.join(root, rel)).isDirectory()) rel = `${rel}/index.html`;
   const file = path.join(root, rel);
   if (!file.startsWith(root) || rel.startsWith(".") || rel.includes("node_modules") || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
     res.statusCode = 404; return res.end("Not found");
