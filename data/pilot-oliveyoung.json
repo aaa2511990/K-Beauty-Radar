@@ -1,6 +1,6 @@
 {
   "checkedAt": "2026-12-24",
-  "_note": "파일럿 4종 검수 기록(12/24 방 seq 584~588). 운영 화면에 쓰지 않음. 필드마다 verification에 PASS/HOLD/FAIL·출처·확인일. 아누아 가격 보류, 제휴 링크 없음",
+  "_note": "파일럿 4종 검수 기록(12/24 방 seq 584~588, 방장 승인). 운영 화면에 쓰지 않음. verification은 가격·용량·goodsNo·공식 제품명 4개만 PASS/HOLD + sourceUrl·checkedAt. 그 밖의 검수(성분·사용법 등)는 otherChecks. 아누아 가격 보류, 제휴 링크 없음",
   "items": [
     {
       "id": "pilot_cosrx-snail96-essence-kr-oy",
@@ -22,25 +22,17 @@
             "Codex seq 585"
           ]
         },
-        "volumeMl": {
+        "volume": {
           "status": "PASS",
           "sourceUrl": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000103391",
           "checkedAt": "2026-12-24",
           "by": [
             "Dot seq 584",
             "Codex seq 585"
-          ]
+          ],
+          "note": "100mL × 1입"
         },
-        "quantity": {
-          "status": "PASS",
-          "sourceUrl": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000103391",
-          "checkedAt": "2026-12-24",
-          "by": [
-            "Dot seq 584",
-            "Codex seq 585"
-          ]
-        },
-        "priceKrw": {
+        "price": {
           "status": "PASS",
           "sourceUrl": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000103391",
           "checkedAt": "2026-12-24",
@@ -50,15 +42,26 @@
           ],
           "note": "올리브영 판매 화면 표시가. 쿠폰·회원가·재고 미확인"
         },
-        "ingredients": {
+        "officialName": {
           "status": "HOLD",
+          "sourceUrl": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000103391",
+          "checkedAt": "2026-12-24",
+          "by": [
+            "방장 승인 2026-12-24"
+          ],
+          "note": "올리브영 상세 공식 상품명 원문 미대조"
+        }
+      },
+      "otherChecks": {
+        "ingredients": {
           "sourceUrl": "https://www.cosrx.com/products/advanced-snail-96-mucin-power-essence-new-original",
           "checkedAt": "2026-12-24",
           "by": [
             "Dot seq 584",
             "Codex seq 585"
           ],
-          "note": "글로벌 성분표 Aqua 추가, 96%·96.3% 표기 혼재 — 함량·처방 동일성 미확정"
+          "note": "글로벌 성분표 Aqua 추가, 96%·96.3% 표기 혼재 — 함량·처방 동일성 미확정",
+          "result": "HOLD"
         }
       }
     },
@@ -71,10 +74,10 @@
       "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000252696",
       "volumeMl": 350,
       "quantity": 1,
-      "krName": "어성초 77 히알루론산 수분 진정 토너",
       "notSameSkuAs": [
         "pilot_anua-heartleaf77-toner-us"
       ],
+      "officialName": "어성초 77 히알루론산 수분 진정 토너",
       "verification": {
         "goodsNo": {
           "status": "PASS",
@@ -85,34 +88,17 @@
             "Codex seq 585"
           ]
         },
-        "volumeMl": {
+        "volume": {
           "status": "PASS",
           "sourceUrl": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000252696",
           "checkedAt": "2026-12-24",
           "by": [
             "Dot seq 584",
             "Codex seq 585"
-          ]
+          ],
+          "note": "350mL × 1입"
         },
-        "quantity": {
-          "status": "PASS",
-          "sourceUrl": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000252696",
-          "checkedAt": "2026-12-24",
-          "by": [
-            "Dot seq 584",
-            "Codex seq 585"
-          ]
-        },
-        "krName": {
-          "status": "PASS",
-          "sourceUrl": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000252696",
-          "checkedAt": "2026-12-24",
-          "by": [
-            "Dot seq 587",
-            "Pickle seq 588"
-          ]
-        },
-        "priceKrw": {
+        "price": {
           "status": "HOLD",
           "sourceUrl": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000252696",
           "checkedAt": "2026-12-24",
@@ -122,14 +108,25 @@
           ],
           "note": "아누아 가격 보류 정책 유지 — 가격·비교 표시 금지"
         },
+        "officialName": {
+          "status": "PASS",
+          "sourceUrl": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000252696",
+          "checkedAt": "2026-12-24",
+          "by": [
+            "Dot seq 587",
+            "Pickle seq 588"
+          ]
+        }
+      },
+      "otherChecks": {
         "ingredients": {
-          "status": "HOLD",
           "sourceUrl": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000252696",
           "checkedAt": "2026-12-24",
           "by": [
             "Dot seq 584"
           ],
-          "note": "국내 250mL 리뉴얼과 올영 350mL는 별도 SKU. 전체 전성분 원문 미대조"
+          "note": "국내 250mL 리뉴얼과 올영 350mL는 별도 SKU. 전체 전성분 원문 미대조",
+          "result": "HOLD"
         }
       }
     },
@@ -139,40 +136,30 @@
       "market": "US",
       "store": "anua-us",
       "url": "https://anua.com/products/heartleaf-77-soothing-toner?variant=44675974037782",
-      "nameEn": "Heartleaf 77 Soothing Toner",
       "notSameSkuAs": [
         "pilot_anua-heartleaf77-toner-kr-oy"
       ],
+      "officialName": "Heartleaf 77 Soothing Toner",
       "verification": {
-        "nameEn": {
-          "status": "PASS",
-          "sourceUrl": "https://anua.com/products/heartleaf-77-soothing-toner?variant=44675974037782",
-          "checkedAt": "2026-12-24",
-          "by": [
-            "Dot seq 587",
-            "Pickle seq 588"
-          ]
-        },
-        "ingredients": {
-          "status": "FAIL",
-          "sourceUrl": "https://anua.com/products/heartleaf-77-soothing-toner?variant=44675974037782",
-          "checkedAt": "2026-12-24",
-          "by": [
-            "Dot seq 584",
-            "Codex seq 585"
-          ],
-          "note": "국내 표기(글리세레스-26·베타인)와 미국 표기(베타인·부틸렌글라이콜·병풀추출물 등) 상이 — 국내 SKU와 동일 처방 병합 금지"
-        },
-        "usage": {
+        "goodsNo": {
           "status": "HOLD",
           "sourceUrl": "https://anua.com/products/heartleaf-77-soothing-toner?variant=44675974037782",
           "checkedAt": "2026-12-24",
           "by": [
-            "Dot seq 584"
+            "방장 승인 2026-12-24"
           ],
-          "note": "미국 화장솜·아침/저녁 문구는 국내 카피에 옮기지 않음"
+          "note": "올리브영 상품번호 없음(미국 anua.com 공식몰 SKU). 공식몰 variant 번호는 미확인"
         },
-        "priceKrw": {
+        "volume": {
+          "status": "HOLD",
+          "sourceUrl": "https://anua.com/products/heartleaf-77-soothing-toner?variant=44675974037782",
+          "checkedAt": "2026-12-24",
+          "by": [
+            "방장 승인 2026-12-24"
+          ],
+          "note": "미국 공식몰 용량 원문 미대조"
+        },
+        "price": {
           "status": "HOLD",
           "sourceUrl": "https://anua.com/products/heartleaf-77-soothing-toner?variant=44675974037782",
           "checkedAt": "2026-12-24",
@@ -181,6 +168,36 @@
             "Codex seq 585"
           ],
           "note": "아누아 가격 보류 정책 유지"
+        },
+        "officialName": {
+          "status": "PASS",
+          "sourceUrl": "https://anua.com/products/heartleaf-77-soothing-toner?variant=44675974037782",
+          "checkedAt": "2026-12-24",
+          "by": [
+            "Dot seq 587",
+            "Pickle seq 588"
+          ]
+        }
+      },
+      "otherChecks": {
+        "ingredients": {
+          "sourceUrl": "https://anua.com/products/heartleaf-77-soothing-toner?variant=44675974037782",
+          "checkedAt": "2026-12-24",
+          "by": [
+            "Dot seq 584",
+            "Codex seq 585"
+          ],
+          "note": "국내 표기(글리세레스-26·베타인)와 미국 표기(베타인·부틸렌글라이콜·병풀추출물 등) 상이 — 국내 SKU와 동일 처방 병합 금지",
+          "result": "FAIL"
+        },
+        "usage": {
+          "sourceUrl": "https://anua.com/products/heartleaf-77-soothing-toner?variant=44675974037782",
+          "checkedAt": "2026-12-24",
+          "by": [
+            "Dot seq 584"
+          ],
+          "note": "미국 화장솜·아침/저녁 문구는 국내 카피에 옮기지 않음",
+          "result": "HOLD"
         }
       }
     },
@@ -204,25 +221,17 @@
             "Codex seq 585"
           ]
         },
-        "volumeMl": {
+        "volume": {
           "status": "PASS",
           "sourceUrl": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000198320",
           "checkedAt": "2026-12-24",
           "by": [
             "Dot seq 584",
             "Codex seq 585"
-          ]
+          ],
+          "note": "80mL × 1입"
         },
-        "quantity": {
-          "status": "PASS",
-          "sourceUrl": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000198320",
-          "checkedAt": "2026-12-24",
-          "by": [
-            "Dot seq 584",
-            "Codex seq 585"
-          ]
-        },
-        "priceKrw": {
+        "price": {
           "status": "PASS",
           "sourceUrl": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000198320",
           "checkedAt": "2026-12-24",
@@ -232,15 +241,26 @@
           ],
           "note": "취소선 33,000원 표시. 쿠폰·회원가 미확인"
         },
+        "officialName": {
+          "status": "HOLD",
+          "sourceUrl": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000198320",
+          "checkedAt": "2026-12-24",
+          "by": [
+            "방장 승인 2026-12-24"
+          ],
+          "note": "올리브영 상세 공식 상품명 원문 미대조"
+        }
+      },
+      "otherChecks": {
         "usage": {
-          "status": "PASS",
           "sourceUrl": "https://www.aestura.com/web/product/view.do?prdSeq=1021",
           "checkedAt": "2026-12-24",
           "by": [
             "Dot seq 587",
             "Pickle seq 588"
           ],
-          "note": "한영 공통 표현은 '아침·저녁 크림 단계'까지만"
+          "note": "한영 공통 표현은 '아침·저녁 크림 단계'까지만",
+          "result": "PASS"
         }
       }
     },
@@ -264,25 +284,17 @@
             "Codex seq 585"
           ]
         },
-        "volumeMl": {
+        "volume": {
           "status": "PASS",
           "sourceUrl": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000188876",
           "checkedAt": "2026-12-24",
           "by": [
             "Dot seq 584",
             "Codex seq 585"
-          ]
+          ],
+          "note": "50mL × 2입"
         },
-        "quantity": {
-          "status": "PASS",
-          "sourceUrl": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000188876",
-          "checkedAt": "2026-12-24",
-          "by": [
-            "Dot seq 584",
-            "Codex seq 585"
-          ]
-        },
-        "startingPriceKrw": {
+        "price": {
           "status": "PASS",
           "sourceUrl": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000188876",
           "checkedAt": "2026-12-24",
@@ -292,15 +304,26 @@
           ],
           "note": "50mL×2 기획 시작가(취소선 30,000원). 단품과 비교 금지"
         },
-        "reapply": {
+        "officialName": {
           "status": "HOLD",
+          "sourceUrl": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000188876",
+          "checkedAt": "2026-12-24",
+          "by": [
+            "방장 승인 2026-12-24"
+          ],
+          "note": "올리브영 상세 공식 상품명 원문 미대조"
+        }
+      },
+      "otherChecks": {
+        "reapply": {
           "sourceUrl": "https://beautyofjoseon.com/products/relief-sun-rice-probiotics?country=PH&currency=PHP",
           "checkedAt": "2026-12-24",
           "by": [
             "Dot seq 584",
             "Codex seq 585"
           ],
-          "note": "글로벌(필리핀) 2시간 재도포 안내를 국내 2입에 적용할지 미확정"
+          "note": "글로벌(필리핀) 2시간 재도포 안내를 국내 2입에 적용할지 미확정",
+          "result": "HOLD"
         }
       }
     }
