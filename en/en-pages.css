@@ -119,9 +119,8 @@ img { max-width: 100%; height: auto; }
   gap: 8px;
   margin: 0 auto;
   padding: 10px 16px;
-  max-width: 880px;
   width: max-content;
-  min-width: 100%;
+  max-width: 880px;
 }
 .guide-nav a {
   display: inline-block;
