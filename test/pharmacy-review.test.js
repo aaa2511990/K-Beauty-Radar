@@ -8,8 +8,23 @@ const row = { parentId: "cold", id: "sample", legalType: "drug", itemSeq: "001",
 test("하위 품목을 분리하고 원문, 가격, 구매 링크는 후보에서 제외", () => {
   const rows = reviewPharmacy([{ ...row, fields: { name: { ...field, raw: "원문" }, price: field, affiliateUrl: field } }, { ...row, id: "sample2" }]);
   assert.deepEqual(rows[0].candidates, { name: field });
-  assert.deepEqual(rows[0].ids, { itemSeq: "001", goodsNo: "002", permitNo: null, standardCode: null });
+  assert.deepEqual(rows[0].ids, { itemSeq: "001", goodsNo: "002", permitNo: null, reportNo: null, standardCode: null });
   assert.ok(rows.every(r => !r.published));
+});
+
+test("신고번호를 허가번호 및 다른 식별자와 독립적으로 보존", () => {
+  const [reported, permitted, both] = reviewPharmacy([
+    { ...row, legalType: "cosmetic", reportNo: "003" },
+    { ...row, id: "permitted", permitNo: "004" },
+    { ...row, id: "both", permitNo: "004", reportNo: "003", standardCode: "005" }
+  ]);
+  assert.deepEqual(reported.ids, { itemSeq: "001", permitNo: null, reportNo: "003", standardCode: null, goodsNo: "002" });
+  assert.equal(permitted.ids.reportNo, null);
+  assert.deepEqual(both.ids, { itemSeq: "001", permitNo: "004", reportNo: "003", standardCode: "005", goodsNo: "002" });
+  assert.ok([reported, permitted, both].every(item => item.published === false));
+  for (const reportNo of [123, "", " "]) {
+    assert.throws(() => reviewPharmacy([{ ...row, reportNo }]), /reportNo/);
+  }
 });
 test("보류, 출처 누락, 잘못된 날짜, 중복 및 미분류 차단", () => {
   for (const patch of [{ status: "HOLD" }, { source: "" }, { checkedAt: "2025-02-30" }]) {
