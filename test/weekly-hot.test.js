@@ -491,11 +491,12 @@ for (const [label, a, b] of [
   });
 }
 
-test("비교 보류 중 공개 제목과 판매처 버튼은 가격 확인으로 안내", () => {
+test("비교 보류 중 공개 제목은 가격 비교를 약속하지 않고 영문 가이드 문구로 안내", () => {
   for (const prefix of ['<title>', '<meta property="og:title"', '<meta name="twitter:title"', '<meta property="og:image:alt"']) {
     const line = html.split("\n").find(s => s.trim().startsWith(prefix));
-    assert.match(line, /가격 확인/);
-    assert.doesNotMatch(line, /최저가/);
+    assert.match(line, /KBeauty Radar/);
+    assert.match(line, /Guide/i);
+    assert.doesNotMatch(line, /최저가|비교|price comparison/i);
   }
   const expected = {
     "en": "View price and shipping costs",

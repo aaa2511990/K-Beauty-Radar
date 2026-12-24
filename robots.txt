@@ -24,3 +24,6 @@ User-agent: DuckAssistBot
 User-agent: MistralAI-User
 Allow: /
 Disallow: /api/
+
+# Sitemap: https://k-beauty-radar-pied.vercel.app/sitemap.xml
+Sitemap: https://k-beauty-radar-pied.vercel.app/sitemap.xml

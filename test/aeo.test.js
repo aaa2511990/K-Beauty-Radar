@@ -147,3 +147,22 @@ test("로컬 dev 서버도 .txt를 text/plain으로 서빙한다", () => {
   const src = read("scripts/dev-server.js");
   assert.match(src, /"\.txt":\s*"text\/plain; charset=utf-8"/);
 });
+
+test("색인 기본: canonical·og:locale(en_US)·sitemap.xml·robots.txt Sitemap 안내", () => {
+  assert.match(markup, /<link rel="canonical" href="https:\/\/k-beauty-radar-pied\.vercel\.app\/" \/>/);
+  assert.match(markup, /<meta property="og:locale" content="en_US" \/>/);
+  assert.match(markup, /<meta property="og:locale:alternate" content="ko_KR" \/>/);
+  assert.match(robots, /^Sitemap: https:\/\/k-beauty-radar-pied\.vercel\.app\/sitemap\.xml$/m);
+
+  const sitemap = read("sitemap.xml");
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(locs.includes(`${ORIGIN}/`), "홈 URL을 담는다");
+  assert.ok(locs.length <= 5, "실제 공개된 소수 URL만 담는다");
+  for (const loc of locs) {
+    assert.ok(loc.startsWith(`${ORIGIN}/`), `사이트 주소여야 한다: ${loc}`);
+    const rel = loc.slice(ORIGIN.length);
+    const file = rel === "/" ? "index.html" : rel.slice(1);
+    assert.ok(fs.existsSync(new URL(`../${file}`, import.meta.url)), `실제 파일이 있어야 한다: ${loc}`);
+  }
+  assert.match(sitemap, /<lastmod>2026-12-24<\/lastmod>/);
+});
