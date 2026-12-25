@@ -1,0 +1,188 @@
+{
+  "source": "Dot seq 596 independent verification (2026-12-24 KST)",
+  "publishPolicy": "ALL_11_HOLD_DO_NOT_PUBLISH",
+  "requiredFields": [
+    "parentId",
+    "name",
+    "legalType",
+    "itemSeq",
+    "permitNo",
+    "reportNo",
+    "stdCode",
+    "goodsNo",
+    "status",
+    "sourceUrls",
+    "notes"
+  ],
+  "items": [
+    {
+      "no": 1,
+      "parentId": "easyderm",
+      "name": "이지덤 씬",
+      "legalType": "medical_device",
+      "itemSeq": "2021006486",
+      "itemSeqVerified": false,
+      "permitNo": "제허 21-976",
+      "permitNoVerified": false,
+      "reportNo": null,
+      "stdCode": null,
+      "goodsNo": null,
+      "status": "HOLD",
+      "sourceUrls": ["https://www.daewoong.co.kr/ko/product/search/427"],
+      "notes": "대웅 캡처 2매·국소하이드로겔창상피복재. 품목/허가번호는 검색 단서, 식약처 원장 확인 전 HOLD"
+    },
+    {
+      "no": 2,
+      "parentId": "easyderm",
+      "name": "이지덤 뷰티",
+      "legalType": "quasi_drug",
+      "itemSeq": null,
+      "permitNo": null,
+      "reportNo": null,
+      "stdCode": null,
+      "goodsNo": "A000000110505",
+      "status": "HOLD",
+      "sourceUrls": [
+        "https://www.daewoong.co.kr/ko/product/search/256",
+        "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000110505"
+      ],
+      "notes": "대웅 57매·올영 69매 분리, 시지바이오 제조. 품목코드·신고번호·정상 상태 미확인 HOLD"
+    },
+    {
+      "no": 3,
+      "parentId": "cold",
+      "name": "판콜에스내복액",
+      "legalType": "drug",
+      "itemSeq": "198900672",
+      "permitNo": null,
+      "reportNo": null,
+      "stdCode": null,
+      "goodsNo": null,
+      "status": "HOLD",
+      "sourceUrls": ["https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198900672"],
+      "notes": "동화약품·내수용 30mL. 아세트아미노펜 병용 금지·졸음/운전·음주 금지 명시(판콜에이 분리)"
+    },
+    {
+      "no": 4,
+      "parentId": "cold",
+      "name": "스트렙실",
+      "legalType": "drug",
+      "itemSeq": "200906877",
+      "permitNo": null,
+      "reportNo": null,
+      "stdCode": null,
+      "goodsNo": null,
+      "status": "HOLD",
+      "sourceUrls": ["https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200906877"],
+      "notes": "옥시레킷벤키저·허니앤레몬/오렌지 분리. NSAID 과민·소화성궤양/출혈·임신 후기 금기 HOLD"
+    },
+    {
+      "no": 5,
+      "parentId": "eyedrop",
+      "name": "프렌즈아이드롭 순",
+      "legalType": "drug",
+      "itemSeq": "200600050",
+      "permitNo": null,
+      "reportNo": null,
+      "stdCode": null,
+      "goodsNo": null,
+      "status": "HOLD",
+      "sourceUrls": [
+        "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200600050",
+        "https://www.jw-pharma.co.kr/pharma/ko/product/product_view.jsp?productCd=140619104715982KNQP5"
+      ],
+      "notes": "다회용 14mL(원장) vs 12mL(제조사) 상충 HOLD·보존제 포함(무보존 단정 금지)"
+    },
+    {
+      "no": 6,
+      "parentId": "coolpatch",
+      "name": "로이히츠보코코인플라스타",
+      "legalType": "drug",
+      "itemSeq": null,
+      "hiraCode": "202402581",
+      "permitNo": null,
+      "reportNo": null,
+      "stdCode": null,
+      "goodsNo": null,
+      "status": "HOLD",
+      "sourceUrls": [
+        "https://www.hira.or.kr/ra/medi/getPermissionInfo.do?medcCd=642906900&pgmid=HIRAA030029000000",
+        "https://www.ildong.com/kor/product/view.id?prdSeq=3373"
+      ],
+      "notes": "심평원 202402581·일동 국내 156매·니치반 제조. 해외판 합산 FAIL. 식약처 원장·허가번호 HOLD"
+    },
+    {
+      "no": 7,
+      "parentId": "coolpatch",
+      "name": "제일쿨파프",
+      "legalType": "drug",
+      "itemSeq": "198400250",
+      "permitNo": null,
+      "reportNo": null,
+      "stdCode": null,
+      "goodsNo": null,
+      "status": "HOLD",
+      "sourceUrls": ["https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=198400250"],
+      "notes": "제일헬스사이언스 카타플라스마. 동전파스 병합 FAIL. 허가번호·상태 HOLD"
+    },
+    {
+      "no": 8,
+      "parentId": "madecassol",
+      "name": "마데카솔케어연고",
+      "legalType": "drug",
+      "itemSeq": "200903973",
+      "permitNo": "251",
+      "reportNo": null,
+      "stdCode": null,
+      "goodsNo": null,
+      "status": "HOLD",
+      "sourceUrls": ["https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%A7%88%EB%8D%B0%EC%B9%B4%EC%86%94&searchYn=true"],
+      "notes": "식약처 정상·네오마이신 포함"
+    },
+    {
+      "no": 9,
+      "parentId": "madecassol",
+      "name": "마데카솔연고",
+      "legalType": "quasi_drug",
+      "itemSeq": "201107088",
+      "permitNo": null,
+      "reportNo": "3",
+      "stdCode": null,
+      "goodsNo": null,
+      "status": "HOLD",
+      "sourceUrls": ["https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%A7%88%EB%8D%B0%EC%B9%B4%EC%86%94&searchYn=true"],
+      "notes": "식약처 정상·2차 감염 상처 금기(케어 적응증 전용 FAIL)"
+    },
+    {
+      "no": 10,
+      "parentId": "madecassol",
+      "name": "일리윤 세라마이드 아토 집중크림",
+      "legalType": "cosmetic",
+      "itemSeq": null,
+      "permitNo": null,
+      "reportNo": null,
+      "stdCode": null,
+      "goodsNo": "A000000217766",
+      "status": "HOLD",
+      "sourceUrls": ["https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000217766"],
+      "notes": "올영 150mL, 아모레몰 75mL 분리. 허가/신고번호 N/A. 피부질환 치료 표기 FAIL"
+    },
+    {
+      "no": 11,
+      "parentId": "oypatch",
+      "name": "넥스케어",
+      "legalType": "quasi_drug",
+      "itemSeq": "200902251",
+      "permitNo": "7",
+      "reportNo": null,
+      "stdCode": null,
+      "goodsNo": "A000000105981",
+      "status": "HOLD",
+      "sourceUrls": [
+        "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000105981",
+        "https://www.3m.co.kr/3M/ko_KR/p/d/v100574010/"
+      ],
+      "notes": "26+52매, 3M 오리지널 78매와 분리. 등록 상태·포장 동일성 HOLD"
+    }
+  ]
+}
