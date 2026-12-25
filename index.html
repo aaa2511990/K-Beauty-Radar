@@ -183,6 +183,12 @@
         </div>
         <!-- 인기 검색어·바코드 칩: 검색창을 눌렀을 때만 펼친다 -->
         <div class="chips tight scroll-x suggest-row" id="search-suggests" role="group" aria-label="popular searches"></div>
+        <!-- v34 모바일 홈: 상단 3탭 [홈 · 뷰티 · 약국]. 아래 채널 탭(#guide-seg)은 뷰티 탭에서만 보인다 -->
+        <div class="home-mode" role="tablist" id="home-mode" aria-label="home sections">
+          <button class="hm-btn active" data-hmode="home" type="button" role="tab" id="hmode-home" aria-selected="true">Home</button>
+          <button class="hm-btn" data-hmode="beauty" type="button" role="tab" id="hmode-beauty" aria-selected="false">Beauty</button>
+          <button class="hm-btn" data-hmode="pharm" type="button" role="tab" id="hmode-pharm" aria-selected="false">Pharmacy</button>
+        </div>
         <div class="seg" role="tablist" id="guide-seg">
           <button class="seg-btn active" data-gtab="pharm" type="button" role="tab" id="gseg-pharm">💊</button>
           <button class="seg-btn" data-gtab="oliveyoung" type="button" role="tab" id="gseg-oliveyoung">🛍️</button>
@@ -192,6 +198,14 @@
           <button class="seg-btn" data-gtab="picks" type="button" role="tab" id="gseg-picks">🎁</button>
         </div>
       </div>
+
+      <!-- v34 시즌·쇼핑 가이드 배너(홈 탭만): 할인·순위가 아닌 정보형. 문구는 UI_V34, 계절은 calendarSeason(월) -->
+      <section class="season-banner hidden" id="season-banner" aria-labelledby="season-title">
+        <span class="season-tag" id="season-tag"></span>
+        <h2 class="season-title" id="season-title"></h2>
+        <p class="season-desc" id="season-desc"></p>
+        <button class="season-go" id="season-go" type="button"></button>
+      </section>
 
       <!-- v20 필터 바텀시트: 정렬·피부타입·연령대·카테고리·효과·가격(화장품) / 증상 카테고리(약국). 컨테이너 id는 예전 그대로 -->
       <div class="sheet-backdrop" id="filter-sheet" role="dialog" aria-modal="true" aria-labelledby="filter-title">

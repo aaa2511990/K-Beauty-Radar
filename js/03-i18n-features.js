@@ -824,3 +824,43 @@ const UI_V33 = {
   "ko": { "scanOcrNote": "사진 글자는 잘못 읽힐 수 있어요. 상자 표기와 꼭 대조해 주세요.", "scanBc": "바코드로 찾기", "scanDupe": "비슷한 대체품", "scanNoMatch": "맞는 상품을 찾지 못했어요. 이름으로 고르거나 성분을 직접 입력해 주세요.", "scanNamePh": "상품명·브랜드 (예: 토리든, Torriden)", "scanTypeBtn": "성분 직접 입력", "scanReadHead": "라벨에서 읽은 성분 · 확인 필요", "scanAnalyzeFail": "성분 확인을 하지 못했어요(연결·서버 문제). 주의 성분이 없다는 뜻이 아니에요 — 아래 글자를 고쳐 다시 분석하거나 약사에게 확인하세요.", "scanNameLabel": "상품 이름으로 찾기", "scanDupeAfter": "같은 종류 · 성분 비슷" }
 };
 for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V33[code] || UI_V33.en);
+
+// v34: 모바일 홈 — 상단 3탭 [홈 · 뷰티 · 약국] + 시즌·쇼핑 가이드 배너(정보형, 할인·순위 아님)
+const UI_V34 = {
+  "en": { "hmLabel": "Home sections", "hm_home": "Home", "hm_beauty": "Beauty", "hm_pharm": "Pharmacy", "seasonTag": "Seasonal guide",
+    "season_winter_t": "Korean winter is cold and dry", "season_winter_d": "Heated rooms and cold wind dry the skin quickly. Many travelers look for moisturizing creams and lip balms.", "season_winter_go": "See moisturizing picks",
+    "season_spring_t": "Spring brings fine dust and pollen", "season_spring_d": "Yellow dust and big temperature swings are common. Gentle cleansing and calming care are popular.", "season_spring_go": "See soothing picks",
+    "season_summer_t": "Summer is hot, humid and sunny", "season_summer_d": "Strong UV and the rainy season. Light sunscreens are the best-known K-beauty buy.", "season_summer_go": "See sun care",
+    "season_autumn_t": "Autumn air turns dry", "season_autumn_d": "Cool mornings and warm afternoons. Hydrating toners and creams are common picks.", "season_autumn_go": "See moisturizing picks" },
+  "ja": { "hmLabel": "ホームのメニュー", "hm_home": "ホーム", "hm_beauty": "コスメ", "hm_pharm": "薬局", "seasonTag": "季節のガイド",
+    "season_winter_t": "韓国の冬は寒くて乾燥します", "season_winter_d": "暖房と冷たい風で肌がすぐ乾きます。保湿クリームやリップバームを探す旅行者が多いです。", "season_winter_go": "保湿アイテムを見る",
+    "season_spring_t": "春は黄砂・花粉の季節", "season_spring_d": "黄砂や寒暖差が大きい時期です。やさしい洗顔と鎮静ケアが人気です。", "season_spring_go": "鎮静アイテムを見る",
+    "season_summer_t": "夏は暑くて湿度が高く、日差しが強い", "season_summer_d": "紫外線が強く梅雨もあります。軽い日焼け止めは定番のKビューティーです。", "season_summer_go": "日焼け止めを見る",
+    "season_autumn_t": "秋は空気が乾燥します", "season_autumn_d": "朝は涼しく昼は暖かい時期です。保湿化粧水やクリームがよく選ばれます。", "season_autumn_go": "保湿アイテムを見る" },
+  "zh-CN": { "hmLabel": "首页菜单", "hm_home": "首页", "hm_beauty": "美妆", "hm_pharm": "药店", "seasonTag": "季节指南",
+    "season_winter_t": "韩国冬天寒冷干燥", "season_winter_d": "暖气和冷风会让皮肤很快变干。很多游客会找保湿面霜和润唇膏。", "season_winter_go": "查看保湿单品",
+    "season_spring_t": "春天有沙尘和花粉", "season_spring_d": "常有黄沙，早晚温差大。温和洁面和舒缓护理很受欢迎。", "season_spring_go": "查看舒缓单品",
+    "season_summer_t": "夏天炎热潮湿、阳光强烈", "season_summer_d": "紫外线强，还有雨季。清爽防晒是最有名的韩国美妆单品。", "season_summer_go": "查看防晒",
+    "season_autumn_t": "秋天空气变干", "season_autumn_d": "早晚凉、白天暖。保湿爽肤水和面霜是常见选择。", "season_autumn_go": "查看保湿单品" },
+  "zh-TW": { "hmLabel": "首頁選單", "hm_home": "首頁", "hm_beauty": "美妝", "hm_pharm": "藥局", "seasonTag": "季節指南",
+    "season_winter_t": "韓國冬天寒冷乾燥", "season_winter_d": "暖氣和冷風會讓皮膚很快變乾。很多旅客會找保濕乳霜和護唇膏。", "season_winter_go": "查看保濕單品",
+    "season_spring_t": "春天有沙塵和花粉", "season_spring_d": "常有黃沙，早晚溫差大。溫和洗臉和舒緩保養很受歡迎。", "season_spring_go": "查看舒緩單品",
+    "season_summer_t": "夏天炎熱潮濕、陽光強烈", "season_summer_d": "紫外線強，還有梅雨季。清爽防曬是最有名的韓國美妝單品。", "season_summer_go": "查看防曬",
+    "season_autumn_t": "秋天空氣變乾", "season_autumn_d": "早晚涼、白天暖。保濕化妝水和乳霜是常見選擇。", "season_autumn_go": "查看保濕單品" },
+  "vi": { "hmLabel": "Mục trang chủ", "hm_home": "Trang chủ", "hm_beauty": "Mỹ phẩm", "hm_pharm": "Nhà thuốc", "seasonTag": "Hướng dẫn theo mùa",
+    "season_winter_t": "Mùa đông Hàn Quốc lạnh và khô", "season_winter_d": "Máy sưởi và gió lạnh làm da khô nhanh. Nhiều du khách tìm kem dưỡng ẩm và son dưỡng.", "season_winter_go": "Xem đồ dưỡng ẩm",
+    "season_spring_t": "Mùa xuân có bụi mịn và phấn hoa", "season_spring_d": "Hay có bụi vàng, nhiệt độ chênh lệch lớn. Rửa mặt dịu nhẹ và chăm sóc làm dịu được ưa chuộng.", "season_spring_go": "Xem đồ làm dịu",
+    "season_summer_t": "Mùa hè nóng, ẩm và nắng gắt", "season_summer_d": "Tia UV mạnh và có mùa mưa. Kem chống nắng nhẹ là món K-beauty nổi tiếng nhất.", "season_summer_go": "Xem chống nắng",
+    "season_autumn_t": "Mùa thu không khí khô dần", "season_autumn_d": "Sáng mát, chiều ấm. Toner và kem cấp ẩm là lựa chọn phổ biến.", "season_autumn_go": "Xem đồ dưỡng ẩm" },
+  "th": { "hmLabel": "เมนูหน้าแรก", "hm_home": "หน้าแรก", "hm_beauty": "บิวตี้", "hm_pharm": "ร้านยา", "seasonTag": "คู่มือตามฤดูกาล",
+    "season_winter_t": "ฤดูหนาวเกาหลีหนาวและแห้ง", "season_winter_d": "เครื่องทำความร้อนและลมหนาวทำให้ผิวแห้งเร็ว นักท่องเที่ยวหลายคนมองหาครีมบำรุงและลิปบาล์ม", "season_winter_go": "ดูไอเท็มให้ความชุ่มชื้น",
+    "season_spring_t": "ฤดูใบไม้ผลิมีฝุ่นและละอองเกสร", "season_spring_d": "มีฝุ่นเหลืองและอุณหภูมิเปลี่ยนมาก การล้างหน้าอย่างอ่อนโยนและการดูแลผิวให้สงบเป็นที่นิยม", "season_spring_go": "ดูไอเท็มปลอบประโลมผิว",
+    "season_summer_t": "ฤดูร้อนร้อนชื้นและแดดแรง", "season_summer_d": "รังสี UV แรงและมีฤดูฝน กันแดดเนื้อบางเบาเป็นไอเท็ม K-beauty ที่ขึ้นชื่อที่สุด", "season_summer_go": "ดูกันแดด",
+    "season_autumn_t": "ฤดูใบไม้ร่วงอากาศเริ่มแห้ง", "season_autumn_d": "เช้าเย็นสบาย กลางวันอุ่น โทนเนอร์และครีมเพิ่มความชุ่มชื้นเป็นตัวเลือกยอดนิยม", "season_autumn_go": "ดูไอเท็มให้ความชุ่มชื้น" },
+  "ko": { "hmLabel": "홈 메뉴", "hm_home": "홈", "hm_beauty": "뷰티", "hm_pharm": "약국", "seasonTag": "시즌 가이드",
+    "season_winter_t": "한국 겨울은 춥고 건조해요", "season_winter_d": "난방과 찬 바람에 피부가 금방 건조해져요. 보습 크림과 립밤을 많이 찾는 시기예요.", "season_winter_go": "보습템 보기",
+    "season_spring_t": "봄에는 황사·꽃가루가 많아요", "season_spring_d": "황사와 큰 일교차가 잦은 계절이에요. 순한 세안과 진정 케어가 인기예요.", "season_spring_go": "진정템 보기",
+    "season_summer_t": "여름은 덥고 습하고 햇빛이 강해요", "season_summer_d": "자외선이 강하고 장마도 있어요. 가벼운 선크림이 대표 K뷰티템이에요.", "season_summer_go": "선케어 보기",
+    "season_autumn_t": "가을엔 공기가 건조해져요", "season_autumn_d": "아침은 서늘하고 낮은 따뜻해요. 보습 토너와 크림을 많이 골라요.", "season_autumn_go": "보습템 보기" }
+};
+for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V34[code] || UI_V34.en);

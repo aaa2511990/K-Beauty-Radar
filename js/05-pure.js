@@ -924,3 +924,38 @@ function searchByName(all, q, lang, max = 6) {
     it.title && (it.title[lang] || ""), it.title && it.title.en, it.krName, it.brand
   ].filter(Boolean).join(" ").toLowerCase().includes(needle)).slice(0, max);
 }
+
+// ---- v34 모바일 홈: 상단 3탭 [홈 · 뷰티 · 약국] + 시즌 가이드 배너 ----
+const HOME_MODES = ["home", "beauty", "pharm"];
+const BEAUTY_SEG_TABS = ["oliveyoung", "daiso", "department", "shade", "picks"];
+/** 저장된 3탭 값. 없으면 예전에 고른 채널 탭에서 추론(약국 → 약국, 화장품 채널 → 뷰티), 첫 방문은 홈.
+ *  주의: state 초기화 중에 호출된다 — 위쪽 const를 쓰지 않는다(TDZ) */
+function homeModeOf(saved, savedGuideTab) {
+  if (saved === "home" || saved === "beauty" || saved === "pharm") return saved;
+  if (savedGuideTab === "pharm") return "pharm";
+  if (["oliveyoung", "daiso", "department", "shade", "picks", "beauty"].indexOf(savedGuideTab) >= 0) return "beauty";
+  return "home";   // 첫 방문
+}
+/** 3탭을 고르면 어느 채널 탭(guideTab)을 보여 줄지. 뷰티는 직전에 고른 뷰티 채널을 이어 간다 */
+function guideTabForMode(mode, lastBeauty) {
+  if (mode === "pharm") return "pharm";
+  if (mode === "home") return "oliveyoung";
+  return BEAUTY_SEG_TABS.includes(lastBeauty) ? lastBeauty : "oliveyoung";
+}
+/** 채널 탭 줄에 보일 탭: 뷰티 탭에서만(홈·약국은 줄 자체를 숨긴다) */
+function segTabsFor(mode) { return mode === "beauty" ? BEAUTY_SEG_TABS.slice() : []; }
+/** 기기 날짜의 월(1–12) → 계절. 한국 기준: 3–5 봄, 6–8 여름, 9–11 가을, 12–2 겨울 */
+function calendarSeason(month) {
+  const m = Number(month);
+  if (m >= 3 && m <= 5) return "spring";
+  if (m >= 6 && m <= 8) return "summer";
+  if (m >= 9 && m <= 11) return "autumn";
+  return "winter";
+}
+/** 배너 버튼이 거는 실제 필터(기존 화장품 필터 값만 사용). 효과: moisture/soothing, 카테고리: suncare */
+const SEASON_FILTER = {
+  winter: { effect: "moisture" },
+  spring: { effect: "soothing" },
+  summer: { bcat: "suncare" },
+  autumn: { effect: "moisture" }
+};

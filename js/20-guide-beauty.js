@@ -18,6 +18,19 @@ function renderGuideTab() {
     const btn = seg.querySelector(`.seg-btn[data-gtab="${tab}"]`);
     if (btn) seg.appendChild(btn);
   });
+  // v34: 상단 3탭. 채널 탭 줄은 뷰티 탭에서만, 그 안에서도 화장품 채널만
+  const mode = state.homeMode;
+  document.getElementById("home-mode").setAttribute("aria-label", d.hmLabel);
+  document.querySelectorAll("#home-mode .hm-btn").forEach(b => {
+    const on = b.dataset.hmode === mode;
+    b.textContent = d["hm_" + b.dataset.hmode];
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on);
+  });
+  const segTabs = segTabsFor(mode);
+  seg.classList.toggle("hidden", segTabs.length === 0);
+  seg.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("hidden", !segTabs.includes(b.dataset.gtab)));
+  renderSeasonBanner();
   seg.querySelectorAll(".seg-btn").forEach(b => {
     const on = b.dataset.gtab === state.guideTab;
     b.classList.toggle("active", on);
@@ -37,10 +50,44 @@ function setGuideTab(tab) {
   state.moreOpen = false;
   // v20: 픽 탭에 들어오면 남자 픽부터(예전에 고른 픽이 있으면 그대로)
   if (state.guideTab === "picks" && state.pick === "all") state.pick = "men";
-  try { localStorage.setItem("kbr_guide_tab", state.guideTab); } catch (_) { /* 무시 */ }
+  try {
+    localStorage.setItem("kbr_guide_tab", state.guideTab);
+    if (BEAUTY_SEG_TABS.includes(state.guideTab)) localStorage.setItem("kbr_beauty_tab", state.guideTab);
+  } catch (_) { /* 무시 */ }
   renderGuideTab();
   renderBeauty();
   renderTaxLine();
+}
+// v34: 상단 3탭 전환. 뷰티는 직전에 고른 화장품 채널(kbr_beauty_tab)을 이어 간다
+function setHomeMode(mode) {
+  state.homeMode = HOME_MODES.includes(mode) ? mode : "home";
+  try { localStorage.setItem("kbr_home_mode", state.homeMode); } catch (_) { /* 무시 */ }
+  let last = null;
+  try { last = localStorage.getItem("kbr_beauty_tab"); } catch (_) { /* 무시 */ }
+  setGuideTab(guideTabForMode(state.homeMode, last));
+}
+// v34: 시즌·쇼핑 가이드 배너(홈 탭만). 할인·순위 정보가 아니라 계절 피부 관리 안내 + 실제 필터 1개
+function renderSeasonBanner() {
+  const el = document.getElementById("season-banner");
+  if (!el) return;
+  const show = state.homeMode === "home";
+  el.classList.toggle("hidden", !show);
+  if (!show) return;
+  const d = t();
+  const season = calendarSeason(new Date().getMonth() + 1);
+  el.dataset.season = season;
+  document.getElementById("season-tag").textContent = d.seasonTag;
+  document.getElementById("season-title").textContent = d["season_" + season + "_t"];
+  document.getElementById("season-desc").textContent = d["season_" + season + "_d"];
+  document.getElementById("season-go").textContent = d["season_" + season + "_go"];
+}
+function openSeasonPicks() {
+  const f = SEASON_FILTER[calendarSeason(new Date().getMonth() + 1)] || {};
+  state.bcat = f.bcat || "all";
+  state.effect = f.effect || "all";
+  state.homeMode = "beauty";
+  try { localStorage.setItem("kbr_home_mode", "beauty"); } catch (_) { /* 무시 */ }
+  setGuideTab("oliveyoung");
 }
 function renderWeeklyBadge() {
   const el = document.getElementById("weekly-badge");
