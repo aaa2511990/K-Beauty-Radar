@@ -11,13 +11,20 @@ function ddayLabel(ev, d, today) {
   return { text: d.saleDaysLeft.replace("{n}", n), cls: "" };
 }
 
+function datedSaleEvents(events) {
+  return (Array.isArray(events) ? events : []).filter(ev =>
+    ev && !ev.always && isDate(ev.start) && isDate(ev.end) && ev.start <= ev.end &&
+    /^https:\/\/www\.oliveyoung\.co\.kr\/store\//.test(ev.url)
+  );
+}
+
 function renderSaleBar() {
   const bar = document.getElementById("sale-bar");
   if (!bar) return;
   const d = t();
   if (EVENTS.status !== "ok" || !EVENTS.data) { bar.classList.add("hidden"); return; }
   const today = todayISO();
-  const { active, upcoming } = splitEvents(EVENTS.data.events, today);
+  const { active, upcoming } = splitEvents(datedSaleEvents(EVENTS.data.events), today);
   document.getElementById("sale-flag").textContent = d.saleFlag;
   if (!active.length && !upcoming.length) { bar.classList.add("hidden"); return; }
   const lead = active[0] || upcoming[0];

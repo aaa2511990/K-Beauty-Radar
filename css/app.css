@@ -1660,7 +1660,7 @@ body.sheet-lock { overflow: hidden; }
     background: var(--brand-soft); color: var(--brand); border-radius: 16px;
     padding: 3px 12px; box-sizing: content-box;
   }
-  body:has(#tab-home:not(.hidden)) #sale-bar,
+  body:has(#tab-home:not(.hidden)) #sale-bar { min-height: 44px; }
   #tab-home #beauty-head, #tab-home .b-rating { display: none; }
   #tab-home #myskin-box { margin-bottom: 16px; }
   #tab-home .b-card .b-title { display: block; overflow: visible; max-height: none; }
