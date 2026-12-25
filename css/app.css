@@ -1656,7 +1656,7 @@ body.sheet-lock { overflow: hidden; }
   #tab-home .b-text { width: 100%; overflow-wrap: anywhere; }
   #tab-home .b-brand { color: var(--ink-muted); }
   #tab-home .b-item.has-cmp .b-card { border-radius: 18px 18px 0 0; }
-  .bottom-nav [data-tab="scan"] svg {
+  .bottom-nav [data-tab="scan"].active > span:first-child {
     background: var(--brand-soft); color: var(--brand); border-radius: 16px;
     padding: 3px 12px; box-sizing: content-box;
   }
@@ -1664,5 +1664,5 @@ body.sheet-lock { overflow: hidden; }
   #tab-home #beauty-head, #tab-home .b-rating { display: none; }
   #tab-home #myskin-box { margin-bottom: 16px; }
   #tab-home .b-card .b-title { display: block; overflow: visible; max-height: none; }
-  .bottom-nav [data-tab="scan"] { background: var(--brand-soft); border-radius: 18px; }
+  .bottom-nav [data-tab="scan"].active { background: var(--brand-soft); border-radius: 18px; }
 }
