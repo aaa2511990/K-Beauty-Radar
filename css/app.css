@@ -1620,3 +1620,49 @@ body.sheet-lock { overflow: hidden; }
   select,
   textarea { font-size: 16px !important; }
 }
+
+/* Mobile home preview */
+@media (min-width: 340px) and (max-width: 600px) {
+  body:has(#tab-home:not(.hidden)) {
+    --bg: #f4f9f6;
+    --card-line: #d7e7df;
+    --brand: #14634f;
+    --brand-soft: #dcf3e8;
+  }
+  @media (prefers-color-scheme: dark) {
+    body:has(#tab-home:not(.hidden)) {
+      --bg: #101c19;
+      --surface: #192b25;
+      --card-bg: var(--surface);
+      --card-line: #365046;
+      --brand: #9be2c4;
+      --brand-soft: #25483a;
+    }
+  }
+  .home-top .search-input { border-radius: 24px; font-size: 16px; }
+  .home-top #guide-seg .seg-btn { min-height: 44px; }
+  .home-top #guide-seg .seg-btn.active {
+    background: var(--brand-soft); border-radius: 16px; border-color: transparent;
+  }
+  #beauty-list:not(.hidden), #beauty-more:not(.hidden) {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px;
+  }
+  #tab-home .b-card {
+    flex-direction: column; padding: 10px; gap: 10px; border-radius: 18px;
+  }
+  #tab-home .b-card .b-thumb {
+    width: 100%; height: 122px; flex-basis: 122px; object-fit: contain;
+  }
+  #tab-home .b-text { width: 100%; overflow-wrap: anywhere; }
+  #tab-home .b-brand { color: var(--ink-muted); }
+  #tab-home .b-item.has-cmp .b-card { border-radius: 18px 18px 0 0; }
+  .bottom-nav [data-tab="scan"] svg {
+    background: var(--brand-soft); color: var(--brand); border-radius: 16px;
+    padding: 3px 12px; box-sizing: content-box;
+  }
+  body:has(#tab-home:not(.hidden)) #sale-bar,
+  #tab-home #beauty-head, #tab-home .b-rating { display: none; }
+  #tab-home #myskin-box { margin-bottom: 16px; }
+  #tab-home .b-card .b-title { display: block; overflow: visible; max-height: none; }
+  .bottom-nav [data-tab="scan"] { background: var(--brand-soft); border-radius: 18px; }
+}
