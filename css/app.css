@@ -1748,6 +1748,7 @@ body.sheet-lock { overflow: hidden; }
 @media (max-width: 719px), (pointer: coarse) {
   /* ③ 2열 카드 별점: 출처 이름(Glowpick 등)을 말줄임 대신 다음 줄로 */
   #tab-home .b-card .b-rating { white-space: normal; overflow: visible; text-overflow: clip; }
+  #tab-home .b-card .b-rating .b-score,
   #tab-home .b-card .b-rating .b-rev,
   #tab-home .b-card .b-rsrc { white-space: nowrap; }
 }

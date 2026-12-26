@@ -281,7 +281,7 @@ function beautyRowHtml(item, rank, opts) {
   // v34 ③: 카드 별점은 출처가 확인된 값(sanitizeBeauty의 RATING_SRCS)만, 출처 이름을 함께 적는다.
   // 이 기기에만 저장된 내 한줄 리뷰 평균은 출처 확인 대상이 아니라 카드에 올리지 않는다(상세 팝업에서만 보임).
   const rate = item.rating && RATING_SRCS.includes(item.rating.src)
-    ? `<span class="b-rating" title="${esc(ratingSrcText(d, item.rating.src, WEEKLY.data ? WEEKLY.data.updatedAt : ""))}">${esc(d.ratingLine.replace("{score}", item.rating.score.toFixed(1)))}<span class="b-rev">(${esc(fmtReviews(item.rating.reviews, lang))})</span><span class="b-rsrc"> · ${esc(ratingSrcShort(d, item.rating.src))}</span></span>`
+    ? `<span class="b-rating" title="${esc(ratingSrcText(d, item.rating.src, WEEKLY.data ? WEEKLY.data.updatedAt : ""))}"><span class="b-score">${esc(d.ratingLine.replace("{score}", item.rating.score.toFixed(1)))}</span><span class="b-rev">(${esc(fmtReviews(item.rating.reviews, lang))})</span><span class="b-rsrc"> · ${esc(ratingSrcShort(d, item.rating.src))}</span></span>`
     : "";
   const shownName = item.title[lang] || item.title.en;
   const saving = opts && opts.saving;
