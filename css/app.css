@@ -1741,3 +1741,13 @@ body.sheet-lock { overflow: hidden; }
 .sale-flag, .sale-dday, .caution .level-badge { color: var(--on-accent); }
 .tax-badge, .level-badge { color: var(--on-warn); }
 .caution .level-badge { color: var(--on-accent); }
+
+/* v34 말줄임 보정(2026-12-26): 360px에서 잘리던 3곳 */
+/* ① 피부 타입 칩: 한 줄 가로 스크롤 대신 줄바꿈 → '건너뛰기'가 잘리지 않는다 */
+.myskin-ask .chips { flex-wrap: wrap; overflow: visible; }
+@media (max-width: 719px), (pointer: coarse) {
+  /* ③ 2열 카드 별점: 출처 이름(Glowpick 등)을 말줄임 대신 다음 줄로 */
+  #tab-home .b-card .b-rating { white-space: normal; overflow: visible; text-overflow: clip; }
+  #tab-home .b-card .b-rating .b-rev,
+  #tab-home .b-card .b-rsrc { white-space: nowrap; }
+}
