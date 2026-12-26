@@ -14,7 +14,7 @@ function ddayLabel(ev, d, today) {
 function datedSaleEvents(events) {
   return (Array.isArray(events) ? events : []).filter(ev =>
     ev && !ev.always && isDate(ev.start) && isDate(ev.end) && ev.start <= ev.end &&
-    /^https:\/\/www\.oliveyoung\.co\.kr\/store\//.test(ev.url)
+    /^https:\/\/www\.oliveyoung\.co\.kr\/store\//.test(ev.url) && hasEventSource(ev)
   );
 }
 
@@ -64,7 +64,9 @@ function openSaleModal() {
   if (!EVENTS.data || (EVENTS.status !== "ok")) {
     list.innerHTML = `<div class="status-box">${esc(d.saleNone)}</div>`;
   } else {
-    const { active, upcoming } = splitEvents(EVENTS.data.events, today);
+    // 행사 목록도 SALE 배너와 같은 기준: 개별 원문이 확인된 행사 + 상시 안내(다이소 균일가 등)만
+    const listed = EVENTS.data.events.filter(ev => ev && (ev.always || hasEventSource(ev)));
+    const { active, upcoming } = splitEvents(listed, today);
     const parts = [];
     if (active.length) {
       parts.push(`<div class="sale-sec">${esc(d.saleActive)}</div>`);
@@ -254,8 +256,13 @@ function openFromHash() {
   if (!m) return;
   const id = decodeURIComponent(m[1]);
   const beauty = findBeauty(id);
-  if (beauty) { goTab("home"); setGuideTab(beautyChannelOf(beauty.channel)); openCardModal(id); }
-  else if (ITEMS.some(x => x.id === id)) { goTab("home"); setGuideTab("pharm"); openCardModal(id); }
+  // 클릭과 같은 전환(enterHomeMode)을 써서 상단 3탭·채널 탭·목록이 어긋나지 않게 한다
+  const target = beauty ? homeTargetFor("beauty", beauty.channel)
+    : (ITEMS.some(x => x.id === id) ? homeTargetFor("pharm") : null);
+  if (!target) return;
+  goTab("home");
+  enterHomeMode(target.mode, target.tab);
+  openCardModal(id);
 }
 
 function renderCategories() {

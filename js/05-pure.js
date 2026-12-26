@@ -380,6 +380,18 @@ function dDayOf(ev, today) {
   return Number.isNaN(diff) ? null : diff;
 }
 
+/** v34: 개별 행사 원문(기획전 상세 등)이 확인된 행사인가. 판매처의 일반 행사 목록·첫 화면 링크는
+ *  날짜·조건을 증명하지 못하므로 SALE 배너·행사 목록에 날짜 행사로 올리지 않는다(Dot 검수 2026-12-26) */
+function hasEventSource(ev) {
+  if (!ev || typeof ev.url !== "string") return false;
+  let u;
+  try { u = new URL(ev.url); } catch (_) { return false; }
+  if (u.protocol !== "https:") return false;
+  if (u.pathname === "/" || u.pathname === "") return false;                 // 판매처 첫 화면
+  if (/\/getEventList\.do$/i.test(u.pathname)) return false;                 // 올리브영 일반 행사 목록
+  return true;
+}
+
 /** 진행 중은 마감 임박 순, 곧 시작은 시작일 순. 끝난 행사는 뺀다. */
 function splitEvents(events, today) {
   const live = (Array.isArray(events) ? events : []).filter(e => e && eventStatus(e, today) !== "ended");
@@ -950,6 +962,15 @@ function guideTabForMode(mode, lastBeauty) {
   if (mode === "home") return "oliveyoung";
   return BEAUTY_SEG_TABS.includes(lastBeauty) ? lastBeauty : "oliveyoung";
 }
+/** 공유 링크(#item=…)·퀵메뉴가 여는 화면 → { mode, tab }. 클릭과 같은 상태 전환(enterHomeMode)에 넘긴다.
+ *  kind: "beauty"(화장품, channel = 판매 채널) | "pharm"(약국템) */
+function homeTargetFor(kind, channel) {
+  if (kind === "pharm") return { mode: "pharm", tab: "pharm" };
+  const tab = ["daiso", "department"].indexOf(channel) >= 0 ? channel : "oliveyoung";
+  return { mode: "beauty", tab };
+}
+/** 뷰티 탭에서 고른 채널만 '직전 뷰티 채널'로 기억한다. 홈·약국이 고른 목록(올영·약국)은 덮어쓰지 않는다 */
+function rememberBeautyTab(mode, tab) { return mode === "beauty" && BEAUTY_SEG_TABS.includes(tab); }
 /** 채널 탭 줄에 보일 탭: 뷰티 탭에서만(홈·약국은 줄 자체를 숨긴다) */
 function segTabsFor(mode) { return mode === "beauty" ? BEAUTY_SEG_TABS.slice() : []; }
 /** 기기 날짜의 월(1–12) → 계절. 한국 기준: 3–5 봄, 6–8 여름, 9–11 가을, 12–2 겨울 */

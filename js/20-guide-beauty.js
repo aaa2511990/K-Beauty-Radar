@@ -53,20 +53,27 @@ function setGuideTab(tab) {
   if (state.guideTab === "picks" && state.pick === "all") state.pick = "men";
   try {
     localStorage.setItem("kbr_guide_tab", state.guideTab);
-    if (BEAUTY_SEG_TABS.includes(state.guideTab)) localStorage.setItem("kbr_beauty_tab", state.guideTab);
+    // 홈(올영 목록)·약국으로 갈 때는 직전 뷰티 채널을 덮어쓰지 않는다(뷰티→다이소→홈→뷰티 = 다이소)
+    if (rememberBeautyTab(state.homeMode, state.guideTab)) localStorage.setItem("kbr_beauty_tab", state.guideTab);
   } catch (_) { /* 무시 */ }
   renderGuideTab();
   renderBeauty();
   renderTaxLine();
 }
-// v34: 상단 3탭 전환. 뷰티는 직전에 고른 화장품 채널(kbr_beauty_tab)을 이어 간다
-function setHomeMode(mode) {
+// v34: 상단 3탭 + 채널 탭을 한 번에 바꾸는 유일한 경로(클릭·퀵메뉴·시즌 배너·공유 링크 모두 여기로).
+// tab을 주지 않으면 뷰티는 직전에 고른 화장품 채널(kbr_beauty_tab)을 이어 간다
+function enterHomeMode(mode, tab) {
   state.homeMode = HOME_MODES.includes(mode) ? mode : "home";
   try { localStorage.setItem("kbr_home_mode", state.homeMode); } catch (_) { /* 무시 */ }
-  let last = null;
-  try { last = localStorage.getItem("kbr_beauty_tab"); } catch (_) { /* 무시 */ }
-  setGuideTab(guideTabForMode(state.homeMode, last));
+  let next = tab;
+  if (!next) {
+    let last = null;
+    try { last = localStorage.getItem("kbr_beauty_tab"); } catch (_) { /* 무시 */ }
+    next = guideTabForMode(state.homeMode, last);
+  }
+  setGuideTab(next);
 }
+function setHomeMode(mode) { enterHomeMode(mode); }
 // v34: 시즌·쇼핑 가이드 배너(홈 탭만). 할인·순위 정보가 아니라 계절 피부 관리 안내 + 실제 필터 1개
 function renderSeasonBanner() {
   const el = document.getElementById("season-banner");
@@ -101,9 +108,7 @@ function openSeasonPicks() {
   const f = SEASON_FILTER[calendarSeason(new Date().getMonth() + 1)] || {};
   state.bcat = f.bcat || "all";
   state.effect = f.effect || "all";
-  state.homeMode = "beauty";
-  try { localStorage.setItem("kbr_home_mode", "beauty"); } catch (_) { /* 무시 */ }
-  setGuideTab("oliveyoung");
+  enterHomeMode("beauty", "oliveyoung");
 }
 function renderWeeklyBadge() {
   const el = document.getElementById("weekly-badge");

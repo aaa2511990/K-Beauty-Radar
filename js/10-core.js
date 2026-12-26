@@ -42,7 +42,8 @@ let state = {
   pick: ["men", "g20", "g30"].includes(localStorage.getItem("kbr_pick")) ? localStorage.getItem("kbr_pick") : "all"
 };
 // v34: 홈은 올영 목록, 약국은 약국 목록, 뷰티는 직전 뷰티 채널
-state.guideTab = guideTabForMode(state.homeMode, state.guideTab);
+// 새로고침: 뷰티는 직전에 고른 뷰티 채널(kbr_beauty_tab)을 우선, 없으면 예전 채널 탭 값
+state.guideTab = guideTabForMode(state.homeMode, state.homeMode === "beauty" ? (localStorage.getItem("kbr_beauty_tab") || state.guideTab) : state.guideTab);
 
 // 주간 데이터: { status: "loading" | "ok" | "fail", data: sanitizeWeekly() 결과 }
 const WEEKLY = { status: "loading", data: null };

@@ -101,6 +101,12 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 
 ### 변경 기록 (최신순)
 
+> **🧭 상단 3탭 상태·행사 원문 기준 (2026-12-26, v34 HOLD 수정)** — Dot 검수(seq 756)·Pickle 전달
+> - 뷰티→다이소→홈→뷰티가 올영으로 초기화되던 버그: `setGuideTab`이 홈·약국에서도 `kbr_beauty_tab`을 덮어썼다 → `rememberBeautyTab(mode, tab)`(05)일 때만 기억. 새로고침은 뷰티 모드면 `kbr_beauty_tab` 우선(10-core)
+> - 상태 전환 경로를 `enterHomeMode(mode, tab)`(20) 하나로: 상단 탭 클릭·시즌 배너·공유 링크(`openFromHash`, `homeTargetFor`) 모두 이 함수
+> - 행사: `hasEventSource(ev)`(05) — 올영 일반 행사 목록(`getEventList.do`)·판매처 첫 화면 링크는 SALE 배너·행사 목록에 날짜 행사로 올리지 않는다(상시 안내는 유지). 홈의 일반 쇼핑 가이드는 시즌 배너가 맡는다. `data/events.json`은 그대로
+> - 테스트 `test/home-state.test.js`(클릭·새로고침·공유 링크·약국 링크·행사 기준)
+
 > **🌗 모바일 홈 ④ 대비·반응형 (2026-12-26, v34)** — GPT 총괄 지시(Pickle 전달). 새 기능 없음, 배포 보류
 > - 360px × 7개 국어 × 라이트/다크 × 홈(3모드)·성분·지도·찜 84개 조합을 헤드리스 크롬으로 점검: 가로 스크롤·`undefined`·JS 오류 0. 대비 미달만 고쳤다
 > - **다크**: 밝은 `--brand`/`--accent`/`--warn` 바탕 위 흰 글자(1.5~2.5:1 — 약사 카드 열기 버튼·성분 분석·지도 검색·선택 칩·SALE·TAX FREE 배지 등) → `--on-brand`·`--on-accent`·`--on-warn`(어두운 글자). **라이트**: 연한 빨강 위 빨강 글자 3.95:1(HOT 태그·행사 마감) → `--accent-ink #B91C1C`(5.4:1). 팔레트 변수 값은 그대로, `css/app.css` 끝 `v34 ④` 블록만
