@@ -101,6 +101,26 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 
 ### 변경 기록 (최신순)
 
+> **🧭 상단 3탭 상태·행사 원문 기준 (2026-12-26, v34 HOLD 수정)** — Dot 검수(seq 756)·Pickle 전달
+> - 뷰티→다이소→홈→뷰티가 올영으로 초기화되던 버그: `setGuideTab`이 홈·약국에서도 `kbr_beauty_tab`을 덮어썼다 → `rememberBeautyTab(mode, tab)`(05)일 때만 기억. 새로고침은 뷰티 모드면 `kbr_beauty_tab` 우선(10-core)
+> - 상태 전환 경로를 `enterHomeMode(mode, tab)`(20) 하나로: 상단 탭 클릭·시즌 배너·공유 링크(`openFromHash`, `homeTargetFor`) 모두 이 함수
+> - 행사: `hasEventSource(ev)`(05) — 올영 일반 행사 목록(`getEventList.do`)·판매처 첫 화면 링크는 SALE 배너·행사 목록에 날짜 행사로 올리지 않는다(상시 안내는 유지). 홈의 일반 쇼핑 가이드는 시즌 배너가 맡는다. `data/events.json`은 그대로
+> - 테스트 `test/home-state.test.js`(클릭·새로고침·공유 링크·약국 링크·행사 기준)
+
+> **🌗 모바일 홈 ④ 대비·반응형 (2026-12-26, v34)** — GPT 총괄 지시(Pickle 전달). 새 기능 없음, 배포 보류
+> - 360px × 7개 국어 × 라이트/다크 × 홈(3모드)·성분·지도·찜 84개 조합을 헤드리스 크롬으로 점검: 가로 스크롤·`undefined`·JS 오류 0. 대비 미달만 고쳤다
+> - **다크**: 밝은 `--brand`/`--accent`/`--warn` 바탕 위 흰 글자(1.5~2.5:1 — 약사 카드 열기 버튼·성분 분석·지도 검색·선택 칩·SALE·TAX FREE 배지 등) → `--on-brand`·`--on-accent`·`--on-warn`(어두운 글자). **라이트**: 연한 빨강 위 빨강 글자 3.95:1(HOT 태그·행사 마감) → `--accent-ink #B91C1C`(5.4:1). 팔레트 변수 값은 그대로, `css/app.css` 끝 `v34 ④` 블록만
+> - 행사 줄: 마감 문구("Ends tomorrow!")가 긴 제목 뒤에서 말줄임에 잘리던 것을 제목 **앞**으로(`40-sale-compare-share.js`)
+> - 테스트 실패 2건(`free-ocr`·`scan`)은 코드 문제가 아니라 작업 폴더에 `node_modules`가 없어 `@anthropic-ai/sdk`를 못 불러온 것 — `npm ci` 후 통과. 운영(Vercel)은 의존성을 설치하므로 영향 없음. 테스트 `test/contrast.test.js`, 전체 292개 통과
+
+> **🏠 모바일 홈 ① 검색창 · 상단 3탭 · 시즌 배너 (2026-12-25, v34, `draft/mobile-home-1225`)** — 방장 seq 699 명세. 운영 배포 보류
+> - 검색창 52px·둥근 모양(16px 글자). 그 아래 상단 3탭 `#home-mode` [홈 · 뷰티 · 약국](`kbr_home_mode`): 홈 = 시즌 배너 + 올영 목록, 뷰티 = 화장품 채널 탭(올영·다이소·백화점·셰이드·선물)만 보이는 `#guide-seg` + 직전 채널(`kbr_beauty_tab`), 약국 = 약국 목록(채널 줄 숨김). 순수 함수 `homeModeOf`·`guideTabForMode`·`segTabsFor`(05-pure.js). 기존 6개 채널 버튼 마크업은 그대로
+> - `#season-banner`(홈 탭만): 기기 날짜 월 → `calendarSeason` → 계절 안내(할인·순위 아님) + 실제 필터 1개(`SEASON_FILTER`: 겨울·가을 보습, 봄 진정, 여름 선케어). 문구 `UI_V34` 7개 국어. 테스트 `test/mobile-home.test.js`
+
+> **⭐ 모바일 홈 ③ 2열 카드·별점 (2026-12-26, v34)** — GPT 총괄 지시: 출처·평가 기준이 확인된 별점만. `sanitizeBeauty`가 `rating.src`가 `RATING_SRCS`(올리브영·다이소 공개 리뷰, 글로우픽) 밖이거나 리뷰 수 1건 미만이면 평점을 버린다(예전엔 모르는 src를 올리브영으로 간주). 홈 2열 카드(Codex 초안 그리드)에서 숨기던 `.b-rating`을 다시 보이고 `★4.8 (6.3K) · Olive Young`처럼 출처 이름(`ratingSrcShort`)을 붙인다. 기기에만 저장된 내 한줄 리뷰 평균은 카드에서 뺐다(상세 팝업엔 그대로). 상품명 2줄 말줄임·가격 맨 아래. 최저가 퀵메뉴·최저가 탭은 `beauty[]`(화장품)만 — 일반의약품 가격 비노출 유지
+
+> **🧭 모바일 홈 ② 퀵메뉴 (2026-12-26, v34)** — 홈 탭에서만 `#quick-menu` 5칸(성분·최저가·약국·지도·찜, 72px 터치). 기존 `goTab`/`setHomeMode`로 이동, 최저가는 비교 품목이 있을 때만. 문구 `UI_V34Q` 7개 국어, 테스트 `test/mobile-home.test.js`
+
 > **📱 아이폰 사파리·인앱 P1 2건 (2026-12-21, v33-ios)** — 대표 승인(Pickle 전달 2026-12-21), PR #A·`pilot/usage7`과 분리
 > - **입력칸 자동 확대 방지**: iOS는 16px 미만 입력칸을 누르면 화면을 확대한다. `css/app.css` 끝에 `@media (max-width: 719px), (pointer: coarse)`에서 `input`(체크박스·라디오·range·file 제외)·`select`·`textarea`를 `16px !important`로. 데스크톱 넓은 화면은 그대로
 > - **쇼핑 리스트 복사 폴백**: `shareStaffList`(45)가 Clipboard API 실패 시 조용히 끝나던 것을 공용 `copyText()`(40, 숨은 textarea + `execCommand`)로 한 번 더 복사, 그래도 안 되면 `listCopyFail`(7개 국어, 화면 캡처 안내). 공유 시트가 AbortError 외 오류로 실패해도 복사로 넘어간다. `shareItem`도 같은 `copyText()`를 쓴다(동작 동일)

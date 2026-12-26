@@ -1500,6 +1500,7 @@ body.sheet-lock { overflow: hidden; }
 .b-card .b-meta { margin: 0; }
 .b-card .b-rating { font-size: 12.5px; font-weight: 700; color: var(--ink); }
 .b-card .b-rating .b-rev { margin-left: 3px; }
+.b-card .b-rsrc { font-weight: 500; color: var(--ink-muted); }
 .b-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; margin-top: 2px; }
 .b-line .b-total { font-size: 16.5px; font-weight: 800; }
 .b-pl { font-size: 11.5px; font-weight: 600; color: var(--ink-muted); }
@@ -1619,4 +1620,135 @@ body.sheet-lock { overflow: hidden; }
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
   select,
   textarea { font-size: 16px !important; }
+}
+
+/* Mobile home preview */
+@media (min-width: 340px) and (max-width: 600px) {
+  body:has(#tab-home:not(.hidden)) {
+    --bg: #f4f9f6;
+    --card-line: #d7e7df;
+    --brand: #14634f;
+    --brand-soft: #dcf3e8;
+  }
+  @media (prefers-color-scheme: dark) {
+    body:has(#tab-home:not(.hidden)) {
+      --bg: #101c19;
+      --surface: #192b25;
+      --card-bg: var(--surface);
+      --card-line: #365046;
+      --brand: #9be2c4;
+      --brand-soft: #25483a;
+    }
+  }
+  .home-top .search-input { border-radius: 24px; font-size: 16px; }
+  .home-top #guide-seg .seg-btn { min-height: 44px; }
+  .home-top #guide-seg .seg-btn.active {
+    background: var(--brand-soft); border-radius: 16px; border-color: transparent;
+  }
+  #beauty-list:not(.hidden), #beauty-more:not(.hidden) {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px;
+  }
+  #tab-home .b-card {
+    flex-direction: column; padding: 10px; gap: 10px; border-radius: 18px;
+  }
+  #tab-home .b-card .b-thumb {
+    width: 100%; height: 122px; flex-basis: 122px; object-fit: contain;
+  }
+  #tab-home .b-text { width: 100%; overflow-wrap: anywhere; }
+  #tab-home .b-brand { color: var(--ink-muted); }
+  #tab-home .b-item.has-cmp .b-card { border-radius: 18px 18px 0 0; }
+  .bottom-nav [data-tab="scan"].active > span:first-child {
+    background: var(--brand-soft); color: var(--brand); border-radius: 16px;
+    padding: 3px 12px; box-sizing: content-box;
+  }
+  body:has(#tab-home:not(.hidden)) #sale-bar { min-height: 44px; }
+  #tab-home #beauty-head { display: none; }
+  #tab-home #myskin-box { margin-bottom: 16px; }
+  /* v34 ③: 2열 카드 — 상품명 2줄, 출처 확인된 별점 1줄(좁으면 출처 이름을 줄임), 가격은 맨 아래 */
+  #tab-home .b-item { display: flex; flex-direction: column; }
+  #tab-home .b-card { height: 100%; }
+  #tab-home .b-card .b-title {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  #tab-home .b-card .b-text { flex: 1 1 auto; }
+  #tab-home .b-card .b-line { margin-top: auto; }
+  #tab-home .b-card .b-rating { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bottom-nav [data-tab="scan"].active { background: var(--brand-soft); border-radius: 18px; }
+}
+
+/* v34 모바일 홈 ①: 크고 둥근 검색창 · 상단 3탭 [홈 · 뷰티 · 약국] · 시즌 가이드 배너 */
+:root { --on-brand: #FFFFFF; }
+@media (prefers-color-scheme: dark) { :root { --on-brand: #0B1512; } }
+.home-top .search-input { min-height: 52px; border-radius: 26px; padding: 14px 52px 14px 46px; font-size: 16px; }
+.home-top .search-icon { left: 18px; }
+.home-top .search-bc { right: 8px; min-width: 44px; min-height: 44px; }
+.home-top .filter-btn { min-width: 52px; min-height: 52px; border-radius: 26px; }
+.home-mode {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px; margin: 10px 0 2px; padding: 4px;
+  background: var(--card-bg); border: 1px solid var(--card-line); border-radius: 24px;
+}
+.hm-btn {
+  min-height: 44px; border: 0; border-radius: 20px; background: transparent;
+  color: var(--ink-muted); font: inherit; font-size: 15px; font-weight: 700;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+}
+.hm-btn.active { background: var(--brand); color: var(--on-brand); }
+.hm-btn:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.home-top #guide-seg { margin-top: 8px; }
+.home-top #guide-seg.hidden { display: none; }
+.season-banner {
+  margin: 4px 0 18px; padding: 20px 20px 18px; border-radius: 24px;
+  background: var(--brand-soft); color: var(--ink); border: 1px solid var(--card-line);
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.season-tag {
+  display: inline-block; font-size: 12.5px; font-weight: 700; color: var(--ink);
+  background: var(--card-bg); border-radius: 999px; padding: 4px 10px; margin-bottom: 10px;
+}
+.season-title { margin: 0 0 6px; font-size: 19px; line-height: 1.35; color: var(--ink); }
+.season-desc { margin: 0 0 14px; font-size: 14.5px; line-height: 1.55; color: var(--ink); }
+.season-go {
+  min-height: 44px; padding: 10px 18px; border: 0; border-radius: 22px;
+  background: var(--brand); color: var(--on-brand); font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
+}
+.season-go::after { content: " ›"; }
+
+/* v34 ② 홈 퀵메뉴: 한 줄 5칸, 터치 영역 64px 이상, 360px에서도 가로 스크롤 없음 */
+.quick-menu { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 4px 0 16px; }
+.quick-menu.hidden { display: none; }
+.qm-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  min-height: 72px; padding: 10px 2px; border: 1px solid var(--card-line); border-radius: 20px;
+  background: var(--card-bg); color: var(--ink); font: inherit; cursor: pointer;
+}
+.qm-btn.hidden { display: none; }
+.qm-ic { font-size: 24px; line-height: 1; }
+.qm-lb { font-size: 12px; font-weight: 700; line-height: 1.2; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+.qm-btn:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+/* v34 ④ 대비 보정(WCAG AA 4.5:1). 색 팔레트(변수 값)는 그대로, 글자색만 바꾼다
+   - 라이트: 연한 빨강 바탕(--accent-soft) 위 빨강 글자 3.95:1 → 진한 빨강 #B91C1C(5.4:1)
+   - 다크: 밝은 초록·주황·노랑 바탕(--brand/--accent/--warn) 위 흰 글자 1.5~2.5:1 → 어두운 글자 */
+:root { --accent-ink: #B91C1C; --on-accent: #FFFFFF; --on-warn: #FFFFFF; }
+@media (prefers-color-scheme: dark) {
+  :root { --accent-ink: var(--accent); --on-accent: #1A0E0A; --on-warn: #1A1206; }
+}
+.tag.hot, .sale-dday-inline, .chan.daiso, .req-msg.warn { color: var(--accent-ink); }
+.chip.active, .btn-primary, .fdrop.on > summary, .fdrop.on > summary::after,
+.rank.top3, .best-badge, .mini-btn.on, .filter-count, .type-badge.pharmacy { color: var(--on-brand); }
+.sale-flag, .sale-dday, .caution .level-badge { color: var(--on-accent); }
+.tax-badge, .level-badge { color: var(--on-warn); }
+.caution .level-badge { color: var(--on-accent); }
+
+/* v34 말줄임 보정(2026-12-26): 360px에서 잘리던 3곳 */
+/* ① 피부 타입 칩: 한 줄 가로 스크롤 대신 줄바꿈 → '건너뛰기'가 잘리지 않는다 */
+.myskin-ask .chips { flex-wrap: wrap; overflow: visible; }
+@media (max-width: 719px), (pointer: coarse) {
+  /* ③ 2열 카드 별점: 출처 이름(Glowpick 등)을 말줄임 대신 다음 줄로 */
+  #tab-home .b-card .b-rating { white-space: normal; overflow: visible; text-overflow: clip; }
+  #tab-home .b-card .b-rating .b-score,
+  #tab-home .b-card .b-rating .b-rev,
+  #tab-home .b-card .b-rsrc { white-space: nowrap; }
 }

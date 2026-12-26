@@ -17,6 +17,9 @@ document.getElementById("search-box").oninput = (e) => {
   renderBeauty();
 };
 document.querySelectorAll("#guide-seg .seg-btn").forEach(b => b.onclick = () => setGuideTab(b.dataset.gtab));
+document.querySelectorAll("#home-mode .hm-btn").forEach(b => b.onclick = () => setHomeMode(b.dataset.hmode));   // v34
+document.getElementById("season-go").onclick = openSeasonPicks;
+document.querySelectorAll("#quick-menu .qm-btn").forEach(b => b.onclick = () => quickGo(b.dataset.qgo));   // v34 ②
 // v20: [필터] 버튼 → 바텀시트. 칩을 누르면 목록은 바로 바뀌고, [N개 상품 보기]·✕·바깥·Esc로 닫는다
 document.getElementById("btn-filter").onclick = openFilterSheet;
 document.getElementById("btn-filter-close").onclick = closeFilterSheet;

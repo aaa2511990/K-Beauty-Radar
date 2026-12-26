@@ -18,6 +18,20 @@ function renderGuideTab() {
     const btn = seg.querySelector(`.seg-btn[data-gtab="${tab}"]`);
     if (btn) seg.appendChild(btn);
   });
+  // v34: 상단 3탭. 채널 탭 줄은 뷰티 탭에서만, 그 안에서도 화장품 채널만
+  const mode = state.homeMode;
+  document.getElementById("home-mode").setAttribute("aria-label", d.hmLabel);
+  document.querySelectorAll("#home-mode .hm-btn").forEach(b => {
+    const on = b.dataset.hmode === mode;
+    b.textContent = d["hm_" + b.dataset.hmode];
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on);
+  });
+  const segTabs = segTabsFor(mode);
+  seg.classList.toggle("hidden", segTabs.length === 0);
+  seg.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("hidden", !segTabs.includes(b.dataset.gtab)));
+  renderSeasonBanner();
+  renderQuickMenu();
   seg.querySelectorAll(".seg-btn").forEach(b => {
     const on = b.dataset.gtab === state.guideTab;
     b.classList.toggle("active", on);
@@ -37,10 +51,64 @@ function setGuideTab(tab) {
   state.moreOpen = false;
   // v20: 픽 탭에 들어오면 남자 픽부터(예전에 고른 픽이 있으면 그대로)
   if (state.guideTab === "picks" && state.pick === "all") state.pick = "men";
-  try { localStorage.setItem("kbr_guide_tab", state.guideTab); } catch (_) { /* 무시 */ }
+  try {
+    localStorage.setItem("kbr_guide_tab", state.guideTab);
+    // 홈(올영 목록)·약국으로 갈 때는 직전 뷰티 채널을 덮어쓰지 않는다(뷰티→다이소→홈→뷰티 = 다이소)
+    if (rememberBeautyTab(state.homeMode, state.guideTab)) localStorage.setItem("kbr_beauty_tab", state.guideTab);
+  } catch (_) { /* 무시 */ }
   renderGuideTab();
   renderBeauty();
   renderTaxLine();
+}
+// v34: 상단 3탭 + 채널 탭을 한 번에 바꾸는 유일한 경로(클릭·퀵메뉴·시즌 배너·공유 링크 모두 여기로).
+// tab을 주지 않으면 뷰티는 직전에 고른 화장품 채널(kbr_beauty_tab)을 이어 간다
+function enterHomeMode(mode, tab) {
+  state.homeMode = HOME_MODES.includes(mode) ? mode : "home";
+  try { localStorage.setItem("kbr_home_mode", state.homeMode); } catch (_) { /* 무시 */ }
+  let next = tab;
+  if (!next) {
+    let last = null;
+    try { last = localStorage.getItem("kbr_beauty_tab"); } catch (_) { /* 무시 */ }
+    next = guideTabForMode(state.homeMode, last);
+  }
+  setGuideTab(next);
+}
+function setHomeMode(mode) { enterHomeMode(mode); }
+// v34: 시즌·쇼핑 가이드 배너(홈 탭만). 할인·순위 정보가 아니라 계절 피부 관리 안내 + 실제 필터 1개
+function renderSeasonBanner() {
+  const el = document.getElementById("season-banner");
+  if (!el) return;
+  const show = state.homeMode === "home";
+  el.classList.toggle("hidden", !show);
+  if (!show) return;
+  const d = t();
+  const season = calendarSeason(new Date().getMonth() + 1);
+  el.dataset.season = season;
+  document.getElementById("season-tag").textContent = d.seasonTag;
+  document.getElementById("season-title").textContent = d["season_" + season + "_t"];
+  document.getElementById("season-desc").textContent = d["season_" + season + "_d"];
+  document.getElementById("season-go").textContent = d["season_" + season + "_go"];
+}
+// v34 ②: 퀵메뉴(홈 탭만). 최저가는 비교할 품목이 있을 때만 켠다
+function renderQuickMenu() {
+  const el = document.getElementById("quick-menu");
+  if (!el) return;
+  el.classList.toggle("hidden", state.homeMode !== "home");
+  const d = t();
+  el.setAttribute("aria-label", d.qmLabel);
+  el.querySelectorAll("[data-qlb]").forEach(n => { n.textContent = d["qm_" + n.dataset.qlb]; });
+  const price = el.querySelector('[data-qgo="price"]');
+  if (price) price.classList.toggle("hidden", !comparableCount());
+}
+function quickGo(key) {
+  if (key === "pharm") { setHomeMode("pharm"); window.scrollTo(0, 0); return; }
+  goTab(key);
+}
+function openSeasonPicks() {
+  const f = SEASON_FILTER[calendarSeason(new Date().getMonth() + 1)] || {};
+  state.bcat = f.bcat || "all";
+  state.effect = f.effect || "all";
+  enterHomeMode("beauty", "oliveyoung");
 }
 function renderWeeklyBadge() {
   const el = document.getElementById("weekly-badge");
@@ -210,11 +278,11 @@ function beautyRowHtml(item, rank, opts) {
   const chTab = beautyChannelOf(state.guideTab);
   // 검색으로 다른 채널 제품이 섞이면 브랜드 옆에 채널 이름을 글자로만 붙인다(뱃지 대신)
   const chan = item.channel !== "oliveyoung" && item.channel !== chTab ? ` · ${d.channel[item.channel]}` : "";
-  const rate = item.rating
-    ? `<span class="b-rating" title="${esc(ratingSrcText(d, item.rating.src, WEEKLY.data ? WEEKLY.data.updatedAt : ""))}">${esc(d.ratingLine.replace("{score}", item.rating.score.toFixed(1)))}<span class="b-rev">(${esc(fmtReviews(item.rating.reviews, lang))})</span></span>`
+  // v34 ③: 카드 별점은 출처가 확인된 값(sanitizeBeauty의 RATING_SRCS)만, 출처 이름을 함께 적는다.
+  // 이 기기에만 저장된 내 한줄 리뷰 평균은 출처 확인 대상이 아니라 카드에 올리지 않는다(상세 팝업에서만 보임).
+  const rate = item.rating && RATING_SRCS.includes(item.rating.src)
+    ? `<span class="b-rating" title="${esc(ratingSrcText(d, item.rating.src, WEEKLY.data ? WEEKLY.data.updatedAt : ""))}"><span class="b-score">${esc(d.ratingLine.replace("{score}", item.rating.score.toFixed(1)))}</span><span class="b-rev">(${esc(fmtReviews(item.rating.reviews, lang))})</span><span class="b-rsrc"> · ${esc(ratingSrcShort(d, item.rating.src))}</span></span>`
     : "";
-  const mine = myReviewStats(item.id);
-  const myRev = !rate && mine.count ? `<span class="b-rating mine">★ ${mine.avg.toFixed(1)}<span class="b-rev">(${mine.count})</span></span>` : "";
   const shownName = item.title[lang] || item.title.en;
   const saving = opts && opts.saving;
   // 판매처 비교 칩(버튼)이 들어가므로 카드 버튼 밖, 카드 아래에 둔다(버튼 안에 버튼 금지)
@@ -226,7 +294,7 @@ function beautyRowHtml(item, rank, opts) {
     <span class="b-text">
       <span class="b-brand">${esc((item.brand || "") + chan)}</span>
       <span class="b-title">${esc(shownName)}</span>
-      ${(rate || myRev) ? `<span class="b-meta">${rate}${myRev}</span>` : ""}
+      ${rate ? `<span class="b-meta">${rate}</span>` : ""}
       ${saving ? "" : cardPriceHtml(item)}
     </span>
   </button>${extra}</li>`;

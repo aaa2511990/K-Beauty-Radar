@@ -11,20 +11,27 @@ function ddayLabel(ev, d, today) {
   return { text: d.saleDaysLeft.replace("{n}", n), cls: "" };
 }
 
+function datedSaleEvents(events) {
+  return (Array.isArray(events) ? events : []).filter(ev =>
+    ev && !ev.always && isDate(ev.start) && isDate(ev.end) && ev.start <= ev.end &&
+    /^https:\/\/www\.oliveyoung\.co\.kr\/store\//.test(ev.url) && hasEventSource(ev)
+  );
+}
+
 function renderSaleBar() {
   const bar = document.getElementById("sale-bar");
   if (!bar) return;
   const d = t();
   if (EVENTS.status !== "ok" || !EVENTS.data) { bar.classList.add("hidden"); return; }
   const today = todayISO();
-  const { active, upcoming } = splitEvents(EVENTS.data.events, today);
+  const { active, upcoming } = splitEvents(datedSaleEvents(EVENTS.data.events), today);
   document.getElementById("sale-flag").textContent = d.saleFlag;
   if (!active.length && !upcoming.length) { bar.classList.add("hidden"); return; }
   const lead = active[0] || upcoming[0];
   const lang = state.lang || "en";
   const title = lead.title[lang] || lead.title.en;
   const dd = active[0] ? ddayLabel(lead, d, today) : { text: d.saleUpcoming, cls: "" };
-  document.getElementById("sale-line").innerHTML = `${esc(title)}${dd ? ` <span class="sale-dday-inline">· ${esc(dd.text)}</span>` : ""}`;
+  document.getElementById("sale-line").innerHTML = `${dd ? `<span class="sale-dday-inline">${esc(dd.text)}</span> · ` : ""}${esc(title)}`; // v34 ④ 마감 문구를 앞에: 360px에서 말줄임에 잘리지 않게
   const rest = active.length + upcoming.length - 1;
   document.getElementById("sale-more").textContent = rest > 0 ? d.saleMoreFmt.replace("{n}", rest) : "›";
   bar.classList.remove("hidden");
@@ -57,7 +64,9 @@ function openSaleModal() {
   if (!EVENTS.data || (EVENTS.status !== "ok")) {
     list.innerHTML = `<div class="status-box">${esc(d.saleNone)}</div>`;
   } else {
-    const { active, upcoming } = splitEvents(EVENTS.data.events, today);
+    // 행사 목록도 SALE 배너와 같은 기준: 개별 원문이 확인된 행사 + 상시 안내(다이소 균일가 등)만
+    const listed = EVENTS.data.events.filter(ev => ev && (ev.always || hasEventSource(ev)));
+    const { active, upcoming } = splitEvents(listed, today);
     const parts = [];
     if (active.length) {
       parts.push(`<div class="sale-sec">${esc(d.saleActive)}</div>`);
@@ -247,8 +256,13 @@ function openFromHash() {
   if (!m) return;
   const id = decodeURIComponent(m[1]);
   const beauty = findBeauty(id);
-  if (beauty) { goTab("home"); setGuideTab(beautyChannelOf(beauty.channel)); openCardModal(id); }
-  else if (ITEMS.some(x => x.id === id)) { goTab("home"); setGuideTab("pharm"); openCardModal(id); }
+  // 클릭과 같은 전환(enterHomeMode)을 써서 상단 3탭·채널 탭·목록이 어긋나지 않게 한다
+  const target = beauty ? homeTargetFor("beauty", beauty.channel)
+    : (ITEMS.some(x => x.id === id) ? homeTargetFor("pharm") : null);
+  if (!target) return;
+  goTab("home");
+  enterHomeMode(target.mode, target.tab);
+  openCardModal(id);
 }
 
 function renderCategories() {

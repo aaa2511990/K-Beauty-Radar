@@ -150,9 +150,11 @@ function sanitizeBeauty(b, tagDict) {
     price: typeof b.price === "string" && b.price ? b.price : null,
     fixedPrice: isInt(b.fixedPrice, 1) ? b.fixedPrice : null,
     // v8: 평점·리뷰 수(판매처 공개값만) · 효과 태그. 둘 다 없으면 null/[]로 두고 화면에서 숨긴다.
+    // v34 ③: 출처(src)가 확인된 판매처·플랫폼이 아니거나 리뷰 수 근거가 없으면 평점을 버린다(예전엔 모르는 src를 올리브영으로 간주했다)
     rating: (b.rating && typeof b.rating === "object" && Number.isFinite(b.rating.score)
-      && b.rating.score > 0 && b.rating.score <= 5)
-      ? { score: Math.round(b.rating.score * 10) / 10, reviews: isInt(b.rating.reviews, 0) ? b.rating.reviews : 0, src: ["daiso", "glowpick"].includes(b.rating.src) ? b.rating.src : "oliveyoung" }
+      && b.rating.score > 0 && b.rating.score <= 5
+      && RATING_SRCS.includes(b.rating.src) && isInt(b.rating.reviews, 1))
+      ? { score: Math.round(b.rating.score * 10) / 10, reviews: b.rating.reviews, src: b.rating.src }
       : null,
     effects: (Array.isArray(b.effects) ? b.effects : []).filter(k => EFFECTS.includes(k)).slice(0, 3),
     skinTypes: (Array.isArray(b.skinTypes) ? b.skinTypes : []).filter(k => SKIN_TYPES.includes(k)).slice(0, 3),
@@ -316,6 +318,12 @@ function productRequestCheck(raw) {
   return { ok: true, text };
 }
 
+/** v34 ③: 평점 출처로 인정하는 곳 — 올리브영·다이소 공개 리뷰, 글로우픽(리뷰 플랫폼). 5점 만점 평균 · 리뷰 수 */
+const RATING_SRCS = ["oliveyoung", "daiso", "glowpick"];
+function ratingSrcShort(d, src) {
+  if (src === "glowpick") return "Glowpick";
+  return (d.channel && d.channel[src]) || "";
+}
 function ratingScore(item) { return item && item.rating ? item.rating.score : 0; }
 /** 평점 출처 문구: 올리브영·다이소는 판매처 리뷰, glowpick은 리뷰 플랫폼 값 */
 function ratingSrcText(d, src, date) {
@@ -370,6 +378,18 @@ function dDayOf(ev, today) {
   if (!ev || ev.always || !isDate(today)) return null;
   const diff = Math.round((Date.parse(ev.end) - Date.parse(today)) / 86400000);
   return Number.isNaN(diff) ? null : diff;
+}
+
+/** v34: 개별 행사 원문(기획전 상세 등)이 확인된 행사인가. 판매처의 일반 행사 목록·첫 화면 링크는
+ *  날짜·조건을 증명하지 못하므로 SALE 배너·행사 목록에 날짜 행사로 올리지 않는다(Dot 검수 2026-12-26) */
+function hasEventSource(ev) {
+  if (!ev || typeof ev.url !== "string") return false;
+  let u;
+  try { u = new URL(ev.url); } catch (_) { return false; }
+  if (u.protocol !== "https:") return false;
+  if (u.pathname === "/" || u.pathname === "") return false;                 // 판매처 첫 화면
+  if (/\/getEventList\.do$/i.test(u.pathname)) return false;                 // 올리브영 일반 행사 목록
+  return true;
 }
 
 /** 진행 중은 마감 임박 순, 곧 시작은 시작일 순. 끝난 행사는 뺀다. */
@@ -924,3 +944,47 @@ function searchByName(all, q, lang, max = 6) {
     it.title && (it.title[lang] || ""), it.title && it.title.en, it.krName, it.brand
   ].filter(Boolean).join(" ").toLowerCase().includes(needle)).slice(0, max);
 }
+
+// ---- v34 모바일 홈: 상단 3탭 [홈 · 뷰티 · 약국] + 시즌 가이드 배너 ----
+const HOME_MODES = ["home", "beauty", "pharm"];
+const BEAUTY_SEG_TABS = ["oliveyoung", "daiso", "department", "shade", "picks"];
+/** 저장된 3탭 값. 없으면 예전에 고른 채널 탭에서 추론(약국 → 약국, 화장품 채널 → 뷰티), 첫 방문은 홈.
+ *  주의: state 초기화 중에 호출된다 — 위쪽 const를 쓰지 않는다(TDZ) */
+function homeModeOf(saved, savedGuideTab) {
+  if (saved === "home" || saved === "beauty" || saved === "pharm") return saved;
+  if (savedGuideTab === "pharm") return "pharm";
+  if (["oliveyoung", "daiso", "department", "shade", "picks", "beauty"].indexOf(savedGuideTab) >= 0) return "beauty";
+  return "home";   // 첫 방문
+}
+/** 3탭을 고르면 어느 채널 탭(guideTab)을 보여 줄지. 뷰티는 직전에 고른 뷰티 채널을 이어 간다 */
+function guideTabForMode(mode, lastBeauty) {
+  if (mode === "pharm") return "pharm";
+  if (mode === "home") return "oliveyoung";
+  return BEAUTY_SEG_TABS.includes(lastBeauty) ? lastBeauty : "oliveyoung";
+}
+/** 공유 링크(#item=…)·퀵메뉴가 여는 화면 → { mode, tab }. 클릭과 같은 상태 전환(enterHomeMode)에 넘긴다.
+ *  kind: "beauty"(화장품, channel = 판매 채널) | "pharm"(약국템) */
+function homeTargetFor(kind, channel) {
+  if (kind === "pharm") return { mode: "pharm", tab: "pharm" };
+  const tab = ["daiso", "department"].indexOf(channel) >= 0 ? channel : "oliveyoung";
+  return { mode: "beauty", tab };
+}
+/** 뷰티 탭에서 고른 채널만 '직전 뷰티 채널'로 기억한다. 홈·약국이 고른 목록(올영·약국)은 덮어쓰지 않는다 */
+function rememberBeautyTab(mode, tab) { return mode === "beauty" && BEAUTY_SEG_TABS.includes(tab); }
+/** 채널 탭 줄에 보일 탭: 뷰티 탭에서만(홈·약국은 줄 자체를 숨긴다) */
+function segTabsFor(mode) { return mode === "beauty" ? BEAUTY_SEG_TABS.slice() : []; }
+/** 기기 날짜의 월(1–12) → 계절. 한국 기준: 3–5 봄, 6–8 여름, 9–11 가을, 12–2 겨울 */
+function calendarSeason(month) {
+  const m = Number(month);
+  if (m >= 3 && m <= 5) return "spring";
+  if (m >= 6 && m <= 8) return "summer";
+  if (m >= 9 && m <= 11) return "autumn";
+  return "winter";
+}
+/** 배너 버튼이 거는 실제 필터(기존 화장품 필터 값만 사용). 효과: moisture/soothing, 카테고리: suncare */
+const SEASON_FILTER = {
+  winter: { effect: "moisture" },
+  spring: { effect: "soothing" },
+  summer: { bcat: "suncare" },
+  autumn: { effect: "moisture" }
+};

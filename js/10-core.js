@@ -11,6 +11,8 @@ let state = {
   guideTab: defaultGuideTab(localStorage.getItem("kbr_lang") || "", localStorage.getItem("kbr_guide_tab")),
   // 사용자가 탭을 직접 고른 적이 있나 — 없으면 언어에 따라 기본 탭을 다시 정한다(한국어=올영)
   guideTabUser: !!localStorage.getItem("kbr_guide_tab"),
+  // v34: 상단 3탭 [홈 · 뷰티 · 약국] (kbr_home_mode). guideTab은 아래에서 이 값에 맞춘다
+  homeMode: homeModeOf(localStorage.getItem("kbr_home_mode"), localStorage.getItem("kbr_guide_tab")),
   age: ["10s", "20s", "30s", "40s"].includes(localStorage.getItem("kbr_age")) ? localStorage.getItem("kbr_age") : "all",
   bcat: "all",
   pband: "all",
@@ -39,6 +41,9 @@ let state = {
   })(),
   pick: ["men", "g20", "g30"].includes(localStorage.getItem("kbr_pick")) ? localStorage.getItem("kbr_pick") : "all"
 };
+// v34: 홈은 올영 목록, 약국은 약국 목록, 뷰티는 직전 뷰티 채널
+// 새로고침: 뷰티는 직전에 고른 뷰티 채널(kbr_beauty_tab)을 우선, 없으면 예전 채널 탭 값
+state.guideTab = guideTabForMode(state.homeMode, state.homeMode === "beauty" ? (localStorage.getItem("kbr_beauty_tab") || state.guideTab) : state.guideTab);
 
 // 주간 데이터: { status: "loading" | "ok" | "fail", data: sanitizeWeekly() 결과 }
 const WEEKLY = { status: "loading", data: null };
@@ -133,6 +138,7 @@ function applyTranslations() {
   const heroEl = document.getElementById("hero");
   if (heroEl) heroEl.classList.toggle("slim", isKo(state.lang || "en"));
   if (!state.guideTabUser) state.guideTab = defaultGuideTab(state.lang || "", null);
+  state.guideTab = guideTabForMode(state.homeMode, state.guideTab);   // v34: 3탭과 어긋나지 않게
   renderQuota();
   renderGuideTab();
   renderWeeklyBadge();
