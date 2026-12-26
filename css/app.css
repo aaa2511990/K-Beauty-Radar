@@ -1500,6 +1500,7 @@ body.sheet-lock { overflow: hidden; }
 .b-card .b-meta { margin: 0; }
 .b-card .b-rating { font-size: 12.5px; font-weight: 700; color: var(--ink); }
 .b-card .b-rating .b-rev { margin-left: 3px; }
+.b-card .b-rsrc { font-weight: 500; color: var(--ink-muted); }
 .b-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; margin-top: 2px; }
 .b-line .b-total { font-size: 16.5px; font-weight: 800; }
 .b-pl { font-size: 11.5px; font-weight: 600; color: var(--ink-muted); }
@@ -1661,9 +1662,18 @@ body.sheet-lock { overflow: hidden; }
     padding: 3px 12px; box-sizing: content-box;
   }
   body:has(#tab-home:not(.hidden)) #sale-bar { min-height: 44px; }
-  #tab-home #beauty-head, #tab-home .b-rating { display: none; }
+  #tab-home #beauty-head { display: none; }
   #tab-home #myskin-box { margin-bottom: 16px; }
-  #tab-home .b-card .b-title { display: block; overflow: visible; max-height: none; }
+  /* v34 ③: 2열 카드 — 상품명 2줄, 출처 확인된 별점 1줄(좁으면 출처 이름을 줄임), 가격은 맨 아래 */
+  #tab-home .b-item { display: flex; flex-direction: column; }
+  #tab-home .b-card { height: 100%; }
+  #tab-home .b-card .b-title {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  #tab-home .b-card .b-text { flex: 1 1 auto; }
+  #tab-home .b-card .b-line { margin-top: auto; }
+  #tab-home .b-card .b-rating { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .bottom-nav [data-tab="scan"].active { background: var(--brand-soft); border-radius: 18px; }
 }
 

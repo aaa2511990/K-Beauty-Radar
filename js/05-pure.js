@@ -150,9 +150,11 @@ function sanitizeBeauty(b, tagDict) {
     price: typeof b.price === "string" && b.price ? b.price : null,
     fixedPrice: isInt(b.fixedPrice, 1) ? b.fixedPrice : null,
     // v8: 평점·리뷰 수(판매처 공개값만) · 효과 태그. 둘 다 없으면 null/[]로 두고 화면에서 숨긴다.
+    // v34 ③: 출처(src)가 확인된 판매처·플랫폼이 아니거나 리뷰 수 근거가 없으면 평점을 버린다(예전엔 모르는 src를 올리브영으로 간주했다)
     rating: (b.rating && typeof b.rating === "object" && Number.isFinite(b.rating.score)
-      && b.rating.score > 0 && b.rating.score <= 5)
-      ? { score: Math.round(b.rating.score * 10) / 10, reviews: isInt(b.rating.reviews, 0) ? b.rating.reviews : 0, src: ["daiso", "glowpick"].includes(b.rating.src) ? b.rating.src : "oliveyoung" }
+      && b.rating.score > 0 && b.rating.score <= 5
+      && RATING_SRCS.includes(b.rating.src) && isInt(b.rating.reviews, 1))
+      ? { score: Math.round(b.rating.score * 10) / 10, reviews: b.rating.reviews, src: b.rating.src }
       : null,
     effects: (Array.isArray(b.effects) ? b.effects : []).filter(k => EFFECTS.includes(k)).slice(0, 3),
     skinTypes: (Array.isArray(b.skinTypes) ? b.skinTypes : []).filter(k => SKIN_TYPES.includes(k)).slice(0, 3),
@@ -316,6 +318,12 @@ function productRequestCheck(raw) {
   return { ok: true, text };
 }
 
+/** v34 ③: 평점 출처로 인정하는 곳 — 올리브영·다이소 공개 리뷰, 글로우픽(리뷰 플랫폼). 5점 만점 평균 · 리뷰 수 */
+const RATING_SRCS = ["oliveyoung", "daiso", "glowpick"];
+function ratingSrcShort(d, src) {
+  if (src === "glowpick") return "Glowpick";
+  return (d.channel && d.channel[src]) || "";
+}
 function ratingScore(item) { return item && item.rating ? item.rating.score : 0; }
 /** 평점 출처 문구: 올리브영·다이소는 판매처 리뷰, glowpick은 리뷰 플랫폼 값 */
 function ratingSrcText(d, src, date) {

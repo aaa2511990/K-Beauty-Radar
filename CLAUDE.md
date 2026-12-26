@@ -105,6 +105,8 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 > - 검색창 52px·둥근 모양(16px 글자). 그 아래 상단 3탭 `#home-mode` [홈 · 뷰티 · 약국](`kbr_home_mode`): 홈 = 시즌 배너 + 올영 목록, 뷰티 = 화장품 채널 탭(올영·다이소·백화점·셰이드·선물)만 보이는 `#guide-seg` + 직전 채널(`kbr_beauty_tab`), 약국 = 약국 목록(채널 줄 숨김). 순수 함수 `homeModeOf`·`guideTabForMode`·`segTabsFor`(05-pure.js). 기존 6개 채널 버튼 마크업은 그대로
 > - `#season-banner`(홈 탭만): 기기 날짜 월 → `calendarSeason` → 계절 안내(할인·순위 아님) + 실제 필터 1개(`SEASON_FILTER`: 겨울·가을 보습, 봄 진정, 여름 선케어). 문구 `UI_V34` 7개 국어. 테스트 `test/mobile-home.test.js`
 
+> **⭐ 모바일 홈 ③ 2열 카드·별점 (2026-12-26, v34)** — GPT 총괄 지시: 출처·평가 기준이 확인된 별점만. `sanitizeBeauty`가 `rating.src`가 `RATING_SRCS`(올리브영·다이소 공개 리뷰, 글로우픽) 밖이거나 리뷰 수 1건 미만이면 평점을 버린다(예전엔 모르는 src를 올리브영으로 간주). 홈 2열 카드(Codex 초안 그리드)에서 숨기던 `.b-rating`을 다시 보이고 `★4.8 (6.3K) · Olive Young`처럼 출처 이름(`ratingSrcShort`)을 붙인다. 기기에만 저장된 내 한줄 리뷰 평균은 카드에서 뺐다(상세 팝업엔 그대로). 상품명 2줄 말줄임·가격 맨 아래. 최저가 퀵메뉴·최저가 탭은 `beauty[]`(화장품)만 — 일반의약품 가격 비노출 유지
+
 > **🧭 모바일 홈 ② 퀵메뉴 (2026-12-26, v34)** — 홈 탭에서만 `#quick-menu` 5칸(성분·최저가·약국·지도·찜, 72px 터치). 기존 `goTab`/`setHomeMode`로 이동, 최저가는 비교 품목이 있을 때만. 문구 `UI_V34Q` 7개 국어, 테스트 `test/mobile-home.test.js`
 
 > **📱 아이폰 사파리·인앱 P1 2건 (2026-12-21, v33-ios)** — 대표 승인(Pickle 전달 2026-12-21), PR #A·`pilot/usage7`과 분리

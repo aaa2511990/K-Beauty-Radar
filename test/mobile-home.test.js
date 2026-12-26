@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import vm from "node:vm";
+import { readFileSync } from "node:fs";
 import { html, script, pureBlock } from "./_app.js";
 
 const ctx = {};
@@ -86,4 +87,26 @@ test("② 퀵메뉴: 5칸 마크업·7개 국어 라벨·클릭 연결·홈 탭�
   assert.match(script, /state\.homeMode !== "home"/);
   assert.match(script, /#quick-menu \.qm-btn/);
   assert.match(html, /\.qm-btn \{[^}]*min-height: 72px/);
+});
+
+test("③ 2열 카드 별점: 출처 확인된 값만(모르는 출처·리뷰 0건은 버림), 카드에 출처 이름, 기기 리뷰는 카드에 안 올림", () => {
+  const c = {};
+  vm.runInNewContext(pureBlock + "\n;Object.assign(globalThis, { sanitizeWeekly, RATING_SRCS, ratingSrcShort });", c);
+  assert.deepEqual([...c.RATING_SRCS], ["oliveyoung", "daiso", "glowpick"]);
+  const data = JSON.parse(readFileSync(new URL("../data/weekly-hot.json", import.meta.url), "utf8"));
+  const ids = [...script.matchAll(/^\s*id: "([a-z0-9-]+)",/gm)].map(m => m[1]);
+  const mk = (rating) => c.sanitizeWeekly({ ...data, beauty: [{ ...data.beauty[0], rating }] }, ids).beauty[0];
+  assert.equal(mk({ score: 4.5, reviews: 10 }).rating, null, "출처 없음");
+  assert.equal(mk({ score: 4.5, reviews: 10, src: "naver" }).rating, null, "인정 안 된 출처");
+  assert.equal(mk({ score: 4.5, reviews: 0, src: "oliveyoung" }).rating, null, "리뷰 0건");
+  assert.equal(mk({ score: 4.5, reviews: 10, src: "daiso" }).rating.src, "daiso");
+  assert.equal(c.ratingSrcShort({ channel: { oliveyoung: "Olive Young" } }, "oliveyoung"), "Olive Young");
+  assert.equal(c.ratingSrcShort({}, "glowpick"), "Glowpick");
+  const fn = script.slice(script.indexOf("function beautyRowHtml("), script.indexOf("function renderSearchSuggests("));
+  assert.match(fn, /RATING_SRCS\.includes\(item\.rating\.src\)/);
+  assert.match(fn, /b-rsrc/);
+  assert.doesNotMatch(fn, /myReviewStats/, "기기 리뷰 평균은 카드에 없음");
+  assert.doesNotMatch(html, /#tab-home \.b-rating \{ display: none/);
+  assert.match(html, /#beauty-list:not\(\.hidden\), #beauty-more:not\(\.hidden\) \{\s*display: grid; grid-template-columns: repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(html, /#tab-home \.b-card \.b-title \{\s*display: -webkit-box; -webkit-line-clamp: 2/);
 });

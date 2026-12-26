@@ -273,11 +273,11 @@ function beautyRowHtml(item, rank, opts) {
   const chTab = beautyChannelOf(state.guideTab);
   // 검색으로 다른 채널 제품이 섞이면 브랜드 옆에 채널 이름을 글자로만 붙인다(뱃지 대신)
   const chan = item.channel !== "oliveyoung" && item.channel !== chTab ? ` · ${d.channel[item.channel]}` : "";
-  const rate = item.rating
-    ? `<span class="b-rating" title="${esc(ratingSrcText(d, item.rating.src, WEEKLY.data ? WEEKLY.data.updatedAt : ""))}">${esc(d.ratingLine.replace("{score}", item.rating.score.toFixed(1)))}<span class="b-rev">(${esc(fmtReviews(item.rating.reviews, lang))})</span></span>`
+  // v34 ③: 카드 별점은 출처가 확인된 값(sanitizeBeauty의 RATING_SRCS)만, 출처 이름을 함께 적는다.
+  // 이 기기에만 저장된 내 한줄 리뷰 평균은 출처 확인 대상이 아니라 카드에 올리지 않는다(상세 팝업에서만 보임).
+  const rate = item.rating && RATING_SRCS.includes(item.rating.src)
+    ? `<span class="b-rating" title="${esc(ratingSrcText(d, item.rating.src, WEEKLY.data ? WEEKLY.data.updatedAt : ""))}">${esc(d.ratingLine.replace("{score}", item.rating.score.toFixed(1)))}<span class="b-rev">(${esc(fmtReviews(item.rating.reviews, lang))})</span><span class="b-rsrc"> · ${esc(ratingSrcShort(d, item.rating.src))}</span></span>`
     : "";
-  const mine = myReviewStats(item.id);
-  const myRev = !rate && mine.count ? `<span class="b-rating mine">★ ${mine.avg.toFixed(1)}<span class="b-rev">(${mine.count})</span></span>` : "";
   const shownName = item.title[lang] || item.title.en;
   const saving = opts && opts.saving;
   // 판매처 비교 칩(버튼)이 들어가므로 카드 버튼 밖, 카드 아래에 둔다(버튼 안에 버튼 금지)
@@ -289,7 +289,7 @@ function beautyRowHtml(item, rank, opts) {
     <span class="b-text">
       <span class="b-brand">${esc((item.brand || "") + chan)}</span>
       <span class="b-title">${esc(shownName)}</span>
-      ${(rate || myRev) ? `<span class="b-meta">${rate}${myRev}</span>` : ""}
+      ${rate ? `<span class="b-meta">${rate}</span>` : ""}
       ${saving ? "" : cardPriceHtml(item)}
     </span>
   </button>${extra}</li>`;
