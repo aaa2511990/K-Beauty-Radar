@@ -71,3 +71,19 @@ test("CSS: 검색창 52px 둥근 모양 · 3탭·배너 버튼 44px 이상 터�
   assert.match(html, /\.season-go \{\s*min-height: 44px;/);
   assert.match(html, /\.season-banner \{[^}]*word-break: keep-all/);
 });
+
+test("② 퀵메뉴: 5칸 마크업·7개 국어 라벨·클릭 연결·홈 탭에서만", () => {
+  assert.match(html, /id="quick-menu"/);
+  for (const k of ["scan", "price", "pharm", "nearby", "saved"]) {
+    assert.match(html, new RegExp(`data-qgo="${k}"`));
+    assert.match(html, new RegExp(`data-qlb="${k}"`));
+  }
+  for (const l of ["en", "ja", "zh-CN", "zh-TW", "vi", "th", "ko"]) {
+    const m = script.match(new RegExp(`const UI_V34Q = \\{[\\s\\S]*?"${l}": \\{([^}]*)\\}`));
+    assert.ok(m, l);
+    for (const k of ["qm_scan", "qm_price", "qm_pharm", "qm_nearby", "qm_saved", "qmLabel"]) assert.match(m[1], new RegExp(`"${k}": "[^"]+"`), l + k);
+  }
+  assert.match(script, /state\.homeMode !== "home"/);
+  assert.match(script, /#quick-menu \.qm-btn/);
+  assert.match(html, /\.qm-btn \{[^}]*min-height: 72px/);
+});

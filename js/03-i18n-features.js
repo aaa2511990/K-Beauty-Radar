@@ -864,3 +864,15 @@ const UI_V34 = {
     "season_autumn_t": "가을엔 공기가 건조해져요", "season_autumn_d": "아침은 서늘하고 낮은 따뜻해요. 보습 토너와 크림을 많이 골라요.", "season_autumn_go": "보습템 보기" }
 };
 for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V34[code] || UI_V34.en);
+
+// v34 ②: 홈 퀵메뉴 5칸 라벨
+const UI_V34Q = {
+  "en": { "qm_scan": "Ingredients", "qm_price": "Best price", "qm_pharm": "Pharmacy", "qm_nearby": "Map", "qm_saved": "Saved", "qmLabel": "Quick menu" },
+  "ja": { "qm_scan": "成分", "qm_price": "最安値", "qm_pharm": "薬局", "qm_nearby": "地図", "qm_saved": "お気に入り", "qmLabel": "クイックメニュー" },
+  "zh-CN": { "qm_scan": "成分", "qm_price": "最低价", "qm_pharm": "药店", "qm_nearby": "地图", "qm_saved": "收藏", "qmLabel": "快捷菜单" },
+  "zh-TW": { "qm_scan": "成分", "qm_price": "最低價", "qm_pharm": "藥局", "qm_nearby": "地圖", "qm_saved": "收藏", "qmLabel": "快捷選單" },
+  "vi": { "qm_scan": "Thành phần", "qm_price": "Giá rẻ nhất", "qm_pharm": "Nhà thuốc", "qm_nearby": "Bản đồ", "qm_saved": "Đã lưu", "qmLabel": "Menu nhanh" },
+  "th": { "qm_scan": "ส่วนผสม", "qm_price": "ราคาถูกสุด", "qm_pharm": "ร้านยา", "qm_nearby": "แผนที่", "qm_saved": "บันทึก", "qmLabel": "เมนูลัด" },
+  "ko": { "qm_scan": "성분", "qm_price": "최저가", "qm_pharm": "약국", "qm_nearby": "지도", "qm_saved": "찜", "qmLabel": "바로가기" }
+};
+for (const code of Object.keys(UI)) Object.assign(UI[code], UI_V34Q[code] || UI_V34Q.en);

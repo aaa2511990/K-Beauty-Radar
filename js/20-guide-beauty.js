@@ -31,6 +31,7 @@ function renderGuideTab() {
   seg.classList.toggle("hidden", segTabs.length === 0);
   seg.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("hidden", !segTabs.includes(b.dataset.gtab)));
   renderSeasonBanner();
+  renderQuickMenu();
   seg.querySelectorAll(".seg-btn").forEach(b => {
     const on = b.dataset.gtab === state.guideTab;
     b.classList.toggle("active", on);
@@ -80,6 +81,21 @@ function renderSeasonBanner() {
   document.getElementById("season-title").textContent = d["season_" + season + "_t"];
   document.getElementById("season-desc").textContent = d["season_" + season + "_d"];
   document.getElementById("season-go").textContent = d["season_" + season + "_go"];
+}
+// v34 ②: 퀵메뉴(홈 탭만). 최저가는 비교할 품목이 있을 때만 켠다
+function renderQuickMenu() {
+  const el = document.getElementById("quick-menu");
+  if (!el) return;
+  el.classList.toggle("hidden", state.homeMode !== "home");
+  const d = t();
+  el.setAttribute("aria-label", d.qmLabel);
+  el.querySelectorAll("[data-qlb]").forEach(n => { n.textContent = d["qm_" + n.dataset.qlb]; });
+  const price = el.querySelector('[data-qgo="price"]');
+  if (price) price.classList.toggle("hidden", !comparableCount());
+}
+function quickGo(key) {
+  if (key === "pharm") { setHomeMode("pharm"); window.scrollTo(0, 0); return; }
+  goTab(key);
 }
 function openSeasonPicks() {
   const f = SEASON_FILTER[calendarSeason(new Date().getMonth() + 1)] || {};

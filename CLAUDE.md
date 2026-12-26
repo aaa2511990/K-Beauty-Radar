@@ -105,6 +105,8 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 > - 검색창 52px·둥근 모양(16px 글자). 그 아래 상단 3탭 `#home-mode` [홈 · 뷰티 · 약국](`kbr_home_mode`): 홈 = 시즌 배너 + 올영 목록, 뷰티 = 화장품 채널 탭(올영·다이소·백화점·셰이드·선물)만 보이는 `#guide-seg` + 직전 채널(`kbr_beauty_tab`), 약국 = 약국 목록(채널 줄 숨김). 순수 함수 `homeModeOf`·`guideTabForMode`·`segTabsFor`(05-pure.js). 기존 6개 채널 버튼 마크업은 그대로
 > - `#season-banner`(홈 탭만): 기기 날짜 월 → `calendarSeason` → 계절 안내(할인·순위 아님) + 실제 필터 1개(`SEASON_FILTER`: 겨울·가을 보습, 봄 진정, 여름 선케어). 문구 `UI_V34` 7개 국어. 테스트 `test/mobile-home.test.js`
 
+> **🧭 모바일 홈 ② 퀵메뉴 (2026-12-26, v34)** — 홈 탭에서만 `#quick-menu` 5칸(성분·최저가·약국·지도·찜, 72px 터치). 기존 `goTab`/`setHomeMode`로 이동, 최저가는 비교 품목이 있을 때만. 문구 `UI_V34Q` 7개 국어, 테스트 `test/mobile-home.test.js`
+
 > **📱 아이폰 사파리·인앱 P1 2건 (2026-12-21, v33-ios)** — 대표 승인(Pickle 전달 2026-12-21), PR #A·`pilot/usage7`과 분리
 > - **입력칸 자동 확대 방지**: iOS는 16px 미만 입력칸을 누르면 화면을 확대한다. `css/app.css` 끝에 `@media (max-width: 719px), (pointer: coarse)`에서 `input`(체크박스·라디오·range·file 제외)·`select`·`textarea`를 `16px !important`로. 데스크톱 넓은 화면은 그대로
 > - **쇼핑 리스트 복사 폴백**: `shareStaffList`(45)가 Clipboard API 실패 시 조용히 끝나던 것을 공용 `copyText()`(40, 숨은 textarea + `execCommand`)로 한 번 더 복사, 그래도 안 되면 `listCopyFail`(7개 국어, 화면 캡처 안내). 공유 시트가 AbortError 외 오류로 실패해도 복사로 넘어간다. `shareItem`도 같은 `copyText()`를 쓴다(동작 동일)

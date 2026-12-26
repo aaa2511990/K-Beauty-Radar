@@ -199,6 +199,15 @@
         </div>
       </div>
 
+      <!-- v34 ② 퀵메뉴(홈 탭만): 기존 탭·모드로 바로 가는 5칸. 문구는 UI_V34Q -->
+      <nav class="quick-menu hidden" id="quick-menu" aria-label="quick menu">
+        <button class="qm-btn" type="button" data-qgo="scan"><span class="qm-ic" aria-hidden="true">🧪</span><span class="qm-lb" data-qlb="scan"></span></button>
+        <button class="qm-btn" type="button" data-qgo="price"><span class="qm-ic" aria-hidden="true">💰</span><span class="qm-lb" data-qlb="price"></span></button>
+        <button class="qm-btn" type="button" data-qgo="pharm"><span class="qm-ic" aria-hidden="true">💊</span><span class="qm-lb" data-qlb="pharm"></span></button>
+        <button class="qm-btn" type="button" data-qgo="nearby"><span class="qm-ic" aria-hidden="true">📍</span><span class="qm-lb" data-qlb="nearby"></span></button>
+        <button class="qm-btn" type="button" data-qgo="saved"><span class="qm-ic" aria-hidden="true">☆</span><span class="qm-lb" data-qlb="saved"></span></button>
+      </nav>
+
       <!-- v34 시즌·쇼핑 가이드 배너(홈 탭만): 할인·순위가 아닌 정보형. 문구는 UI_V34, 계절은 calendarSeason(월) -->
       <section class="season-banner hidden" id="season-banner" aria-labelledby="season-title">
         <span class="season-tag" id="season-tag"></span>
