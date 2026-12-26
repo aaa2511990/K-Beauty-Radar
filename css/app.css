@@ -1727,3 +1727,17 @@ body.sheet-lock { overflow: hidden; }
 .qm-ic { font-size: 24px; line-height: 1; }
 .qm-lb { font-size: 12px; font-weight: 700; line-height: 1.2; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
 .qm-btn:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+/* v34 ④ 대비 보정(WCAG AA 4.5:1). 색 팔레트(변수 값)는 그대로, 글자색만 바꾼다
+   - 라이트: 연한 빨강 바탕(--accent-soft) 위 빨강 글자 3.95:1 → 진한 빨강 #B91C1C(5.4:1)
+   - 다크: 밝은 초록·주황·노랑 바탕(--brand/--accent/--warn) 위 흰 글자 1.5~2.5:1 → 어두운 글자 */
+:root { --accent-ink: #B91C1C; --on-accent: #FFFFFF; --on-warn: #FFFFFF; }
+@media (prefers-color-scheme: dark) {
+  :root { --accent-ink: var(--accent); --on-accent: #1A0E0A; --on-warn: #1A1206; }
+}
+.tag.hot, .sale-dday-inline, .chan.daiso, .req-msg.warn { color: var(--accent-ink); }
+.chip.active, .btn-primary, .fdrop.on > summary, .fdrop.on > summary::after,
+.rank.top3, .best-badge, .mini-btn.on, .filter-count, .type-badge.pharmacy { color: var(--on-brand); }
+.sale-flag, .sale-dday, .caution .level-badge { color: var(--on-accent); }
+.tax-badge, .level-badge { color: var(--on-warn); }
+.caution .level-badge { color: var(--on-accent); }

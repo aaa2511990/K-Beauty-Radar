@@ -101,6 +101,12 @@ npm test            # node --test "test/*.test.js" (외부 호출 없음)
 
 ### 변경 기록 (최신순)
 
+> **🌗 모바일 홈 ④ 대비·반응형 (2026-12-26, v34)** — GPT 총괄 지시(Pickle 전달). 새 기능 없음, 배포 보류
+> - 360px × 7개 국어 × 라이트/다크 × 홈(3모드)·성분·지도·찜 84개 조합을 헤드리스 크롬으로 점검: 가로 스크롤·`undefined`·JS 오류 0. 대비 미달만 고쳤다
+> - **다크**: 밝은 `--brand`/`--accent`/`--warn` 바탕 위 흰 글자(1.5~2.5:1 — 약사 카드 열기 버튼·성분 분석·지도 검색·선택 칩·SALE·TAX FREE 배지 등) → `--on-brand`·`--on-accent`·`--on-warn`(어두운 글자). **라이트**: 연한 빨강 위 빨강 글자 3.95:1(HOT 태그·행사 마감) → `--accent-ink #B91C1C`(5.4:1). 팔레트 변수 값은 그대로, `css/app.css` 끝 `v34 ④` 블록만
+> - 행사 줄: 마감 문구("Ends tomorrow!")가 긴 제목 뒤에서 말줄임에 잘리던 것을 제목 **앞**으로(`40-sale-compare-share.js`)
+> - 테스트 실패 2건(`free-ocr`·`scan`)은 코드 문제가 아니라 작업 폴더에 `node_modules`가 없어 `@anthropic-ai/sdk`를 못 불러온 것 — `npm ci` 후 통과. 운영(Vercel)은 의존성을 설치하므로 영향 없음. 테스트 `test/contrast.test.js`, 전체 292개 통과
+
 > **🏠 모바일 홈 ① 검색창 · 상단 3탭 · 시즌 배너 (2026-12-25, v34, `draft/mobile-home-1225`)** — 방장 seq 699 명세. 운영 배포 보류
 > - 검색창 52px·둥근 모양(16px 글자). 그 아래 상단 3탭 `#home-mode` [홈 · 뷰티 · 약국](`kbr_home_mode`): 홈 = 시즌 배너 + 올영 목록, 뷰티 = 화장품 채널 탭(올영·다이소·백화점·셰이드·선물)만 보이는 `#guide-seg` + 직전 채널(`kbr_beauty_tab`), 약국 = 약국 목록(채널 줄 숨김). 순수 함수 `homeModeOf`·`guideTabForMode`·`segTabsFor`(05-pure.js). 기존 6개 채널 버튼 마크업은 그대로
 > - `#season-banner`(홈 탭만): 기기 날짜 월 → `calendarSeason` → 계절 안내(할인·순위 아님) + 실제 필터 1개(`SEASON_FILTER`: 겨울·가을 보습, 봄 진정, 여름 선케어). 문구 `UI_V34` 7개 국어. 테스트 `test/mobile-home.test.js`

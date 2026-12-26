@@ -31,7 +31,7 @@ function renderSaleBar() {
   const lang = state.lang || "en";
   const title = lead.title[lang] || lead.title.en;
   const dd = active[0] ? ddayLabel(lead, d, today) : { text: d.saleUpcoming, cls: "" };
-  document.getElementById("sale-line").innerHTML = `${esc(title)}${dd ? ` <span class="sale-dday-inline">· ${esc(dd.text)}</span>` : ""}`;
+  document.getElementById("sale-line").innerHTML = `${dd ? `<span class="sale-dday-inline">${esc(dd.text)}</span> · ` : ""}${esc(title)}`; // v34 ④ 마감 문구를 앞에: 360px에서 말줄임에 잘리지 않게
   const rest = active.length + upcoming.length - 1;
   document.getElementById("sale-more").textContent = rest > 0 ? d.saleMoreFmt.replace("{n}", rest) : "›";
   bar.classList.remove("hidden");
