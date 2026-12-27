@@ -16,6 +16,7 @@ const ANALYTICS_NAMES = ["referral_visit", "share_saved_list", "create_shopping_
 /** 유입 출처는 짧은 영문·숫자만 남긴다(주소에 실려 오는 값이라 그대로 쓰지 않는다). */
 function cleanRef(v) {
   const s = String(v == null ? "" : v).toLowerCase().trim();
+  if (s === "chatgpt.com") return "chatgpt";
   return /^[a-z0-9_-]{1,24}$/.test(s) ? s : "";
 }
 

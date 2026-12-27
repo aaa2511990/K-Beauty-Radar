@@ -187,3 +187,17 @@ test("v28 위치 거부: '내 위치'가 아니라 명동 칩 기준으로 표�
   assert.doesNotMatch(fb, /centerKind = "self"/);
   assert.doesNotMatch(fb, /d\.myLocation/);
 });
+
+test("chatgpt.com 유입은 chatgpt로 저장하고 모의 이벤트에 한 번만 기록한다", () => {
+  for (const query of ["?utm_source=chatgpt.com", "?ref=ChatGPT.COM"]) {
+    const session = memStore();
+    const local = memStore();
+    const { calls } = runAnalytics(query, session, local);
+    assert.equal(session.getItem("kbr_ref"), "chatgpt");
+    assert.equal(local.getItem("kbr_ref_first"), "chatgpt");
+    assert.equal(calls.length, 1);
+    assert.equal(JSON.parse(calls[0].init.body).ref, "chatgpt");
+    assert.equal(runAnalytics(query, session, local).calls.length, 0);
+  }
+  assert.equal(runAnalytics("?utm_source=chatgpt.com.example", memStore(), memStore()).calls.length, 0);
+});
