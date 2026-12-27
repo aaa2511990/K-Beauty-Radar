@@ -11,6 +11,8 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ORIGIN = "https://k-beauty-radar-pied.vercel.app";
 const TODAY = "2026-12-24";
+// 2026-12-28 주간 갱신: 올리브영 카드의 가격·배송비·확인일은 12-28에 다시 확인한 값이다(다이소 카드·페이지 배지·sitemap lastmod는 12-24 유지).
+const OY_CHECKED = "2026-12-28";
 const SLUGS = [
   "korea-pharmacy-guide",
   "olive-young-best-sellers",
@@ -234,8 +236,9 @@ test("가격·평점은 카드마다 같은 행(SKU·제품명·판매처·가�
       assert.equal(rm[3], SOURCE_LABEL[item.rating.src], `${slug}: ${c.itemId} 평점 출처`);
 
       // 확인일·팩
-      assert.equal(c.checked, TODAY, `${slug}: ${c.itemId} data-checked`);
-      assert.match(c.small, new RegExp(`Checked ${TODAY}`), `${slug}: ${c.itemId} 확인일 표시`);
+      const cardDate = c.seller === "oliveyoung" ? OY_CHECKED : TODAY;
+      assert.equal(c.checked, cardDate, `${slug}: ${c.itemId} data-checked`);
+      assert.match(c.small, new RegExp(`Checked ${cardDate}`), `${slug}: ${c.itemId} 확인일 표시`);
       assert.ok(c.pack, `${slug}: ${c.itemId} data-pack`);
       assert.match(c.small, /Pack:/, `${slug}: ${c.itemId} Pack 표시 — ${c.small}`);
       if (!["not-listed", "not-confirmed"].includes(c.pack)) {
@@ -246,7 +249,7 @@ test("가격·평점은 카드마다 같은 행(SKU·제품명·판매처·가�
       if (c.seller === "oliveyoung") {
         assert.ok(c.sku && !seenSkus.has(c.sku), `${slug}: SKU 중복이거나 비었다 (${c.sku})`);
         seenSkus.add(c.sku);
-        const offers = (item.offers || []).filter((o) => o.store === "oliveyoung" && o.checkedAt === TODAY && goodsNoOf(o.url) === c.sku);
+        const offers = (item.offers || []).filter((o) => o.store === "oliveyoung" && o.checkedAt === OY_CHECKED && goodsNoOf(o.url) === c.sku);
         assert.equal(offers.length, 1, `${slug}: ${c.itemId} SKU ${c.sku}가 같은 행에 있어야 한다`);
         const o = offers[0];
         if (c.priceStatus === "check-store") {

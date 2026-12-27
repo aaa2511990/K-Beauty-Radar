@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24",
+ "updatedAt": "2026-12-28",
  "events": [
   {
    "id": "oy-olivebetterpick-dec",
@@ -25,32 +25,6 @@
     "vi": "Coupon và giá tốt cho sản phẩm Olive Better Pick tháng 12.",
     "th": "คูปองและราคาพิเศษสำหรับสินค้า Olive Better Pick ประจำเดือนธันวาคม",
     "ko": "12월 올리브베러픽 쿠폰과 특가 상품이 함께 열려요."
-   }
-  },
-  {
-   "id": "oy-yearend-random-coupon",
-   "channel": "oliveyoung",
-   "start": "2026-12-07",
-   "end": "2026-12-27",
-   "always": false,
-   "url": "https://www.oliveyoung.co.kr/store/main/getEventList.do",
-   "title": {
-    "en": "Year-end last haul · random coupon",
-    "ja": "年末ラストチャンス・ランダムクーポン",
-    "zh-CN": "年末最后捡漏 · 随机优惠券",
-    "zh-TW": "年末最後撿便宜 · 隨機折價券",
-    "vi": "Săn sale cuối năm · coupon ngẫu nhiên",
-    "th": "ช้อปส่งท้ายปี · คูปองสุ่ม",
-    "ko": "연말 마지막 득템 · 랜덤 쿠폰"
-   },
-   "note": {
-    "en": "Random coupons for year-end shoppers; conditions are on the event page.",
-    "ja": "年末のランダムクーポン。条件はイベントページで確認してください。",
-    "zh-CN": "年末随机优惠券，条件请见活动页。",
-    "zh-TW": "年末隨機折價券，條件請見活動頁。",
-    "vi": "Coupon ngẫu nhiên dịp cuối năm, điều kiện xem ở trang sự kiện.",
-    "th": "คูปองสุ่มส่งท้ายปี เงื่อนไขดูที่หน้าอีเวนต์",
-    "ko": "연말 랜덤 쿠폰 행사예요. 조건은 이벤트 페이지에서 확인하세요."
    }
   },
   {
@@ -80,32 +54,6 @@
    }
   },
   {
-   "id": "oy-awards-week-2026",
-   "channel": "oliveyoung",
-   "start": "2026-12-18",
-   "end": "2026-12-24",
-   "always": false,
-   "url": "https://www.oliveyoung.co.kr/store/main/getEventList.do",
-   "title": {
-    "en": "2026 Olive Young Awards Week",
-    "ja": "2026 オリーブヤングアワーズウィーク",
-    "zh-CN": "2026 Olive Young 大赏周",
-    "zh-TW": "2026 Olive Young 大賞週",
-    "vi": "Tuần lễ Awards 2026 của Olive Young",
-    "th": "Olive Young Awards Week 2026",
-    "ko": "2026 올리브영 어워즈 위크"
-   },
-   "note": {
-    "en": "Awards week: every 2026 Olive Young Awards winner is discounted for these days.",
-    "ja": "アワーズウィーク。2026年の受賞商品が期間中すべて割引になります。",
-    "zh-CN": "大赏周，2026年获奖商品在此期间全部参加折扣。",
-    "zh-TW": "大賞週，2026年得獎商品在此期間全部折扣。",
-    "vi": "Tuần lễ Awards: toàn bộ sản phẩm đoạt giải 2026 của Olive Young được giảm giá trong những ngày này.",
-    "th": "สัปดาห์อวอร์ด สินค้าที่ชนะรางวัลปี 2026 ของ Olive Young ลดราคาทั้งหมดในช่วงนี้",
-    "ko": "어워즈 위크예요. 2026 올리브영 어워즈 수상 상품이 이 기간 모두 할인돼요."
-   }
-  },
-  {
    "id": "oy-awards-picks-2026",
    "channel": "oliveyoung",
    "start": "2026-12-06",
@@ -129,58 +77,6 @@
     "vi": "Tổng hợp bộ giới hạn và giá đặc biệt cho các sản phẩm đoạt giải 2026 Olive Young Awards, kéo dài đến 30/12.",
     "th": "รวมเซ็ตพิเศษและราคาพิเศษของสินค้าที่ได้รับรางวัล 2026 Olive Young Awards จัดถึง 30/12",
     "ko": "2026 올리브영 어워즈 수상 상품의 한정기획과 특가를 모은 기획전이에요. 12/30까지 진행돼요."
-   }
-  },
-  {
-   "id": "oy-newarrivals-week-dec",
-   "channel": "oliveyoung",
-   "start": "2026-12-21",
-   "end": "2026-12-25",
-   "always": false,
-   "url": "https://www.oliveyoung.co.kr/store/planshop/getPlanShopDetail.do?dispCatNo=500000100019C5M",
-   "title": {
-    "en": "December Olive Young New Arrivals Week",
-    "ja": "12月オリーブヤング新作ウィーク",
-    "zh-CN": "12月 Olive Young 新品周",
-    "zh-TW": "12月 Olive Young 新品週",
-    "vi": "Tuần hàng mới Olive Young tháng 12",
-    "th": "สัปดาห์สินค้าใหม่ Olive Young ธันวาคม",
-    "ko": "12월 올영신상위크"
-   },
-   "note": {
-    "en": "Five days of deals on new arrivals and newly stocked brands, plus a coupon draw of up to 90% off. Conditions are on the event page.",
-    "ja": "新商品・新規ブランドの5日間セールと最大90%クーポン抽選。条件はイベントページで確認を。",
-    "zh-CN": "新品与新入驻品牌5天特惠，另有最高90%优惠券抽奖。条件见活动页。",
-    "zh-TW": "新品與新入駐品牌5天優惠，另有最高90%折價券抽獎。條件見活動頁。",
-    "vi": "5 ngày ưu đãi cho hàng mới và thương hiệu mới, kèm vòng quay coupon giảm đến 90%. Điều kiện xem ở trang sự kiện.",
-    "th": "โปร 5 วันสำหรับสินค้าใหม่และแบรนด์ใหม่ พร้อมสุ่มคูปองลดสูงสุด 90% เงื่อนไขดูที่หน้าอีเวนต์",
-    "ko": "신상품·신규 입점 브랜드 할인 기획전이에요. 최대 90% 쿠폰 뽑기도 함께 열려요. 조건은 이벤트 페이지에서 확인하세요."
-   }
-  },
-  {
-   "id": "oy-oliveday-dec",
-   "channel": "oliveyoung",
-   "start": "2026-12-25",
-   "end": "2026-12-27",
-   "always": false,
-   "url": "https://www.oliveyoung.co.kr/store/main/getEventList.do",
-   "title": {
-    "en": "December Olive Day",
-    "ja": "12月オリーブデー",
-    "zh-CN": "12月 Olive Day 会员日",
-    "zh-TW": "12月 Olive Day 會員日",
-    "vi": "Ngày Olive Day tháng 12",
-    "th": "Olive Day เดือนธันวาคม",
-    "ko": "12월 올리브데이"
-   },
-   "note": {
-    "en": "A members-only event with grade-based discount coupons and special prices for Olive Members. Check the Olive Young app for details.",
-    "ja": "オリーブメンバーズ会員向けに、等級別の割引クーポンと特価が登場する会員限定イベントです。特典はオリーブヤングアプリでご確認ください。",
-    "zh-CN": "面向 Olive Members 会员的专属活动，按等级发放折扣券与特价。优惠详情请在 Olive Young App 查看。",
-    "zh-TW": "專屬 Olive Members 會員的活動，依等級提供折價券與特價。優惠詳情請在 Olive Young App 查看。",
-    "vi": "Sự kiện dành riêng cho thành viên Olive Members với coupon giảm giá và giá đặc biệt theo hạng thành viên. Xem chi tiết trên ứng dụng Olive Young.",
-    "th": "กิจกรรมสำหรับสมาชิก Olive Members พร้อมคูปองส่วนลดและราคาพิเศษตามระดับสมาชิก ดูรายละเอียดได้ในแอป Olive Young",
-    "ko": "올리브 멤버스 회원 등급별 할인 쿠폰과 특가가 열리는 멤버십 행사예요. 혜택은 올리브영 앱에서 확인하세요."
    }
   },
   {
