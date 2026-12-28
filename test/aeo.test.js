@@ -164,5 +164,14 @@ test("색인 기본: canonical·og:locale(en_US)·sitemap.xml·robots.txt Sitema
     const file = rel === "/" ? "index.html" : rel.endsWith("/") ? `${rel.slice(1)}index.html` : rel.slice(1);
     assert.ok(fs.existsSync(new URL(`../${file}`, import.meta.url)), `실제 파일이 있어야 한다: ${loc}`);
   }
-  assert.match(sitemap, /<lastmod>2026-12-24<\/lastmod>/);
+  for (const path of ["/", "/llms.txt"]) {
+    assert.ok(sitemap.includes(`<loc>${ORIGIN}${path}</loc>\n    <lastmod>2026-12-28</lastmod>`), path);
+  }
+});
+
+test("홈 FAQ와 llms.txt의 데이터셋 날짜가 weekly-hot과 일치한다", () => {
+  const { updatedAt } = JSON.parse(read("data/weekly-hot.json"));
+  const phrase = `product dataset was updated on ${updatedAt}.`;
+  assert.ok(JSON.stringify(graphs().find(g => g["@type"] === "FAQPage")).includes(phrase));
+  assert.ok(llms.includes(phrase));
 });
