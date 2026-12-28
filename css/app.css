@@ -442,6 +442,17 @@ html, body {
   color: var(--ink-muted);
   line-height: 1.65;
 }
+.english-guides ul {
+  margin: 0;
+  padding-inline-start: 1.25em;
+}
+.english-guides a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--brand-strong);
+  text-decoration: underline;
+}
 .upload-box {
   border: 2px dashed var(--line);
   border-radius: 16px;
