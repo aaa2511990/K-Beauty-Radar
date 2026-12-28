@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ORIGIN = "https://k-beauty-radar-pied.vercel.app";
 const TODAY = "2026-12-24";
-// 2026-12-28 주간 갱신: 올리브영 카드의 가격·배송비·확인일은 12-28에 다시 확인한 값이다(다이소 카드·페이지 배지·sitemap lastmod는 12-24 유지).
+// 2026-12-28 주간 갱신: 올리브영 카드의 가격·배송비·확인일은 12-28에 다시 확인한 값이다(다이소 카드·페이지 배지는 12-24 유지).
 const OY_CHECKED = "2026-12-28";
 const SLUGS = [
   "korea-pharmacy-guide",
@@ -393,7 +393,7 @@ test("페이지별 고유 본문(얇은 중복 페이지 방지): 5단어 묶음
   assert.match(text["korea-pharmacy-guide"], /Rejuvenex PDRN Cream[\s\S]*Noscarna Gel[\s\S]*Artificial Tears/i, "약국 10품목 안내");
 });
 
-test("sitemap.xml: 5개 /en/{slug}/ URL 수록 + lastmod 2026-12-24, 홈 유지", () => {
+test("sitemap.xml: 5개 /en/{slug}/ URL 수록 + 페이지별 lastmod, 홈 유지", () => {
   const sitemap = read("sitemap.xml");
   const blocks = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
   const byLoc = new Map(blocks.map((b) => [(b.match(/<loc>([^<]+)<\/loc>/) || [])[1], b]));
@@ -401,7 +401,8 @@ test("sitemap.xml: 5개 /en/{slug}/ URL 수록 + lastmod 2026-12-24, 홈 유지"
   for (const slug of SLUGS) {
     const loc = `${ORIGIN}/en/${slug}/`;
     assert.ok(byLoc.has(loc), `sitemap에 ${loc}`);
-    assert.match(byLoc.get(loc), new RegExp(`<lastmod>${TODAY}</lastmod>`), `${slug}: lastmod ${TODAY}`);
+    const modified = ["olive-young-best-sellers", "korean-sunscreen-guide"].includes(slug) ? "2026-12-28" : TODAY;
+    assert.ok(byLoc.get(loc).includes(`<lastmod>${modified}</lastmod>`), slug);
   }
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.equal(new Set(locs).size, locs.length, "중복 URL 없음");
