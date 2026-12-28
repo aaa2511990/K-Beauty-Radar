@@ -4,7 +4,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import handler, {
   PUBLIC_EVENTS,
+  ALLOWED_REFS,
+  OTHER_REF,
   buildPublicStats,
+  publicRefKey,
   dateRangeKst,
   isTestRef
 } from "../api/public-stats.js";
@@ -116,17 +119,90 @@ test("buildPublicStats: 4종만·기간 안만 더하고, 테스트 유입은 �
 });
 
 test("buildPublicStats: byRef는 상위 20개까지만 내보내고 totals에는 전부 더한다", () => {
+  const keys = [...ALLOWED_REFS].slice(0, 25);
+  assert.ok(keys.length >= 25, "상위 20개 검증에 쓸 허용 채널 키가 25개 이상이어야 한다");
   const rows = [];
   for (let i = 0; i < 25; i++) {
-    rows.push({ day: "2026-12-28", name: "referral_visit", ref: `ch${String(i).padStart(2, "0")}`, n: 30 - i });
+    rows.push({ day: "2026-12-28", name: "referral_visit", ref: keys[i], n: 30 - i });
   }
   const out = buildPublicStats(rows, 7, FIXED_NOW);
   assert.equal(Object.keys(out.byRef).length, 20);
-  assert.equal(Object.keys(out.byRef)[0], "ch00");
-  assert.equal(out.byRef.ch00, 30);
-  assert.equal(out.byRef.ch19, 11);
-  assert.ok(!("ch20" in out.byRef));
+  assert.equal(Object.keys(out.byRef)[0], keys[0]);
+  assert.equal(out.byRef[keys[0]], 30);
+  assert.equal(out.byRef[keys[19]], 11);
+  assert.ok(!(keys[20] in out.byRef));
   assert.equal(out.totals.referral_visit, 450); // 6+…+30
+});
+
+test("buildPublicStats: 정상 채널 키 7종(instagram·threads·threads_bomi18v2·yt_bomi18·yt_bomi18v2·ig·ig_profile)은 그대로 노출된다", () => {
+  const rows = [
+    { day: "2026-12-28", name: "referral_visit", ref: "instagram", n: 5 },
+    { day: "2026-12-27", name: "referral_visit", ref: "threads", n: 4 },
+    { day: "2026-12-26", name: "referral_visit", ref: "threads_bomi18v2", n: 2 },
+    { day: "2026-12-25", name: "referral_visit", ref: "yt_bomi18", n: 2 },
+    { day: "2026-12-24", name: "referral_visit", ref: "yt_bomi18v2", n: 2 },
+    { day: "2026-12-23", name: "referral_visit", ref: "ig", n: 1 },
+    { day: "2026-12-22", name: "referral_visit", ref: "ig_profile", n: 1 }
+  ];
+  const out = buildPublicStats(rows, 7, FIXED_NOW);
+  assert.deepEqual(Object.keys(out.byRef), [
+    "instagram", "threads", "threads_bomi18v2", "yt_bomi18", "yt_bomi18v2", "ig", "ig_profile"
+  ]);
+  assert.deepEqual(out.byRef, {
+    instagram: 5, threads: 4, threads_bomi18v2: 2, yt_bomi18: 2, yt_bomi18v2: 2, ig: 1, ig_profile: 1
+  });
+  assert.ok(!(OTHER_REF in out.byRef), "모두 허용 채널이면 other 버킷은 생기지 않는다");
+  assert.equal(out.totals.referral_visit, 17);
+});
+
+test("buildPublicStats: 개인정보·임의 문자열 ref는 응답 키에 절대 나오지 않고 other로 합산되며 totals는 보존된다", () => {
+  const piiRefs = [
+    ["01012345678", 2],
+    ["010-1234-5678", 1],
+    ["alice_kim", 3],
+    ["user123456", 1],
+    ["john.doe", 2],
+    ["secret_token_99", 1]
+  ];
+  const rows = piiRefs.map(([ref, n]) => ({ day: "2026-12-28", name: "referral_visit", ref, n }));
+  rows.push({ day: "2026-12-28", name: "referral_visit", ref: "instagram", n: 4 });
+  rows.push({ day: "2026-12-28", name: "referral_visit", ref: "(none)", n: 5 }); // ref 없음은 예전처럼 byRef 제외
+  rows.push({ day: "2026-12-28", name: "referral_visit", ref: "test_alice_kim", n: 7 }); // 테스트 유입 제외
+
+  const out = buildPublicStats(rows, 7, FIXED_NOW);
+  const piiTotal = piiRefs.reduce((s, [, n]) => s + n, 0); // 10
+
+  // 허용 채널(instagram)과 합산 버킷(other)만 byRef에 있다
+  assert.deepEqual(Object.keys(out.byRef).sort(), ["instagram", OTHER_REF].sort());
+  assert.equal(out.byRef.instagram, 4);
+  assert.equal(out.byRef[OTHER_REF], piiTotal);
+
+  // 개인정보 형태 입력값은 키에도, 직렬화한 응답 어디에도 나타나지 않는다
+  const json = JSON.stringify(out);
+  for (const [ref] of piiRefs) {
+    assert.ok(!(ref in out.byRef), `byRef에 노출: ${ref}`);
+    assert.ok(!json.includes(ref), `응답에 노출: ${ref}`);
+  }
+  // 허용 목록 밖 키는 other 하나뿐이다
+  for (const k of Object.keys(out.byRef)) {
+    assert.ok(ALLOWED_REFS.has(k) || k === OTHER_REF, `허용 목록 밖 키: ${k}`);
+  }
+
+  // totals.referral_visit은 그대로: instagram 4 + other 10 + (none) 5 (테스트 7은 제외)
+  assert.equal(out.totals.referral_visit, 4 + piiTotal + 5);
+  assert.equal(out.daily[6].referral_visit, 4 + piiTotal + 5);
+
+  // 공개 키 변환 도우미
+  assert.equal(publicRefKey("instagram"), "instagram");
+  assert.equal(publicRefKey("Instagram"), "instagram");
+  assert.equal(publicRefKey("other"), OTHER_REF);
+  assert.equal(publicRefKey("01012345678"), OTHER_REF);
+  assert.equal(publicRefKey("john.doe"), OTHER_REF);
+  assert.equal(publicRefKey("김철수"), OTHER_REF);
+  assert.equal(publicRefKey("(none)"), null);
+  assert.equal(publicRefKey(""), null);
+  assert.equal(publicRefKey(null), null);
+  assert.equal(publicRefKey(undefined), null);
 });
 
 test("날짜·테스트 판별 도우미: KST 경계와 audit_test_* · test_* 패턴", () => {
@@ -190,7 +266,7 @@ test("GET /api/public-stats: Mock RPC로 200·캐시 헤더·익명 숫자 계�
       assert.deepEqual(Object.keys(res.body).sort(), ["byRef", "daily", "days", "ok", "totals", "updatedAt"]);
       const allowed = new Set(["ok", "days", "updatedAt", "totals", "byRef", "daily", "date", ...PUBLIC_EVENTS]);
       for (const k of collectKeys(res.body)) {
-        assert.ok(allowed.has(k) || /^[a-z0-9_-]{1,24}$/.test(k), `예상치 못한 키: ${k}`);
+        assert.ok(allowed.has(k) || ALLOWED_REFS.has(k) || k === OTHER_REF, `예상치 못한 키: ${k}`);
       }
       for (const forbidden of [TEST_ENV.EVENT_SUMMARY_KEY, TEST_ENV.SUPABASE_ANON_KEY, "EVENT_SUMMARY_KEY", "SUPABASE", "p_key", "rows", "secret"]) {
         assert.ok(!res.text.includes(forbidden), `응답에 ${forbidden} 노출`);
@@ -219,6 +295,36 @@ test("GET /api/public-stats: days는 1~30으로 클램프한다(기본 7)", asyn
         assert.equal(res.statusCode, 200, JSON.stringify(query));
         assert.equal(res.body.days, expected, JSON.stringify(query));
         assert.equal(res.body.daily.length, expected, JSON.stringify(query));
+      }
+    });
+  } finally {
+    globalThis.fetch = saved;
+  }
+});
+
+test("GET /api/public-stats: 개인정보 형태 ref는 응답 본문 어디에도 나오지 않고 other로만 합산된다", async () => {
+  const dates = dateRangeKst(7, Date.now());
+  const pii = ["01012345678", "010-1234-5678", "alice_kim", "user123456", "john.doe", "secret_token_99"];
+  const rows = pii.map((ref, i) => ({ day: dates[6], name: "referral_visit", ref, n: i + 1 }));
+  rows.push({ day: dates[6], name: "referral_visit", ref: "instagram", n: 2 });
+  const saved = globalThis.fetch;
+  globalThis.fetch = mockFetch(rows);
+  try {
+    await withEnv(TEST_ENV, async () => {
+      const res = resStub();
+      await handler({ method: "GET", headers: {}, query: { days: "7" } }, res);
+
+      assert.equal(res.statusCode, 200);
+      const expectedOther = pii.reduce((s, _, i) => s + (i + 1), 0); // 1+…+6 = 21
+      assert.deepEqual(res.body.byRef, { [OTHER_REF]: expectedOther, instagram: 2 });
+      assert.deepEqual(Object.keys(res.body.byRef).sort(), [OTHER_REF, "instagram"].sort());
+      assert.equal(res.body.totals.referral_visit, expectedOther + 2);
+      for (const ref of pii) {
+        assert.ok(!(ref in res.body.byRef), `byRef에 노출: ${ref}`);
+        assert.ok(!res.text.includes(ref), `응답 본문에 노출: ${ref}`);
+      }
+      for (const k of Object.keys(res.body.byRef)) {
+        assert.ok(ALLOWED_REFS.has(k) || k === OTHER_REF, `허용 목록 밖 키: ${k}`);
       }
     });
   } finally {
@@ -301,6 +407,8 @@ test("소스 불변식: 잠근 뷰 직접 조회·service_role·로그 출력 �
   assert.ok(!/kbr_event_counts/.test(src), "잠근 집계 뷰를 REST로 직접 읽지 않는다");
   assert.ok(!/SERVICE_ROLE/i.test(src), "service_role 키를 쓰지 않는다");
   assert.ok(!/console\.log/.test(src), "원본 행·키를 로그로 남기지 않는다");
+  assert.match(src, /ALLOWED_REFS/, "byRef는 허용 목록으로만 공개한다");
+  assert.match(src, /OTHER_REF/, "허용 목록 밖 ref는 other로 합산한다");
 
   const eventSrc = fs.readFileSync(new URL("../api/event.js", import.meta.url), "utf8");
   assert.match(eventSrc, /summaryAuthorized/);
