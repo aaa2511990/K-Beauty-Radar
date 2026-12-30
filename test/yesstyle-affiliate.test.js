@@ -16,11 +16,11 @@ const ctx = { navigator: { languages: ["en-US"] } };
 vm.runInNewContext(pureBlock +
   "\n;Object.assign(globalThis, { sanitizeWeekly, yesstyleUrlOf, sanitizeYesstyleUrl });", ctx);
 
-// 9종 파일럿: 2026-12-30 Awin cread.php 302 실측 통과분(메디힐 패드 품절 제외)
+// 8종 파일럿: 2026-12-30 Awin cread.php 302 실측 통과분(메디힐 패드 품절 제외).
+// 아누아 어성초 77 토너는 국내 리뉴얼과 YesStyle 성분표 차이 우려(Dot seq 868)로 보류 → 제외.
 // BOJ는 1107744417이 공개 페이지에서 pid.1137908658(2026 Version 50ml)로 canonical화되어 그 주소를 쓴다.
 const PILOT = {
   "cos_torriden-divein-serum": "1115692618",
-  "cos_anua-heartleaf-77-toner": "1134551762",
   "cos_dalba-first-spray-serum": "1135248571",
   "cos_beautyofjoseon-rice-sunscreen": "1137908658",
   "cos_roundlab-birch-sunscreen": "1122974582",
@@ -30,7 +30,7 @@ const PILOT = {
   "cos_numbuzin-no5-glutathione": "1124137872",
 };
 
-test("YesStyle pilot: exactly 9 cosmetic items, each https://www.awin1.com/cread.php with mid 63156 & affid 3194415", () => {
+test("YesStyle pilot: exactly 8 cosmetic items (Anua held), each https://www.awin1.com/cread.php with mid 63156 & affid 3194415", () => {
   const withYs = data.beauty.filter(b => b.yesstyleUrl);
   assert.deepEqual(withYs.map(b => b.id), Object.keys(PILOT));
   for (const b of withYs) {
@@ -41,11 +41,17 @@ test("YesStyle pilot: exactly 9 cosmetic items, each https://www.awin1.com/cread
     assert.ok(dest.endsWith(`/pid.${PILOT[b.id]}`), `${b.id}: ${dest}`);
     assert.equal(ctx.yesstyleUrlOf(b), b.yesstyleUrl, b.id);
   }
-  assert.equal(new Set(Object.values(PILOT)).size, 9, "9 distinct YesStyle pids");
+  assert.equal(new Set(Object.values(PILOT)).size, 8, "8 distinct YesStyle pids");
+  // 아누아 1종은 yesstyleUrl·yesstyleNote 모두 제거(보류)
+  const anua = data.beauty.find(b => b.id === "cos_anua-heartleaf-77-toner");
+  assert.ok(anua, "Anua item itself stays in the catalog");
+  assert.equal(anua.yesstyleUrl, undefined);
+  assert.equal(anua.yesstyleNote, undefined);
 });
 
-test("YesStyle note: 7 languages on all 9 items, with size/version cautions", () => {
+test("YesStyle note: 7 languages on all 8 items, with size/version cautions", () => {
   const withYs = data.beauty.filter(b => b.yesstyleUrl);
+  assert.equal(withYs.length, 8);
   for (const b of withYs) {
     assert.ok(b.yesstyleNote && typeof b.yesstyleNote === "object", `${b.id}.yesstyleNote`);
     for (const l of LANG_CODES) assert.ok(typeof b.yesstyleNote[l] === "string" && b.yesstyleNote[l].trim(), `${b.id}.yesstyleNote.${l}`);
@@ -73,7 +79,7 @@ test("yesstyleUrlOf guard: OTC(drug)·quasi-drug·unknown legalType are blocked 
 
 test("sanitizeYesstyleUrl: rejects wrong merchant, http, other hosts, extra params and unencoded junk", () => {
   const ok = "https://www.awin1.com/cread.php?awinmid=63156&awinaffid=3194415&ued=" +
-    encodeURIComponent("https://www.yesstyle.com/en/anua-heartleaf-77-soothing-toner-250ml/info.html/pid.1134551762");
+    encodeURIComponent("https://www.yesstyle.com/en/torriden-dive-in-serum/info.html/pid.1115692618");
   assert.equal(ctx.sanitizeYesstyleUrl(ok), ok);
   const bad = [
     ok.replace("awinmid=63156", "awinmid=99999"),
@@ -91,10 +97,10 @@ test("sanitizeYesstyleUrl: rejects wrong merchant, http, other hosts, extra para
   for (const u of bad) assert.equal(ctx.sanitizeYesstyleUrl(u), null, String(u));
 });
 
-test("sanitizeWeekly keeps yesstyleUrl/yesstyleNote for the 9 cosmetics and drops them for non-cosmetic legalType", () => {
+test("sanitizeWeekly keeps yesstyleUrl/yesstyleNote for the 8 cosmetics and drops them for non-cosmetic legalType", () => {
   const w = ctx.sanitizeWeekly(data, ITEM_IDS);
   const ys = w.beauty.filter(b => b.yesstyleUrl);
-  assert.equal(ys.length, 9);
+  assert.equal(ys.length, 8);
   for (const b of ys) {
     assert.equal(b.yesstyleUrl, data.beauty.find(x => x.id === b.id).yesstyleUrl);
     assert.ok(b.yesstyleNote && b.yesstyleNote.ko, b.id);
@@ -127,6 +133,21 @@ test("UI_V2 carries yesstyleBtn/yesstyleDisc in 7 languages, separate from Coupa
   }
   assert.match(UI_V2.ko.yesstyleDisc, /수수료/);
   assert.match(UI_V2.en.yesstyleDisc, /commission/i);
+  // v36.1: YesStyle 배송 정책(hsi.732)에 맞춰 "전 세계 배송" 대신 "배송 가능 지역 확인" 문구
+  const SHIP_CHECK = {
+    en: /Check shipping to your country/i,
+    ja: /配送可能地域を確認/,
+    "zh-CN": /查看可配送地区/,
+    "zh-TW": /查看可配送地區/,
+    vi: /Kiểm tra quốc gia được giao hàng/,
+    th: /ตรวจสอบประเทศที่จัดส่งได้/,
+    ko: /배송 가능 지역 확인/,
+  };
+  const OLD_WORLDWIDE = /Ships worldwide|전 세계 배송|世界中|全球配送|toàn cầu|ทั่วโลก/i;
+  for (const l of LANG_CODES) {
+    assert.match(UI_V2[l].yesstyleBtn, SHIP_CHECK[l], `${l}.yesstyleBtn shipping wording`);
+    assert.doesNotMatch(UI_V2[l].yesstyleBtn, OLD_WORLDWIDE, `${l}.yesstyleBtn still promises worldwide shipping`);
+  }
   // 기존 쿠팡 파트너스 문구·버튼은 그대로 남는다
   assert.equal(UI_V2.ko.coupangDisc, "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.");
   assert.match(UI_V2.ko.coupangBtn, /쿠팡에서 보기/);
@@ -165,6 +186,14 @@ test("yesstyleBoxHtml renders the Awin link, 7-language disclosure and localized
   assert.ok(en.includes(`href="${esc(item.yesstyleUrl)}"`));
   assert.ok(en.includes(`data-aff="yesstyle:${esc(item.id)}"`));
   assert.ok(en.includes("BTN") && en.includes("DISC"));
+  // v36.1: 대가성 고지는 구매 버튼보다 앞(위)에 렌더된다 — 버튼을 누르기 전에 먼저 읽힌다
+  for (const lang of LANG_CODES) {
+    const html = run(lang);
+    const discAt = html.indexOf("aff-label");
+    const btnAt = html.indexOf("<a ");
+    assert.ok(discAt > -1 && btnAt > -1, `${lang}: disclosure and button both rendered`);
+    assert.ok(discAt < btnAt, `${lang}: disclosure must come before the buy button`);
+  }
   assert.ok(en.includes("2026 Version 50ml"), "영문 옵션 안내");
   const ko = run("ko");
   assert.ok(ko.includes("2026 Version"), "한국어 옵션 안내");

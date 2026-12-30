@@ -423,8 +423,8 @@ function affBoxHtml(item, aff, d) {
 function yesstyleBoxHtml(item, ys, d) {
   const note = item.yesstyleNote ? (item.yesstyleNote[state.lang] || item.yesstyleNote.en) : "";
   return `<div class="aff-box yesstyle-box">
-    <a class="btn btn-primary" href="${esc(ys)}" target="_blank" rel="sponsored noopener noreferrer" data-aff="yesstyle:${esc(item.id)}" data-yesstyle="1">${esc(d.yesstyleBtn)}</a>
     <div class="aff-label">ⓘ ${esc(d.yesstyleDisc)}</div>
+    <a class="btn btn-primary" href="${esc(ys)}" target="_blank" rel="sponsored noopener noreferrer" data-aff="yesstyle:${esc(item.id)}" data-yesstyle="1">${esc(d.yesstyleBtn)}</a>
     ${note ? `<div class="b-sub">🌐 ${esc(note)}</div>` : ""}
   </div>`;
 }
