@@ -72,6 +72,24 @@ function sanitizeAffiliate(a) {
   return null;
 }
 
+// v36: YesStyle(Awin 63156 · 퍼블리셔 3194415) 전용 제휴 링크 가드.
+// 상품 단위 yesstyleUrl은 화장품(legalType === "cosmetic")만 통과 — 일반의약품(drug)·준의약품·legalType 없음은 데이터가 있어도 null.
+// 형식: https://www.awin1.com/cread.php?awinmid=63156&awinaffid=3194415&ued=<YesStyle 상품 URL 인코딩>
+const YESSTYLE_AWIN_RE = /^https:\/\/www\.awin1\.com\/cread\.php\?awinmid=63156&awinaffid=3194415&ued=([^&#]+)$/;
+function sanitizeYesstyleUrl(u) {
+  if (typeof u !== "string") return null;
+  const m = YESSTYLE_AWIN_RE.exec(u);
+  if (!m) return null;
+  let dest = "";
+  try { dest = decodeURIComponent(m[1]); } catch (_) { return null; }
+  // 도착지는 공개 yesstyle.com 상품 페이지만 허용(다른 호스트·http·javascript: 등 차단)
+  return /^https:\/\/www\.yesstyle\.com\/[A-Za-z0-9._~\/-]+\/info\.html\/pid\.\d+$/.test(dest) ? u : null;
+}
+function yesstyleUrlOf(item) {
+  if (!item || item.legalType !== "cosmetic") return null;
+  return sanitizeYesstyleUrl(item.yesstyleUrl);
+}
+
 // ---- 주간 핫템 데이터 (data/weekly-hot.json) 검증·가격 계산: 순수 함수 (test/weekly-hot.test.js에서 그대로 실행) ----
 const BEAUTY_LEGAL = ["cosmetic", "quasi-drug"];               // 화장품 탭에 drug 금지
 const BEAUTY_CHANNELS = ["pharmacy", "oliveyoung", "daiso", "department"];
@@ -169,6 +187,9 @@ function sanitizeBeauty(b, tagDict) {
     offers: b.id === "cos_anua-heartleaf-77-toner" ? [] : displayOffers(b.offers),
     // v16: 쿠팡 파트너스 등 상품 단위 제휴 링크. 실제 판매가를 확인하지 못한 상품은 링크만 두고 가격은 넣지 않는다.
     affiliateUrl: sanitizeAffiliate(b.affiliateUrl),
+    // v36: YesStyle(Awin) 전용 제휴 링크·7개 국어 옵션 안내 — 화장품(cosmetic)만. 쿠팡 파트너스 affiliateUrl과 섞지 않는다.
+    yesstyleUrl: b.legalType === "cosmetic" ? sanitizeYesstyleUrl(b.yesstyleUrl) : null,
+    yesstyleNote: b.legalType === "cosmetic" && isLangMap(b.yesstyleNote) ? b.yesstyleNote : null,
     title: b.title, desc: b.desc, note: b.note,
     tip: isLangMap(b.tip) ? b.tip : null,
     // v13: 상자 바코드(EAN-13/8, UPC). 체크숫자가 맞는 것만, 최대 5개. 없으면 [] → 스캔해도 ‘아직 연결 안 됨’

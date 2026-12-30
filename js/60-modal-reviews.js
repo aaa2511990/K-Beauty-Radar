@@ -307,6 +307,7 @@ function renderBeautyActions(item) {
   const box = document.getElementById("modal-actions");
   const cmp = compareOffers(item.offers);
   const aff = affiliateOf(item);
+  const ys = yesstyleUrlOf(item);
   const parts = [];
   const info = beautyInfoHtml(item);
   const rating = item.rating ? ratingLineHtml(item) : "";
@@ -314,6 +315,7 @@ function renderBeautyActions(item) {
   if (!item.offers.length) {
     if (!item.fixedPrice) price.push(`<div class="price-box"><span class="b-total pending">${esc(OWN_TAB_CHANNELS.includes(item.channel) ? d.offerChecking : d.offerNone)}</span></div>`);
     if (aff) price.push(affBoxHtml(item, aff, d));   // 판매처 가격이 아직 없어도 쿠팡 제휴 버튼은 그대로
+    if (ys) price.push(yesstyleBoxHtml(item, ys, d));   // v36: YesStyle(Awin) 전용 박스 — 화장품만
   } else {
     const open = state.compareOpen === null ? false : state.compareOpen; // 기본은 접힘 — 바로 아래에 한 줄 비교가 보인다
     const dates = [...new Set(cmp.rows.map(r => r.checkedAt))].sort();
@@ -344,6 +346,7 @@ function renderBeautyActions(item) {
       if (buy) price.push(buy);
 
     }
+    if (ys) price.push(yesstyleBoxHtml(item, ys, d));   // v36: YesStyle(Awin) 전용 박스 — 화장품만
     // v18: 판매자를 확인하지 못한 오픈마켓 행이 있으면 정품 안내를 구매 버튼 바로 아래에 한 번
     if (cmp.rows.some(r => offerTrust(r) === "check")) price.push(`<div class="trust-note">⚠️ ${esc(d.trustTip)}</div>`);
     price.push(`<button class="btn btn-ghost" type="button" id="btn-compare" aria-expanded="${open}">${esc(open ? d.compareClose : d.compareOpen)}</button>`);
@@ -411,6 +414,18 @@ function affBoxHtml(item, aff, d) {
     <a class="btn btn-primary" href="${esc(aff)}" target="_blank" rel="sponsored noopener noreferrer" data-aff="${esc(item.id)}">${esc(d.coupangBtn)}</a>
     ${ghost}
     <div class="aff-label">ⓘ ${esc(d.coupangDisc)}</div>
+  </div>`;
+}
+
+// v36: YesStyle(Awin 63156) 제휴 버튼 — 쿠팡 파트너스 박스(affBoxHtml)와 섞지 않고 별도 박스로 그린다.
+// 링크는 yesstyleUrlOf() 가드(https://www.awin1.com/cread.php?awinmid=63156&awinaffid=3194415&ued=...)만 통과.
+// 클릭 계측: 기존 [data-aff] 핸들러가 받아 track("aff", "yesstyle:<id>") 로 로컬 구분 + outbound_click 전송.
+function yesstyleBoxHtml(item, ys, d) {
+  const note = item.yesstyleNote ? (item.yesstyleNote[state.lang] || item.yesstyleNote.en) : "";
+  return `<div class="aff-box yesstyle-box">
+    <a class="btn btn-primary" href="${esc(ys)}" target="_blank" rel="sponsored noopener noreferrer" data-aff="yesstyle:${esc(item.id)}" data-yesstyle="1">${esc(d.yesstyleBtn)}</a>
+    <div class="aff-label">ⓘ ${esc(d.yesstyleDisc)}</div>
+    ${note ? `<div class="b-sub">🌐 ${esc(note)}</div>` : ""}
   </div>`;
 }
 
