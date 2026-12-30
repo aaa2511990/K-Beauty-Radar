@@ -1,11 +1,6 @@
 // ===== v25 분석·유입 추적 =====
-//  - Vercel Web Analytics: 페이지뷰·리퍼러(어디서 왔는지)는 이 스크립트가 자동으로 센다.
-//    index.html의 <script defer src="/_vercel/insights/script.js">보다 먼저 실행돼 window.va 큐를 만든다.
-//  - 무료 Hobby 플랜에는 Custom Events가 없다(2026-12-13 Vercel 화면에서 확인: "Upgrade to a Pro team").
-//    그래서 ?ref=reddit 유입 · 찜 목록 공유 · 쇼핑 리스트 만들기는 /api/event → Supabase kbr_events에 따로 센다.
 //  - 개인정보는 보내지 않는다: 이벤트 이름 · 유입 출처(ref) · 경로 · 시각만.
 //  - 이 파일은 가장 먼저 로드되므로(js/00) 뒤 파일의 함수를 부르면 안 된다. 필요한 순수 함수는 여기 안에 둔다.
-window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 
 const REF_SESSION_KEY = "kbr_ref";            // 이번 방문의 유입 출처(탭이 닫히면 사라짐)
 const REF_FIRST_KEY = "kbr_ref_first";        // 마지막으로 남은 유입 출처(기기에 남김, 확인용)
@@ -38,14 +33,12 @@ function analyticsPath() {
 
 /**
  * 이벤트 하나를 보낸다(실패해도 화면은 그대로).
- *  - window.va('event')는 Pro로 올리면 Vercel Analytics에 바로 잡힌다(Hobby에서는 무시됨).
- *  - /api/event는 Hobby에서도 셀 수 있게 Supabase kbr_events에 남긴다.
+ *  - /api/event는 Supabase kbr_events에 남긴다.
  */
 function analyticsSend(name, props) {
   if (ANALYTICS_NAMES.indexOf(name) < 0) return;
   const ref = referralRef();
   const extra = props && typeof props === "object" ? props : {};
-  try { window.va("event", Object.assign({ name }, ref ? { ref } : {}, extra)); } catch (_) { /* 무시 */ }
   let body = "";
   try { body = JSON.stringify(Object.assign({ name }, ref ? { ref } : {}, { path: analyticsPath() }, extra)); } catch (_) { return; }
   try {
