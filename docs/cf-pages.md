@@ -45,3 +45,15 @@ Node 24, LF 체크아웃에서 npm ci, npm test, npm run build:pages 후 npx wra
 - sitemap.xml (7) 4, 10, 16, 22, 28, 34, 40
 - test/aeo.test.js (1) 7
 - test/en-static-pages.test.js (1) 12
+
+## #879 보완 검증
+
+- POST event·request-product 4096 B, analyze 65536 B, scan 4198400 B (3 MiB 이미지의 Base64와 JSON 여유분). 나머지 세 경로는 본문을 읽지 않는다. Content-Length 선검사와 스트림 누적 검사, 413 및 no-store를 적용했다.
+- [Workers 한도](https://developers.cloudflare.com/workers/platform/limits/) 기준 Free 일 100,000회 및 요청 CPU 10 ms. 계정의 다른 서비스와 사용량을 함께 확인한다. [Pages 라우팅](https://developers.cloudflare.com/pages/functions/routing/)의 한도 초과 시 Fail closed 설정은 전환 전 확인한다. 플랫폼의 실행 차단이나 강제 종료는 함수 안에서 가로챌 수 없다. 브라우저에서 HTML 429/500/503을 오류로 취급하고 자동 재시도 없이 스캔은 무료 OCR로 유도한다. 한도 소진 부하 테스트는 하지 않았다.
+- dist/404.html로 SPA 대체 응답 방지. 로컬 Wrangler에서 누락된 상위·중첩·API 경로 모두 404 확인. API·정적 응답 총 17건 상태와 헤더 확인. 백화점 좌표 검색과 직접 입력 분석은 실제 코드로 200, 저장 API는 202 미저장, 키 없는 scan은 503 no_key. SDK 직렬화와 Supabase 쓰기·집계 성공은 네트워크를 대체한 테스트다.
+- Playwright Chromium Pixel 7, WebKit iPhone 13 에뮬레이션에서 첫 방문 한국어 선택 → 스캔 탭 → 판테놀 분석 → HTML 500 모의 오류 → 홈 복귀, 가로 넘침과 JS 오류 없음. 실기기 카메라·GPS 미검증.
+- Vercel 공개 GET에서 지도 JS와 Supabase 공개 설정 두 항목이 모두 존재하고 AI 플래그는 꺼져 있다. public-stats와 백화점 검색은 200이다. 등록 2개라는 사전 정보와 다르므로 대시보드에서 환경별 이름만 다시 대조한다. 원본 값을 Preview로 복사하지 않는다.
+- SQL 검토 결과 schema 및 v3·v4·v6에 신고·리뷰·이벤트·상품 요청 원본 RLS 및 삽입 정책이 있다. v7은 집계 뷰와 비공개 키 접근을 회수하고 키 확인 RPC만 허용한다. 실제 DB 적용 상태는 미확인이다. 별도 테스트 DB에서 anon 원본 조회 거부, 허용 필드 삽입, 잘못된 집계 키 거부를 확인해야 한다. config 공개 필드 고정 테스트와 dist 비밀키 패턴 검사를 수행했다.
+- GSC는 새 속성의 공개 meta content로 npm run build:pages -- --gsc=TOKEN 사용. 로컬 테스트 값으로 삽입 확인 후 기본 빌드에서 제거했다. 기존 확인 파일을 유지하되 새 속성 소유권은 추정하지 않는다. 전환 시 공유 URL의 경로·쿼리를 유지하고 fragment와 언어별 링크를 브라우저에서 확인한다. Preview는 기존 canonical 유지, GSC 제출 금지.
+- 제휴 데이터는 link.coupang.com 5건, 상품 상세는 www.coupang.com이다. 기존 HTTPS 검사만으로 호스트 승인 여부를 판별할 수 없다. [쿠팡 가이드 6쪽](https://partners.coupangcdn.com/partners-guide/partners-guide-20250714121952.pdf#page=6)에 따라 새 활동 매체를 목록에 추가하고 증빙 및 승인 상태를 확인한다. 이 브랜치에는 Awin 링크가 없다. [Awin Promotional Spaces](https://success.awin.com/s/article/How-do-I-add-or-edit-my-promotional-sites?language=en_US)에서 새 사이트를 등록하고 광고주별 허용 매체 및 발급 링크 호스트를 대조하기 전에는 활성화하지 않는다. 기존 PR과 분리한다. 제휴 클릭·구매 또는 등록 변경은 실행하지 않았다.
+- Preview 전용 브랜치는 chore/cf-pages-migration이다. 운영 브랜치 main에 배포하지 않는다. 전환 전 계정별 미확인 항목과 실기기 검증이 남아 있다.

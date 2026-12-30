@@ -109,3 +109,19 @@ test("v21 문구는 7개 국어 모두 같은 키", () => {
     for (const k of keys) assert.ok(String(V[l][k]).trim(), `${l}.${k}`);
   }
 });
+
+test("edge HTML quota failures never reach the renderer or cause retries", async () => {
+  for (const status of [429, 500, 503]) {
+    let calls = 0;
+    const sandbox = { AbortController, setTimeout, clearTimeout, fetch: async () => {
+      calls++;
+      return new Response("<h1>edge error</h1>", {status, headers:{"content-type":"text/html"}});
+    }};
+    vm.runInNewContext("async " + fnBody("postJson") + "\n" + fnBody("shouldUseFreeOcr"), sandbox);
+    const result = await sandbox.postJson("/api/scan", {}, 1000);
+    assert.equal(result.status, status);
+    assert.equal(result.data.error, "unavailable");
+    assert.equal(sandbox.shouldUseFreeOcr(status, result.data), true);
+    assert.equal(calls, 1);
+  }
+});
