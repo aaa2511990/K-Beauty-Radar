@@ -45,15 +45,17 @@ test("events.json parses and passes sanitizeEvents with every field", () => {
   }
 });
 
-test("events.json holds exactly the official December 2026 events we track", () => {
+test("events.json holds the official events we track after the Dec 2026 cleanup", () => {
   const byId = Object.fromEntries(eventsRaw.events.map(e => [e.id, e]));
-  // 2026-12-28 갱신: 12-24~12-27에 끝난 4건(어워즈 위크·신상위크·올리브데이·연말 랜덤쿠폰)을 정리해 3건 + 다이소 상시만 남았다
+  // 2026-12-31 갱신: 12/30에 끝난 2건(12월 베러픽·어워즈 기획전)을 빼고, 12/31 시작한 1월 올리브영 행사 3건과 진행 중 다이소 행사를 더했다
   const expect = {
-    "oy-olivebetterpick-dec": ["oliveyoung", "2026-11-29", "2026-12-30"],
     "oy-coupon-freeship-dec": ["oliveyoung", "2026-12-01", "2026-12-31"],
-    "oy-awards-picks-2026": ["oliveyoung", "2026-12-06", "2026-12-30"]
+    "oy-olivebetterpick-jan": ["oliveyoung", "2026-12-31", "2027-01-31"],
+    "oy-olivepick-jan": ["oliveyoung", "2026-12-31", "2027-01-31"],
+    "oy-harrypotter-edition": ["oliveyoung", "2026-12-31", "2027-01-31"],
+    "daiso-10m-members-2026": ["daiso", "2026-12-28", "2027-01-06"]
   };
-  assert.equal(eventsRaw.events.length, 4);
+  assert.equal(eventsRaw.events.length, 6);
   for (const [id, [channel, s, e]] of Object.entries(expect)) {
     assert.ok(byId[id], `missing ${id}`);
     assert.equal(byId[id].channel, channel);
@@ -65,61 +67,81 @@ test("events.json holds exactly the official December 2026 events we track", () 
   assert.ok(daiso && daiso.channel === "daiso" && daiso.always === true, "Daiso ongoing event");
   assert.match(daiso.url, /daisomall/, "Daiso official link");
   assert.match(byId["oy-coupon-freeship-dec"].url, /oliveyoung\.co\.kr/, "Olive Young official event page");
-  assert.match(byId["oy-awards-picks-2026"].url, /oliveyoung\.co\.kr\/store\/planshop\/getPlanShopDetail\.do\?dispCatNo=500000100019BUM/, "2026 Awards plan shop page");
-  for (const gone of ["oy-awards-week-2026", "oy-newarrivals-week-dec", "oy-oliveday-dec", "oy-yearend-random-coupon",
+  assert.match(byId["oy-olivebetterpick-jan"].url, /oliveyoung\.co\.kr\/store\/planshop\/getPlanShopDetail\.do\?dispCatNo=500000100019CIB/, "January Better Pick plan shop page");
+  assert.match(byId["oy-olivepick-jan"].url, /getPlanShopDetail\.do\?dispCatNo=500000100019CAS/, "January Olive Young Pick plan shop page");
+  assert.match(byId["oy-harrypotter-edition"].url, /getPlanShopDetail\.do\?dispCatNo=500000100019C62/, "Harry Potter edition plan shop page");
+  assert.match(byId["daiso-10m-members-2026"].url, /daisomall\.co\.kr\/ev\/evc\/SCR_EVC_0003\?evtCd=EVT00414/, "Daiso 10M members event page");
+  for (const gone of ["oy-olivebetterpick-dec", "oy-awards-picks-2026", "oy-awards-week-2026", "oy-newarrivals-week-dec", "oy-oliveday-dec", "oy-yearend-random-coupon",
     "oy-coupon-16000", "oy-menz-dec", "daiso-yearend-settlement"]) {
     assert.ok(!byId[gone], `${gone} was removed from the file`);
   }
 });
 
-test("today (2026-12-28): the three running Olive Young events and the ongoing Daiso event are active, nothing upcoming", () => {
+test("today (2026-12-31): every tracked event is active and the events starting today lead the bar", () => {
   const ev = ctx.sanitizeEvents(eventsRaw);
-  const { active, upcoming } = ctx.splitEvents(ev.events, "2026-12-28");
+  const { active, upcoming } = ctx.splitEvents(ev.events, "2026-12-31");
   assert.deepEqual(plain(active.map(e => e.id)), [
-    "oy-olivebetterpick-dec", "oy-awards-picks-2026", "oy-coupon-freeship-dec", "daiso-beauty-flat-price"
+    "oy-olivebetterpick-jan", "oy-olivepick-jan", "oy-harrypotter-edition",
+    "oy-coupon-freeship-dec", "daiso-10m-members-2026", "daiso-beauty-flat-price"
   ]);
   assert.equal(upcoming.length, 0, "nothing left upcoming");
-  assert.equal(active[0].id, "oy-olivebetterpick-dec", "soonest-ending (12/30) leads the bar");
-  assert.equal(ctx.dDayOf(active[0], "2026-12-28"), 2, "olive better pick ends on 12/30 (D-2)");
-  assert.equal(ctx.dDayOf(active[1], "2026-12-28"), 2, "awards picks ends on 12/30 (D-2)");
-  assert.equal(ctx.dDayOf(active[2], "2026-12-28"), 3, "December coupon event ends on 12/31 (D-3)");
+  assert.equal(ctx.dDayOf(active[0], "2026-12-31"), 31, "January Better Pick ends on 1/31 (D-31)");
+  assert.equal(ctx.dDayOf(active[3], "2026-12-31"), 0, "December coupon event ends today (D-0)");
+  assert.equal(ctx.dDayOf(active[4], "2026-12-31"), 6, "Daiso celebration ends on 1/6 (D-6)");
 });
 
 test("events drop off automatically as dates pass and upcoming becomes active", () => {
   const ev = ctx.sanitizeEvents(eventsRaw);
   const early = ctx.splitEvents(ev.events, "2026-11-20");
-  assert.deepEqual(plain(early.active.map(e => e.id)), ["daiso-beauty-flat-price"], "only the ongoing Daiso event before the December events start");
-  assert.deepEqual(plain(early.upcoming.map(e => e.id)), ["oy-olivebetterpick-dec", "oy-coupon-freeship-dec", "oy-awards-picks-2026"], "upcoming by start date");
+  assert.deepEqual(plain(early.active.map(e => e.id)), ["daiso-beauty-flat-price"], "only the ongoing Daiso event before December");
+  assert.deepEqual(plain(early.upcoming.map(e => e.id)), [
+    "oy-coupon-freeship-dec", "daiso-10m-members-2026", "oy-olivebetterpick-jan", "oy-olivepick-jan", "oy-harrypotter-edition"
+  ], "upcoming by start date");
   const dec1 = ctx.splitEvents(ev.events, "2026-12-01");
   assert.ok(dec1.active.some(e => e.id === "oy-coupon-freeship-dec"), "coupon event active on its start day");
-  assert.ok(!dec1.active.some(e => e.id === "oy-awards-picks-2026"), "awards picks not active yet");
-  assert.deepEqual(plain(dec1.upcoming.map(e => e.id)), ["oy-awards-picks-2026"]);
-  const startDay = ctx.splitEvents(ev.events, "2026-12-06");
-  assert.equal(startDay.active[0].id, "oy-awards-picks-2026", "start day: the new event leads the sale bar");
+  assert.ok(!dec1.active.some(e => e.id === "oy-olivebetterpick-jan"), "January Better Pick not active yet");
+  assert.deepEqual(plain(dec1.upcoming.map(e => e.id)), [
+    "daiso-10m-members-2026", "oy-olivebetterpick-jan", "oy-olivepick-jan", "oy-harrypotter-edition"
+  ]);
+  const dec28 = ctx.splitEvents(ev.events, "2026-12-28");
+  assert.ok(dec28.active.some(e => e.id === "daiso-10m-members-2026"), "Daiso celebration starts on 12/28");
+  const startDay = ctx.splitEvents(ev.events, "2026-12-31");
+  assert.equal(startDay.active[0].id, "oy-olivebetterpick-jan", "start day: the new events lead the sale bar");
+  assert.equal(startDay.active[2].id, "oy-harrypotter-edition");
   assert.equal(startDay.upcoming.length, 0);
-  const lastDay = ctx.splitEvents(ev.events, "2026-12-30");
-  assert.ok(lastDay.active.some(e => e.id === "oy-awards-picks-2026") && lastDay.active.some(e => e.id === "oy-olivebetterpick-dec"), "last day counts as active");
-  const nextDay = ctx.splitEvents(ev.events, "2026-12-31");
-  assert.ok(!nextDay.active.some(e => e.id === "oy-awards-picks-2026"), "awards picks drops off the day after its end");
-  assert.deepEqual(plain(nextDay.active.map(e => e.id)), ["oy-coupon-freeship-dec", "daiso-beauty-flat-price"]);
-  const yearEnd = ctx.splitEvents(ev.events, "2027-01-01");
-  assert.deepEqual(plain(yearEnd.active.map(e => e.id)), ["daiso-beauty-flat-price"], "only the ongoing Daiso event survives");
-  assert.equal(yearEnd.upcoming.length, 0);
-  const picks = ev.events.find(e => e.id === "oy-awards-picks-2026");
-  assert.equal(ctx.eventStatus(picks, "2026-12-05"), "upcoming", "day before start");
-  assert.equal(ctx.eventStatus(picks, "2026-12-06"), "active", "start day counts as active");
-  assert.equal(ctx.eventStatus(picks, "2026-12-30"), "active", "awards picks last day");
-  assert.equal(ctx.eventStatus(picks, "2026-12-31"), "ended", "awards picks ends on 12/30");
-  const betterpick = ev.events.find(e => e.id === "oy-olivebetterpick-dec");
-  assert.equal(ctx.eventStatus(betterpick, "2026-11-28"), "upcoming", "day before start");
-  assert.equal(ctx.eventStatus(betterpick, "2026-11-29"), "active", "start day counts as active");
-  assert.equal(ctx.eventStatus(betterpick, "2026-12-30"), "active", "last day counts as active");
-  assert.equal(ctx.eventStatus(betterpick, "2026-12-31"), "ended", "day after end is ended");
+  const lastDay = ctx.splitEvents(ev.events, "2026-12-31");
+  assert.ok(lastDay.active.some(e => e.id === "oy-coupon-freeship-dec"), "coupon event counts as active on its last day");
+  const nextDay = ctx.splitEvents(ev.events, "2027-01-01");
+  assert.ok(!nextDay.active.some(e => e.id === "oy-coupon-freeship-dec"), "December coupon event drops off the day after its end");
+  assert.deepEqual(plain(nextDay.active.map(e => e.id)), [
+    "daiso-10m-members-2026", "oy-olivebetterpick-jan", "oy-olivepick-jan", "oy-harrypotter-edition", "daiso-beauty-flat-price"
+  ], "Daiso celebration ends soonest (1/6) and leads the remaining active events");
+  const jan7 = ctx.splitEvents(ev.events, "2027-01-07");
+  assert.ok(!jan7.active.some(e => e.id === "daiso-10m-members-2026"), "Daiso celebration ends on 1/6");
+  assert.deepEqual(plain(jan7.active.map(e => e.id)), ["oy-olivebetterpick-jan", "oy-olivepick-jan", "oy-harrypotter-edition", "daiso-beauty-flat-price"]);
+  const feb = ctx.splitEvents(ev.events, "2027-02-01");
+  assert.deepEqual(plain(feb.active.map(e => e.id)), ["daiso-beauty-flat-price"], "only the ongoing Daiso event survives");
+  assert.equal(feb.upcoming.length, 0);
+  const hp = ev.events.find(e => e.id === "oy-harrypotter-edition");
+  assert.equal(ctx.eventStatus(hp, "2026-12-30"), "upcoming", "day before start");
+  assert.equal(ctx.eventStatus(hp, "2026-12-31"), "active", "start day counts as active");
+  assert.equal(ctx.eventStatus(hp, "2027-01-31"), "active", "last day counts as active");
+  assert.equal(ctx.eventStatus(hp, "2027-02-01"), "ended", "day after end is ended");
+  const betterpick = ev.events.find(e => e.id === "oy-olivebetterpick-jan");
+  assert.equal(ctx.eventStatus(betterpick, "2026-12-30"), "upcoming", "day before start");
+  assert.equal(ctx.eventStatus(betterpick, "2026-12-31"), "active", "start day counts as active");
+  assert.equal(ctx.eventStatus(betterpick, "2027-01-31"), "active", "last day counts as active");
+  assert.equal(ctx.eventStatus(betterpick, "2027-02-01"), "ended", "day after end is ended");
   const coupon = ev.events.find(e => e.id === "oy-coupon-freeship-dec");
   assert.equal(ctx.eventStatus(coupon, "2026-11-30"), "upcoming", "day before start");
   assert.equal(ctx.eventStatus(coupon, "2026-12-01"), "active", "start day counts as active");
   assert.equal(ctx.eventStatus(coupon, "2026-12-31"), "active", "last day counts as active");
   assert.equal(ctx.eventStatus(coupon, "2027-01-01"), "ended", "day after end is ended");
+  const daiso10m = ev.events.find(e => e.id === "daiso-10m-members-2026");
+  assert.equal(ctx.eventStatus(daiso10m, "2026-12-27"), "upcoming", "day before start");
+  assert.equal(ctx.eventStatus(daiso10m, "2026-12-28"), "active", "start day counts as active");
+  assert.equal(ctx.eventStatus(daiso10m, "2027-01-06"), "active", "last day counts as active");
+  assert.equal(ctx.eventStatus(daiso10m, "2027-01-07"), "ended", "day after end is ended");
 });
 
 test("sanitizeEvents rejects a broken date range, a missing link, and a bad channel", () => {
@@ -250,10 +272,12 @@ test("markup ships the sale bar, skin chips, compare bar/modal and per-item butt
   assert.match(script, /localStorage\.setItem\("kbr_cmp"/);
 });
 
-test("todayISO uses the local calendar date, not UTC", () => {
-  assert.equal(ctx.todayISO(new Date(2026, 11, 12, 0, 30)), "2026-12-12");
-  assert.equal(ctx.todayISO(new Date(2026, 0, 5, 23, 59)), "2026-01-05");
-  assert.equal(ctx.todayISO(new Date(2026, 11, 31, 23, 59)), "2026-12-31");
+test("todayISO rolls over at midnight KST across years", () => {
+  assert.equal(ctx.todayISO(new Date("2026-12-31T14:59:59.999Z")), "2026-12-31");
+  assert.equal(ctx.todayISO(new Date("2026-12-31T15:00:00Z")), "2027-01-01");
+});
+test("todayISO handles leap day in KST", () => {
+  assert.equal(ctx.todayISO(new Date("2028-02-28T15:00:00Z")), "2028-02-29");
 });
 
 test("sale bar: an event starting today goes first, otherwise soonest-ending first", () => {

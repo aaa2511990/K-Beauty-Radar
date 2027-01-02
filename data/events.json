@@ -1,32 +1,6 @@
 {
- "updatedAt": "2026-12-28",
+ "updatedAt": "2026-12-31",
  "events": [
-  {
-   "id": "oy-olivebetterpick-dec",
-   "channel": "oliveyoung",
-   "start": "2026-11-29",
-   "end": "2026-12-30",
-   "always": false,
-   "url": "https://www.oliveyoung.co.kr/store/main/getEventList.do",
-   "title": {
-    "en": "December Olive Better Pick: coupons & deals",
-    "ja": "12月オリーブベターピック クーポン＆特価",
-    "zh-CN": "12月 Olive Better Pick 优惠券与特价",
-    "zh-TW": "12月 Olive Better Pick 折價券與特價",
-    "vi": "Olive Better Pick tháng 12: coupon & giá tốt",
-    "th": "Olive Better Pick ธันวาคม: คูปองและราคาพิเศษ",
-    "ko": "12월 올리브베러픽 쿠폰&특가"
-   },
-   "note": {
-    "en": "Coupons and special prices for December Olive Better Pick items.",
-    "ja": "12月のオリーブベターピック対象商品のクーポンと特価。",
-    "zh-CN": "12月 Olive Better Pick 商品的优惠券与特价。",
-    "zh-TW": "12月 Olive Better Pick 商品的折價券與特價。",
-    "vi": "Coupon và giá tốt cho sản phẩm Olive Better Pick tháng 12.",
-    "th": "คูปองและราคาพิเศษสำหรับสินค้า Olive Better Pick ประจำเดือนธันวาคม",
-    "ko": "12월 올리브베러픽 쿠폰과 특가 상품이 함께 열려요."
-   }
-  },
   {
    "id": "oy-coupon-freeship-dec",
    "channel": "oliveyoung",
@@ -54,29 +28,107 @@
    }
   },
   {
-   "id": "oy-awards-picks-2026",
+   "id": "oy-olivebetterpick-jan",
    "channel": "oliveyoung",
-   "start": "2026-12-06",
-   "end": "2026-12-30",
+   "start": "2026-12-31",
+   "end": "2027-01-31",
    "always": false,
-   "url": "https://www.oliveyoung.co.kr/store/planshop/getPlanShopDetail.do?dispCatNo=500000100019BUM",
+   "url": "https://www.oliveyoung.co.kr/store/planshop/getPlanShopDetail.do?dispCatNo=500000100019CIB",
    "title": {
-    "en": "2026 Olive Young Awards picks",
-    "ja": "2026オリーブヤングアワード 企画展",
-    "zh-CN": "2026 Olive Young 美妆大奖企划展",
-    "zh-TW": "2026 Olive Young 美妝大獎企劃展",
-    "vi": "Bộ sưu tập 2026 Olive Young Awards",
-    "th": "2026 Olive Young Awards คอลเลกชันพิเศษ",
-    "ko": "2026 올리브영 어워즈 기획전"
+    "en": "January Olive Better Pick: coupons & deals",
+    "ja": "1月オリーブベターピック クーポン＆特価",
+    "zh-CN": "1月 Olive Better Pick 优惠券与特价",
+    "zh-TW": "1月 Olive Better Pick 折價券與特價",
+    "vi": "Olive Better Pick tháng 1: coupon & giá tốt",
+    "th": "Olive Better Pick มกราคม: คูปองและราคาพิเศษ",
+    "ko": "1월 올리브베러픽 쿠폰&특가"
    },
    "note": {
-    "en": "A showcase of limited sets and special prices for 2026 Olive Young Awards winners, running until Dec 30.",
-    "ja": "2026オリーブヤングアワード受賞商品の限定企画と特価を集めた企画展です。12/30まで開催。",
-    "zh-CN": "汇集 2026 Olive Young 美妆大奖获奖商品的限定套装与特价，活动持续至 12/30。",
-    "zh-TW": "集結 2026 Olive Young 美妝大獎得獎商品的限定組合與特價，活動至 12/30。",
-    "vi": "Tổng hợp bộ giới hạn và giá đặc biệt cho các sản phẩm đoạt giải 2026 Olive Young Awards, kéo dài đến 30/12.",
-    "th": "รวมเซ็ตพิเศษและราคาพิเศษของสินค้าที่ได้รับรางวัล 2026 Olive Young Awards จัดถึง 30/12",
-    "ko": "2026 올리브영 어워즈 수상 상품의 한정기획과 특가를 모은 기획전이에요. 12/30까지 진행돼요."
+    "en": "Coupons and special prices for January Olive Better Pick items.",
+    "ja": "1月のオリーブベターピック対象商品のクーポンと特価。",
+    "zh-CN": "1月 Olive Better Pick 商品的优惠券与特价。",
+    "zh-TW": "1月 Olive Better Pick 商品的折價券與特價。",
+    "vi": "Coupon và giá tốt cho sản phẩm Olive Better Pick tháng 1.",
+    "th": "คูปองและราคาพิเศษสำหรับสินค้า Olive Better Pick ประจำเดือนมกราคม",
+    "ko": "1월 올리브베러픽 쿠폰과 특가 상품이 함께 열려요."
+   }
+  },
+  {
+   "id": "oy-olivepick-jan",
+   "channel": "oliveyoung",
+   "start": "2026-12-31",
+   "end": "2027-01-31",
+   "always": false,
+   "url": "https://www.oliveyoung.co.kr/store/planshop/getPlanShopDetail.do?dispCatNo=500000100019CAS",
+   "title": {
+    "en": "January Olive Young Pick: brands of the month",
+    "ja": "1月オリーブヤングピック・今月のブランド",
+    "zh-CN": "1月 Olive Young Pick · 本月品牌",
+    "zh-TW": "1月 Olive Young Pick · 本月品牌",
+    "vi": "Olive Young Pick tháng 1: thương hiệu của tháng",
+    "th": "Olive Young Pick มกราคม: แบรนด์ประจำเดือน",
+    "ko": "1월 올영픽 · 이달의 브랜드"
+   },
+   "note": {
+    "en": "This month's brands picked by Olive Young, in stores and online.",
+    "ja": "オリーブヤングが選んだ今月のブランドを店舗とオンラインで。",
+    "zh-CN": "在门店和线上看看 Olive Young 挑选的本月品牌。",
+    "zh-TW": "在門市和線上看看 Olive Young 挑選的本月品牌。",
+    "vi": "Những thương hiệu do Olive Young chọn trong tháng này, tại cửa hàng và online.",
+    "th": "แบรนด์ประจำเดือนที่ Olive Young คัดสรร พบได้ที่ร้านและออนไลน์",
+    "ko": "올리브영이 고른 이달의 브랜드 상품을 매장과 온라인에서 만나보세요."
+   }
+  },
+  {
+   "id": "oy-harrypotter-edition",
+   "channel": "oliveyoung",
+   "start": "2026-12-31",
+   "end": "2027-01-31",
+   "always": false,
+   "url": "https://www.oliveyoung.co.kr/store/planshop/getPlanShopDetail.do?dispCatNo=500000100019C62",
+   "title": {
+    "en": "Harry Potter edition collab",
+    "ja": "ハリー・ポッター エディション コラボ",
+    "zh-CN": "哈利·波特联名企划展",
+    "zh-TW": "哈利波特聯名企劃展",
+    "vi": "Bộ sưu tập hợp tác Harry Potter",
+    "th": "คอลเลกชันพิเศษ Harry Potter",
+    "ko": "해리포터 에디션 콜라보 기획전"
+   },
+   "note": {
+    "en": "Limited Harry Potter edition items with gift perks.",
+    "ja": "ハリー・ポッター エディションの限定商品と特典をチェック。",
+    "zh-CN": "哈利·波特联名限定商品与赠品活动。",
+    "zh-TW": "哈利波特聯名限定商品與贈品活動。",
+    "vi": "Sản phẩm phiên bản giới hạn Harry Potter kèm quà tặng.",
+    "th": "สินค้าลิมิเต็ด Harry Potter Edition พร้อมของแถม",
+    "ko": "해리포터 에디션 한정 상품과 증정 혜택을 만나보세요."
+   }
+  },
+  {
+   "id": "daiso-10m-members-2026",
+   "channel": "daiso",
+   "start": "2026-12-28",
+   "end": "2027-01-06",
+   "always": false,
+   "url": "https://www.daisomall.co.kr/ev/evc/SCR_EVC_0003?evtCd=EVT00414",
+   "title": {
+    "en": "Daiso Mall 10 million members celebration",
+    "ja": "ダイソーモール 会員1,000万人突破記念イベント",
+    "zh-CN": "大创商城 1,000万会员突破纪念活动",
+    "zh-TW": "大創商城 1,000萬會員突破紀念活動",
+    "vi": "Sự kiện kỷ niệm 10 triệu thành viên Daiso Mall",
+    "th": "กิจกรรมฉลองสมาชิก Daiso Mall ครบ 10 ล้านคน",
+    "ko": "다이소몰 1,000만 회원 돌파 기념 이벤트"
+   },
+   "note": {
+    "en": "Includes items at ₩1,000; conditions are on the event page.",
+    "ja": "1,000ウォンの対象商品もあります。条件はイベントページで確認を。",
+    "zh-CN": "活动包含1,000韩元特价商品，条件见活动页。",
+    "zh-TW": "活動包含1,000韓元特價商品，條件見活動頁。",
+    "vi": "Có sản phẩm giá 1.000 won; điều kiện xem ở trang sự kiện.",
+    "th": "มีสินค้าราคา 1,000 วอน เงื่อนไขดูที่หน้าอีเวนต์",
+    "ko": "1,000원 행사 상품이 포함된 기념 기획전이에요. 조건은 이벤트 페이지에서 확인하세요."
    }
   },
   {
