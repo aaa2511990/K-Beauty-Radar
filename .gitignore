@@ -4,3 +4,7 @@ node_modules/
 !.env.example
 .vercel/
 __pycache__/
+
+dist/
+.wrangler/
+.dev.vars*

@@ -16,6 +16,12 @@ async function postJson(url, body, timeoutMs) {
       body: JSON.stringify(body),
       signal: ctrl.signal
     });
+    // Edge failures may arrive as HTML before the Function can run.
+    if (res.status === 429 || res.status >= 500) {
+      if (!(res.headers?.get?.("content-type") || "").includes("application/json")) {
+        return { status: res.status, data: { ok: false, error: "unavailable" } };
+      }
+    }
     let data = null;
     try { data = await res.json(); } catch (_) { /* HTML 오류 페이지 등 */ }
     return { status: res.status, data };
@@ -209,7 +215,7 @@ const TESSERACT_URL = "https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tess
 let tesseractLoading = null;
 function shouldUseFreeOcr(status, data) {
   const code = data && data.error;
-  return code === "no_key" || status === 503 || code === "upstream";
+  return code === "no_key" || code === "unavailable" || status === 503 || code === "upstream";
 }
 function loadTesseract() {
   if (window.Tesseract) return Promise.resolve();

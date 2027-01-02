@@ -42,8 +42,8 @@ function resStub() {
   return out;
 }
 
-test("index.html: Vercel Analytics 스크립트를 defer로 넣고, js/00-analytics.js를 가장 먼저 로드한다", () => {
-  assert.match(html, /<script defer src="\/_vercel\/insights\/script\.js"><\/script>/);
+test("index.html: Vercel Analytics 스크립트 없이, js/00-analytics.js를 가장 먼저 로드한다", () => {
+  assert.doesNotMatch(html, /\/_vercel\/insights/);
   assert.equal(scriptFiles[0], "js/00-analytics.js");
 });
 
@@ -53,21 +53,18 @@ test("?ref=reddit·utm_source: 유입 출처를 남기고 referral_visit을 한 
   const first = runAnalytics("?ref=reddit&x=1", session, local);
   assert.equal(session.getItem("kbr_ref"), "reddit");
   assert.equal(local.getItem("kbr_ref_first"), "reddit");
-  const queued = (first.ctx.window.vaq || []).map(a => a[1]);
-  assert.equal(queued.length, 1);
-  assert.equal(queued[0].name, "referral_visit");
-  assert.equal(queued[0].ref, "reddit");
+  assert.equal(JSON.parse(first.calls[0].init.body).ref, "reddit");
   assert.equal(first.calls.length, 1);
   assert.equal(first.calls[0].url, "/api/event");
   assert.match(first.calls[0].init.body, /"name":"referral_visit"/);
 
   // 같은 방문에서 한 번 더 열어도 중복으로 세지 않는다
   const second = runAnalytics("?ref=reddit", session, local);
-  assert.equal((second.ctx.window.vaq || []).length, 0);
+  assert.equal(second.calls.length, 0);
 
   // utm_source도 같은 출처로 읽는다
   const third = runAnalytics("?utm_source=instagram", memStore(), memStore());
-  assert.equal(third.ctx.window.vaq[0][1].ref, "instagram");
+  assert.equal(JSON.parse(third.calls[0].init.body).ref, "instagram");
 });
 
 test("유입 출처가 없거나 이상하면 아무것도 보내지 않는다", () => {
