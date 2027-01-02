@@ -429,11 +429,9 @@ function cmpItems(list, all) {
   return out;
 }
 
-/** 기기 로컬 날짜(YYYY-MM-DD). UTC가 아니라 사용자가 보고 있는 날짜 기준. */
-function todayISO(date) {
-  const dt = date || new Date();
-  const p = n => String(n).padStart(2, "0");
-  return `${dt.getFullYear()}-${p(dt.getMonth() + 1)}-${p(dt.getDate())}`;
+/** 한국 행사 기준일 (KST, UTC+9). */
+function todayISO(date = new Date()) {
+  return new Date(date.getTime() + 9 * 3600000).toISOString().slice(0, 10);
 }
 
 // ---- v7 순수 함수: 셰이드 매칭 · 퍼스널컬러 · 대체템 · 선물 밴드 ----

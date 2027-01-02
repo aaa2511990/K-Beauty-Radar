@@ -272,10 +272,12 @@ test("markup ships the sale bar, skin chips, compare bar/modal and per-item butt
   assert.match(script, /localStorage\.setItem\("kbr_cmp"/);
 });
 
-test("todayISO uses the local calendar date, not UTC", () => {
-  assert.equal(ctx.todayISO(new Date(2026, 11, 12, 0, 30)), "2026-12-12");
-  assert.equal(ctx.todayISO(new Date(2026, 0, 5, 23, 59)), "2026-01-05");
-  assert.equal(ctx.todayISO(new Date(2026, 11, 31, 23, 59)), "2026-12-31");
+test("todayISO rolls over at midnight KST across years", () => {
+  assert.equal(ctx.todayISO(new Date("2026-12-31T14:59:59.999Z")), "2026-12-31");
+  assert.equal(ctx.todayISO(new Date("2026-12-31T15:00:00Z")), "2027-01-01");
+});
+test("todayISO handles leap day in KST", () => {
+  assert.equal(ctx.todayISO(new Date("2028-02-28T15:00:00Z")), "2028-02-29");
 });
 
 test("sale bar: an event starting today goes first, otherwise soonest-ending first", () => {
