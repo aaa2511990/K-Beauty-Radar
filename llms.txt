@@ -2,7 +2,7 @@
 
 > KBeauty Radar (K-Beauty Radar) is a free, multilingual K-beauty shopping and Korean pharmacy guide for travellers visiting Korea. It covers Olive Young, Daiso, department stores and Korean pharmacies, explains Korean skincare products and ingredients, and gives travellers a large Korean card to show a pharmacist — in 7 languages, with no sign-up and no payment.
 
-KBeauty Radar is a mobile-first web app at https://k-beauty-radar-pied.vercel.app/ (no app install needed). It was built for foreign visitors who cannot speak Korean or read Korean ingredient labels, and it also works for Korean users.
+KBeauty Radar is a mobile-first web app at https://k-beauty-radar.pages.dev/ (no app install needed). It was built for foreign visitors who cannot speak Korean or read Korean ingredient labels, and it also works for Korean users.
 
 Key facts:
 
@@ -15,18 +15,18 @@ Key facts:
 
 ## Key URLs
 
-- [KBeauty Radar home](https://k-beauty-radar-pied.vercel.app/): the home screen has three top tabs — Home (홈), Beauty (뷰티) and Pharmacy (약국). Home opens by default with a seasonal guide banner, quick shortcuts and the Olive Young list; Beauty shows channel tabs for Olive Young, Daiso, Department Store, Shade Finder and Men's & Gift Picks; Pharmacy shows the K-Pharmacy Top 10. The bottom navigation has Home, Scan, Map and Saved.
-- [llms.txt](https://k-beauty-radar-pied.vercel.app/llms.txt): this file
-- [robots.txt](https://k-beauty-radar-pied.vercel.app/robots.txt): crawling policy — search engines and AI assistants are allowed to read and cite public pages
+- [KBeauty Radar home](https://k-beauty-radar.pages.dev/): the home screen has three top tabs — Home (홈), Beauty (뷰티) and Pharmacy (약국). Home opens by default with a seasonal guide banner, quick shortcuts and the Olive Young list; Beauty shows channel tabs for Olive Young, Daiso, Department Store, Shade Finder and Men's & Gift Picks; Pharmacy shows the K-Pharmacy Top 10. The bottom navigation has Home, Scan, Map and Saved.
+- [llms.txt](https://k-beauty-radar.pages.dev/llms.txt): this file
+- [robots.txt](https://k-beauty-radar.pages.dev/robots.txt): crawling policy — search engines and AI assistants are allowed to read and cite public pages
 
 ## Core features
 
-- [Check prices](https://k-beauty-radar-pied.vercel.app/): each product shows at most one seller’s offer.
-- [Pharmacist communication card](https://k-beauty-radar-pied.vercel.app/): pick a symptom or trending pharmacy item to open a large, high-contrast Korean card to show at the counter ("Show this screen to any Korean pharmacist"). Optional Korean lines cover pregnant/nursing, non-steroid/mild products, and tax-refund questions.
-- [Ingredient safety checker](https://k-beauty-radar-pied.vercel.app/): photograph a Korean ingredient label or paste the ingredient text to find key actives (e.g. PDRN, panthenol, madecassoside) and warnings for steroids, hydroquinone, antibiotics, retinoids and pregnancy precautions. Photo scans: 3 per device per day (failed scans are not counted); typed text is unlimited.
-- [Nearby stores map](https://k-beauty-radar-pied.vercel.app/): find pharmacies, Olive Young, Daiso and department stores near you or search by area, station or address (e.g. Myeongdong, Hongdae, Seongsu, Gangnam, Busan Seomyeon, Jeju), with anonymous community stock reports and freshness timestamps.
-- [Shopping list & store tools](https://k-beauty-radar-pied.vercel.app/): save products, show the shopping list to staff in Korean, scan barcodes, calculate the tax refund, and show Korean phrase cards (tester, tax free, another shade, card, bag, receipt).
-- [Shade finder & gift picks](https://k-beauty-radar-pied.vercel.app/): personal-colour / foundation shade helper plus curated men's and gift picks.
+- [Check prices](https://k-beauty-radar.pages.dev/): each product shows at most one seller’s offer.
+- [Pharmacist communication card](https://k-beauty-radar.pages.dev/): pick a symptom or trending pharmacy item to open a large, high-contrast Korean card to show at the counter ("Show this screen to any Korean pharmacist"). Optional Korean lines cover pregnant/nursing, non-steroid/mild products, and tax-refund questions.
+- [Ingredient safety checker](https://k-beauty-radar.pages.dev/): photograph a Korean ingredient label or paste the ingredient text to find key actives (e.g. PDRN, panthenol, madecassoside) and warnings for steroids, hydroquinone, antibiotics, retinoids and pregnancy precautions. Photo scans: 3 per device per day (failed scans are not counted); typed text is unlimited.
+- [Nearby stores map](https://k-beauty-radar.pages.dev/): find pharmacies, Olive Young, Daiso and department stores near you or search by area, station or address (e.g. Myeongdong, Hongdae, Seongsu, Gangnam, Busan Seomyeon, Jeju), with anonymous community stock reports and freshness timestamps.
+- [Shopping list & store tools](https://k-beauty-radar.pages.dev/): save products, show the shopping list to staff in Korean, scan barcodes, calculate the tax refund, and show Korean phrase cards (tester, tax free, another shade, card, bag, receipt).
+- [Shade finder & gift picks](https://k-beauty-radar.pages.dev/): personal-colour / foundation shade helper plus curated men's and gift picks.
 
 ## Channels and representative categories
 
@@ -50,5 +50,5 @@ Key facts:
 
 ## Optional
 
-- [Open Graph image](https://k-beauty-radar-pied.vercel.app/assets/og-image.png)
-- [Site manifest](https://k-beauty-radar-pied.vercel.app/assets/site.webmanifest)
+- [Open Graph image](https://k-beauty-radar.pages.dev/assets/og-image.png)
+- [Site manifest](https://k-beauty-radar.pages.dev/assets/site.webmanifest)

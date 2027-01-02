@@ -9,7 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const ORIGIN = "https://k-beauty-radar-pied.vercel.app";
+const ORIGIN = "https://k-beauty-radar.pages.dev";
 const TODAY = "2026-12-24";
 // 2026-12-28 주간 갱신: 올리브영 카드의 가격·배송비·확인일은 12-28에 다시 확인한 값이다(다이소 카드·페이지 배지는 12-24 유지).
 const OY_CHECKED = "2026-12-28";

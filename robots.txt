@@ -1,6 +1,6 @@
-# KBeauty Radar — https://k-beauty-radar-pied.vercel.app/
+# KBeauty Radar — https://k-beauty-radar.pages.dev/
 # Public pages may be crawled, indexed and cited by search engines and AI assistants.
-# llms.txt: https://k-beauty-radar-pied.vercel.app/llms.txt
+# llms.txt: https://k-beauty-radar.pages.dev/llms.txt
 
 User-agent: *
 Allow: /
@@ -25,5 +25,5 @@ User-agent: MistralAI-User
 Allow: /
 Disallow: /api/
 
-# Sitemap: https://k-beauty-radar-pied.vercel.app/sitemap.xml
-Sitemap: https://k-beauty-radar-pied.vercel.app/sitemap.xml
+# Sitemap: https://k-beauty-radar.pages.dev/sitemap.xml
+Sitemap: https://k-beauty-radar.pages.dev/sitemap.xml

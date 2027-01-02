@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 
 const read = (rel) => fs.readFileSync(new URL(`../${rel}`, import.meta.url), "utf8");
-const ORIGIN = "https://k-beauty-radar-pied.vercel.app";
+const ORIGIN = "https://k-beauty-radar.pages.dev";
 const markup = read("index.html");
 const llms = read("llms.txt");
 const robots = read("robots.txt");
@@ -149,10 +149,10 @@ test("로컬 dev 서버도 .txt를 text/plain으로 서빙한다", () => {
 });
 
 test("색인 기본: canonical·og:locale(en_US)·sitemap.xml·robots.txt Sitemap 안내", () => {
-  assert.match(markup, /<link rel="canonical" href="https:\/\/k-beauty-radar-pied\.vercel\.app\/" \/>/);
+  assert.match(markup, /<link rel="canonical" href="https:\/\/k-beauty-radar\.pages\.dev\/" \/>/);
   assert.match(markup, /<meta property="og:locale" content="en_US" \/>/);
   assert.match(markup, /<meta property="og:locale:alternate" content="ko_KR" \/>/);
-  assert.match(robots, /^Sitemap: https:\/\/k-beauty-radar-pied\.vercel\.app\/sitemap\.xml$/m);
+  assert.match(robots, /^Sitemap: https:\/\/k-beauty-radar\.pages\.dev\/sitemap\.xml$/m);
 
   const sitemap = read("sitemap.xml");
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
