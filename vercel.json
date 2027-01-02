@@ -3,6 +3,14 @@
   "functions": {
     "api/scan.js": { "maxDuration": 60 }
   },
+  "redirects": [
+    {
+      "source": "/:path((?!api(?:/|$)).*)",
+      "has": [{ "type": "host", "value": "k-beauty-radar-pied.vercel.app" }],
+      "destination": "https://k-beauty-radar.pages.dev/:path",
+      "statusCode": 301
+    }
+  ],
   "headers": [
     {
       "source": "/llms.txt",
